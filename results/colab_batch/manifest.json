@@ -1,0 +1,146 @@
+[
+  {
+    "formula": "SrB3C3",
+    "family": "XYB6C6_clathrate",
+    "space_group": "Pm-3n",
+    "initial_a": 4.95,
+    "min_dist_init": 1.7501,
+    "cif_file": "SrB3C3.cif"
+  },
+  {
+    "formula": "RbPbB6C6",
+    "family": "XYB6C6_clathrate",
+    "space_group": "Pm-3",
+    "initial_a": 4.937,
+    "min_dist_init": 1.7455,
+    "cif_file": "RbPbB6C6.cif"
+  },
+  {
+    "formula": "Al4H",
+    "family": "M4H_antiperovskite",
+    "space_group": "Pm-3m",
+    "initial_a": 4.08,
+    "min_dist_init": 2.04,
+    "cif_file": "Al4H.cif"
+  },
+  {
+    "formula": "Mg2IrH6",
+    "family": "X2MH6_Fm3m",
+    "space_group": "Fm-3m",
+    "initial_a": 6.66,
+    "min_dist_init": 1.6117,
+    "cif_file": "Mg2IrH6.cif"
+  },
+  {
+    "formula": "PdH4",
+    "family": "MH4_Im3m",
+    "space_group": "Im-3m",
+    "initial_a": 3.58,
+    "min_dist_init": 1.5502,
+    "cif_file": "PdH4.cif"
+  },
+  {
+    "formula": "PtH4",
+    "family": "MH4_Im3m",
+    "space_group": "Im-3m",
+    "initial_a": 3.62,
+    "min_dist_init": 1.5675,
+    "cif_file": "PtH4.cif"
+  },
+  {
+    "formula": "CsSnB6C6",
+    "family": "XYB6C6_clathrate",
+    "space_group": "Pm-3",
+    "initial_a": 4.905,
+    "min_dist_init": 1.7342,
+    "cif_file": "CsSnB6C6.cif"
+  },
+  {
+    "formula": "CsPbB6C6",
+    "family": "XYB6C6_clathrate",
+    "space_group": "Pm-3",
+    "initial_a": 4.968,
+    "min_dist_init": 1.7565,
+    "cif_file": "CsPbB6C6.cif"
+  },
+  {
+    "formula": "RbSnB6C6",
+    "family": "XYB6C6_clathrate",
+    "space_group": "Pm-3",
+    "initial_a": 4.874,
+    "min_dist_init": 1.7232,
+    "cif_file": "RbSnB6C6.cif"
+  },
+  {
+    "formula": "KPbB6C6",
+    "family": "XYB6C6_clathrate",
+    "space_group": "Pm-3",
+    "initial_a": 4.9,
+    "min_dist_init": 1.7324,
+    "cif_file": "KPbB6C6.cif"
+  },
+  {
+    "formula": "KCaB6C6",
+    "family": "XYB6C6_clathrate",
+    "space_group": "Pm-3",
+    "initial_a": 4.939,
+    "min_dist_init": 1.7462,
+    "cif_file": "KCaB6C6.cif"
+  },
+  {
+    "formula": "TlBaB6C6",
+    "family": "XYB6C6_clathrate",
+    "space_group": "Pm-3",
+    "initial_a": 4.882,
+    "min_dist_init": 1.726,
+    "cif_file": "TlBaB6C6.cif"
+  },
+  {
+    "formula": "SrB3C3H",
+    "family": "X_BH_3C3_hybrid_clathrate",
+    "space_group": "Pm-3n",
+    "initial_a": 5.03,
+    "min_dist_init": 1.7784,
+    "cif_file": "SrB3C3H.cif"
+  },
+  {
+    "formula": "CaB3C3H",
+    "family": "X_BH_3C3_hybrid_clathrate",
+    "space_group": "Pm-3n",
+    "initial_a": 4.969,
+    "min_dist_init": 1.7568,
+    "cif_file": "CaB3C3H.cif"
+  },
+  {
+    "formula": "RbPbB6C6H2",
+    "family": "X_BH_3C3_hybrid_clathrate",
+    "space_group": "Pm-3",
+    "initial_a": 5.018,
+    "min_dist_init": 1.7741,
+    "cif_file": "RbPbB6C6H2.cif"
+  },
+  {
+    "formula": "KCaB6C6H2",
+    "family": "X_BH_3C3_hybrid_clathrate",
+    "space_group": "Pm-3",
+    "initial_a": 5.02,
+    "min_dist_init": 1.7748,
+    "cif_file": "KCaB6C6H2.cif"
+  },
+  {
+    "formula": "Mg2RhH6",
+    "family": "X2MH6_Fm3m",
+    "space_group": "Fm-3m",
+    "initial_a": 6.651,
+    "min_dist_init": 1.6095,
+    "cif_file": "Mg2RhH6.cif"
+  },
+  {
+    "formula": "RbSrB6C6",
+    "family": "XYB6C6_clathrate",
+    "space_group": "Pm-3",
+    "initial_a": 5.009,
+    "min_dist_init": 1.7709,
+    "cif_file": "RbSrB6C6.cif"
+  }
+]

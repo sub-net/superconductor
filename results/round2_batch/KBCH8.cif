@@ -1,0 +1,25 @@
+data_KBCH8
+_cell_length_a   4.77297
+_cell_length_b   4.77297
+_cell_length_c   4.77297
+_cell_angle_alpha 60.0000
+_cell_angle_beta  60.0000
+_cell_angle_gamma 60.0000
+_symmetry_space_group_name_H-M 'P 1'
+loop_
+  _atom_site_label
+  _atom_site_type_symbol
+  _atom_site_fract_x
+  _atom_site_fract_y
+  _atom_site_fract_z
+  K1    K     0.000000   0.000000   0.000000
+  B1    B     0.250000   0.250000   0.250000
+  C1    C     0.750000   0.750000   0.750000
+  H1    H     0.146505   0.146505   0.560486
+  H2    H     0.146505   0.560486   0.146505
+  H3    H     0.560486   0.146505   0.146505
+  H4    H     0.146505   0.146505   0.146505
+  H5    H     0.844087   0.844087   0.467740
+  H6    H     0.844087   0.467740   0.844087
+  H7    H     0.467740   0.844087   0.844087
+  H8    H     0.844087   0.844087   0.844087

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sc-discover"
+version = "0.1.0"
+description = "Computational ambient-pressure high-Tc superconductor discovery and audit pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+    "pydantic>=2.8",
+    "rich>=13.0",
+]
+
+[project.scripts]
+sc-discover = "sc_discover.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

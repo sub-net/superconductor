@@ -1,0 +1,146 @@
+[
+  {
+    "formula": "CaB3C3",
+    "converged": true,
+    "relaxed_cell_lengths_a": [
+      4.774,
+      4.774,
+      4.774
+    ],
+    "volume_change_pct": -6.66,
+    "min_dist_relaxed_a": 1.6879,
+    "e_formation_ev_atom": -0.7167,
+    "omega_min_thz": -0.039,
+    "omega_max_thz": 30.811,
+    "dynamically_stable": true,
+    "omega_log_phonon_dos_k": 724.4,
+    "omega_2_phonon_dos_k": 892.7,
+    "elapsed_s": 2.12
+  },
+  {
+    "formula": "NaCaB6C6",
+    "converged": true,
+    "relaxed_cell_lengths_a": [
+      4.7463,
+      4.7463,
+      4.7463
+    ],
+    "volume_change_pct": -7.14,
+    "min_dist_relaxed_a": 1.6727,
+    "e_formation_ev_atom": -0.6119,
+    "omega_min_thz": -0.002,
+    "omega_max_thz": 31.4,
+    "dynamically_stable": true,
+    "omega_log_phonon_dos_k": 729.0,
+    "omega_2_phonon_dos_k": 892.7,
+    "elapsed_s": 2.63
+  },
+  {
+    "formula": "NaSrB6C6",
+    "converged": true,
+    "relaxed_cell_lengths_a": [
+      4.8053,
+      4.8053,
+      4.8053
+    ],
+    "volume_change_pct": -5.57,
+    "min_dist_relaxed_a": 1.6818,
+    "e_formation_ev_atom": -0.5659,
+    "omega_min_thz": -0.002,
+    "omega_max_thz": 27.923,
+    "dynamically_stable": true,
+    "omega_log_phonon_dos_k": 700.7,
+    "omega_2_phonon_dos_k": 840.2,
+    "elapsed_s": 2.63
+  },
+  {
+    "formula": "NaBaB6C6",
+    "converged": true,
+    "relaxed_cell_lengths_a": [
+      4.8971,
+      4.8971,
+      4.8971
+    ],
+    "volume_change_pct": -0.79,
+    "min_dist_relaxed_a": 1.6866,
+    "e_formation_ev_atom": -0.4337,
+    "omega_min_thz": -0.002,
+    "omega_max_thz": 26.348,
+    "dynamically_stable": true,
+    "omega_log_phonon_dos_k": 682.1,
+    "omega_2_phonon_dos_k": 826.7,
+    "elapsed_s": 2.47
+  },
+  {
+    "formula": "KMgB6C6",
+    "converged": true,
+    "relaxed_cell_lengths_a": [
+      4.7875,
+      4.7875,
+      4.7875
+    ],
+    "volume_change_pct": -5.17,
+    "min_dist_relaxed_a": 1.6776,
+    "e_formation_ev_atom": -0.397,
+    "omega_min_thz": -1.723,
+    "omega_max_thz": 29.667,
+    "dynamically_stable": false,
+    "omega_log_phonon_dos_k": 696.2,
+    "omega_2_phonon_dos_k": 865.0,
+    "elapsed_s": 2.51
+  },
+  {
+    "formula": "LiCaB6C6",
+    "converged": true,
+    "relaxed_cell_lengths_a": [
+      4.7252,
+      4.7252,
+      4.7252
+    ],
+    "volume_change_pct": -4.84,
+    "min_dist_relaxed_a": 1.6612,
+    "e_formation_ev_atom": -0.6415,
+    "omega_min_thz": -3.979,
+    "omega_max_thz": 32.424,
+    "dynamically_stable": false,
+    "omega_log_phonon_dos_k": 775.0,
+    "omega_2_phonon_dos_k": 930.1,
+    "elapsed_s": 2.64
+  },
+  {
+    "formula": "LiSrB6C6",
+    "converged": true,
+    "relaxed_cell_lengths_a": [
+      4.7841,
+      4.7841,
+      4.7841
+    ],
+    "volume_change_pct": -3.25,
+    "min_dist_relaxed_a": 1.6711,
+    "e_formation_ev_atom": -0.5919,
+    "omega_min_thz": -4.481,
+    "omega_max_thz": 29.436,
+    "dynamically_stable": false,
+    "omega_log_phonon_dos_k": 753.6,
+    "omega_2_phonon_dos_k": 884.2,
+    "elapsed_s": 2.44
+  },
+  {
+    "formula": "LiBaB6C6",
+    "converged": true,
+    "relaxed_cell_lengths_a": [
+      4.8804,
+      4.8804,
+      4.8804
+    ],
+    "volume_change_pct": 1.96,
+    "min_dist_relaxed_a": 1.6788,
+    "e_formation_ev_atom": -0.4548,
+    "omega_min_thz": -4.097,
+    "omega_max_thz": 27.134,
+    "dynamically_stable": false,
+    "omega_log_phonon_dos_k": 726.9,
+    "omega_2_phonon_dos_k": 859.6,
+    "elapsed_s": 2.46
+  }
+]

@@ -1,0 +1,53 @@
+&CONTROL
+  calculation = 'vc-relax'
+  prefix = 'KSrB6C6H2'
+  outdir = './tmp'
+  pseudo_dir = './pseudo'
+  tprnfor = .true.
+  tstress = .true.
+/
+&SYSTEM
+  ibrav = 1
+  A = 5.05100
+  nat = 16
+  ntyp = 5
+  ecutwfc = 70.0
+  ecutrho = 560.0
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.02
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+  mixing_beta = 0.5
+/
+&IONS
+/
+&CELL
+  press = 0.0
+/
+ATOMIC_SPECIES
+  B     10.810  B.pbe-n-kjpaw_psl.1.0.0.UPF
+  C     12.011  C.pbe-n-kjpaw_psl.1.0.0.UPF
+  H      1.008  H.pbe-n-kjpaw_psl.1.0.0.UPF
+  K     39.100  K.pbe-n-kjpaw_psl.1.0.0.UPF
+  Sr    87.620  Sr.pbe-n-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+  K     0.000000   0.000000   0.000000
+  Sr    0.500000   0.500000   0.500000
+  B     0.250000   0.000000   0.500000
+  B     0.750000   0.000000   0.500000
+  B     0.500000   0.250000   0.000000
+  B     0.500000   0.750000   0.000000
+  B     0.000000   0.500000   0.250000
+  B     0.000000   0.500000   0.750000
+  C     0.500000   0.000000   0.250000
+  C     0.500000   0.000000   0.750000
+  C     0.250000   0.500000   0.000000
+  C     0.750000   0.500000   0.000000
+  C     0.000000   0.250000   0.500000
+  C     0.000000   0.750000   0.500000
+  H     0.250000   0.250000   0.250000
+  H     0.750000   0.750000   0.750000
+K_POINTS automatic
+  12 12 12 0 0 0

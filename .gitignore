@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+.colab_watchdog/
+
+# Skip raw tarballs and huge per-orbital PDOS text dumps (summaries & total .dos are tracked)
+*.tar.gz
+*.pdos*
+tmp/
+_ph0/

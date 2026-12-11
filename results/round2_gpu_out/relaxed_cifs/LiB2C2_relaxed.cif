@@ -1,0 +1,30 @@
+data_image0
+_chemical_formula_structural       LiBC2B
+_chemical_formula_sum              "Li1 B2 C2"
+_cell_length_a       2.7146939951900984
+_cell_length_b       2.714693995190108
+_cell_length_c       7.387317789247069
+_cell_angle_alpha    89.99998975249521
+_cell_angle_beta     90.00001024750621
+_cell_angle_gamma    120.00000449372125
+
+_space_group_name_H-M_alt    "P 1"
+_space_group_IT_number       1
+
+loop_
+  _space_group_symop_operation_xyz
+  'x, y, z'
+
+loop_
+  _atom_site_type_symbol
+  _atom_site_label
+  _atom_site_symmetry_multiplicity
+  _atom_site_fract_x
+  _atom_site_fract_y
+  _atom_site_fract_z
+  _atom_site_occupancy
+  Li  Li1       1.0  0.9999999999999971  0.9999999999999952  0.9999999999999991  1.0000
+  B   B1        1.0  0.33333333671292015  0.6666666632870882  0.2542280087003958  1.0000
+  C   C1        1.0  0.6666667017522989  0.3333332982477013  0.23584945997317364  1.0000
+  C   C2        1.0  0.33333329824769387  0.6666667017522839  0.7641505400268249  1.0000
+  B   B2        1.0  0.6666666632870726  0.3333333367128969  0.7457719912996056  1.0000

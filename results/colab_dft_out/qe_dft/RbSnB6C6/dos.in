@@ -1,0 +1,7 @@
+&DOS
+  prefix = 'RbSnB6C6'
+  outdir = './tmp'
+  fildos = 'RbSnB6C6.dos'
+  degauss = 0.015
+  DeltaE = 0.02
+/

@@ -1,0 +1,47 @@
+&CONTROL
+  calculation = 'nscf'
+  prefix = 'RbSnB6C6'
+  outdir = './tmp'
+  pseudo_dir = '/content/qe_upfs'
+  /
+&SYSTEM
+  ibrav = 0
+  nat = 14
+  ntyp = 4
+  ecutwfc = 55.0
+  ecutrho = 440.0
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.02
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_beta = 0.4
+  electron_maxstep = 120
+/
+ATOMIC_SPECIES
+  B     10.810 B.pbe-n-kjpaw_psl.1.0.0.UPF
+  C     12.011 C.pbe-n-kjpaw_psl.1.0.0.UPF
+  Rb    85.468 Rb.pbe-spn-kjpaw_psl.1.0.0.UPF
+  Sn   118.710 Sn.pbe-dn-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+     4.9272891    0.0000000    0.0000000
+     0.0000000    4.9272891    0.0000000
+     0.0000000    0.0000000    4.9272891
+ATOMIC_POSITIONS crystal
+  Rb     0.0000000    0.0000000    0.0000000
+  Sn     0.5000000    0.5000000    0.5000000
+  B      0.2555152    0.0000000    0.5000000
+  B      0.7444848    0.0000000    0.5000000
+  B      0.5000000    0.2555152    0.0000000
+  B      0.5000000    0.7444848    1.0000000
+  B      0.0000000    0.5000000    0.2555152
+  B      0.0000000    0.5000000    0.7444848
+  C      0.5000000    0.0000000    0.2519669
+  C      0.5000000    0.0000000    0.7480331
+  C      0.2519669    0.5000000    0.0000000
+  C      0.7480331    0.5000000    0.0000000
+  C      0.0000000    0.2519669    0.5000000
+  C      0.0000000    0.7480331    0.5000000
+K_POINTS automatic
+  10 10 10 0 0 0

@@ -1,0 +1,7 @@
+&PROJWFC
+  prefix = 'SrB3C3'
+  outdir = './tmp'
+  filpdos = 'SrB3C3.pdos'
+  degauss = 0.015
+  DeltaE = 0.02
+/

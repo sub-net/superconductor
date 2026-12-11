@@ -1,0 +1,25 @@
+data_CsBCH8
+_cell_length_a   5.05581
+_cell_length_b   5.05581
+_cell_length_c   5.05581
+_cell_angle_alpha 60.0000
+_cell_angle_beta  60.0000
+_cell_angle_gamma 60.0000
+_symmetry_space_group_name_H-M 'P 1'
+loop_
+  _atom_site_label
+  _atom_site_type_symbol
+  _atom_site_fract_x
+  _atom_site_fract_y
+  _atom_site_fract_z
+  Cs1    Cs    0.000000   0.000000   0.000000
+  B1    B     0.250000   0.250000   0.250000
+  C1    C     0.750000   0.750000   0.750000
+  H1    H     0.152295   0.152295   0.543116
+  H2    H     0.152295   0.543116   0.152295
+  H3    H     0.543116   0.152295   0.152295
+  H4    H     0.152295   0.152295   0.152295
+  H5    H     0.838823   0.838823   0.483531
+  H6    H     0.838823   0.483531   0.838823
+  H7    H     0.483531   0.838823   0.838823
+  H8    H     0.838823   0.838823   0.838823

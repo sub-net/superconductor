@@ -1,0 +1,198 @@
+[
+  {
+    "formula": "NaB3C3",
+    "family": "Frontier1_HoleDoped_Clathrate",
+    "n_atoms": 14,
+    "min_dist_init": 1.69,
+    "cif_file": "NaB3C3.cif"
+  },
+  {
+    "formula": "KB3C3",
+    "family": "Frontier1_HoleDoped_Clathrate",
+    "n_atoms": 14,
+    "min_dist_init": 1.7466,
+    "cif_file": "KB3C3.cif"
+  },
+  {
+    "formula": "RbB3C3",
+    "family": "Frontier1_HoleDoped_Clathrate",
+    "n_atoms": 14,
+    "min_dist_init": 1.7819,
+    "cif_file": "RbB3C3.cif"
+  },
+  {
+    "formula": "CsB3C3",
+    "family": "Frontier1_HoleDoped_Clathrate",
+    "n_atoms": 14,
+    "min_dist_init": 1.8173,
+    "cif_file": "CsB3C3.cif"
+  },
+  {
+    "formula": "CaB4C2",
+    "family": "Frontier1_HoleDoped_Clathrate",
+    "n_atoms": 14,
+    "min_dist_init": 1.7183,
+    "cif_file": "CaB4C2.cif"
+  },
+  {
+    "formula": "SrB4C2",
+    "family": "Frontier1_HoleDoped_Clathrate",
+    "n_atoms": 14,
+    "min_dist_init": 1.7536,
+    "cif_file": "SrB4C2.cif"
+  },
+  {
+    "formula": "BaB4C2",
+    "family": "Frontier1_HoleDoped_Clathrate",
+    "n_atoms": 14,
+    "min_dist_init": 1.7819,
+    "cif_file": "BaB4C2.cif"
+  },
+  {
+    "formula": "NaSrB7C5",
+    "family": "Frontier1_HoleDoped_Clathrate",
+    "n_atoms": 14,
+    "min_dist_init": 1.7183,
+    "cif_file": "NaSrB7C5.cif"
+  },
+  {
+    "formula": "KCaB7C5",
+    "family": "Frontier1_HoleDoped_Clathrate",
+    "n_atoms": 14,
+    "min_dist_init": 1.7289,
+    "cif_file": "KCaB7C5.cif"
+  },
+  {
+    "formula": "NaCaB7C5",
+    "family": "Frontier1_HoleDoped_Clathrate",
+    "n_atoms": 14,
+    "min_dist_init": 1.7006,
+    "cif_file": "NaCaB7C5.cif"
+  },
+  {
+    "formula": "NaSrB8C4",
+    "family": "Frontier1_HoleDoped_Clathrate",
+    "n_atoms": 14,
+    "min_dist_init": 1.7253,
+    "cif_file": "NaSrB8C4.cif"
+  },
+  {
+    "formula": "KB4C2",
+    "family": "Frontier1_HoleDoped_Clathrate",
+    "n_atoms": 14,
+    "min_dist_init": 1.7607,
+    "cif_file": "KB4C2.cif"
+  },
+  {
+    "formula": "SrB4CN",
+    "family": "Frontier1_HoleDoped_Clathrate",
+    "n_atoms": 14,
+    "min_dist_init": 1.7466,
+    "cif_file": "SrB4CN.cif"
+  },
+  {
+    "formula": "NaSrB7C4N",
+    "family": "Frontier1_HoleDoped_Clathrate",
+    "n_atoms": 14,
+    "min_dist_init": 1.7147,
+    "cif_file": "NaSrB7C4N.cif"
+  },
+  {
+    "formula": "KB2H8",
+    "family": "Frontier2_Covalent_MBXH8",
+    "n_atoms": 11,
+    "min_dist_init": 1.21,
+    "cif_file": "KB2H8.cif"
+  },
+  {
+    "formula": "RbB2H8",
+    "family": "Frontier2_Covalent_MBXH8",
+    "n_atoms": 11,
+    "min_dist_init": 1.21,
+    "cif_file": "RbB2H8.cif"
+  },
+  {
+    "formula": "CsB2H8",
+    "family": "Frontier2_Covalent_MBXH8",
+    "n_atoms": 11,
+    "min_dist_init": 1.21,
+    "cif_file": "CsB2H8.cif"
+  },
+  {
+    "formula": "KBCH8",
+    "family": "Frontier2_Covalent_MBXH8",
+    "n_atoms": 11,
+    "min_dist_init": 1.1,
+    "cif_file": "KBCH8.cif"
+  },
+  {
+    "formula": "RbBCH8",
+    "family": "Frontier2_Covalent_MBXH8",
+    "n_atoms": 11,
+    "min_dist_init": 1.1,
+    "cif_file": "RbBCH8.cif"
+  },
+  {
+    "formula": "CsBCH8",
+    "family": "Frontier2_Covalent_MBXH8",
+    "n_atoms": 11,
+    "min_dist_init": 1.1,
+    "cif_file": "CsBCH8.cif"
+  },
+  {
+    "formula": "SrBCH8",
+    "family": "Frontier2_Covalent_MBXH8",
+    "n_atoms": 11,
+    "min_dist_init": 1.1,
+    "cif_file": "SrBCH8.cif"
+  },
+  {
+    "formula": "BaBCH8",
+    "family": "Frontier2_Covalent_MBXH8",
+    "n_atoms": 11,
+    "min_dist_init": 1.1,
+    "cif_file": "BaBCH8.cif"
+  },
+  {
+    "formula": "LiB2C2",
+    "family": "Frontier3_Layered_Borocarbide",
+    "n_atoms": 5,
+    "min_dist_init": 1.5877,
+    "cif_file": "LiB2C2.cif"
+  },
+  {
+    "formula": "NaB2C2",
+    "family": "Frontier3_Layered_Borocarbide",
+    "n_atoms": 5,
+    "min_dist_init": 1.605,
+    "cif_file": "NaB2C2.cif"
+  },
+  {
+    "formula": "KB2C2",
+    "family": "Frontier3_Layered_Borocarbide",
+    "n_atoms": 5,
+    "min_dist_init": 1.6166,
+    "cif_file": "KB2C2.cif"
+  },
+  {
+    "formula": "LiMgB2C2",
+    "family": "Frontier3_Layered_Borocarbide",
+    "n_atoms": 6,
+    "min_dist_init": 1.605,
+    "cif_file": "LiMgB2C2.cif"
+  },
+  {
+    "formula": "NaMgB2C2",
+    "family": "Frontier3_Layered_Borocarbide",
+    "n_atoms": 6,
+    "min_dist_init": 1.6166,
+    "cif_file": "NaMgB2C2.cif"
+  },
+  {
+    "formula": "LiCaB2C2",
+    "family": "Frontier3_Layered_Borocarbide",
+    "n_atoms": 6,
+    "min_dist_init": 1.6397,
+    "cif_file": "LiCaB2C2.cif"
+  }
+]

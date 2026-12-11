@@ -1,0 +1,7 @@
+&DOS
+  prefix = 'KCaB6C6'
+  outdir = './tmp'
+  fildos = 'KCaB6C6.dos'
+  degauss = 0.015
+  DeltaE = 0.02
+/

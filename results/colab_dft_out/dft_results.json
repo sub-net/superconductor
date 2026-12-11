@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "formula": "SrB3C3",
+      "status": "error: SCF failed (rc=134): stdout=ge =       4\n     Reading input from scf.in\n\n     Current dimensions of program PWSCF are:\n     Max number of different atomic species (ntypx) = 10\n     Max number of k-points (npk) =  40000\n     Max angular momentum in pseudopotentials (lmaxx) =  3\n stderr=--\n--------------------------------------------------------------------------\nmpirun noticed that process rank 3 with PID 0 on node 419e6f1430ef exited on signal 6 (Aborted).\n--------------------------------------------------------------------------\n"
+    },
+    {
+      "formula": "RbPbB6C6",
+      "status": "error: SCF failed (rc=134): stdout=ge =       4\n     Reading input from scf.in\n\n     Current dimensions of program PWSCF are:\n     Max number of different atomic species (ntypx) = 10\n     Max number of k-points (npk) =  40000\n     Max angular momentum in pseudopotentials (lmaxx) =  3\n stderr=--\n--------------------------------------------------------------------------\nmpirun noticed that process rank 3 with PID 0 on node 419e6f1430ef exited on signal 6 (Aborted).\n--------------------------------------------------------------------------\n"
+    },
+    {
+      "formula": "NaCaB6C6",
+      "status": "error: SCF failed (rc=134): stdout=ge =       4\n     Reading input from scf.in\n\n     Current dimensions of program PWSCF are:\n     Max number of different atomic species (ntypx) = 10\n     Max number of k-points (npk) =  40000\n     Max angular momentum in pseudopotentials (lmaxx) =  3\n stderr=--\n--------------------------------------------------------------------------\nmpirun noticed that process rank 3 with PID 0 on node 419e6f1430ef exited on signal 6 (Aborted).\n--------------------------------------------------------------------------\n"
+    },
+    {
+      "formula": "KCaB6C6",
+      "status": "error: SCF failed (rc=134): stdout=ge =       4\n     Reading input from scf.in\n\n     Current dimensions of program PWSCF are:\n     Max number of different atomic species (ntypx) = 10\n     Max number of k-points (npk) =  40000\n     Max angular momentum in pseudopotentials (lmaxx) =  3\n stderr=--\n--------------------------------------------------------------------------\nmpirun noticed that process rank 0 with PID 0 on node 419e6f1430ef exited on signal 6 (Aborted).\n--------------------------------------------------------------------------\n"
+    },
+    {
+      "formula": "NaSrB6C6",
+      "status": "error: SCF failed (rc=134): stdout=ge =       4\n     Reading input from scf.in\n\n     Current dimensions of program PWSCF are:\n     Max number of different atomic species (ntypx) = 10\n     Max number of k-points (npk) =  40000\n     Max angular momentum in pseudopotentials (lmaxx) =  3\n stderr=--\n--------------------------------------------------------------------------\nmpirun noticed that process rank 1 with PID 0 on node 419e6f1430ef exited on signal 6 (Aborted).\n--------------------------------------------------------------------------\n"
+    },
+    {
+      "formula": "CaB3C3",
+      "status": "error: SCF failed (rc=134): stdout=ge =       4\n     Reading input from scf.in\n\n     Current dimensions of program PWSCF are:\n     Max number of different atomic species (ntypx) = 10\n     Max number of k-points (npk) =  40000\n     Max angular momentum in pseudopotentials (lmaxx) =  3\n stderr=--\n--------------------------------------------------------------------------\nmpirun noticed that process rank 1 with PID 0 on node 419e6f1430ef exited on signal 6 (Aborted).\n--------------------------------------------------------------------------\n"
+    },
+    {
+      "formula": "RbSnB6C6",
+      "status": "error: SCF failed (rc=134): stdout=ge =       4\n     Reading input from scf.in\n\n     Current dimensions of program PWSCF are:\n     Max number of different atomic species (ntypx) = 10\n     Max number of k-points (npk) =  40000\n     Max angular momentum in pseudopotentials (lmaxx) =  3\n stderr=--\n--------------------------------------------------------------------------\nmpirun noticed that process rank 1 with PID 0 on node 419e6f1430ef exited on signal 6 (Aborted).\n--------------------------------------------------------------------------\n"
+    }
+  ]
+}

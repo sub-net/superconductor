@@ -1,0 +1,42 @@
+[
+  {
+    "formula": "CaB3C3",
+    "cif_file": "CaB3C3.cif",
+    "min_dist_init": 1.7271
+  },
+  {
+    "formula": "NaCaB6C6",
+    "cif_file": "NaCaB6C6.cif",
+    "min_dist_init": 1.72
+  },
+  {
+    "formula": "NaSrB6C6",
+    "cif_file": "NaSrB6C6.cif",
+    "min_dist_init": 1.7317
+  },
+  {
+    "formula": "NaBaB6C6",
+    "cif_file": "NaBaB6C6.cif",
+    "min_dist_init": 1.7359
+  },
+  {
+    "formula": "KMgB6C6",
+    "cif_file": "KMgB6C6.cif",
+    "min_dist_init": 1.7229
+  },
+  {
+    "formula": "LiCaB6C6",
+    "cif_file": "LiCaB6C6.cif",
+    "min_dist_init": 1.6985
+  },
+  {
+    "formula": "LiSrB6C6",
+    "cif_file": "LiSrB6C6.cif",
+    "min_dist_init": 1.7101
+  },
+  {
+    "formula": "LiBaB6C6",
+    "cif_file": "LiBaB6C6.cif",
+    "min_dist_init": 1.7144
+  }
+]
