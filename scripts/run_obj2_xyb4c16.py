@@ -44,12 +44,6 @@ def main() -> None:
     ) as cb:
         print(f"Active session '{cb.session}' on {cb.allocated_gpu} (killswitch: {cb.timer_unit})", flush=True)
         cb.upload(tar_path, "/content/obj2_work.tar.gz")
-        u = cb.exec_code(
-            "import tarfile, pathlib; p=pathlib.Path('/content/obj2_work'); p.mkdir(exist_ok=True); "
-            "tarfile.open('/content/obj2_work.tar.gz').extractall(p); print('Unpacked:', sorted(x.name for x in p.glob('*.cif')))"
-        )
-        print(u.stdout.strip(), flush=True)
-
         run_res = cb.exec_file(REMOTE_SCRIPT, timeout_s=1050, stream=True)
         if run_res.returncode != 0:
             raise RuntimeError(f"Objective 2 QE 7.6 failed (rc={run_res.returncode})")

@@ -5,12 +5,13 @@ from __future__ import annotations
 from pathlib import Path
 import pytest
 
+from sc_discover.asr import audit_dyn_file, enforce_crystal_asr
 from sc_discover.benchmarks import get_benchmarks
 from sc_discover.colab_runner import arm_systemd_killswitch
 from sc_discover.eliashberg import allen_dynes_tc, phase_coherence_tc, solve_eliashberg_tc
 from sc_discover.generator import generate_all_candidates
-from sc_discover.models import PrototypeFamily
-from sc_discover.penalties import estimate_rpa_mu_star, hull_reference_audit
+from sc_discover.models import PrototypeFamily, VerificationTier
+from sc_discover.penalties import estimate_rpa_mu_star, hull_reference_audit, mlip_kohn_anomaly_audit
 from sc_discover.pipeline import screen_one
 from sc_discover.qe_export import build_crystal_atoms, min_interatomic_distance, write_cif
 
@@ -91,3 +92,42 @@ def test_colab_killswitch_rejects_runaway_ttl():
         arm_systemd_killswitch("test-session", ttl_minutes=0)
     with pytest.raises(ValueError):
         arm_systemd_killswitch("test-session", ttl_minutes=240)
+
+
+def test_mlip_kohn_anomaly_audit_catches_kb3c3_and_classifies_nh4_rotor():
+    """Failure Mode 4 distinguishes unverified MLIP, DFPT optical collapse, and H-rotor saddle."""
+    t_unv, risk = mlip_kohn_anomaly_audit(mace_min_thz=-0.01, dfpt_min_optical_asr_thz=None, dos_ef_states_ev_atom=0.14)
+    assert t_unv == VerificationTier.MACE_ONLY
+    assert "kohn_anomaly" in risk
+
+    t_fail, _ = mlip_kohn_anomaly_audit(mace_min_thz=-0.01, dfpt_min_optical_asr_thz=-12.49)
+    assert t_fail == VerificationTier.DFPT_FAILED
+
+    t_rotor, _ = mlip_kohn_anomaly_audit(mace_min_thz=-0.02, dfpt_min_optical_asr_thz=-3.60, imag_mode_h_weight_pct=98.6)
+    assert t_rotor == VerificationTier.DFPT_GAMMA_CAGE_REAL_ROTOR_SADDLE
+
+    t_ok, _ = mlip_kohn_anomaly_audit(mace_min_thz=-0.01, dfpt_min_optical_asr_thz=4.69)
+    assert t_ok == VerificationTier.DFPT_GAMMA_ASR_VERIFIED
+
+
+def test_crystal_asr_audits_real_qe_dyn_matrices():
+    """Exact crystal ASR separates acoustic translation offsets from optical instabilities."""
+    import numpy as np
+
+    # Synthetic check: enforcing crystal ASR zeroes every row sum
+    rng = np.random.default_rng(42)
+    fc = rng.normal(size=(4, 4, 3, 3))
+    fc_asr = enforce_crystal_asr(fc)
+    assert float(np.max(np.abs(np.sum(fc_asr, axis=1)))) < 1e-10
+
+    # Real QE DFPT artifacts (run when present in repo checkout)
+    kb_dyn = Path("results/round4_dfpt_out/KB3C3/KB3C3.dynG")
+    pb_dyn = Path("results/round4_dfpt_out/PbB3C7/PbB3C7.dynG")
+    if kb_dyn.exists() and pb_dyn.exists():
+        kb_res = audit_dyn_file(kb_dyn)
+        assert not kb_res.dynamically_stable_gamma
+        assert kb_res.min_optical_thz < -10.0
+
+        pb_res = audit_dyn_file(pb_dyn)
+        assert pb_res.dynamically_stable_gamma
+        assert pb_res.min_optical_thz > 4.0

@@ -6,10 +6,24 @@ from enum import StrEnum
 from pydantic import BaseModel, Field
 
 
+class VerificationTier(StrEnum):
+    """Strict scientific verification tier (never claim DFPT stability from MLIP alone)."""
+
+    MACE_ONLY = "MACE-only"
+    DFT_ELECTRONIC_ONLY = "DFT-electronic-only"
+    DFPT_GAMMA_ASR_VERIFIED = "DFPT-Gamma-ASR-verified"
+    DFPT_GAMMA_CAGE_REAL_ROTOR_SADDLE = "DFPT-Gamma-cage-real-rotor-saddle"
+    DFPT_FULL_BZ_VERIFIED = "DFPT-full-BZ-verified"
+    DFPT_FAILED = "DFPT-FAILED"
+
+
 class PrototypeFamily(StrEnum):
     X2MH6 = "X2MH6_Fm3m"
     MH4 = "MH4_Im3m"
     XYB6C6 = "XYB6C6_clathrate"
+    XB2C8_10ATOM = "XB2C8_10atom_clathrate"
+    BCN_CLATHRATE = "BCN_clathrate"
+    XB12_SUPERATOM = "XB12_dodecaboride"
     M4H = "M4H_antiperovskite"
     HYBRID_CAGE = "X_BH_3C3_hybrid_clathrate"
     BENCHMARK = "benchmark"
@@ -110,6 +124,10 @@ class FailureAudit(BaseModel):
     effective_hull_mev_atom: float
     hull_flip_risk: float = Field(ge=0.0, le=1.0)
     synthesis_tier: str
+
+    # Trap 4: MLIP Kohn-anomaly blind spot (discovered in this campaign on KB3C3: MACE -0.01 THz vs DFPT -12.49 THz)
+    verification_tier: VerificationTier = VerificationTier.MACE_ONLY
+    mlip_kohn_anomaly_risk: str = "unverified_by_dfpt"
 
 
 class ScreeningResult(BaseModel):

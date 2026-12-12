@@ -21,7 +21,7 @@ from __future__ import annotations
 import math
 
 from sc_discover.eliashberg import phase_coherence_tc, solve_eliashberg_tc
-from sc_discover.models import FailureAudit, MaterialCandidate
+from sc_discover.models import FailureAudit, MaterialCandidate, VerificationTier
 
 K_TO_EV = 8.617333262e-5
 
@@ -137,6 +137,37 @@ def hull_reference_audit(candidate: MaterialCandidate) -> tuple[float, float, st
         tier = "Tier-4 (likely unsynthesizable at 1 atm)"
 
     return float(eff_hull), float(min(1.0, flip_risk)), tier
+
+
+def mlip_kohn_anomaly_audit(
+    mace_min_thz: float,
+    dfpt_min_optical_asr_thz: float | None = None,
+    dos_ef_states_ev_atom: float = 0.08,
+    imag_mode_h_weight_pct: float = 0.0,
+) -> tuple[VerificationTier, str]:
+    """Failure Mode 4: Audit MLIP Kohn-anomaly blind spot discovered on KB3C3.
+
+    Universal MLIPs (e.g. MACE-MP-0) lack explicit Fermi-surface nesting / Kohn-anomaly
+    physics. In this campaign, MACE-MP-0 predicted KB3C3 dynamically stable (-0.01 THz)
+    while real QE 7.6 DFPT + crystal ASR exposed 6 optical instabilities down to -12.49 THz.
+    """
+    if dfpt_min_optical_asr_thz is None:
+        if mace_min_thz < -0.5:
+            return VerificationTier.MACE_ONLY, "mlip_unstable"
+        if dos_ef_states_ev_atom >= 0.11:
+            return VerificationTier.MACE_ONLY, "high_kohn_anomaly_risk_needs_dfpt"
+        return VerificationTier.MACE_ONLY, "unverified_by_dfpt"
+
+    if dfpt_min_optical_asr_thz >= -0.5:
+        return VerificationTier.DFPT_GAMMA_ASR_VERIFIED, "verified_optical_real"
+
+    # Distinguish pure molecular H-rotor librational saddle (>90% H) from framework collapse
+    if imag_mode_h_weight_pct >= 90.0:
+        return (
+            VerificationTier.DFPT_GAMMA_CAGE_REAL_ROTOR_SADDLE,
+            "cage_real_molecular_rotor_saddle",
+        )
+    return VerificationTier.DFPT_FAILED, "dfpt_optical_instability"
 
 
 def audit_candidate(

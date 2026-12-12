@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 from rich.console import Console
@@ -88,6 +89,97 @@ def cmd_inverse() -> None:
     console.print(table)
 
 
+def cmd_summary(results_dir: Path) -> None:
+    """Print unified morning dashboard across all 5 rounds, DFPT ASR, Hull/H(P), 300 K MD, and ab-initio EPC."""
+    ledger_p = results_dir / "overnight_ledger.json"
+    if ledger_p.exists():
+        led = json.loads(ledger_p.read_text())
+        stages = led.get("stages", [])
+        spent = stages[-1].get("total_spent_cu", 0.0) if stages else 0.0
+        console.print(
+            f"[bold cyan]Overnight Campaign Ledger[/bold cyan]: "
+            f"stages={len(stages)}, CU spent={spent:.2f} / {led.get('max_spend_cu', 40.0):.1f}"
+        )
+
+    # 1. DFPT crystal-ASR table
+    asr_p = results_dir / "round4_dfpt_out" / "asr_audit.json"
+    nh4_p = results_dir / "obj3_nh4_dfpt_out" / "obj3_nh4_asr_audit.json"
+    t_dfpt = Table(title="First-Principles QE DFPT Gamma + Crystal-ASR Verdicts")
+    for col in ("Formula", "Min Optical ASR (THz)", "Imag Optical", "Verification Tier"):
+        t_dfpt.add_column(col)
+    if asr_p.exists():
+        for row in json.loads(asr_p.read_text()).get("verdicts", []):
+            opt = row.get("asr_min_optical_thz")
+            n_im = row.get("asr_n_imag_optical", 0)
+            tier = "DFPT-Gamma-ASR-verified" if row.get("gamma_optical_stable") else "DFPT-FAILED (Kohn anomaly)"
+            t_dfpt.add_row(row["formula"], f"{opt:+.2f}" if opt is not None else "-", str(n_im), tier)
+    if nh4_p.exists():
+        for f, d in json.loads(nh4_p.read_text()).items():
+            t_dfpt.add_row(
+                f,
+                f"{d['asr_imag_modes_thz'][0]:+.2f} (H-rotor) / {d['min_real_cage_mode_thz']:+.2f} (cage)",
+                "3 (98.6% H)",
+                d["verdict"],
+            )
+    console.print(t_dfpt)
+
+    # 2. Hull + H(P) + 300 K MD table
+    obj4_p = results_dir / "obj4_hull_hp_md_out" / "obj4_hull_hp_md.json"
+    if obj4_p.exists():
+        o4 = json.loads(obj4_p.read_text())
+        md_by_f = {r["formula"]: r for r in o4.get("md_300k", [])}
+        t_o4 = Table(title="Competing-Phase Hull dH(P) [meV/at] & 300 K NVT MD")
+        for col in ("Formula", "dH@0 GPa", "dH@15 GPa", "dH@30 GPa", "dH@50 GPa", "300 K BC RMSD", "300 K Intact"):
+            t_o4.add_column(col, justify="right" if col != "Formula" else "left")
+        for row in o4.get("hull_and_hp", []):
+            md = md_by_f.get(row["formula"])
+            rmsd_s = f"{md['framework_rmsd_angstrom']:.3f} A" if md else "-"
+            intact_s = ("PASS" if md["cage_intact_300k"] else "SOFT/FAIL") if md else "-"
+            t_o4.add_row(
+                row["formula"],
+                f"{row['dh_hull_0gpa_mev']:+.1f}",
+                f"{row['dh_hull_15gpa_mev']:+.1f}",
+                f"{row['dh_hull_30gpa_mev']:+.1f}",
+                f"{row['dh_hull_50gpa_mev']:+.1f}",
+                rmsd_s,
+                intact_s,
+            )
+        console.print(t_o4)
+
+    # 3. Uncalibrated Ab-Initio EPC summary
+    epc_in_p = results_dir / "obj5_epc_out" / "obj5_inb2c8_eliashberg.json"
+    epc_pb_p = results_dir / "obj5b_pbb3c7_epc_out" / "obj5b_pbb3c7_epc.json"
+    if epc_in_p.exists() or epc_pb_p.exists():
+        t_epc = Table(title="Uncalibrated QE 7.2 Ab-Initio Electron-Phonon Coupling")
+        for col in ("Formula", "Scope", "sigma (Ry)", "lambda", "omega_log (K)", "Tc (mu*=0.10 / 0.13)"):
+            t_epc.add_column(col)
+        if epc_in_p.exists():
+            rows = json.loads(epc_in_p.read_text())
+            r20 = next((r for r in rows if abs(r["sigma_ry"] - 0.02) < 1e-4), rows[0])
+            t_epc.add_row(
+                "InB2C8 (benchmark)",
+                "Full 2x2x2 BZ + matdyn a2F",
+                f"{r20['sigma_ry']:.3f}",
+                f"{r20['lambda']:.3f}",
+                f"{r20['wlog_k']:.1f}",
+                f"{r20['tc_me_010']:.1f} K / {r20['tc_me_013']:.1f} K (ME)",
+            )
+        if epc_pb_p.exists():
+            d = json.loads(epc_pb_p.read_text())
+            qrows = d.get("qpoint_epc_by_sigma", [])
+            r15 = next((r for r in qrows if abs(r["sigma_ry"] - 0.015) < 1e-4), qrows[0] if qrows else None)
+            if r15:
+                t_epc.add_row(
+                    "PbB3C7 (novel)",
+                    "Gamma q-point (uncalibrated)",
+                    f"{r15['sigma_ry']:.3f}",
+                    f"{r15['lambda_qavg']:.3f}",
+                    f"{r15['omega_log_k']:.1f}",
+                    f"{r15['tc_ad_010_k']:.1f} K (AD, Gamma-only)",
+                )
+        console.print(t_epc)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="sc-discover")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -104,6 +196,9 @@ def main() -> None:
     p_cb = sub.add_parser("colab-status", help="Inspect Colab usage/sessions or emergency stop all")
     p_cb.add_argument("--stop-all", action="store_true", help="Stop all active Colab sessions immediately")
 
+    p_sum = sub.add_parser("summary", help="Print unified multi-round discovery & verification dashboard")
+    p_sum.add_argument("--results", type=Path, default=Path("results"), help="Results directory")
+
     args = parser.parse_args()
     if args.cmd == "benchmark":
         cmd_benchmark()
@@ -116,6 +211,8 @@ def main() -> None:
             console.print(stop_all_colab_sessions())
         console.print(colab_usage_summary())
         console.print(colab_sessions_summary())
+    elif args.cmd == "summary":
+        cmd_summary(args.results)
 
 
 if __name__ == "__main__":
