@@ -1,0 +1,8 @@
+&INPUTPH
+  prefix = 'NaCaB6C6'
+  outdir = './tmp'
+  fildyn = 'NaCaB6C6.dyn'
+  ldisp = .true.
+  nq1 = 2, nq2 = 2, nq3 = 2
+  tr2_ph = 1.0d-10
+/

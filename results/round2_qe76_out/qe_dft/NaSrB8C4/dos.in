@@ -1,0 +1,7 @@
+&DOS
+  prefix = 'NaSrB8C4'
+  outdir = './tmp'
+  fildos = 'NaSrB8C4.dos'
+  degauss = 0.015
+  DeltaE = 0.02
+/

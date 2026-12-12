@@ -1,0 +1,248 @@
+
+     Program PWSCF v.7.6 starts on 11Dec2026 at 23:37:49 
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+         "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+          URL http://www.quantum-espresso.org", 
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI & OpenMP), running on       8 processor cores
+     Number of MPI processes:                 8
+     Threads/MPI process:                     1
+
+     MPI processes distributed on     1 nodes
+     173459 MiB available memory on the printing compute node when the environment starts
+
+     Reading input from nscf.in
+
+     Current dimensions of program PWSCF are:
+     Max number of different atomic species (ntypx) = 10
+     Max number of k-points (npk) =  40000
+     Max angular momentum in pseudopotentials (lmaxx) =  4
+     file C.pbe-n-kjpaw_psl.1.0.0.UPF: wavefunction(s)  2S 2P renormalized
+     file Na.pbe-spn-kjpaw_psl.1.0.0.UPF: wavefunction(s)  2P renormalized
+     file Sr.pbe-spn-kjpaw_psl.1.0.0.UPF: wavefunction(s)  4P renormalized
+
+     Atomic positions and unit cell read from directory:
+     ./tmp/NaSrB8C4.save/
+
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+
+     R & G space division:  proc/nbgrp/npool/nimage =       8
+     Subspace diagonalization in iterative solution of the eigenvalue problem:
+     a serial algorithm will be used
+
+
+     Parallelization info
+     --------------------
+     sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
+     Min         313     155     46                11319     4001     642
+     Max         314     156     47                11322     4004     645
+     Sum        2505    1245    373                90567    32023    5145
+
+     Using Slab Decomposition
+
+
+
+     bravais-lattice index     =            0
+     lattice parameter (alat)  =       9.3467  a.u.
+     unit-cell volume          =     785.1921 (a.u.)^3
+     number of atoms/cell      =           14
+     number of atomic types    =            4
+     number of electrons       =        59.00
+     number of Kohn-Sham states=           36
+     kinetic-energy cutoff     =      45.0000  Ry
+     charge density cutoff     =     360.0000  Ry
+     Exchange-correlation= SLA  PW   PBX  PBC
+                           (   1   4   3   4   0   0   0)
+
+     celldm(1)=   9.346655  celldm(2)=   0.000000  celldm(3)=   0.000000
+     celldm(4)=   0.000000  celldm(5)=   0.000000  celldm(6)=   0.000000
+
+     crystal axes: (cart. coord. in units of alat)
+               a(1) = (   1.000000   0.000000   0.000000 )  
+               a(2) = (   0.000000   1.001380   0.000000 )  
+               a(3) = (   0.000000  -0.000000   0.960304 )  
+
+     reciprocal axes: (cart. coord. in units 2 pi/alat)
+               b(1) = (  1.000000  0.000000 -0.000000 )  
+               b(2) = ( -0.000000  0.998622  0.000000 )  
+               b(3) = (  0.000000  0.000000  1.041337 )  
+
+
+     PseudoPot. # 1 for B  read from file:
+     /content/r2_upfs/B.pbe-n-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: 8c825a5969375aca5c2c6ad5945b3059
+     Pseudo is Projector augmented-wave + core cor, Zval =  3.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1059 points,  4 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+     Q(r) pseudized with 0 coefficients 
+
+
+     PseudoPot. # 2 for C  read from file:
+     /content/r2_upfs/C.pbe-n-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: 5f16ad9a65e90284d1d834d4ab3b0f7d
+     Pseudo is Projector augmented-wave + core cor, Zval =  4.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1073 points,  4 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+     Q(r) pseudized with 0 coefficients 
+
+
+     PseudoPot. # 3 for Na read from file:
+     /content/r2_upfs/Na.pbe-spn-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: 05b4deb74e3932c23ab016979dc8b5d4
+     Pseudo is Projector augmented-wave + core cor, Zval =  9.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1121 points,  4 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+     Q(r) pseudized with 0 coefficients 
+
+
+     PseudoPot. # 4 for Sr read from file:
+     /content/r2_upfs/Sr.pbe-spn-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: a3c6d0287e6b0f325c5350c23079ab60
+     Pseudo is Projector augmented-wave + core cor, Zval = 10.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.2.2
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1221 points,  6 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+                l(5) =   2
+                l(6) =   2
+     Q(r) pseudized with 0 coefficients 
+
+
+     atomic species   valence    mass     pseudopotential
+     B                 3.00    10.81000     B ( 1.00)
+     C                 4.00    12.01100     C ( 1.00)
+     Na                9.00    22.99000     Na( 1.00)
+     Sr               10.00    87.62000     Sr( 1.00)
+
+      8 Sym. Ops., with inversion, found
+
+
+
+   Cartesian axes
+
+     site n.     atom                  positions (alat units)
+         1        Na     tau(   1) = (   1.0000000   1.0013797   0.9603036  )
+         2        Sr     tau(   2) = (   0.5000000   0.5006898   0.4801518  )
+         3        B      tau(   3) = (   0.2114689   1.0013797   0.4801518  )
+         4        B      tau(   4) = (   0.7885311   1.0013797   0.4801518  )
+         5        B      tau(   5) = (   0.5000000   0.2792082   0.9603036  )
+         6        B      tau(   6) = (   0.5000000   0.7221715   0.0000000  )
+         7        B      tau(   7) = (   1.0000000   0.5006898   0.2352130  )
+         8        B      tau(   8) = (   1.0000000   0.5006898   0.7250906  )
+         9        B      tau(   9) = (   0.5000000   1.0013797   0.2327909  )
+        10        B      tau(  10) = (   0.5000000   1.0013797   0.7275127  )
+        11        C      tau(  11) = (   0.2449190   0.5006898   0.9603036  )
+        12        C      tau(  12) = (   0.7550810   0.5006898   0.9603036  )
+        13        C      tau(  13) = (   1.0000000   0.2573590   0.4801518  )
+        14        C      tau(  14) = (   1.0000000   0.7440207   0.4801518  )
+
+     number of k points=   125  Marzari-Vanderbilt smearing, width (Ry)=  0.0200
+
+     Number of k-points >= 100: set verbosity='high' to print them.
+
+     Dense  grid:    90567 G-vectors     FFT dimensions: (  60,  60,  60)
+
+     Smooth grid:    32023 G-vectors     FFT dimensions: (  40,  40,  40)
+
+     Estimated max dynamical RAM per process >      45.32 MB
+
+     Estimated total dynamical RAM >     362.55 MB
+
+     Check: negative core charge=   -0.000005
+
+     The potential is recalculated from file :
+     ./tmp/NaSrB8C4.save/charge-density
+
+     Starting wfcs are   61 randomized atomic wfcs
+     Checking if some PAW data can be deallocated... 
+
+     Band Structure Calculation
+     Davidson diagonalization with overlap
+     c_bands:  1 eigenvalues not converged
+
+     ethr =  1.69E-11,  avg # of iterations = 57.0
+
+     total cpu time spent up to now is       21.4 secs
+
+     End of band structure calculation
+
+     Number of k-points >= 100: set verbosity='high' to print the bands.
+
+     the Fermi energy is     9.7386 ev
+     (compare with:     9.7693 eV, computed in scf)
+
+     Writing all to output data dir ./tmp/NaSrB8C4.save/ :
+     XML data file, pseudopotentials, collected wavefunctions
+
+     init_run     :      0.59s CPU      0.62s WALL (       1 calls)
+     electrons    :     20.27s CPU     20.63s WALL (       1 calls)
+
+     Called by init_run:
+     wfcinit      :      0.00s CPU      0.00s WALL (       1 calls)
+     potinit      :      0.26s CPU      0.27s WALL (       1 calls)
+     hinit0       :      0.28s CPU      0.28s WALL (       1 calls)
+
+     Called by electrons:
+     c_bands      :     20.27s CPU     20.63s WALL (       1 calls)
+     v_of_rho     :      0.01s CPU      0.01s WALL (       1 calls)
+     newd         :      0.02s CPU      0.03s WALL (       1 calls)
+     PAW_pot      :      0.10s CPU      0.12s WALL (       1 calls)
+
+     Called by c_bands:
+     init_us_2    :      0.02s CPU      0.02s WALL (     125 calls)
+     cegterg      :     19.23s CPU     19.56s WALL (     408 calls)
+
+     Called by *egterg:
+     cdiaghg      :      5.76s CPU      5.84s WALL (    7247 calls)
+     h_psi        :     10.47s CPU     10.67s WALL (    7655 calls)
+     s_psi        :      0.77s CPU      0.79s WALL (    7655 calls)
+     g_psi        :      0.21s CPU      0.21s WALL (    7122 calls)
+
+     Called by h_psi:
+     h_psi:calbec :      1.05s CPU      1.08s WALL (    7655 calls)
+     vloc_psi     :      8.59s CPU      8.74s WALL (    7655 calls)
+     add_vuspsi   :      0.80s CPU      0.81s WALL (    7655 calls)
+
+     General routines
+     calbec       :      1.05s CPU      1.08s WALL (    7655 calls)
+     fft          :      0.20s CPU      0.20s WALL (      13 calls)
+     ffts         :      0.15s CPU      0.15s WALL (       1 calls)
+     fftw         :      7.99s CPU      8.12s WALL (  250362 calls)
+     interpolate  :      0.15s CPU      0.15s WALL (       1 calls)
+     davcio       :      0.01s CPU      0.01s WALL (     250 calls)
+
+     Parallel routines
+
+     PWSCF        :     21.17s CPU     21.65s WALL
+
+
+   This run was terminated on:  23:38:11  11Dec2026            
+
+=------------------------------------------------------------------------------=
+   JOB DONE.
+=------------------------------------------------------------------------------=

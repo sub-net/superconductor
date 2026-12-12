@@ -2,17 +2,17 @@
 
 Computational discovery and verification pipeline for ambient-pressure high-$T_c$ superconductors, grounded in 2025–2026 arXiv literature, exact Matsubara Migdal-Eliashberg numerics, GPU atomistic relaxation and phonon stability (`MACE-MP-0` + `phonopy`), and `Quantum ESPRESSO 7.6` PBE Kohn-Sham DFT.
 
-![26-Crystal Ambient-Pressure Discovery Landscape](results/discovery_landscape.png)
+![80-Crystal Ambient-Pressure Discovery Landscape (Rounds 1–3)](results/master_landscape_80.png)
 
-## Key Findings (Round 1 + Round 2)
+## Key Findings (Rounds 1–3, 80 Crystals Screened)
 
-1. **Verified non-toxic liquid-nitrogen B–C clathrates (0 GPa):**
-   - `NaSrB6C6` (~68–83 K), `KCaB6C6` (~68–79 K), and novel `NaCaB6C6` (~56–72 K) pass 0 GPa `MACE-MP-0` relaxation, 2×2×2 `phonopy` dynamical stability (`0` imaginary modes), and `Quantum ESPRESSO 7.6` PBE DFT (`N(E_F) = 2.73–2.80 st/eV/cell`, C/B PDOS ratio `2.83–2.89` vs `1.53` in `SrB3C3`).
-   - Our blind pipeline matched `arXiv:2210.05042` full DFPT Eliashberg $T_c$ for `NaSrB6C6` (`72–82 K`) and `KCaB6C6` (`75 K`) within ~3 K.
-2. **Real phonons kill naive hype:**
-   - Across 54 crystals screened in Round 1 and Round 2, `MACE-MP-0` + `phonopy` immediately rejected all interstitial-H clathrates (`-37` to `-42 THz`), ambient-pressure metastable hydrides (`-8` to `-31 THz`), 0 GPa tetrahedral `MB2H8`/`MBCH8` (`+81%` to `+147%` expansion), and under-sized `Li`/`Mg` clathrates (`-1.7` to `-4.5 THz`).
-3. **Round 2 Van Hove & layered frontiers (15/28 dynamically stable at 0 GPa):**
-   - Deep hole-doped B–C/B–C–N clathrates (`NaB3C3`, `KB3C3`, `NaCaB7C5`, `NaSrB7C5`, `NaSrB8C4`, `CaB4C2`, `NaSrB7C4N`) and Mg-stabilized layered honeycomb borocarbides (`LiMgB2C2`, `NaMgB2C2`) passed 0 GPa `phonopy` with zero imaginary modes.
+1. **Standout novel candidates (`0` arXiv hits, MACE-stable, QE 7.6 DFT metallic — DFPT phonon check pending):**
+   - **`SnB3C7`** (`N(E_F) = 0.1362 st/eV/at/sp`, `3.00 st/eV/cell`, `15%` Sn $5p$ at $E_F$) and **`PbB3C7`** (`0.1244 st/eV/at/sp`, `2.74 st/eV/cell`, `12%` Pb $6p$ at $E_F$) deliver **+51% and +38% higher Fermi-level DOS than `96 K` `TlB2C8`** (`0.0901`, `1.98`).
+   - Molecular ammonium sodalite clathrates **`NH4PbB6C6`** (`3.14 st/eV/cell`), **`NH4SrB6C6`** (`2.95 st/eV/cell`, `Ef = -0.319 eV/at`, `w_log = 834 K`), and **`NH4CaB6C6`** (`2.91 st/eV/cell`, `Ef = -0.332 eV/at`, `w_log = 816 K`) match or exceed `RbPbB6C6` / `NaSrB6C6` with exothermic formation energy.
+2. **Verified +1.5-valence B–C clathrates (matched published DFPT within ~3 K):**
+   - Our blind pipeline hit `arXiv:2210.05042` full DFPT Eliashberg $T_c$ for `NaSrB6C6` (`72–82 K`) and `KCaB6C6` (`75 K`) within ~3 K, and reproduced `RbPbB6C6` (`arXiv:2512.05497`, `P_DFT = 0.00 GPa`).
+3. **Proven MLIP Kohn-anomaly failure mode (live QE 7.6 DFPT proof):**
+   - `MACE-MP-0` + `phonopy` predicted `KB3C3` (`-0.01 THz`) and `NaCaB6C6` (`-0.002 THz`) as stable, but real **Quantum ESPRESSO 7.6 DFPT (`ph.x`) caught 3 imaginary $\Gamma$ modes in both** (`-10.75 THz` in `KB3C3`, `-4.62 THz` in `NaCaB6C6`) — proving MLIP phonons cannot be trusted alone for heavily hole-doped covalent metals.
 4. **Honest 293 K envelope:**
    - Exact Matsubara inverse design with 2026 RPA $\mu^*$ (`arXiv:2610.12563`) and anharmonic/nonadiabatic corrections (`arXiv:2608.14949`) shows that realistic $T_c \ge 293\text{ K}$ at 1 atm requires $\omega_{\log} \ge 1400\text{ K}$ and $\lambda \ge 2.36$ at low $N(E_F) \le 0.55\text{ states/(eV·atom·spin)}$.
 

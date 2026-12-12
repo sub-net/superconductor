@@ -73,6 +73,11 @@ def main() -> None:
             ref.calc = calc
             BFGS(ref, logfile=None).run(fmax=0.01, steps=40)
             elem_refs[sym] = float(ref.get_potential_energy() / 2.0)
+        elif sym == "P":
+            ref = bulk("P", "sc", a=2.4)
+            ref.calc = calc
+            BFGS(FrechetCellFilter(ref), logfile=None).run(fmax=0.02, steps=60)
+            elem_refs[sym] = float(ref.get_potential_energy() / len(ref))
         elif sym == "B":
             ref = bulk("B", "sc", a=2.6)
             ref.calc = calc
@@ -84,7 +89,10 @@ def main() -> None:
             BFGS(FrechetCellFilter(ref), logfile=None).run(fmax=0.02, steps=60)
             elem_refs[sym] = float(ref.get_potential_energy() / len(ref))
         else:
-            ref = bulk(sym)
+            try:
+                ref = bulk(sym)
+            except Exception:
+                ref = bulk(sym, "fcc", a=4.2)
             ref.calc = calc
             BFGS(FrechetCellFilter(ref), logfile=None).run(fmax=0.02, steps=60)
             elem_refs[sym] = float(ref.get_potential_energy() / len(ref))

@@ -1,0 +1,44 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'NaCaB6C6'
+  outdir = './tmp'
+  pseudo_dir = '/content/kb3c3_uspp'
+  tstress = .true.
+/
+&SYSTEM
+  ibrav = 1
+  A = 4.748000
+  nat = 14
+  ntyp = 4
+  ecutwfc = 38.0
+  ecutrho = 304.0
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.02
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+  mixing_beta = 0.4
+/
+ATOMIC_SPECIES
+  B  10.811  B.pbe-n-rrkjus_psl.1.0.0.UPF
+  C  12.011  C.pbe-n-rrkjus_psl.1.0.0.UPF
+  Na 22.990  Na.pbe-spn-rrkjus_psl.1.0.0.UPF
+  Ca 40.078  Ca.pbe-spn-rrkjus_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+  Na  0.0000000  0.0000000  0.0000000
+  Ca  0.5000000  0.5000000  0.5000000
+  B   0.2500000  0.0000000  0.5000000
+  B   0.7500000  0.0000000  0.5000000
+  B   0.5000000  0.2500000  0.0000000
+  B   0.5000000  0.7500000  0.0000000
+  B   0.0000000  0.5000000  0.2500000
+  B   0.0000000  0.5000000  0.7500000
+  C   0.5000000  0.0000000  0.2500000
+  C   0.5000000  0.0000000  0.7500000
+  C   0.2500000  0.5000000  0.0000000
+  C   0.7500000  0.5000000  0.0000000
+  C   0.0000000  0.2500000  0.5000000
+  C   0.0000000  0.7500000  0.5000000
+K_POINTS automatic
+  3 3 3 0 0 0

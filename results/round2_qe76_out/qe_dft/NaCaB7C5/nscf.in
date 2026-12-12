@@ -1,0 +1,47 @@
+&CONTROL
+  calculation = 'nscf'
+  prefix = 'NaCaB7C5'
+  outdir = './tmp'
+  pseudo_dir = '/content/r2_upfs'
+  /
+&SYSTEM
+  ibrav = 0
+  nat = 14
+  ntyp = 4
+  ecutwfc = 45.0
+  ecutrho = 360.0
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.02
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_beta = 0.4
+  electron_maxstep = 100
+/
+ATOMIC_SPECIES
+  B     10.810 B.pbe-n-kjpaw_psl.1.0.0.UPF
+  C     12.011 C.pbe-n-kjpaw_psl.1.0.0.UPF
+  Ca    40.078 Ca.pbe-spn-kjpaw_psl.1.0.0.UPF
+  Na    22.990 Na.pbe-spn-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+     4.8177864    0.0000000    0.0000000
+     0.0000000    4.8058095    0.0000000
+     0.0000000    0.0000000    4.7150925
+ATOMIC_POSITIONS crystal
+  Na     0.0000000    0.0000000    0.0053345
+  Ca     0.5000000    0.5000000    0.4886953
+  B      0.2294624    0.0000000    0.5194802
+  B      0.7705376    0.0000000    0.5194802
+  B      0.5000000    0.2651661    0.9830601
+  B      0.5000000    0.7348339    0.9830601
+  B      0.0000000    0.5000000    0.2481841
+  B      0.0000000    0.5000000    0.7535091
+  B      0.5000000    1.0000000    0.2475431
+  C      0.5000000    0.0000000    0.7484779
+  C      0.2477614    0.5000000    0.9965979
+  C      0.7522386    0.5000000    0.9965979
+  C      0.0000000    0.2535087    0.5049897
+  C      0.0000000    0.7464913    0.5049897
+K_POINTS automatic
+  8 8 8 0 0 0

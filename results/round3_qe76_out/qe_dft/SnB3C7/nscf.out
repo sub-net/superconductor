@@ -1,0 +1,222 @@
+
+     Program PWSCF v.7.6 starts on 12Dec2026 at  1: 4:14 
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+         "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+          URL http://www.quantum-espresso.org", 
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI & OpenMP), running on       8 processor cores
+     Number of MPI processes:                 8
+     Threads/MPI process:                     1
+
+     MPI processes distributed on     1 nodes
+     47360 MiB available memory on the printing compute node when the environment starts
+
+     Reading input from nscf.in
+
+     Current dimensions of program PWSCF are:
+     Max number of different atomic species (ntypx) = 10
+     Max number of k-points (npk) =  40000
+     Max angular momentum in pseudopotentials (lmaxx) =  4
+     file B.pbe-n-rrkjus_psl.1.0.0.UPF: wavefunction(s)  2S renormalized
+     file Sn.pbe-dn-rrkjus_psl.1.0.0.UPF: wavefunction(s)  5S 4D renormalized
+
+     Atomic positions and unit cell read from directory:
+     ./tmp/SnB3C7.save/
+
+
+     K-points division:     npool     =       4
+     R & G space division:  proc/nbgrp/npool/nimage =       2
+     Subspace diagonalization in iterative solution of the eigenvalue problem:
+     a serial algorithm will be used
+
+
+     Parallelization info
+     --------------------
+     sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
+     Min        1042     519    156                31564    11153    1888
+     Max        1043     520    157                31565    11156    1891
+     Sum        2085    1039    313                63129    22309    3779
+
+     Using Slab Decomposition
+
+
+
+     bravais-lattice index     =            0
+     lattice parameter (alat)  =       9.4874  a.u.
+     unit-cell volume          =     607.6616 (a.u.)^3
+     number of atoms/cell      =           11
+     number of atomic types    =            3
+     number of electrons       =        51.00
+     number of Kohn-Sham states=           31
+     kinetic-energy cutoff     =      42.0000  Ry
+     charge density cutoff     =     336.0000  Ry
+     Exchange-correlation= PBE
+                           (   1   4   3   4   0   0   0)
+
+     celldm(1)=   9.487440  celldm(2)=   0.000000  celldm(3)=   0.000000
+     celldm(4)=   0.000000  celldm(5)=   0.000000  celldm(6)=   0.000000
+
+     crystal axes: (cart. coord. in units of alat)
+               a(1) = (   1.000000   0.000000   0.000000 )  
+               a(2) = (   0.495783   0.868446   0.000000 )  
+               a(3) = (   0.495783   0.287850   0.819354 )  
+
+     reciprocal axes: (cart. coord. in units 2 pi/alat)
+               b(1) = (  1.000000 -0.570885 -0.404531 )  
+               b(2) = (  0.000000  1.151482 -0.404531 )  
+               b(3) = (  0.000000  0.000000  1.220473 )  
+
+
+     PseudoPot. # 1 for B  read from file:
+     /content/r3_uspp/B.pbe-n-rrkjus_psl.1.0.0.UPF
+     MD5 check sum: 21bc42b8719306ef1fe0545c7dabf1c6
+     Pseudo is Ultrasoft + core correction, Zval =  3.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3MaX
+     Using radial grid of 1059 points,  4 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+     Q(r) pseudized with 0 coefficients 
+
+
+     PseudoPot. # 2 for C  read from file:
+     /content/r3_uspp/C.pbe-n-rrkjus_psl.1.0.0.UPF
+     MD5 check sum: 1fdd950c42eb37d8afe3dd2f8d12311e
+     Pseudo is Ultrasoft + core correction, Zval =  4.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3MaX
+     Using radial grid of 1073 points,  4 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+     Q(r) pseudized with 0 coefficients 
+
+
+     PseudoPot. # 3 for Sn read from file:
+     /content/r3_uspp/Sn.pbe-dn-rrkjus_psl.1.0.0.UPF
+     MD5 check sum: 72e22d5a9e1ec4fde6a02e1f963898e9
+     Pseudo is Ultrasoft + core correction, Zval = 14.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Using radial grid of 1243 points,  6 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+                l(5) =   2
+                l(6) =   2
+     Q(r) pseudized with 0 coefficients 
+
+
+     atomic species   valence    mass     pseudopotential
+     B                 3.00    10.81000     B ( 1.00)
+     C                 4.00    12.01100     C ( 1.00)
+     Sn               14.00   118.71000     Sn( 1.00)
+
+     No symmetry found
+
+
+
+   Cartesian axes
+
+     site n.     atom                  positions (alat units)
+         1        Sn     tau(   1) = (   1.9877797   1.1540977   0.8177963  )
+         2        B      tau(   2) = (   0.4844758   0.2812849   0.1993191  )
+         3        B      tau(   3) = (   1.4986460   0.8701084   0.6165609  )
+         4        B      tau(   4) = (   0.7729162   0.4487523   0.3179870  )
+         5        C      tau(   5) = (   1.2224356   0.4360348   0.3089753  )
+         6        C      tau(   6) = (   0.9847359   0.8454409   0.3089753  )
+         7        C      tau(   7) = (   0.9847359   0.5717341   0.6952382  )
+         8        C      tau(   8) = (   1.2253041   0.7114071   0.5041047  )
+         9        C      tau(   9) = (   0.7677225   0.7250877   0.5137989  )
+        10        C      tau(  10) = (   1.0103237   0.3072395   0.5137989  )
+        11        C      tau(  11) = (   1.0103237   0.5865903   0.1195710  )
+
+     number of k points=   260  Marzari-Vanderbilt smearing, width (Ry)=  0.0200
+
+     Number of k-points >= 100: set verbosity='high' to print them.
+
+     Dense  grid:    63129 G-vectors     FFT dimensions: (  60,  60,  60)
+
+     Smooth grid:    22309 G-vectors     FFT dimensions: (  40,  40,  40)
+
+     Estimated max dynamical RAM per process >      44.06 MB
+
+     Estimated total dynamical RAM >     352.49 MB
+
+     Check: negative core charge=   -0.000008
+
+     The potential is recalculated from file :
+     ./tmp/SnB3C7.save/charge-density
+
+     Starting wfcs are   49 randomized atomic wfcs
+
+     Band Structure Calculation
+     Davidson diagonalization with overlap
+
+     ethr =  1.96E-12,  avg # of iterations = 57.8
+
+     total cpu time spent up to now is       93.4 secs
+
+     End of band structure calculation
+
+     Number of k-points >= 100: set verbosity='high' to print the bands.
+
+     the Fermi energy is    11.1861 ev
+     (compare with:    11.1896 eV, computed in scf)
+
+     Writing all to output data dir ./tmp/SnB3C7.save/ :
+     XML data file, pseudopotentials, collected wavefunctions
+
+     init_run     :      1.31s CPU      1.39s WALL (       1 calls)
+     electrons    :     84.52s CPU     91.57s WALL (       1 calls)
+
+     Called by init_run:
+     wfcinit      :      0.00s CPU      0.00s WALL (       1 calls)
+     potinit      :      0.30s CPU      0.34s WALL (       1 calls)
+     hinit0       :      0.93s CPU      0.94s WALL (       1 calls)
+
+     Called by electrons:
+     c_bands      :     84.52s CPU     91.57s WALL (       1 calls)
+     v_of_rho     :      0.07s CPU      0.08s WALL (       1 calls)
+     newd         :      0.05s CPU      0.07s WALL (       1 calls)
+
+     Called by c_bands:
+     init_us_2    :      0.11s CPU      0.12s WALL (      65 calls)
+     cegterg      :     77.54s CPU     79.78s WALL (     222 calls)
+
+     Called by *egterg:
+     cdiaghg      :      7.52s CPU      7.59s WALL (    3827 calls)
+     h_psi        :     58.86s CPU     61.01s WALL (    4049 calls)
+     s_psi        :      2.84s CPU      2.87s WALL (    4049 calls)
+     g_psi        :      0.71s CPU      0.72s WALL (    3762 calls)
+
+     Called by h_psi:
+     h_psi:calbec :      3.57s CPU      3.65s WALL (    4049 calls)
+     vloc_psi     :     51.93s CPU     53.95s WALL (    4049 calls)
+     add_vuspsi   :      3.10s CPU      3.14s WALL (    4049 calls)
+
+     General routines
+     calbec       :      3.55s CPU      3.64s WALL (    4049 calls)
+     fft          :      0.32s CPU      0.33s WALL (      13 calls)
+     ffts         :      0.21s CPU      0.21s WALL (       1 calls)
+     fftw         :     45.97s CPU     47.76s WALL (  102480 calls)
+     interpolate  :      0.21s CPU      0.21s WALL (       1 calls)
+     davcio       :      0.02s CPU      0.05s WALL (     130 calls)
+
+     Parallel routines
+
+     PWSCF        :   1m26.45s CPU   1m33.74s WALL
+
+
+   This run was terminated on:   1: 5:48  12Dec2026            
+
+=------------------------------------------------------------------------------=
+   JOB DONE.
+=------------------------------------------------------------------------------=

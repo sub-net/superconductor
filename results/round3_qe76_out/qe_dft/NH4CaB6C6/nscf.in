@@ -1,0 +1,52 @@
+&CONTROL
+  calculation = 'nscf'
+  prefix = 'NH4CaB6C6'
+  outdir = './tmp'
+  pseudo_dir = '/content/r3_uspp'
+  /
+&SYSTEM
+  ibrav = 0
+  nat = 18
+  ntyp = 5
+  ecutwfc = 42.0
+  ecutrho = 336.0
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.02
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+  mixing_beta = 0.4
+  electron_maxstep = 100
+/
+ATOMIC_SPECIES
+  B     10.810 B.pbe-n-rrkjus_psl.1.0.0.UPF
+  C     12.011 C.pbe-n-rrkjus_psl.1.0.0.UPF
+  Ca    40.078 Ca.pbe-spn-rrkjus_psl.1.0.0.UPF
+  H      1.008 H.pbe-rrkjus_psl.1.0.0.UPF
+  N     14.007 N.pbe-n-rrkjus_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+     4.8914197    0.0000000    0.0000000
+    -0.0000000    4.8914197    0.0000000
+     0.0000000   -0.0000000    4.8914197
+ATOMIC_POSITIONS crystal
+  N      1.0000000    0.0000000    0.0000000
+  Ca     0.5000000    0.5000000    0.5000000
+  H      0.1162865    0.1162865    0.1162865
+  H      0.1162865    0.8837135    0.8837135
+  H      0.8837135    0.1162865    0.8837135
+  H      0.8837135    0.8837135    0.1162865
+  B      0.2531743    0.0000000    0.5000000
+  B      0.7468257    0.0000000    0.5000000
+  B      0.5000000    0.2531743    0.0000000
+  B      0.5000000    0.7468257    0.0000000
+  B      0.0000000    0.5000000    0.2531743
+  B      0.0000000    0.5000000    0.7468257
+  C      0.5000000    0.0000000    0.2563996
+  C      0.5000000    0.0000000    0.7436004
+  C      0.2563996    0.5000000    0.0000000
+  C      0.7436004    0.5000000    0.0000000
+  C      0.0000000    0.2563996    0.5000000
+  C      0.0000000    0.7436004    0.5000000
+K_POINTS automatic
+  8 8 8 0 0 0

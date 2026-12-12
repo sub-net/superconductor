@@ -1,0 +1,8 @@
+&INPUTPH
+  prefix = 'KB3C3'
+  outdir = './tmp'
+  fildyn = 'KB3C3.dyn'
+  ldisp = .true.
+  nq1 = 2, nq2 = 2, nq3 = 2
+  tr2_ph = 1.0d-10
+/

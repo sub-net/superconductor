@@ -1,0 +1,7 @@
+&DOS
+  prefix = 'SnB3C7'
+  outdir = './tmp'
+  fildos = 'SnB3C7.dos'
+  degauss = 0.015
+  DeltaE = 0.02
+/

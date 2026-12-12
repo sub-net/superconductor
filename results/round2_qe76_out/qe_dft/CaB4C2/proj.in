@@ -1,0 +1,7 @@
+&PROJWFC
+  prefix = 'CaB4C2'
+  outdir = './tmp'
+  filpdos = 'CaB4C2.pdos'
+  degauss = 0.015
+  DeltaE = 0.02
+/

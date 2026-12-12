@@ -1,0 +1,84 @@
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+#0  0xeb72a86132f in ???
+#1  0x5be96b4be161 in ???
+#2  0x5be96b39792a in ???
+#3  0x5be96b40068d in ???
+#4  0x5be96b3ee68c in ???
+#5  0x5be96b37ce87 in ???
+#6  0x5be96b24a24c in ???
+#7  0x5be96b24a0b0 in ???
+#8  0xeb72a8461c9 in ???
+#9  0xeb72a84628a in ???
+#10  0x5be96b24a0d9 in ???
+#11  0xffffffffffffffff in ???
+#0  0xd6c70ba932f in ???
+#1  0x56df2038d161 in ???
+#2  0x56df2026692a in ???
+#3  0x56df202cf68d in ???
+#4  0x56df202bd68c in ???
+#5  0x56df2024be87 in ???
+#6  0x56df2011924c in ???
+#7  0x56df201190b0 in ???
+#8  0xd6c70b8e1c9 in ???
+#9  0xd6c70b8e28a in ???
+#10  0x56df201190d9 in ???
+#11  0xffffffffffffffff in ???
+#0  0x13e4e700932f in ???
+#1  0x5ac4c294d161 in ???
+#2  0x5ac4c282692a in ???
+#3  0x5ac4c288f68d in ???
+#4  0x5ac4c287d68c in ???
+#5  0x5ac4c280be87 in ???
+#6  0x5ac4c26d924c in ???
+#7  0x5ac4c26d90b0 in ???
+#8  0x13e4e6fee1c9 in ???
+#9  0x13e4e6fee28a in ???
+#10  0x5ac4c26d90d9 in ???
+#11  0xffffffffffffffff in ???
+#0  0xd80b54d132f in ???
+#1  0x57f828a7f161 in ???
+#2  0x57f82895892a in ???
+#3  0x57f8289c168d in ???
+#4  0x57f8289af68c in ???
+#5  0x57f82893de87 in ???
+#6  0x57f82880b24c in ???
+#7  0x57f82880b0b0 in ???
+#8  0xd80b54b61c9 in ???
+#9  0xd80b54b628a in ???
+#10  0x57f82880b0d9 in ???
+#11  0xffffffffffffffff in ???
+--------------------------------------------------------------------------
+prterun noticed that process rank 7 with PID 2192 on node 665252d621a6 exited on
+signal 11 (Segmentation fault).
+--------------------------------------------------------------------------

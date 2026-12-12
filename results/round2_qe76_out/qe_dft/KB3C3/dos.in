@@ -1,0 +1,7 @@
+&DOS
+  prefix = 'KB3C3'
+  outdir = './tmp'
+  fildos = 'KB3C3.dos'
+  degauss = 0.015
+  DeltaE = 0.02
+/

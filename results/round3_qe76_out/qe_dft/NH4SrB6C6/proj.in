@@ -1,0 +1,7 @@
+&PROJWFC
+  prefix = 'NH4SrB6C6'
+  outdir = './tmp'
+  filpdos = 'NH4SrB6C6.pdos'
+  degauss = 0.015
+  DeltaE = 0.02
+/

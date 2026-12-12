@@ -1,0 +1,49 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'NaSrB7C5'
+  outdir = './tmp'
+  pseudo_dir = '/content/r2_upfs'
+  tprnfor = .true.
+  tstress = .true.
+/
+&SYSTEM
+  ibrav = 0
+  nat = 14
+  ntyp = 4
+  ecutwfc = 45.0
+  ecutrho = 360.0
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.02
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_beta = 0.4
+  electron_maxstep = 100
+/
+ATOMIC_SPECIES
+  B     10.810 B.pbe-n-kjpaw_psl.1.0.0.UPF
+  C     12.011 C.pbe-n-kjpaw_psl.1.0.0.UPF
+  Na    22.990 Na.pbe-spn-kjpaw_psl.1.0.0.UPF
+  Sr    87.620 Sr.pbe-spn-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+     4.8571106    0.0000000    0.0000000
+     0.0000000    4.8516707    0.0000000
+     0.0000000    0.0000000    4.8094906
+ATOMIC_POSITIONS crystal
+  Na     0.0000000    0.0000000    0.0042719
+  Sr     0.5000000    0.5000000    0.4908151
+  B      0.2273098    0.0000000    0.5195656
+  B      0.7726902    0.0000000    0.5195656
+  B      0.5000000    0.2617012    0.9851576
+  B      0.5000000    0.7382988    0.9851576
+  B      0.0000000    0.5000000    0.2423416
+  B      0.0000000    0.5000000    0.7565377
+  B      0.5000000    0.0000000    0.2449954
+  C      0.5000000    0.0000000    0.7485217
+  C      0.2479486    0.5000000    0.9955686
+  C      0.7520514    0.5000000    0.9955686
+  C      0.0000000    0.2545957    0.5059664
+  C      0.0000000    0.7454043    0.5059664
+K_POINTS automatic
+  4 4 4 0 0 0

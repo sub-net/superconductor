@@ -1,0 +1,7 @@
+&PROJWFC
+  prefix = 'LiMgB2C2'
+  outdir = './tmp'
+  filpdos = 'LiMgB2C2.pdos'
+  degauss = 0.015
+  DeltaE = 0.02
+/

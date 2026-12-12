@@ -219,13 +219,11 @@ class ColabSessionGuard:
         if res.returncode != 0:
             raise RuntimeError(f"colab download failed: {res.stdout}\n{res.stderr}")
 
-    def exec_file(self, script_path: str | Path, timeout_s: int = 1100) -> subprocess.CompletedProcess[str]:
-        return subprocess.run(
-            [COLAB_BIN, "exec", "-s", self.session, "--timeout", "300", "-f", str(script_path)],
-            capture_output=True,
-            text=True,
-            timeout=timeout_s,
-        )
+    def exec_file(self, script_path: str | Path, timeout_s: int = 1100, stream: bool = False) -> subprocess.CompletedProcess[str]:
+        cmd = [COLAB_BIN, "exec", "-s", self.session, "--timeout", "600", "-f", str(script_path)]
+        if stream:
+            return subprocess.run(cmd, text=True, timeout=timeout_s)
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s)
 
     def exec_code(self, code: str, timeout_s: int = 300) -> subprocess.CompletedProcess[str]:
         return subprocess.run(

@@ -1,0 +1,7 @@
+&DOS
+  prefix = 'CaB4C2'
+  outdir = './tmp'
+  fildos = 'CaB4C2.dos'
+  degauss = 0.015
+  DeltaE = 0.02
+/

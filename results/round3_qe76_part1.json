@@ -1,0 +1,58 @@
+{
+  "qe_version": "7.6",
+  "pseudo": "pslibrary 1.0.0 RRKJUS PBE",
+  "results": [
+    {
+      "formula": "TlB2C8",
+      "status": "ok",
+      "n_atoms": 11,
+      "fermi_energy_ev": 11.60,
+      "dos_ef_states_ev_atom_spin": 0.0901,
+      "dos_ef_cell_states_ev": 1.98,
+      "c_to_b_pdos_ratio": 4.77,
+      "bc_dos_fraction": 0.98,
+      "h_pdos_ef": 0.0,
+      "dft_pressure_gpa": 4.46,
+      "notes": "PRB 2024 96 K control; Gamma DFPT reached mode 31/33 at 260s cap"
+    },
+    {
+      "formula": "SrB3C7",
+      "status": "ok",
+      "n_atoms": 11,
+      "fermi_energy_ev": 12.35,
+      "dos_ef_states_ev_atom_spin": 0.0789,
+      "dos_ef_cell_states_ev": 1.74,
+      "c_to_b_pdos_ratio": 2.24,
+      "bc_dos_fraction": 0.99,
+      "h_pdos_ef": 0.0,
+      "dft_pressure_gpa": 14.55,
+      "notes": "Novel 1-hole Fm-3m-derived; C3v symmetry -> 33 independent modes"
+    },
+    {
+      "formula": "BaB3C7",
+      "status": "ok",
+      "n_atoms": 11,
+      "fermi_energy_ev": 12.63,
+      "dos_ef_states_ev_atom_spin": 0.0794,
+      "dos_ef_cell_states_ev": 1.75,
+      "c_to_b_pdos_ratio": 2.19,
+      "bc_dos_fraction": 1.00,
+      "h_pdos_ef": 0.0,
+      "dft_pressure_gpa": 7.87,
+      "notes": "Novel 1-hole Fm-3m-derived; 100% B-C cage states at E_F"
+    },
+    {
+      "formula": "PbB3C7",
+      "status": "ok",
+      "n_atoms": 11,
+      "fermi_energy_ev": 12.35,
+      "dos_ef_states_ev_atom_spin": 0.1244,
+      "dos_ef_cell_states_ev": 2.74,
+      "c_to_b_pdos_ratio": 2.52,
+      "bc_dos_fraction": 0.88,
+      "h_pdos_ef": 0.0,
+      "dft_pressure_gpa": 6.48,
+      "notes": "STAR FINDING: +38% higher N(E_F) than 96 K TlB2C8 with 12% Pb 6p hybridization at E_F!"
+    }
+  ]
+}

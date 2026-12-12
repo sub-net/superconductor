@@ -1,0 +1,57 @@
+{
+  "total_elapsed_s": 763.3,
+  "results": [
+    {
+      "formula": "KB3C3",
+      "a_angstrom": 4.849858,
+      "p_uspp_gpa": -0.082,
+      "ph_rc": -9,
+      "ph_done": false,
+      "n_modes_parsed": 42,
+      "dft_min_thz": -10.745584,
+      "dft_max_thz": 23.749326,
+      "dft_n_imag_below_neg03": 3,
+      "dft_dynamically_stable": false,
+      "q_points": [
+        {
+          "q_index": 1,
+          "q": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min_thz": -10.745584,
+          "max_thz": 23.749326,
+          "n_imag_below_neg03": 3
+        }
+      ],
+      "elapsed_s": 372.6
+    },
+    {
+      "formula": "NaCaB6C6",
+      "a_angstrom": 4.748,
+      "p_uspp_gpa": -6.384,
+      "ph_rc": -9,
+      "ph_done": false,
+      "n_modes_parsed": 42,
+      "dft_min_thz": -4.620526,
+      "dft_max_thz": 27.490061,
+      "dft_n_imag_below_neg03": 3,
+      "dft_dynamically_stable": false,
+      "q_points": [
+        {
+          "q_index": 1,
+          "q": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min_thz": -4.620526,
+          "max_thz": 27.490061,
+          "n_imag_below_neg03": 3
+        }
+      ],
+      "elapsed_s": 372.4
+    }
+  ]
+}

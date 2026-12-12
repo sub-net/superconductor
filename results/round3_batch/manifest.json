@@ -1,0 +1,184 @@
+[
+  {
+    "formula": "TlB2C8",
+    "family": "Fm3m_XB2C8_ctrl",
+    "n_atoms": 11,
+    "min_dist_init": 1.5221,
+    "cif_file": "TlB2C8.cif"
+  },
+  {
+    "formula": "KB2C8",
+    "family": "Fm3m_XB2C8_ctrl",
+    "n_atoms": 11,
+    "min_dist_init": 1.5221,
+    "cif_file": "KB2C8.cif"
+  },
+  {
+    "formula": "RbB2C8",
+    "family": "Fm3m_XB2C8_ctrl",
+    "n_atoms": 11,
+    "min_dist_init": 1.5356,
+    "cif_file": "RbB2C8.cif"
+  },
+  {
+    "formula": "CsB2C8",
+    "family": "Fm3m_XB2C8_ctrl",
+    "n_atoms": 11,
+    "min_dist_init": 1.5536,
+    "cif_file": "CsB2C8.cif"
+  },
+  {
+    "formula": "InB2C8",
+    "family": "Fm3m_XB2C8_ctrl",
+    "n_atoms": 11,
+    "min_dist_init": 1.5131,
+    "cif_file": "InB2C8.cif"
+  },
+  {
+    "formula": "GaB2C8",
+    "family": "Fm3m_XB2C8_ctrl",
+    "n_atoms": 11,
+    "min_dist_init": 1.5041,
+    "cif_file": "GaB2C8.cif"
+  },
+  {
+    "formula": "NaB2C8",
+    "family": "Fm3m_XB2C8_novel",
+    "n_atoms": 11,
+    "min_dist_init": 1.5041,
+    "cif_file": "NaB2C8.cif"
+  },
+  {
+    "formula": "AgB2C8",
+    "family": "Fm3m_XB2C8_novel",
+    "n_atoms": 11,
+    "min_dist_init": 1.5086,
+    "cif_file": "AgB2C8.cif"
+  },
+  {
+    "formula": "CuB2C8",
+    "family": "Fm3m_XB2C8_novel",
+    "n_atoms": 11,
+    "min_dist_init": 1.4951,
+    "cif_file": "CuB2C8.cif"
+  },
+  {
+    "formula": "PbB3C7",
+    "family": "Fm3m_XB3C7_1hole",
+    "n_atoms": 11,
+    "min_dist_init": 1.5356,
+    "cif_file": "PbB3C7.cif"
+  },
+  {
+    "formula": "SnB3C7",
+    "family": "Fm3m_XB3C7_1hole",
+    "n_atoms": 11,
+    "min_dist_init": 1.5266,
+    "cif_file": "SnB3C7.cif"
+  },
+  {
+    "formula": "SrB3C7",
+    "family": "Fm3m_XB3C7_1hole",
+    "n_atoms": 11,
+    "min_dist_init": 1.5311,
+    "cif_file": "SrB3C7.cif"
+  },
+  {
+    "formula": "BaB3C7",
+    "family": "Fm3m_XB3C7_1hole",
+    "n_atoms": 11,
+    "min_dist_init": 1.5491,
+    "cif_file": "BaB3C7.cif"
+  },
+  {
+    "formula": "CaB3C7",
+    "family": "Fm3m_XB3C7_1hole",
+    "n_atoms": 11,
+    "min_dist_init": 1.5131,
+    "cif_file": "CaB3C7.cif"
+  },
+  {
+    "formula": "TlB3C7",
+    "family": "Fm3m_XB3C7_2hole",
+    "n_atoms": 11,
+    "min_dist_init": 1.5311,
+    "cif_file": "TlB3C7.cif"
+  },
+  {
+    "formula": "InB3C7",
+    "family": "Fm3m_XB3C7_2hole",
+    "n_atoms": 11,
+    "min_dist_init": 1.5221,
+    "cif_file": "InB3C7.cif"
+  },
+  {
+    "formula": "KB3C7",
+    "family": "Fm3m_XB3C7_2hole",
+    "n_atoms": 11,
+    "min_dist_init": 1.5311,
+    "cif_file": "KB3C7.cif"
+  },
+  {
+    "formula": "RbB3C7",
+    "family": "Fm3m_XB3C7_2hole",
+    "n_atoms": 11,
+    "min_dist_init": 1.5446,
+    "cif_file": "RbB3C7.cif"
+  },
+  {
+    "formula": "BiB4C6",
+    "family": "Fm3m_XB4C6_1hole",
+    "n_atoms": 11,
+    "min_dist_init": 1.5446,
+    "cif_file": "BiB4C6.cif"
+  },
+  {
+    "formula": "NH4B2C8",
+    "family": "NH4_Fm3m_PRB2025",
+    "n_atoms": 15,
+    "min_dist_init": 1.03,
+    "cif_file": "NH4B2C8.cif"
+  },
+  {
+    "formula": "NH4B3C7",
+    "family": "NH4_Fm3m_novel",
+    "n_atoms": 15,
+    "min_dist_init": 1.03,
+    "cif_file": "NH4B3C7.cif"
+  },
+  {
+    "formula": "PH4B2C8",
+    "family": "PH4_Fm3m_novel",
+    "n_atoms": 15,
+    "min_dist_init": 1.42,
+    "cif_file": "PH4B2C8.cif"
+  },
+  {
+    "formula": "NH4SrB6C6",
+    "family": "NH4_Sodalite_B6C6",
+    "n_atoms": 18,
+    "min_dist_init": 1.03,
+    "cif_file": "NH4SrB6C6.cif"
+  },
+  {
+    "formula": "NH4CaB6C6",
+    "family": "NH4_Sodalite_B6C6",
+    "n_atoms": 18,
+    "min_dist_init": 1.03,
+    "cif_file": "NH4CaB6C6.cif"
+  },
+  {
+    "formula": "NH4BaB6C6",
+    "family": "NH4_Sodalite_B6C6",
+    "n_atoms": 18,
+    "min_dist_init": 1.03,
+    "cif_file": "NH4BaB6C6.cif"
+  },
+  {
+    "formula": "NH4PbB6C6",
+    "family": "NH4_Sodalite_B6C6",
+    "n_atoms": 18,
+    "min_dist_init": 1.03,
+    "cif_file": "NH4PbB6C6.cif"
+  }
+]

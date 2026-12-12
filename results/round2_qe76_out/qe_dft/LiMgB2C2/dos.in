@@ -1,0 +1,7 @@
+&DOS
+  prefix = 'LiMgB2C2'
+  outdir = './tmp'
+  fildos = 'LiMgB2C2.dos'
+  degauss = 0.015
+  DeltaE = 0.02
+/

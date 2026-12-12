@@ -1,0 +1,51 @@
+&CONTROL
+  calculation = 'vc-relax'
+  prefix = 'KB3C3'
+  outdir = './tmp'
+  pseudo_dir = '/content/kb3c3_upfs'
+  tprnfor = .true.
+  tstress = .true.
+/
+&SYSTEM
+  ibrav = 1
+  A = 4.83
+  nat = 14
+  ntyp = 3
+  ecutwfc = 50.0
+  ecutrho = 400.0
+  occupations = 'smearing'
+  smearing = 'gauss'
+  degauss = 0.02
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+  mixing_beta = 0.4
+/
+&IONS
+/
+&CELL
+  press = 0.0
+  press_conv_thr = 0.2
+  cell_dofree = 'ibrav'
+/
+ATOMIC_SPECIES
+  B  10.811  B.pbe-n-kjpaw_psl.1.0.0.UPF
+  C  12.011  C.pbe-n-kjpaw_psl.1.0.0.UPF
+  K  39.098  K.pbe-spn-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+  K   0.0000000  0.0000000  0.0000000
+  K   0.5000000  0.5000000  0.5000000
+  B   0.2500000  0.0000000  0.5000000
+  B   0.7500000  0.0000000  0.5000000
+  B   0.5000000  0.2500000  0.0000000
+  B   0.5000000  0.7500000  0.0000000
+  B   0.0000000  0.5000000  0.2500000
+  B   0.0000000  0.5000000  0.7500000
+  C   0.5000000  0.0000000  0.2500000
+  C   0.5000000  0.0000000  0.7500000
+  C   0.2500000  0.5000000  0.0000000
+  C   0.7500000  0.5000000  0.0000000
+  C   0.0000000  0.2500000  0.5000000
+  C   0.0000000  0.7500000  0.5000000
+K_POINTS automatic
+  6 6 6 0 0 0
