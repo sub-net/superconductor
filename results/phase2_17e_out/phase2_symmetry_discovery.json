@@ -1,0 +1,25 @@
+{
+  "note": "Key symmetry discovery: centrosymmetric Fm-3m Mg2IrH6 (48 Oh sym ops) passes QE 7.2 Gamma-DFPT cleanly at +6.11 THz (47.2% H 1s at E_F) despite MACE-MP-0 false negative (-8.00 THz), whereas asymmetric F-43m 17e MgLiOsH6 fails at -25.36 THz.",
+  "results": [
+    {
+      "formula": "Mg2IrH6",
+      "space_group": "Fm-3m",
+      "a_opt_a": 6.375,
+      "d_mh_a": 1.684,
+      "n_ef_atom_sp": 0.1102,
+      "h_pdos_frac": 0.472,
+      "gamma_opt_min_asr_thz": 6.11,
+      "gamma_stable": true
+    },
+    {
+      "formula": "MgLiOsH6",
+      "space_group": "F-43m",
+      "a_opt_a": 6.387,
+      "d_mh_a": 1.65,
+      "n_ef_atom_sp": 0.3371,
+      "h_pdos_frac": 0.265,
+      "gamma_opt_min_asr_thz": -25.36,
+      "gamma_stable": false
+    }
+  ]
+}

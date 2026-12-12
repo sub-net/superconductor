@@ -94,6 +94,35 @@
         "n_passed": 0,
         "finding": "All 4 19e e_g*-doped F-43m XYMH6 failed DFPT (-6.7 to -13.3 THz), including MACE-stable MgScOsH6"
       }
+    },
+    {
+      "timestamp_utc": "2026-12-12T17:01:38.640208+00:00",
+      "objective": "Phase2_Stage6a_Symmetry_Discovery",
+      "status": "ok",
+      "balance_cu": 4322.28,
+      "total_spent_cu": 4.59,
+      "summary": [
+        {
+          "formula": "Mg2IrH6",
+          "space_group": "Fm-3m",
+          "a_opt_a": 6.375,
+          "d_mh_a": 1.684,
+          "n_ef_atom_sp": 0.1102,
+          "h_pdos_frac": 0.472,
+          "gamma_opt_min_asr_thz": 6.11,
+          "gamma_stable": true
+        },
+        {
+          "formula": "MgLiOsH6",
+          "space_group": "F-43m",
+          "a_opt_a": 6.387,
+          "d_mh_a": 1.65,
+          "n_ef_atom_sp": 0.3371,
+          "h_pdos_frac": 0.265,
+          "gamma_opt_min_asr_thz": -25.36,
+          "gamma_stable": false
+        }
+      ]
     }
   ]
 }
