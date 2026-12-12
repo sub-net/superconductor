@@ -259,6 +259,30 @@
       "summary": {
         "n_ok": 6
       }
+    },
+    {
+      "timestamp_utc": "2026-12-12T20:07:13.154367+00:00",
+      "objective": "Phase2_Stage6e_Mg2CoH6_Pressure_Stabilization",
+      "status": "ok",
+      "balance_cu": 4315.76,
+      "total_spent_cu": 11.11,
+      "summary": {
+        "Mg2CoH6_15GPa": {
+          "a_opt": 5.1956,
+          "bz_min_thz": 0.359,
+          "stable_full_BZ": true,
+          "lambda": 0.821,
+          "w_log_K": 1562.7,
+          "tc_me_010_K": 80.2,
+          "tc_me_013_K": 68.9
+        },
+        "Mg2CoH6_25GPa": {
+          "a_opt": 5.1025,
+          "p_gpa": 24.88,
+          "bz_min_thz": -6.452,
+          "stable_full_BZ": false
+        }
+      }
     }
   ]
 }

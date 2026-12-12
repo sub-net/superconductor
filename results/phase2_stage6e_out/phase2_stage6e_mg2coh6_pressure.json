@@ -1,0 +1,87 @@
+{
+  "stage": "Phase2_Stage6e_Mg2CoH6_Pressure_Stabilization",
+  "note": "PbBeB2C7 vc-relax timed out at 220s; Mg2CoH6 15 GPa and 25 GPa full 2x2x2 BZ QE 7.2 DFPT+EPC both completed JOB DONE.",
+  "results": [
+    {
+      "formula": "Mg2CoH6_15GPa",
+      "target_pressure_gpa": 15.0,
+      "a_opt_a": 5.1956,
+      "x_h_opt": 0.28346,
+      "d_coh_a": 1.4728,
+      "bz_crystal_asr_min_thz": 0.359,
+      "bz_dynamically_stable": true,
+      "q_points": [
+        {
+          "q": 1,
+          "label": "Gamma",
+          "opt_min_thz": 8.58,
+          "max_thz": 71.35
+        },
+        {
+          "q": 2,
+          "label": "L",
+          "min_thz": 2.77,
+          "max_thz": 64.93
+        },
+        {
+          "q": 3,
+          "label": "X",
+          "min_thz": 6.57,
+          "max_thz": 66.05
+        }
+      ],
+      "sigma_0.01Ry": {
+        "lambda": 0.8208,
+        "omega_log_k": 1562.7,
+        "omega_2_k": 2212.2,
+        "tc_ad_010_k": 81.3,
+        "tc_me_010_k": 80.2,
+        "tc_me_013_k": 68.9,
+        "tc_me_016_k": 59.5
+      },
+      "sigma_0.02Ry": {
+        "lambda": 0.6069,
+        "omega_log_k": 1542.8,
+        "omega_2_k": 2215.1,
+        "tc_ad_010_k": 36.5
+      }
+    },
+    {
+      "formula": "Mg2CoH6_25GPa",
+      "target_pressure_gpa": 25.0,
+      "p_final_gpa": 24.88,
+      "a_opt_a": 5.1025,
+      "x_h_opt": 0.28636,
+      "d_coh_a": 1.4612,
+      "bz_crystal_asr_min_thz": -6.452,
+      "bz_dynamically_stable": false,
+      "q_points": [
+        {
+          "q": 1,
+          "label": "Gamma",
+          "opt_min_thz": 11.64,
+          "max_thz": 73.72
+        },
+        {
+          "q": 2,
+          "label": "L",
+          "min_thz": -6.86,
+          "max_thz": 67.85
+        },
+        {
+          "q": 3,
+          "label": "X",
+          "min_thz": 8.32,
+          "max_thz": 68.94
+        }
+      ],
+      "sigma_0.01Ry": {
+        "lambda": 0.7137,
+        "omega_log_k": 1354.0,
+        "omega_2_k": 2289.3,
+        "tc_me_010_k": 48.8,
+        "tc_me_013_k": 40.2
+      }
+    }
+  ]
+}
