@@ -82,6 +82,18 @@
           ]
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-12T15:41:12.566264+00:00",
+      "objective": "Phase2_Stage4_XYMH6_DFPT_Audit",
+      "status": "ok",
+      "balance_cu": 4325.16,
+      "total_spent_cu": 1.71,
+      "summary": {
+        "n_tested": 4,
+        "n_passed": 0,
+        "finding": "All 4 19e e_g*-doped F-43m XYMH6 failed DFPT (-6.7 to -13.3 THz), including MACE-stable MgScOsH6"
+      }
     }
   ]
 }

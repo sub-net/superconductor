@@ -1,0 +1,54 @@
+{
+  "note": "Real QE 7.2 DFPT + crystal ASR on 4 novel 19-electron F-43m XYMH6 hydrides exposed strong optical Jahn-Teller/octahedron-tilting instabilities in all 4, including MACE-stable MgScOsH6 (another live proof of Failure Mode 4).",
+  "results": [
+    {
+      "formula": "MgAlRuH6",
+      "a_opt_a": 6.363,
+      "gamma_asr_first_6_thz": [
+        -9.551,
+        -9.551,
+        -9.551,
+        -6.216,
+        -6.216,
+        -6.216
+      ],
+      "verdict": "DFPT-FAILED (e_g* antibonding instability)"
+    },
+    {
+      "formula": "MgAlOsH6",
+      "a_opt_a": 6.392,
+      "gamma_asr_first_6_thz": [
+        -6.669,
+        -6.669,
+        -6.669,
+        -4.59,
+        -4.59,
+        -4.59
+      ],
+      "verdict": "DFPT-FAILED (e_g* antibonding instability)"
+    },
+    {
+      "formula": "BeAlOsH6",
+      "a_opt_a": 6.177,
+      "gamma_asr_first_6_thz": [
+        -13.272,
+        -13.272,
+        -13.272,
+        -11.938,
+        -11.938,
+        -11.938
+      ],
+      "verdict": "DFPT-FAILED (e_g* antibonding instability)"
+    },
+    {
+      "formula": "MgScOsH6",
+      "a_opt_a": 6.582,
+      "gamma_raw_mins_thz": [
+        -8.767,
+        -7.328
+      ],
+      "mace_min_thz": -0.01,
+      "verdict": "DFPT-FAILED (MLIP Kohn/JT false positive!)"
+    }
+  ]
+}
