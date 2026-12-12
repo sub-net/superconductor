@@ -296,6 +296,41 @@
         "bz_min_thz": null,
         "a2f": []
       }
+    },
+    {
+      "timestamp_utc": "2026-12-12T20:36:37.019055+00:00",
+      "objective": "Phase2_Stage5b_Nickelate_HoleDoping_AB",
+      "status": "ok",
+      "balance_cu": 4314.68,
+      "total_spent_cu": 12.19,
+      "summary": {
+        "systems": [
+          {
+            "formula": "La3Ni2O7_bulk",
+            "j_perp_mev": 113.67,
+            "mag_ub": 1.35,
+            "n_ef": 0.8138
+          },
+          {
+            "formula": "La2SrNi2O7_SLAO",
+            "j_perp_mev": -89.27,
+            "mag_ub": 0.89,
+            "n_ef": 2.2795
+          },
+          {
+            "formula": "La2CaNi2O7_SLAO",
+            "j_perp_mev": -83.66,
+            "mag_ub": 0.835,
+            "n_ef": 1.8845
+          },
+          {
+            "formula": "La2BaNi2O7_SLAO",
+            "j_perp_mev": -84.57,
+            "mag_ub": 1.0,
+            "n_ef": 3.4445
+          }
+        ]
+      }
     }
   ]
 }
