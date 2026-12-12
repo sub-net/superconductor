@@ -20,6 +20,68 @@
           "PbBeB2C7"
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-12T15:18:02.956033+00:00",
+      "objective": "Phase2_Stage3_XYMH6_DFT_PDOS",
+      "status": "ok",
+      "balance_cu": null,
+      "total_spent_cu": null,
+      "summary": {
+        "n_ok": 10,
+        "top_h_frac": [
+          [
+            "Mg2IrH6",
+            0.46,
+            0.1161
+          ],
+          [
+            "MgAlFeH6",
+            0.239,
+            0.176
+          ],
+          [
+            "Mg2OsH6",
+            0.0,
+            0.0
+          ],
+          [
+            "MgScRuH6",
+            0.123,
+            0.1752
+          ],
+          [
+            "MgScOsH6",
+            0.109,
+            0.2494
+          ],
+          [
+            "MgScFeH6",
+            0.128,
+            0.1204
+          ],
+          [
+            "MgYOsH6",
+            0.128,
+            0.1789
+          ],
+          [
+            "MgAlRuH6",
+            0.258,
+            0.1577
+          ],
+          [
+            "MgAlOsH6",
+            0.249,
+            0.1477
+          ],
+          [
+            "BeAlOsH6",
+            0.228,
+            0.1119
+          ]
+        ]
+      }
     }
   ]
 }
