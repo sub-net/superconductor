@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "formula": "Be2IrH6",
+      "a_opt_a": 6.026,
+      "d_mh_a": 1.722,
+      "n_ef_atom_sp": 0.1037,
+      "h_pdos_frac": 0.328,
+      "gamma_opt_min_asr_thz": -14.34,
+      "gamma_stable": false
+    },
+    {
+      "formula": "Zn2IrH6",
+      "a_opt_a": 6.482,
+      "d_mh_a": 1.738,
+      "n_ef_atom_sp": 0.1202,
+      "h_pdos_frac": 0.307,
+      "gamma_opt_min_asr_thz": -8.07,
+      "gamma_stable": false
+    }
+  ]
+}
