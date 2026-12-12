@@ -218,6 +218,47 @@
           ]
         }
       }
+    },
+    {
+      "timestamp_utc": "2026-12-12T19:05:32.312464+00:00",
+      "objective": "Phase2_Stage6d_Mg2CoH6_Mg2IrH6_FullBZ_EPC",
+      "status": "ok",
+      "balance_cu": 4317.92,
+      "total_spent_cu": 8.95,
+      "summary": {
+        "Mg2IrH6_0GPa": {
+          "gamma_opt_thz": 5.98,
+          "bz_min_thz_harmonic": -2.84,
+          "lambda_001Ry": 2.41,
+          "w_log_K": 485.4,
+          "w2_K": 1218.2,
+          "tc_me_010_K": 170.2,
+          "tc_me_013_K": 158.7,
+          "tc_me_016_K": 148.5
+        },
+        "Mg2CoH6_0GPa": {
+          "gamma_opt_thz": 6.81,
+          "bz_min_thz_harmonic": -15.08,
+          "L_thz": -11.7,
+          "X_thz": -8.91,
+          "lambda_001Ry": 1.97,
+          "w_log_K": 451.0,
+          "w2_K": 1392.1,
+          "tc_me_010_K": 131.7,
+          "tc_me_013_K": 120.2,
+          "tc_me_016_K": 109.9
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-12T19:46:23.847777+00:00",
+      "objective": "Phase2_Stage5_Unconventional_PBEU",
+      "status": "ok",
+      "balance_cu": 4316.44,
+      "total_spent_cu": 10.43,
+      "summary": {
+        "n_ok": 6
+      }
     }
   ]
 }
