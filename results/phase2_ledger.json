@@ -150,6 +150,19 @@
           "gamma_stable": false
         }
       ]
+    },
+    {
+      "timestamp_utc": "2026-12-12T18:46:24.496578+00:00",
+      "objective": "Phase2_Stage6c_Mg2MH6_DFPT",
+      "status": "ok",
+      "balance_cu": 4318.6,
+      "total_spent_cu": 8.27,
+      "summary": {
+        "n_stable": 1,
+        "stable": [
+          "Mg2CoH6"
+        ]
+      }
     }
   ]
 }

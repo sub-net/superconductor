@@ -1,0 +1,125 @@
+{
+  "total_elapsed_s": 1041.9,
+  "results": [
+    {
+      "formula": "Mg2CoH6",
+      "status": "ok",
+      "space_group": "Fm-3m",
+      "a_opt_pbe_a": 5.6771,
+      "x_h_opt": 0.24537,
+      "d_mh_a": 1.393,
+      "n_ef_cell_per_spin": 0.7375,
+      "n_ef_atom_per_spin": 0.08194,
+      "h_pdos_frac": 0.44,
+      "pdos_frac": {
+        "Co": 0.471,
+        "H": 0.44,
+        "Mg": 0.088
+      },
+      "gamma_opt_min_asr_thz": 6.045,
+      "gamma_opt_max_asr_thz": 77.981,
+      "gamma_asr_first_8_thz": [
+        -0.0,
+        -0.0,
+        -0.0,
+        6.045,
+        6.045,
+        6.045,
+        10.44,
+        10.44
+      ],
+      "gamma_stable": true,
+      "elapsed_s": 240.8
+    },
+    {
+      "formula": "Mg2RhH6",
+      "status": "ok",
+      "space_group": "Fm-3m",
+      "a_opt_pbe_a": 6.2222,
+      "x_h_opt": 0.26013,
+      "d_mh_a": 1.6186,
+      "n_ef_cell_per_spin": 0.8485,
+      "n_ef_atom_per_spin": 0.09428,
+      "h_pdos_frac": 0.46,
+      "pdos_frac": {
+        "H": 0.46,
+        "Rh": 0.363,
+        "Mg": 0.178
+      },
+      "gamma_opt_min_asr_thz": -4.678,
+      "gamma_opt_max_asr_thz": 64.138,
+      "gamma_asr_first_8_thz": [
+        -4.678,
+        -4.678,
+        -4.678,
+        -0.0,
+        -0.0,
+        0.0,
+        6.132,
+        6.132
+      ],
+      "gamma_stable": false,
+      "elapsed_s": 272.7
+    },
+    {
+      "formula": "Mg2PtH6",
+      "status": "ok",
+      "space_group": "Fm-3m",
+      "a_opt_pbe_a": 6.3487,
+      "x_h_opt": 0.27103,
+      "d_mh_a": 1.7207,
+      "n_ef_cell_per_spin": 0.4731,
+      "n_ef_atom_per_spin": 0.05257,
+      "h_pdos_frac": 0.57,
+      "pdos_frac": {
+        "H": 0.57,
+        "Pt": 0.352,
+        "Mg": 0.079
+      },
+      "gamma_opt_min_asr_thz": -3.907,
+      "gamma_opt_max_asr_thz": 55.675,
+      "gamma_asr_first_8_thz": [
+        -3.907,
+        -3.907,
+        -3.907,
+        -0.0,
+        -0.0,
+        -0.0,
+        6.523,
+        6.523
+      ],
+      "gamma_stable": false,
+      "elapsed_s": 265.5
+    },
+    {
+      "formula": "Mg2PdH6",
+      "status": "ok",
+      "space_group": "Fm-3m",
+      "a_opt_pbe_a": 6.3012,
+      "x_h_opt": 0.27031,
+      "d_mh_a": 1.7033,
+      "n_ef_cell_per_spin": 0.3437,
+      "n_ef_atom_per_spin": 0.03819,
+      "h_pdos_frac": 0.623,
+      "pdos_frac": {
+        "H": 0.623,
+        "Pd": 0.35,
+        "Mg": 0.027
+      },
+      "gamma_opt_min_asr_thz": -12.248,
+      "gamma_opt_max_asr_thz": 54.116,
+      "gamma_asr_first_8_thz": [
+        -12.248,
+        -12.248,
+        -12.248,
+        -7.7,
+        -7.7,
+        -7.7,
+        -0.0,
+        -0.0
+      ],
+      "gamma_stable": false,
+      "elapsed_s": 242.9
+    }
+  ]
+}
