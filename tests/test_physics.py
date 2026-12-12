@@ -8,7 +8,14 @@ import pytest
 from sc_discover.asr import audit_dyn_file, enforce_crystal_asr
 from sc_discover.benchmarks import get_benchmarks
 from sc_discover.colab_runner import arm_systemd_killswitch
-from sc_discover.eliashberg import allen_dynes_tc, phase_coherence_tc, solve_eliashberg_tc
+from sc_discover.eliashberg import (
+    allen_dynes_tc,
+    parse_qe_a2f_dos,
+    phase_coherence_tc,
+    solve_eliashberg_tc,
+    solve_eliashberg_tc_from_grid,
+    spectral_moments,
+)
 from sc_discover.generator import generate_all_candidates
 from sc_discover.models import PrototypeFamily, VerificationTier
 from sc_discover.penalties import estimate_rpa_mu_star, hull_reference_audit, mlip_kohn_anomaly_audit
@@ -131,3 +138,17 @@ def test_crystal_asr_audits_real_qe_dyn_matrices():
         pb_res = audit_dyn_file(pb_dyn)
         assert pb_res.dynamically_stable_gamma
         assert pb_res.min_optical_thz > 4.0
+
+
+def test_bimodal_hydride_eliashberg_exceeds_allen_dynes():
+    """Bimodal hydride a2F(w) (w2/w_log > 2.4) boosts exact Matsubara ME far above Allen-Dynes."""
+    a2f_path = Path("results/phase2_coh6_irh6_epc_out/Mg2IrH6/a2F.dos2")
+    if not a2f_path.exists():
+        pytest.skip("Mg2IrH6 QE a2F.dos2 artifact not present")
+    w_k, a2f = parse_qe_a2f_dos(a2f_path)
+    lam, w_log, w2 = spectral_moments(w_k, a2f)
+    assert w2 / w_log > 2.4
+    tc_ad = allen_dynes_tc(lam, w_log, mu_star=0.10, omega_2_k=w2)
+    tc_me = solve_eliashberg_tc_from_grid(w_k, a2f, mu_star=0.10)
+    assert tc_me > tc_ad + 40.0
+    assert 150.0 <= tc_me <= 185.0

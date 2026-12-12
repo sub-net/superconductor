@@ -1,0 +1,26 @@
+{
+  "formula": "PbB3C7",
+  "spacegroup": "R3m (ibrav=5)",
+  "mg2coh6_compact_verified_gpa": -152.64,
+  "n_sym_ops": 6,
+  "ph_done": false,
+  "n_q_irred": 1,
+  "q_points": [
+    {
+      "q": 1,
+      "first6_thz": [
+        -2.23,
+        0.57,
+        0.57,
+        4.02,
+        4.02,
+        4.06
+      ],
+      "max_thz": 33.69
+    }
+  ],
+  "bz_crystal_asr_min_thz": null,
+  "a2f_summary": [],
+  "matdyn_lambda_raw": "",
+  "elapsed_s": 1162.1
+}

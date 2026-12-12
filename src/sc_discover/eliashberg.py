@@ -11,6 +11,7 @@ References:
 from __future__ import annotations
 
 import math
+from pathlib import Path
 import numpy as np
 from scipy.linalg import eigvalsh
 from scipy.optimize import brentq
@@ -18,6 +19,7 @@ from scipy.optimize import brentq
 from sc_discover.models import SpectralModel
 
 MEV_TO_K = 11.60451812
+RY_TO_K = 157887.66
 
 
 def allen_dynes_tc(
@@ -252,6 +254,63 @@ def solve_eliashberg_tc(
     if f_high > 0.0:
         return float(t_high)
 
+    return float(brentq(f, t_low, t_high, xtol=0.05, rtol=1e-4, maxiter=40))
+
+
+def parse_qe_a2f_dos(path: Path) -> tuple[np.ndarray, np.ndarray]:
+    """Parse a Quantum ESPRESSO matdyn `a2F.dos*` file into (omega_K, a2F) arrays."""
+    ws: list[float] = []
+    vals: list[float] = []
+    for line in path.read_text().splitlines():
+        s = line.strip()
+        if not s or s.startswith("#") or "broadening" in s.lower() or "lambda" in s.lower():
+            continue
+        parts = s.split()
+        if len(parts) >= 2:
+            try:
+                w_ry = float(parts[0])
+                v = float(parts[1])
+                if w_ry > 1e-6:
+                    ws.append(w_ry * RY_TO_K)
+                    vals.append(max(0.0, v))
+            except ValueError:
+                pass
+    return np.array(ws, dtype=float), np.array(vals, dtype=float)
+
+
+def solve_eliashberg_tc_from_grid(
+    omega_k: np.ndarray,
+    a2f: np.ndarray,
+    mu_star: float = 0.10,
+    max_matsubara: int = 240,
+) -> float:
+    """Solve isotropic Migdal-Eliashberg directly on a raw ab-initio (omega_K, a2F) grid."""
+    lam, w_log, w2 = spectral_moments(omega_k, a2f)
+    if lam <= 0.05 or w_log <= 1.0:
+        return 0.0
+    tc_ad = allen_dynes_tc(lam, w_log, mu_star=mu_star, omega_2_k=w2)
+    if tc_ad <= 0.05 and lam <= mu_star * 1.15:
+        return 0.0
+
+    def f(t: float) -> float:
+        return (
+            eliashberg_max_eigenvalue(
+                t, omega_k, a2f, mu_star=mu_star, max_matsubara=max_matsubara
+            )
+            - 1.0
+        )
+
+    t_guess = max(tc_ad, 5.0)
+    t_low = max(0.25, 0.25 * t_guess)
+    t_high = max(2.8 * t_guess, 40.0)
+    while f(t_low) < 0.0 and t_low > 0.1:
+        t_low *= 0.4
+    if f(t_low) < 0.0:
+        return 0.0
+    while f(t_high) > 0.0 and t_high < 1200.0:
+        t_high *= 1.6
+    if f(t_high) > 0.0:
+        return float(t_high)
     return float(brentq(f, t_low, t_high, xtol=0.05, rtol=1e-4, maxiter=40))
 
 

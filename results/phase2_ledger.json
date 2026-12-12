@@ -283,6 +283,19 @@
           "stable_full_BZ": false
         }
       }
+    },
+    {
+      "timestamp_utc": "2026-12-12T20:27:09.175185+00:00",
+      "objective": "Phase2_Stage6f_PbB3C7_FullBZ_EPC",
+      "status": "partial",
+      "balance_cu": 4315.09,
+      "total_spent_cu": 11.78,
+      "summary": {
+        "n_sym_ops": 6,
+        "n_q_irred": 1,
+        "bz_min_thz": null,
+        "a2f": []
+      }
     }
   ]
 }
