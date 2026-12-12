@@ -1,0 +1,22 @@
+{
+  "note": "First-principles QE 7.2 PBE + DFPT audit of untested Pm-3 icosahedral InB12 (arXiv:2508.17422 prototype) vs Fm-3m UB12-type InB12 against exact rhombohedral alpha-B12 + bct-In references.",
+  "e_ref_alpha_b12_ev_at": -85.8974,
+  "e_ref_bct_in_ev_at": -1907.99,
+  "pm3_a_opt_angstrom": 4.7362,
+  "pm3_wyckoff_12j_y": 0.18273,
+  "pm3_wyckoff_12j_z": 0.31243,
+  "pm3_n_sym_ops": 24,
+  "pm3_ef_vs_alphaB12_In_mev_at": 248.6,
+  "fm3m_ef_vs_alphaB12_In_mev_at": 245.7,
+  "pm3_n_ef_cell_per_spin": 1.016,
+  "pm3_n_ef_atom_per_spin": 0.0782,
+  "pm3_pdos_frac": {
+    "B": 0.557,
+    "In": 0.443
+  },
+  "pm3_gamma_dfpt_modes_completed": 39,
+  "pm3_gamma_freq1_thz": 1.665,
+  "pm3_gamma_freq4_optical_thz": 8.186,
+  "pm3_gamma_dynamically_stable": true,
+  "bz_status": "Gamma 39/39 modes strictly real; zone-boundary X reached rep 10 before 1100s timeout"
+}
