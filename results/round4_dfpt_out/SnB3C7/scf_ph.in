@@ -1,0 +1,43 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'SnB3C7'
+  outdir = './tmp_ph'
+  pseudo_dir = '/content/r4_uspp'
+  tstress = .true.
+/
+&SYSTEM
+  ibrav = 0
+  nat = 11
+  ntyp = 3
+  ecutwfc = 35.0
+  ecutrho = 280.0
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.02
+/
+&ELECTRONS
+  conv_thr = 1.0d-10
+  mixing_beta = 0.4
+/
+ATOMIC_SPECIES
+  B     10.810 B.pbe-n-rrkjus_psl.1.0.0.UPF
+  C     12.011 C.pbe-n-rrkjus_psl.1.0.0.UPF
+  Sn   118.710 Sn.pbe-dn-rrkjus_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+4.893313918  -0.076905523  -0.054495421
+   2.359234712   4.287708964  -0.054495372
+   2.359234723   1.369763177   4.063393514
+ATOMIC_POSITIONS crystal
+Sn               0.9761125269        0.9761122589        0.9761122769
+B                0.2414769932        0.2414770163        0.2414770160
+B                0.7574922387        0.7574922796        0.7574922795
+B                0.3935849570        0.3935850028        0.3935849974
+C                0.8420683270        0.3846892165        0.3846892161
+C                0.3846892118        0.8420683638        0.3846892009
+C                0.3846892082        0.3846892001        0.8420683626
+C                0.6121940651        0.6121940544        0.6121940574
+C                0.1491101424        0.6292912718        0.6292912663
+C                0.6292912123        0.1491101628        0.6292912654
+C                0.6292912173        0.6292912729        0.1491101616
+K_POINTS automatic
+  3 3 3 0 0 0

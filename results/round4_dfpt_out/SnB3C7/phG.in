@@ -1,0 +1,8 @@
+&INPUTPH
+  prefix = 'SnB3C7'
+  outdir = './tmp_ph'
+  fildyn = 'SnB3C7.dynG'
+  ldisp = .false.
+  tr2_ph = 1.0d-10
+/
+0.0 0.0 0.0

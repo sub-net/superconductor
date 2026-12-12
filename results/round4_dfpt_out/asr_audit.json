@@ -1,0 +1,37 @@
+{
+  "method": "Exact iterative crystal Acoustic Sum Rule (sum_j D_ia_jb = 0) on QE 7.6 ph.x dynamical matrices at q=(0,0,0)",
+  "verdicts": [
+    {
+      "formula": "KB3C3",
+      "raw_min_thz": -10.746,
+      "asr_min_optical_thz": -12.486,
+      "asr_n_imag_optical": 6,
+      "gamma_optical_stable": false,
+      "note": "Genuine triply-degenerate optical Kohn-anomaly instabilities at -12.49 THz and -4.71 THz even after ASR"
+    },
+    {
+      "formula": "NaCaB6C6",
+      "raw_min_thz": -4.621,
+      "asr_min_optical_thz": 3.75,
+      "asr_n_imag_optical": 0,
+      "gamma_optical_stable": true,
+      "note": "Raw -4.62 THz modes were pure rigid translations (coherence=1.000); all 39 optical modes strictly real (+3.75 to +27.5 THz) after ASR"
+    },
+    {
+      "formula": "SnB3C7",
+      "raw_min_thz": -3.294,
+      "asr_min_optical_thz": 4.71,
+      "asr_n_imag_optical": 0,
+      "gamma_optical_stable": true,
+      "note": "All 30 optical modes at Gamma strictly real (+4.71 to +34.57 THz) after crystal ASR; forced B-B bond survives Gamma DFPT!"
+    },
+    {
+      "formula": "PbB3C7",
+      "raw_min_thz": -3.360,
+      "asr_min_optical_thz": 4.69,
+      "asr_n_imag_optical": 0,
+      "gamma_optical_stable": true,
+      "note": "All 30 optical modes at Gamma strictly real (+4.69 to +34.50 THz) after crystal ASR; forced B-B bond survives Gamma DFPT!"
+    }
+  ]
+}

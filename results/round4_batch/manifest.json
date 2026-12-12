@@ -1,0 +1,114 @@
+[
+  {
+    "formula": "KPbB4C16",
+    "family": "XYB4C16_39.5e",
+    "n_atoms": 22,
+    "min_dist_init": 1.5311,
+    "cif_file": "KPbB4C16.cif"
+  },
+  {
+    "formula": "TlPbB4C16",
+    "family": "XYB4C16_39.5e",
+    "n_atoms": 22,
+    "min_dist_init": 1.5311,
+    "cif_file": "TlPbB4C16.cif"
+  },
+  {
+    "formula": "RbPbB4C16",
+    "family": "XYB4C16_39.5e",
+    "n_atoms": 22,
+    "min_dist_init": 1.5401,
+    "cif_file": "RbPbB4C16.cif"
+  },
+  {
+    "formula": "InPbB4C16",
+    "family": "XYB4C16_39.5e",
+    "n_atoms": 22,
+    "min_dist_init": 1.5266,
+    "cif_file": "InPbB4C16.cif"
+  },
+  {
+    "formula": "GaPbB4C16",
+    "family": "XYB4C16_39.5e",
+    "n_atoms": 22,
+    "min_dist_init": 1.5221,
+    "cif_file": "GaPbB4C16.cif"
+  },
+  {
+    "formula": "TlSnB4C16",
+    "family": "XYB4C16_39.5e",
+    "n_atoms": 22,
+    "min_dist_init": 1.5266,
+    "cif_file": "TlSnB4C16.cif"
+  },
+  {
+    "formula": "KSnB4C16",
+    "family": "XYB4C16_39.5e",
+    "n_atoms": 22,
+    "min_dist_init": 1.5266,
+    "cif_file": "KSnB4C16.cif"
+  },
+  {
+    "formula": "TlSrB4C16",
+    "family": "XYB4C16_39.5e",
+    "n_atoms": 22,
+    "min_dist_init": 1.5266,
+    "cif_file": "TlSrB4C16.cif"
+  },
+  {
+    "formula": "KSrB4C16",
+    "family": "XYB4C16_39.5e",
+    "n_atoms": 22,
+    "min_dist_init": 1.5266,
+    "cif_file": "KSrB4C16.cif"
+  },
+  {
+    "formula": "TlBaB4C16",
+    "family": "XYB4C16_39.5e",
+    "n_atoms": 22,
+    "min_dist_init": 1.5401,
+    "cif_file": "TlBaB4C16.cif"
+  },
+  {
+    "formula": "NH4PbB4C16",
+    "family": "XYB4C16_39.5e_NH4",
+    "n_atoms": 26,
+    "min_dist_init": 1.03,
+    "cif_file": "NH4PbB4C16.cif"
+  },
+  {
+    "formula": "KTlB4C16",
+    "family": "XYB4C16_39.0e",
+    "n_atoms": 22,
+    "min_dist_init": 1.5221,
+    "cif_file": "KTlB4C16.cif"
+  },
+  {
+    "formula": "RbTlB4C16",
+    "family": "XYB4C16_39.0e",
+    "n_atoms": 22,
+    "min_dist_init": 1.5311,
+    "cif_file": "RbTlB4C16.cif"
+  },
+  {
+    "formula": "NaTlB4C16",
+    "family": "XYB4C16_39.0e",
+    "n_atoms": 22,
+    "min_dist_init": 1.5131,
+    "cif_file": "NaTlB4C16.cif"
+  },
+  {
+    "formula": "KInB4C16",
+    "family": "XYB4C16_39.0e",
+    "n_atoms": 22,
+    "min_dist_init": 1.5176,
+    "cif_file": "KInB4C16.cif"
+  },
+  {
+    "formula": "NH4TlB4C16",
+    "family": "XYB4C16_39.0e_NH4",
+    "n_atoms": 26,
+    "min_dist_init": 1.03,
+    "cif_file": "NH4TlB4C16.cif"
+  }
+]

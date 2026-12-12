@@ -1,0 +1,79 @@
+{
+  "started_utc": "2026-12-12T01:24:21.606542+00:00",
+  "start_balance_cu": 4339.38,
+  "max_spend_cu": 40.0,
+  "stages": [
+    {
+      "timestamp_utc": "2026-12-12T01:24:22.931699+00:00",
+      "objective": "baseline",
+      "status": "ok",
+      "balance_cu": 4339.38,
+      "total_spent_cu": 0.0,
+      "summary": {
+        "note": "Overnight /goal initialized cleanly",
+        "round4a_survivors": [
+          "KSnB4C16",
+          "KSrB4C16",
+          "KInB4C16",
+          "RbPbB4C16"
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-12T02:10:09.189492+00:00",
+      "objective": "Objective1_SnB3C7_PbB3C7_DFPT",
+      "status": "ok",
+      "balance_cu": 4337.89,
+      "total_spent_cu": 1.49,
+      "summary": {
+        "total_elapsed_s": 977.0,
+        "results": [
+          {
+            "formula": "SnB3C7",
+            "p_pbe_gpa": -19.89,
+            "ph_rc": 0,
+            "ph_done": true,
+            "n_modes_parsed": 33,
+            "freqs_first_8_thz": [
+              -3.294,
+              -2.803,
+              -2.666,
+              3.938,
+              4.08,
+              4.514,
+              10.631,
+              10.656
+            ],
+            "dft_gamma_min_thz": -3.294,
+            "dft_gamma_max_thz": 34.569,
+            "dft_n_imag_below_neg05": 3,
+            "dft_gamma_stable": false,
+            "elapsed_s": 472.0
+          },
+          {
+            "formula": "PbB3C7",
+            "p_pbe_gpa": -13.384,
+            "ph_rc": 0,
+            "ph_done": true,
+            "n_modes_parsed": 33,
+            "freqs_first_8_thz": [
+              -3.36,
+              -2.638,
+              -2.601,
+              3.341,
+              3.953,
+              4.385,
+              10.719,
+              10.735
+            ],
+            "dft_gamma_min_thz": -3.36,
+            "dft_gamma_max_thz": 34.502,
+            "dft_n_imag_below_neg05": 3,
+            "dft_gamma_stable": false,
+            "elapsed_s": 485.7
+          }
+        ]
+      }
+    }
+  ]
+}

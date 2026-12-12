@@ -1,0 +1,52 @@
+&CONTROL
+  calculation = 'vc-relax'
+  prefix = 'PbB3C7'
+  outdir = './tmp'
+  pseudo_dir = '/content/r4_uspp'
+  tprnfor = .true.
+  tstress = .true.
+  forc_conv_thr = 2.0d-3
+  nstep = 20
+/
+&SYSTEM
+  ibrav = 0
+  nat = 11
+  ntyp = 3
+  ecutwfc = 38.0
+  ecutrho = 304.0
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.02
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+  mixing_beta = 0.4
+/
+&IONS
+/
+&CELL
+  press = 0.0
+  press_conv_thr = 1.0
+/
+ATOMIC_SPECIES
+  B     10.810 B.pbe-n-rrkjus_psl.1.0.0.UPF
+  C     12.011 C.pbe-n-rrkjus_psl.1.0.0.UPF
+  Pb   207.200 Pb.pbe-dn-rrkjus_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+     4.9668456    0.0000000    0.0000000
+     2.4731764    4.3073140    0.0000000
+     2.4731764    1.4318166    4.0623706
+ATOMIC_POSITIONS crystal
+  Pb     0.9995736    0.9995736    0.9995736
+  B      0.2425685    0.2425685    0.2425685
+  B      0.7521684    0.7521684    0.7521684
+  B      0.3882612    0.3882612    0.3882612
+  C      0.8467193    0.3770700    0.3770700
+  C      0.3770700    0.8467193    0.3770700
+  C      0.3770700    0.3770700    0.8467193
+  C      0.6146593    0.6146593    0.6146593
+  C      0.1473754    0.6272671    0.6272671
+  C      0.6272671    0.1473754    0.6272671
+  C      0.6272671    0.6272671    0.1473754
+K_POINTS automatic
+  3 3 3 0 0 0
