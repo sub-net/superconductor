@@ -163,6 +163,61 @@
           "Mg2CoH6"
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-12T19:03:13.897196+00:00",
+      "objective": "Phase2_Stage6d_Mg2CoH6_Mg2IrH6_FullBZ_EPC",
+      "status": "ok",
+      "balance_cu": 4317.92,
+      "total_spent_cu": 8.95,
+      "summary": {
+        "Mg2CoH6": {
+          "nonmag": true,
+          "done": true,
+          "bz_min": -15.082,
+          "a2f": [
+            {
+              "sigma_ry": 0.01,
+              "lambda": 1.9242,
+              "omega_log_k": 499.9,
+              "omega_2_k": 1407.0,
+              "tc_ad_010_k": 70.0,
+              "tc_ad_013_k": 65.1
+            },
+            {
+              "sigma_ry": 0.02,
+              "lambda": 1.136,
+              "omega_log_k": 459.9,
+              "omega_2_k": 1373.6,
+              "tc_ad_010_k": 38.4,
+              "tc_ad_013_k": 33.8
+            }
+          ]
+        },
+        "Mg2IrH6": {
+          "nonmag": true,
+          "done": true,
+          "bz_min": -2.836,
+          "a2f": [
+            {
+              "sigma_ry": 0.01,
+              "lambda": 2.3871,
+              "omega_log_k": 508.3,
+              "omega_2_k": 1223.9,
+              "tc_ad_010_k": 81.6,
+              "tc_ad_013_k": 76.9
+            },
+            {
+              "sigma_ry": 0.02,
+              "lambda": 1.4592,
+              "omega_log_k": 513.0,
+              "omega_2_k": 1230.2,
+              "tc_ad_010_k": 56.9,
+              "tc_ad_013_k": 51.8
+            }
+          ]
+        }
+      }
     }
   ]
 }
