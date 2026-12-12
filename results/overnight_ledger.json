@@ -432,6 +432,16 @@
           }
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-12T06:27:36.552890+00:00",
+      "objective": "Objective6b_Round5_DFT",
+      "status": "ok",
+      "balance_cu": 4327.72,
+      "total_spent_cu": 11.66,
+      "summary": {
+        "n_ok": 6
+      }
     }
   ]
 }
