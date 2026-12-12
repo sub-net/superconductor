@@ -1,0 +1,25 @@
+{
+  "phase": "Phase2_Beyond_120K_NearRoomTemp",
+  "started_utc": "2026-12-12T14:50:43.589905+00:00",
+  "start_balance_cu": 4326.87,
+  "max_spend_cu": 40.0,
+  "stages": [
+    {
+      "timestamp_utc": "2026-12-12T14:54:48.375644+00:00",
+      "objective": "Phase2_BatchA_GPU_40Hydrides",
+      "status": "ok",
+      "balance_cu": 4326.85,
+      "total_spent_cu": 0.02,
+      "summary": {
+        "n_total": 40,
+        "n_stable": 4,
+        "stable": [
+          "MgScRuH6",
+          "MgScOsH6",
+          "LaBeH8",
+          "PbBeB2C7"
+        ]
+      }
+    }
+  ]
+}

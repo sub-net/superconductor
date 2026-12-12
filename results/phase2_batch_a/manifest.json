@@ -1,0 +1,282 @@
+[
+  {
+    "formula": "Mg2FeH6",
+    "family": "P2A_XYMH6_Benchmark",
+    "n_atoms": 9,
+    "min_dist_init": 1.5585,
+    "cif_file": "Mg2FeH6.cif"
+  },
+  {
+    "formula": "Mg2RuH6",
+    "family": "P2A_XYMH6_Benchmark",
+    "n_atoms": 9,
+    "min_dist_init": 1.6708,
+    "cif_file": "Mg2RuH6.cif"
+  },
+  {
+    "formula": "Mg2OsH6",
+    "family": "P2A_XYMH6_Benchmark",
+    "n_atoms": 9,
+    "min_dist_init": 1.69,
+    "cif_file": "Mg2OsH6.cif"
+  },
+  {
+    "formula": "MgAlFeH6",
+    "family": "P2A_XYMH6_Benchmark",
+    "n_atoms": 9,
+    "min_dist_init": 1.5288,
+    "cif_file": "MgAlFeH6.cif"
+  },
+  {
+    "formula": "Mg2RhH6",
+    "family": "P2A_XYMH6_Benchmark",
+    "n_atoms": 9,
+    "min_dist_init": 1.6758,
+    "cif_file": "Mg2RhH6.cif"
+  },
+  {
+    "formula": "Mg2IrH6",
+    "family": "P2A_XYMH6_Benchmark",
+    "n_atoms": 9,
+    "min_dist_init": 1.6967,
+    "cif_file": "Mg2IrH6.cif"
+  },
+  {
+    "formula": "MgAlRuH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.6178,
+    "cif_file": "MgAlRuH6.cif"
+  },
+  {
+    "formula": "MgAlOsH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.6408,
+    "cif_file": "MgAlOsH6.cif"
+  },
+  {
+    "formula": "MgGaFeH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.5484,
+    "cif_file": "MgGaFeH6.cif"
+  },
+  {
+    "formula": "MgGaRuH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.633,
+    "cif_file": "MgGaRuH6.cif"
+  },
+  {
+    "formula": "MgGaOsH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.6561,
+    "cif_file": "MgGaOsH6.cif"
+  },
+  {
+    "formula": "MgInFeH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.573,
+    "cif_file": "MgInFeH6.cif"
+  },
+  {
+    "formula": "MgInRuH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.665,
+    "cif_file": "MgInRuH6.cif"
+  },
+  {
+    "formula": "MgInOsH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.6884,
+    "cif_file": "MgInOsH6.cif"
+  },
+  {
+    "formula": "MgTlFeH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.5792,
+    "cif_file": "MgTlFeH6.cif"
+  },
+  {
+    "formula": "MgTlRuH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.6715,
+    "cif_file": "MgTlRuH6.cif"
+  },
+  {
+    "formula": "MgTlOsH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.695,
+    "cif_file": "MgTlOsH6.cif"
+  },
+  {
+    "formula": "MgScRuH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.655,
+    "cif_file": "MgScRuH6.cif"
+  },
+  {
+    "formula": "MgScOsH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.6783,
+    "cif_file": "MgScOsH6.cif"
+  },
+  {
+    "formula": "MgYOsH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.6914,
+    "cif_file": "MgYOsH6.cif"
+  },
+  {
+    "formula": "BeAlFeH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.4994,
+    "cif_file": "BeAlFeH6.cif"
+  },
+  {
+    "formula": "BeAlRuH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.5841,
+    "cif_file": "BeAlRuH6.cif"
+  },
+  {
+    "formula": "BeAlOsH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.6068,
+    "cif_file": "BeAlOsH6.cif"
+  },
+  {
+    "formula": "CaAlOsH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.6666,
+    "cif_file": "CaAlOsH6.cif"
+  },
+  {
+    "formula": "ZnAlOsH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.6205,
+    "cif_file": "ZnAlOsH6.cif"
+  },
+  {
+    "formula": "HgAlOsH6",
+    "family": "P2A_XYMH6_Novel19e",
+    "n_atoms": 9,
+    "min_dist_init": 1.655,
+    "cif_file": "HgAlOsH6.cif"
+  },
+  {
+    "formula": "Be2IrH6",
+    "family": "P2A_X2MH6_Tuned",
+    "n_atoms": 9,
+    "min_dist_init": 1.593,
+    "cif_file": "Be2IrH6.cif"
+  },
+  {
+    "formula": "Zn2IrH6",
+    "family": "P2A_X2MH6_Tuned",
+    "n_atoms": 9,
+    "min_dist_init": 1.6524,
+    "cif_file": "Zn2IrH6.cif"
+  },
+  {
+    "formula": "Cd2IrH6",
+    "family": "P2A_X2MH6_Tuned",
+    "n_atoms": 9,
+    "min_dist_init": 1.6765,
+    "cif_file": "Cd2IrH6.cif"
+  },
+  {
+    "formula": "Hg2IrH6",
+    "family": "P2A_X2MH6_Tuned",
+    "n_atoms": 9,
+    "min_dist_init": 1.6864,
+    "cif_file": "Hg2IrH6.cif"
+  },
+  {
+    "formula": "BeMgIrH6",
+    "family": "P2A_X2MH6_Tuned",
+    "n_atoms": 9,
+    "min_dist_init": 1.646,
+    "cif_file": "BeMgIrH6.cif"
+  },
+  {
+    "formula": "MgCaIrH6",
+    "family": "P2A_X2MH6_Tuned",
+    "n_atoms": 9,
+    "min_dist_init": 1.6974,
+    "cif_file": "MgCaIrH6.cif"
+  },
+  {
+    "formula": "MgAlRhH6",
+    "family": "P2A_X2MH6_Tuned",
+    "n_atoms": 9,
+    "min_dist_init": 1.6229,
+    "cif_file": "MgAlRhH6.cif"
+  },
+  {
+    "formula": "Mg2PtH6",
+    "family": "P2A_X2MH6_Tuned",
+    "n_atoms": 9,
+    "min_dist_init": 1.6934,
+    "cif_file": "Mg2PtH6.cif"
+  },
+  {
+    "formula": "LaBeH8",
+    "family": "P2A_XBeH8",
+    "n_atoms": 10,
+    "min_dist_init": 1.3688,
+    "cif_file": "LaBeH8.cif"
+  },
+  {
+    "formula": "BaBeH8",
+    "family": "P2A_XBeH8",
+    "n_atoms": 10,
+    "min_dist_init": 1.4064,
+    "cif_file": "BaBeH8.cif"
+  },
+  {
+    "formula": "PbBeH8",
+    "family": "P2A_XBeH8",
+    "n_atoms": 10,
+    "min_dist_init": 1.3863,
+    "cif_file": "PbBeH8.cif"
+  },
+  {
+    "formula": "TlBeH8",
+    "family": "P2A_XBeH8",
+    "n_atoms": 10,
+    "min_dist_init": 1.3939,
+    "cif_file": "TlBeH8.cif"
+  },
+  {
+    "formula": "PbBeB2C7",
+    "family": "P2A_BeBC_Clathrate",
+    "n_atoms": 11,
+    "min_dist_init": 1.5852,
+    "cif_file": "PbBeB2C7.cif"
+  },
+  {
+    "formula": "TlBeBC8",
+    "family": "P2A_BeBC_Clathrate",
+    "n_atoms": 11,
+    "min_dist_init": 1.5762,
+    "cif_file": "TlBeBC8.cif"
+  }
+]
