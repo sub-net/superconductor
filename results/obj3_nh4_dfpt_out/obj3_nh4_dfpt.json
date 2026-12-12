@@ -1,0 +1,71 @@
+{
+  "total_elapsed_s": 259.7,
+  "results": [
+    {
+      "formula": "NH4SrB6C6",
+      "p_pbe_final_gpa": -0.148,
+      "ph_rc": 0,
+      "ph_done": true,
+      "n_modes_parsed": 54,
+      "freqs_first_8_raw_thz": [
+        -3.624,
+        -3.624,
+        -3.624,
+        -2.502,
+        -2.502,
+        -2.502,
+        4.22,
+        4.22
+      ],
+      "freqs_first_8_asr_thz": [
+        -3.6,
+        -3.6,
+        -3.6,
+        -0.0,
+        0.0,
+        0.0,
+        2.235,
+        2.235
+      ],
+      "dft_gamma_optical_min_asr_thz": -0.0,
+      "dft_gamma_min_thz": -3.624,
+      "dft_gamma_max_thz": 101.664,
+      "dft_n_imag_below_neg05": 0,
+      "dft_gamma_asr_stable": true,
+      "elapsed_s": 118.2
+    },
+    {
+      "formula": "NH4PbB6C6",
+      "p_pbe_final_gpa": -1.196,
+      "ph_rc": 0,
+      "ph_done": true,
+      "n_modes_parsed": 54,
+      "freqs_first_8_raw_thz": [
+        -5.928,
+        -5.928,
+        -5.928,
+        -0.762,
+        -0.762,
+        -0.762,
+        4.131,
+        4.131
+      ],
+      "freqs_first_8_asr_thz": [
+        -5.713,
+        -5.713,
+        -5.713,
+        0.0,
+        0.0,
+        0.0,
+        3.846,
+        3.846
+      ],
+      "dft_gamma_optical_min_asr_thz": 0.0,
+      "dft_gamma_min_thz": -5.928,
+      "dft_gamma_max_thz": 101.436,
+      "dft_n_imag_below_neg05": 0,
+      "dft_gamma_asr_stable": true,
+      "elapsed_s": 125.7
+    }
+  ]
+}

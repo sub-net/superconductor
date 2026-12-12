@@ -1,0 +1,32 @@
+{
+  "NH4SrB6C6": {
+    "p_pbe_gpa": -0.148,
+    "n_modes": 54,
+    "asr_imag_modes_thz": [
+      -3.6,
+      -3.6,
+      -3.6
+    ],
+    "imag_mode_h_weight_pct": 98.6,
+    "imag_mode_nature": "NH4+ 3-fold T1 rotational libration saddle (H=98.6%, B=0.8%, C=0.5%)",
+    "min_real_cage_mode_thz": 2.235,
+    "max_mode_thz": 101.664,
+    "md_300k_bc_rmsd_a": 0.101,
+    "verdict": "DFPT-Gamma-cage-real / NH4-libration-saddle (300 K MD cage intact)"
+  },
+  "NH4PbB6C6": {
+    "p_pbe_gpa": -1.196,
+    "n_modes": 54,
+    "asr_imag_modes_thz": [
+      -5.713,
+      -5.713,
+      -5.713
+    ],
+    "imag_mode_h_weight_pct": 98.8,
+    "imag_mode_nature": "NH4+ 3-fold T1 rotational libration saddle (H=98.8%, B=0.6%, C=0.6%)",
+    "min_real_cage_mode_thz": 3.846,
+    "max_mode_thz": 101.436,
+    "md_300k_bc_rmsd_a": 0.776,
+    "verdict": "DFPT-Gamma-cage-real / NH4-libration-saddle (300 K MD cage softened)"
+  }
+}

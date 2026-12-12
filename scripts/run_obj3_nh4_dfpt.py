@@ -32,10 +32,6 @@ def main() -> None:
     ) as cb:
         print(f"Active session '{cb.session}' on {cb.allocated_gpu} (killswitch: {cb.timer_unit})", flush=True)
         cb.upload(tar_path, "/content/obj3_work.tar.gz")
-        cb.exec_code(
-            "import tarfile, pathlib; p=pathlib.Path('/content/obj3_work'); p.mkdir(exist_ok=True); "
-            "tarfile.open('/content/obj3_work.tar.gz').extractall(p)"
-        )
         run_res = cb.exec_file(REMOTE_SCRIPT, timeout_s=1300, stream=True)
         if run_res.returncode != 0:
             raise RuntimeError(f"Objective 3 failed (rc={run_res.returncode})")

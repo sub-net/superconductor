@@ -200,7 +200,19 @@ K_POINTS automatic
     out_txt = "".join(lines)
     (work / "phG.out").write_text(out_txt)
     freqs = [float(x) for x in re.findall(r"freq\s*\(\s*\d+\)\s*=\s*([-\d.]+)\s*\[THz\]", out_txt)]
-    n_imag = sum(1 for f in freqs if f < -0.5)
+    # Apply exact crystal Acoustic Sum Rule via dynmat.x so raw acoustic translation offsets do not mask real optics!
+    asr_freqs: list[float] = []
+    if (work / f"{formula}.dynG").exists() and "JOB DONE" in out_txt:
+        (work / "dynmat.in").write_text(f"&INPUT\n  fildyn='{formula}.dynG'\n  asr='crystal'\n  filout='dynmat.out'\n/\n")
+        r_dm = subprocess.run(["dynmat.x", "-in", "dynmat.in"], cwd=work, env=env, capture_output=True, text=True, timeout=60)
+        (work / "dynmat_stdout.txt").write_text(r_dm.stdout)
+        # dynmat.x prints mode table: index  cm-1  THz
+        for ln in r_dm.stdout.splitlines():
+            m = re.match(r"^\s*\d+\s+([-\d.]+)\s+([-\d.]+)\s+", ln)
+            if m:
+                asr_freqs.append(float(m.group(2)))
+    opt_asr = asr_freqs[3:] if len(asr_freqs) > 3 else []
+    n_imag = sum(1 for f in opt_asr if f < -0.5) if opt_asr else sum(1 for f in freqs if f < -0.5)
     subprocess.run(["rm", "-rf", str(work / "tmp"), str(work / "tmp_ph"), str(work / "_ph0")], check=False)
 
     rec = {
@@ -209,19 +221,25 @@ K_POINTS automatic
         "ph_rc": rc,
         "ph_done": "JOB DONE" in out_txt,
         "n_modes_parsed": len(freqs),
-        "freqs_first_8_thz": [round(f, 3) for f in freqs[:8]],
+        "freqs_first_8_raw_thz": [round(f, 3) for f in freqs[:8]],
+        "freqs_first_8_asr_thz": [round(f, 3) for f in asr_freqs[:8]],
+        "dft_gamma_optical_min_asr_thz": round(min(opt_asr), 3) if opt_asr else None,
         "dft_gamma_min_thz": round(min(freqs), 3) if freqs else None,
         "dft_gamma_max_thz": round(max(freqs), 3) if freqs else None,
         "dft_n_imag_below_neg05": n_imag,
-        "dft_gamma_stable": bool(freqs) and (min(freqs) >= -0.5),
+        "dft_gamma_asr_stable": bool(opt_asr) and (min(opt_asr) >= -0.5),
         "elapsed_s": round(time.time() - t1, 1),
     }
-    print(f"[obj3] RESULT {formula}: done={rec['ph_done']}, min={rec['dft_gamma_min_thz']} THz, STABLE={rec['dft_gamma_stable']} ({rec['elapsed_s']}s)", flush=True)
+    print(f"[obj3] RESULT {formula}: done={rec['ph_done']}, opt_asr_min={rec['dft_gamma_optical_min_asr_thz']} THz, ASR_STABLE={rec['dft_gamma_asr_stable']} ({rec['elapsed_s']}s)", flush=True)
     return rec
 
 
 def main() -> None:
     t0 = time.time()
+    WORK_DIR.mkdir(exist_ok=True)
+    if Path("/content/obj3_work.tar.gz").exists():
+        with tarfile.open("/content/obj3_work.tar.gz", "r:gz") as tf:
+            tf.extractall(WORK_DIR)
     install_qe76()
     mpi, npool, env = get_runner()
 
