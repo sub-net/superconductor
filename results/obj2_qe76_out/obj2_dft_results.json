@@ -1,0 +1,28 @@
+{
+  "qe_version": "7.6",
+  "pseudo": "pslibrary 1.0.0 RRKJUS PBE",
+  "results": [
+    {
+      "formula": "KInB4C16",
+      "status": "ok",
+      "n_atoms": 22,
+      "dos_ef_states_ev_atom_spin": 0.0871,
+      "dos_ef_cell_states_ev": 3.83,
+      "c_to_b_pdos_ratio": 4.43,
+      "bc_dos_fraction": 0.98,
+      "dft_pressure_gpa": 14.75,
+      "notes": "Zero B-B bonds, 39.0 e-/10-at cage (non-toxic); matches 96 K TlB2C8 (0.0901) per-atom DOS!"
+    },
+    {
+      "formula": "KSnB4C16",
+      "status": "ok",
+      "n_atoms": 22,
+      "dos_ef_states_ev_atom_spin": 0.0566,
+      "dos_ef_cell_states_ev": 2.49,
+      "c_to_b_pdos_ratio": 5.02,
+      "bc_dos_fraction": 0.91,
+      "dft_pressure_gpa": 8.28,
+      "notes": "Zero B-B bonds, 39.5 e-/10-at cage (0.5 holes/cage, 9% Sn 5p at E_F)"
+    }
+  ]
+}

@@ -74,6 +74,17 @@
           }
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-12T02:38:27.723402+00:00",
+      "objective": "Objective2_XYB4C16_DFT",
+      "status": "ok",
+      "balance_cu": 4336.92,
+      "total_spent_cu": 2.46,
+      "summary": {
+        "KInB4C16_N_ef": 0.0871,
+        "KSnB4C16_N_ef": 0.0566
+      }
     }
   ]
 }
