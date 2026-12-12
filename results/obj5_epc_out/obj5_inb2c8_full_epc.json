@@ -1,0 +1,94 @@
+{
+  "qe_stack": "qe=7.2",
+  "elph_mode": "interpolated",
+  "formula": "InB2C8",
+  "space_group": "Fm-3m",
+  "a_opt_pbe_angstrom": 7.05457,
+  "q3_rc": 0,
+  "q3_done": true,
+  "bz_crystal_asr_min_thz": -2.595,
+  "matdyn_a2f_by_sigma": [
+    {
+      "sigma_idx": 1,
+      "sigma_ry": 0.005,
+      "lambda_bz": 2.9264,
+      "omega_log_k": 467.1,
+      "tc_ad_mu010_k": 83.1,
+      "tc_ad_mu013_k": 79.0
+    },
+    {
+      "sigma_idx": 2,
+      "sigma_ry": 0.01,
+      "lambda_bz": 2.4501,
+      "omega_log_k": 462.6,
+      "tc_ad_mu010_k": 75.4,
+      "tc_ad_mu013_k": 71.1
+    },
+    {
+      "sigma_idx": 3,
+      "sigma_ry": 0.015,
+      "lambda_bz": 2.1297,
+      "omega_log_k": 462.9,
+      "tc_ad_mu010_k": 69.4,
+      "tc_ad_mu013_k": 65.0
+    },
+    {
+      "sigma_idx": 4,
+      "sigma_ry": 0.02,
+      "lambda_bz": 1.9604,
+      "omega_log_k": 463.7,
+      "tc_ad_mu010_k": 65.8,
+      "tc_ad_mu013_k": 61.3
+    },
+    {
+      "sigma_idx": 5,
+      "sigma_ry": 0.025,
+      "lambda_bz": 1.854,
+      "omega_log_k": 463.6,
+      "tc_ad_mu010_k": 63.2,
+      "tc_ad_mu013_k": 58.6
+    },
+    {
+      "sigma_idx": 6,
+      "sigma_ry": 0.03,
+      "lambda_bz": 1.7763,
+      "omega_log_k": 462.5,
+      "tc_ad_mu010_k": 61.0,
+      "tc_ad_mu013_k": 56.5
+    },
+    {
+      "sigma_idx": 7,
+      "sigma_ry": 0.035,
+      "lambda_bz": 1.7073,
+      "omega_log_k": 461.2,
+      "tc_ad_mu010_k": 58.9,
+      "tc_ad_mu013_k": 54.4
+    },
+    {
+      "sigma_idx": 8,
+      "sigma_ry": 0.04,
+      "lambda_bz": 1.6398,
+      "omega_log_k": 460.1,
+      "tc_ad_mu010_k": 56.8,
+      "tc_ad_mu013_k": 52.3
+    },
+    {
+      "sigma_idx": 9,
+      "sigma_ry": 0.045,
+      "lambda_bz": 1.5721,
+      "omega_log_k": 459.4,
+      "tc_ad_mu010_k": 54.7,
+      "tc_ad_mu013_k": 50.1
+    },
+    {
+      "sigma_idx": 10,
+      "sigma_ry": 0.05,
+      "lambda_bz": 1.5045,
+      "omega_log_k": 459.1,
+      "tc_ad_mu010_k": 52.5,
+      "tc_ad_mu013_k": 47.9
+    }
+  ],
+  "matdyn_lambda_raw": "\n  Electron-phonon coupling constant, lambda \n\n Broadening   0.0050 lambda       2.9796 dos(Ef) 13.6613 omega_ln [K]    467.6292\n Broadening   0.0100 lambda       2.4996 dos(Ef) 14.3525 omega_ln [K]    464.6439\n Broadening   0.0150 lambda       2.1713 dos(Ef) 14.3463 omega_ln [K]    464.9963\n Broadening   0.0200 lambda       1.9980 dos(Ef) 14.1193 omega_ln [K]    465.6865\n Broadening   0.0250 lambda       1.8893 dos(Ef) 13.9002 omega_ln [K]    465.5874\n Broadening   0.0300 lambda       1.8099 dos(Ef) 13.6287 omega_ln [K]    464.5619\n Broadening   0.0350 lambda       1.7396 dos(Ef) 13.2810 omega_ln [K]    463.2762\n Broadening   0.0400 lambda       1.6708 dos(Ef) 12.8780 omega_ln [K]    462.1753\n Broadening   0.0450 lambda       1.6019 dos(Ef) 12.4493 omega_ln [K]    461.4485\n Broadening   0.0500 lambda       1.5330 dos(Ef) 12.0222 omega_ln [K]    461.1772\n",
+  "total_elapsed_s": 473.0
+}

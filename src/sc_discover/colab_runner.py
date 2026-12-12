@@ -176,6 +176,7 @@ class ColabSessionGuard:
                 if res.returncode == 0:
                     self.active = True
                     self.allocated_gpu = candidate_gpu
+                    time.sleep(3)
                     return self
                 errors.append(f"{candidate_gpu}: rc={res.returncode} {res.stderr.strip()[:200]}")
 
@@ -221,9 +222,27 @@ class ColabSessionGuard:
 
     def exec_file(self, script_path: str | Path, timeout_s: int = 1100, stream: bool = False) -> subprocess.CompletedProcess[str]:
         cmd = [COLAB_BIN, "exec", "-s", self.session, "--timeout", "600", "-f", str(script_path)]
-        if stream:
-            return subprocess.run(cmd, text=True, timeout=timeout_s)
-        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s)
+        if not stream:
+            return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s)
+        # Stream live and abort immediately if colab-cli hits a dead websocket thread hang
+        proc = subprocess.Popen(
+            cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1
+        )
+        deadline = time.monotonic() + timeout_s
+        out_chunks: list[str] = []
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            sys.stdout.write(line)
+            sys.stdout.flush()
+            out_chunks.append(line)
+            if "RuntimeError: Connection was lost." in line:
+                proc.kill()
+                break
+            if time.monotonic() > deadline:
+                proc.kill()
+                raise subprocess.TimeoutExpired(cmd, timeout_s)
+        rc = proc.wait(timeout=15)
+        return subprocess.CompletedProcess(cmd, rc, "".join(out_chunks), "")
 
     def exec_code(self, code: str, timeout_s: int = 300) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
