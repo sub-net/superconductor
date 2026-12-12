@@ -60,10 +60,6 @@ def main() -> None:
     ) as cb:
         print(f"Active session '{cb.session}' on {cb.allocated_gpu} (killswitch: {cb.timer_unit})", flush=True)
         cb.upload(tar_path, "/content/obj4_work.tar.gz")
-        cb.exec_code(
-            "import tarfile, pathlib; p=pathlib.Path('/content/obj4_work'); p.mkdir(exist_ok=True); "
-            "tarfile.open('/content/obj4_work.tar.gz').extractall(p)"
-        )
         run_res = cb.exec_file(REMOTE_SCRIPT, timeout_s=1000, stream=True)
         if run_res.returncode != 0:
             raise RuntimeError(f"Objective 4 failed (rc={run_res.returncode})")

@@ -85,6 +85,17 @@
         "KInB4C16_N_ef": 0.0871,
         "KSnB4C16_N_ef": 0.0566
       }
+    },
+    {
+      "timestamp_utc": "2026-12-12T03:55:31.303798+00:00",
+      "objective": "Objective4_Hull_HP_MD",
+      "status": "ok",
+      "balance_cu": 4332.66,
+      "total_spent_cu": 6.72,
+      "summary": {
+        "n_hull": 17,
+        "n_md": 10
+      }
     }
   ]
 }

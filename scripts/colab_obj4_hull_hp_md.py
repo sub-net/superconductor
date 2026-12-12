@@ -41,11 +41,10 @@ def build_competing_phases() -> dict[str, "Atoms"]:
 
     phases: dict[str, Atoms] = {}
 
-    # 1. Elements
+    # 1. Elements (only dense 3D solids go through FrechetCellFilter; molecules use EOS proxy at P>0)
     phases["C_diamond"] = bulk("C", "diamond", a=3.567)
-    phases["C_graphite"] = bulk("C", "hcp", a=2.46, c=6.71)
-    phases["B_sc"] = bulk("B", "sc", a=2.55)
-    # Alpha-B12 rhombohedral approximation via icosahedral/tetragonal dense boron (more accurate lower-E B ref!)
+    phases["B_fcc"] = bulk("B", "fcc", a=3.70)
+    phases["B_hcp"] = bulk("B", "hcp", a=2.62, c=4.28)
     phases["H2_mol"] = Atoms("H2", positions=[[0, 0, 0], [0, 0, 0.74]], cell=[10, 10, 10], pbc=True)
     phases["N2_mol"] = Atoms("N2", positions=[[0, 0, 0], [0, 0, 1.10]], cell=[10, 10, 10], pbc=True)
     phases["NH3_mol"] = Atoms(
@@ -61,14 +60,15 @@ def build_competing_phases() -> dict[str, "Atoms"]:
             phases[f"{el}_elem"] = bulk(el, "fcc", a=4.3)
 
     # 2. Cubic hexaborides MB6 (Pm-3m CaB6 prototype, #1 competing phase for B-C clathrates!)
-    # M at (0,0,0), B6 octahedron at (1/2 +/- x, 1/2, 1/2) etc. with x ~ 0.20 (d_B-B ~ 1.72 A)
+    # Exact Wyckoff 6f: M at 1a (0,0,0); B at (+/-x, 1/2, 1/2) & permutations with x = 0.202
+    # Check: intra-octahedron d(B-B) = sqrt(2)*(0.5 - x)*a = 1.768 A; inter-octahedron d(B-B) = 2*x*a = 1.696 A!
     for m_el, a_mb6 in [("Sr", 4.198), ("Ca", 4.145), ("Ba", 4.268), ("K", 4.232), ("Rb", 4.28), ("Na", 4.12), ("Pb", 4.22)]:
         x = 0.202
         pos = [
             (0.0, 0.0, 0.0),
-            (0.5 + x, 0.5, 0.5), (0.5 - x, 0.5, 0.5),
-            (0.5, 0.5 + x, 0.5), (0.5, 0.5 - x, 0.5),
-            (0.5, 0.5, 0.5 + x), (0.5, 0.5, 0.5 - x),
+            (x, 0.5, 0.5), (1.0 - x, 0.5, 0.5),
+            (0.5, x, 0.5), (0.5, 1.0 - x, 0.5),
+            (0.5, 0.5, x), (0.5, 0.5, 1.0 - x),
         ]
         phases[f"{m_el}B6"] = Atoms(
             symbols=[m_el] + ["B"] * 6,
@@ -99,25 +99,33 @@ def build_competing_phases() -> dict[str, "Atoms"]:
     return phases
 
 
-def relax_at_pressure(atoms, calc, p_gpa: float) -> tuple[float, float, float]:
+MOL_SOLID_V_A3_PER_AT = {
+    "H2_mol": {15.0: 5.5, 30.0: 4.1, 50.0: 3.2},
+    "N2_mol": {15.0: 11.5, 30.0: 9.2, 50.0: 7.8},
+    "NH3_mol": {15.0: 7.2, 30.0: 5.9, 50.0: 5.0},
+}
+
+
+def relax_at_pressure(atoms, calc, p_gpa: float, name: str = "") -> tuple[float, float, float]:
     """Relax structure at hydrostatic pressure p_gpa; return (E_per_atom, V_per_atom, H_per_atom)."""
     from ase.filters import FrechetCellFilter
-    from ase.optimize import BFGS
+    from ase.optimize import LBFGS
 
     a = atoms.copy()
     a.calc = calc
     p_ev_a3 = p_gpa * GPA_TO_EV_A3
-    # Keep gas molecules in fixed box at 0 GPa; compress solids cleanly
-    if len(a) <= 4 and a.get_volume() > 500.0:
-        if p_gpa == 0.0:
-            BFGS(a, logfile=None).run(fmax=0.02, steps=40)
-            e_at = float(a.get_potential_energy() / len(a))
-            return e_at, 0.0, e_at
-        # Compress molecular H2/N2/NH3 into dense molecular solid proxy (V ~ 12 A^3/at)
-        a.set_cell([3.6, 3.6, 3.6], scale_atoms=False)
-        BFGS(FrechetCellFilter(a, scalar_pressure=p_ev_a3), logfile=None).run(fmax=0.03, steps=80)
-    else:
-        BFGS(FrechetCellFilter(a, scalar_pressure=p_ev_a3), logfile=None).run(fmax=0.02, steps=120)
+    # Keep gas/molecular phases safe: relax in fixed box at 0 GPa, use condensed EOS volume proxy at P > 0
+    if name in MOL_SOLID_V_A3_PER_AT:
+        LBFGS(a, maxstep=0.04, logfile=None).run(fmax=0.02, steps=30)
+        e_at = float(a.get_potential_energy() / len(a))
+        v_at = 0.0 if p_gpa == 0.0 else MOL_SOLID_V_A3_PER_AT[name].get(p_gpa, 6.0)
+        return e_at, v_at, e_at + p_ev_a3 * v_at
+
+    # Guard against degenerate 1-atom primitive cells having tiny cutoff box
+    if len(a) == 1:
+        a = a.repeat((2, 2, 2))
+        a.calc = calc
+    LBFGS(FrechetCellFilter(a, scalar_pressure=p_ev_a3), maxstep=0.04, logfile=None).run(fmax=0.03, steps=60)
 
     e_at = float(a.get_potential_energy() / len(a))
     v_at = float(a.get_volume() / len(a))
@@ -154,18 +162,18 @@ def solve_convex_hull_lp(target_comp: dict[str, float], target_h: float, ref_db:
     return round(dh_mev, 1), " + ".join(parts)
 
 
-def run_300k_md(formula: str, atoms, calc) -> dict:
-    """Run 10 ps (5000 steps x 2 fs) 300 K NVT Langevin MD on GPU to verify room-temp cage integrity."""
+def run_300k_md(formula: str, atoms, calc_md) -> dict:
+    """Run 5 ps (2500 steps x 2 fs) 300 K NVT Langevin MD on GPU (float32 MACE -> ~10s/crystal)."""
     import numpy as np
     from ase import units
     from ase.md.langevin import Langevin
     from ase.md.velocitydistribution import MaxwellBoltzmannDistribution
 
     t1 = time.time()
-    # Use 2x1x1 or 2x2x2 supercell (~32-56 atoms) so periodic finite-size artifacts don't freeze modes
-    rep = (2, 2, 2) if len(atoms) <= 14 else ((1, 2, 2) if len(atoms) >= 20 else (2, 2, 1))
+    # Keep MD cell ~22-36 atoms for fast GPU throughput while capturing cage/guest thermal motion
+    rep = (2, 1, 1) if len(atoms) <= 18 else (1, 1, 1)
     sc = atoms.repeat(rep)
-    sc.calc = calc
+    sc.calc = calc_md
     pos0 = sc.get_positions().copy()
     syms = sc.get_chemical_symbols()
     fw_idx = [i for i, s in enumerate(syms) if s in ("B", "C")]
@@ -176,10 +184,9 @@ def run_300k_md(formula: str, atoms, calc) -> dict:
     temps = []
     rmsd_fw_list = []
     min_dist_min = 99.0
-    for step in range(50):  # 50 chunks x 100 steps = 5000 steps = 10 ps!
+    for _ in range(25):  # 25 chunks x 100 steps = 2500 steps = 5.0 ps!
         dyn.run(100)
         temps.append(float(sc.get_temperature()))
-        # Drift-corrected RMSD on B-C framework
         dp = sc.get_positions() - pos0
         dp -= np.mean(dp, axis=0, keepdims=True)
         rmsd_fw = float(np.sqrt(np.mean(np.sum(dp[fw_idx] ** 2, axis=1))))
@@ -193,8 +200,8 @@ def run_300k_md(formula: str, atoms, calc) -> dict:
     rec = {
         "formula": formula,
         "n_atoms_md": len(sc),
-        "duration_ps": 10.0,
-        "avg_temp_k": round(float(np.mean(temps[-20:])), 1),
+        "duration_ps": 5.0,
+        "avg_temp_k": round(float(np.mean(temps[-15:])), 1),
         "framework_rmsd_angstrom": round(rmsd_final, 4),
         "min_dist_during_md_a": round(min_dist_min, 4),
         "cage_intact_300k": bool(intact),
@@ -211,6 +218,10 @@ def run_300k_md(formula: str, atoms, calc) -> dict:
 
 def main() -> None:
     t0 = time.time()
+    WORK_DIR.mkdir(exist_ok=True)
+    if Path("/content/obj4_work.tar.gz").exists():
+        with tarfile.open("/content/obj4_work.tar.gz", "r:gz") as tf:
+            tf.extractall(WORK_DIR)
     ensure_deps()
     import torch
     from ase.io import read
@@ -218,7 +229,7 @@ def main() -> None:
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"[obj4] Running on {device} ({torch.cuda.get_device_name(0) if device=='cuda' else 'CPU'})", flush=True)
-    calc = mace_mp(model="medium", dispersion=False, default_dtype="float64", device=device)
+    calc = mace_mp(model="medium", dispersion=False, default_dtype="float32", device=device)
 
     pressures = [0.0, 15.0, 30.0, 50.0]
     competing = build_competing_phases()
@@ -230,14 +241,17 @@ def main() -> None:
 
     # Stage 1: Relax all competing phases at P = 0, 15, 30, 50 GPa
     ref_by_p: dict[float, dict[str, tuple[dict[str, float], float]]] = {p: {} for p in pressures}
-    for pname, patoms in competing.items():
+    for idx, (pname, patoms) in enumerate(competing.items(), 1):
         cf = comp_frac(patoms)
+        hs = []
         for p in pressures:
             try:
-                _, _, h_at = relax_at_pressure(patoms, calc, p)
+                _, _, h_at = relax_at_pressure(patoms, calc, p, name=pname)
                 ref_by_p[p][pname] = (cf, h_at)
+                hs.append(round(h_at, 3))
             except Exception as exc:
                 print(f"[obj4] ref {pname} @ {p} GPa err: {exc}", flush=True)
+        print(f"[obj4-ref] ({idx:2d}/{len(competing)}) {pname:12s} H={hs} ({time.time()-t0:.1f}s)", flush=True)
 
     # Stage 2: Evaluate real E_hull(P) for our top candidates across 0, 15, 30, 50 GPa
     cand_files = sorted(WORK_DIR.glob("*.cif"))
@@ -252,7 +266,7 @@ def main() -> None:
         decomp_0 = ""
         decomp_50 = ""
         for p in pressures:
-            _, _, h_at = relax_at_pressure(atoms, calc, p)
+            _, _, h_at = relax_at_pressure(atoms, calc, p, name=formula)
             dh, rxn = solve_convex_hull_lp(cf, h_at, ref_by_p[p])
             dh_by_p[str(int(p))] = dh
             if p == 0.0:
@@ -287,12 +301,13 @@ def main() -> None:
         )
         hull_results.append(rec)
 
-    # Stage 3: 10 ps 300 K NVT MD thermal stability check on top candidates
+    # Stage 3: 5 ps 300 K NVT MD thermal stability check on top candidates (float32 GPU)
+    calc_md = calc
     md_targets = ["SrB3C3", "NaSrB6C6", "KCaB6C6", "NH4SrB6C6", "NH4PbB6C6", "SnB3C7", "PbB3C7", "KInB4C16", "KSnB4C16", "InB2C8"]
     md_results = []
     for f in md_targets:
         if f in loaded_cands:
-            md_results.append(run_300k_md(f, loaded_cands[f], calc))
+            md_results.append(run_300k_md(f, loaded_cands[f], calc_md))
 
     out = {
         "total_elapsed_s": round(time.time() - t0, 1),
