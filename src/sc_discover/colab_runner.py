@@ -224,25 +224,34 @@ class ColabSessionGuard:
         cmd = [COLAB_BIN, "exec", "-s", self.session, "--timeout", "600", "-f", str(script_path)]
         if not stream:
             return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s)
-        # Stream live and abort immediately if colab-cli hits a dead websocket thread hang
-        proc = subprocess.Popen(
-            cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1
-        )
-        deadline = time.monotonic() + timeout_s
-        out_chunks: list[str] = []
-        assert proc.stdout is not None
-        for line in proc.stdout:
-            sys.stdout.write(line)
-            sys.stdout.flush()
-            out_chunks.append(line)
-            if "RuntimeError: Connection was lost." in line:
-                proc.kill()
-                break
-            if time.monotonic() > deadline:
-                proc.kill()
-                raise subprocess.TimeoutExpired(cmd, timeout_s)
-        rc = proc.wait(timeout=15)
-        return subprocess.CompletedProcess(cmd, rc, "".join(out_chunks), "")
+        # Stream live; if cold-kernel websocket drops immediately on attempt 0, retry once after 5s!
+        for attempt in range(2):
+            proc = subprocess.Popen(
+                cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1
+            )
+            deadline = time.monotonic() + timeout_s
+            out_chunks: list[str] = []
+            conn_lost = False
+            assert proc.stdout is not None
+            for line in proc.stdout:
+                sys.stdout.write(line)
+                sys.stdout.flush()
+                out_chunks.append(line)
+                if "RuntimeError: Connection was lost." in line:
+                    conn_lost = True
+                    proc.kill()
+                    break
+                if time.monotonic() > deadline:
+                    proc.kill()
+                    raise subprocess.TimeoutExpired(cmd, timeout_s)
+            rc = proc.wait(timeout=15)
+            if conn_lost and attempt == 0:
+                sys.stdout.write("[colab_runner] Cold-kernel websocket drop; retrying exec_file in 5s...\n")
+                sys.stdout.flush()
+                time.sleep(5)
+                continue
+            return subprocess.CompletedProcess(cmd, rc, "".join(out_chunks), "")
+        return subprocess.CompletedProcess(cmd, 1, "", "exec_file retries exhausted")
 
     def exec_code(self, code: str, timeout_s: int = 300) -> subprocess.CompletedProcess[str]:
         return subprocess.run(

@@ -1,0 +1,111 @@
+{
+  "qe_stack": "qe=7.2",
+  "elph_mode": "interpolated",
+  "formula": "PbB3C7",
+  "ph_rc": -9,
+  "ph_done": false,
+  "qpoint_epc_by_sigma": [
+    {
+      "sigma_ry": 0.005,
+      "dos_st_per_ry": 17.488,
+      "lambda_qavg": 2.8685,
+      "omega_log_k": 811.1,
+      "omega_2_k": 946.5,
+      "tc_ad_010_k": 143.0,
+      "n_q_completed": 1,
+      "total_q_weight": 1.0
+    },
+    {
+      "sigma_ry": 0.01,
+      "dos_st_per_ry": 15.472,
+      "lambda_qavg": 1.8351,
+      "omega_log_k": 808.5,
+      "omega_2_k": 941.2,
+      "tc_ad_010_k": 109.3,
+      "n_q_completed": 1,
+      "total_q_weight": 1.0
+    },
+    {
+      "sigma_ry": 0.015,
+      "dos_st_per_ry": 14.867,
+      "lambda_qavg": 1.3375,
+      "omega_log_k": 813.8,
+      "omega_2_k": 943.4,
+      "tc_ad_010_k": 82.6,
+      "n_q_completed": 1,
+      "total_q_weight": 1.0
+    },
+    {
+      "sigma_ry": 0.02,
+      "dos_st_per_ry": 14.799,
+      "lambda_qavg": 1.1076,
+      "omega_log_k": 814.9,
+      "omega_2_k": 943.6,
+      "tc_ad_010_k": 65.8,
+      "n_q_completed": 1,
+      "total_q_weight": 1.0
+    },
+    {
+      "sigma_ry": 0.025,
+      "dos_st_per_ry": 14.752,
+      "lambda_qavg": 1.0014,
+      "omega_log_k": 813.0,
+      "omega_2_k": 942.1,
+      "tc_ad_010_k": 56.7,
+      "n_q_completed": 1,
+      "total_q_weight": 1.0
+    },
+    {
+      "sigma_ry": 0.03,
+      "dos_st_per_ry": 14.671,
+      "lambda_qavg": 0.9526,
+      "omega_log_k": 809.7,
+      "omega_2_k": 939.3,
+      "tc_ad_010_k": 52.2,
+      "n_q_completed": 1,
+      "total_q_weight": 1.0
+    },
+    {
+      "sigma_ry": 0.035,
+      "dos_st_per_ry": 14.586,
+      "lambda_qavg": 0.9287,
+      "omega_log_k": 805.5,
+      "omega_2_k": 936.0,
+      "tc_ad_010_k": 49.8,
+      "n_q_completed": 1,
+      "total_q_weight": 1.0
+    },
+    {
+      "sigma_ry": 0.04,
+      "dos_st_per_ry": 14.516,
+      "lambda_qavg": 0.9138,
+      "omega_log_k": 800.9,
+      "omega_2_k": 932.2,
+      "tc_ad_010_k": 48.2,
+      "n_q_completed": 1,
+      "total_q_weight": 1.0
+    },
+    {
+      "sigma_ry": 0.045,
+      "dos_st_per_ry": 14.469,
+      "lambda_qavg": 0.9009,
+      "omega_log_k": 796.2,
+      "omega_2_k": 928.6,
+      "tc_ad_010_k": 46.7,
+      "n_q_completed": 1,
+      "total_q_weight": 1.0
+    },
+    {
+      "sigma_ry": 0.05,
+      "dos_st_per_ry": 14.446,
+      "lambda_qavg": 0.8875,
+      "omega_log_k": 791.2,
+      "omega_2_k": 924.8,
+      "tc_ad_010_k": 45.2,
+      "n_q_completed": 1,
+      "total_q_weight": 1.0
+    }
+  ],
+  "matdyn_lambda_raw": "",
+  "total_elapsed_s": 1186.8
+}

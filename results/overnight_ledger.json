@@ -370,6 +370,68 @@
           "PbB12"
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-12T06:17:25.825399+00:00",
+      "objective": "Objective5b_PbB3C7_AbInitio_EPC",
+      "status": "ok",
+      "balance_cu": 4328.38,
+      "total_spent_cu": 11.0,
+      "summary": {
+        "ph_done": false,
+        "epc": [
+          {
+            "sigma_ry": 0.005,
+            "dos_st_per_ry": 17.488,
+            "lambda_qavg": 2.8685,
+            "omega_log_k": 811.1,
+            "omega_2_k": 946.5,
+            "tc_ad_010_k": 143.0,
+            "n_q_completed": 1,
+            "total_q_weight": 1.0
+          },
+          {
+            "sigma_ry": 0.01,
+            "dos_st_per_ry": 15.472,
+            "lambda_qavg": 1.8351,
+            "omega_log_k": 808.5,
+            "omega_2_k": 941.2,
+            "tc_ad_010_k": 109.3,
+            "n_q_completed": 1,
+            "total_q_weight": 1.0
+          },
+          {
+            "sigma_ry": 0.015,
+            "dos_st_per_ry": 14.867,
+            "lambda_qavg": 1.3375,
+            "omega_log_k": 813.8,
+            "omega_2_k": 943.4,
+            "tc_ad_010_k": 82.6,
+            "n_q_completed": 1,
+            "total_q_weight": 1.0
+          },
+          {
+            "sigma_ry": 0.02,
+            "dos_st_per_ry": 14.799,
+            "lambda_qavg": 1.1076,
+            "omega_log_k": 814.9,
+            "omega_2_k": 943.6,
+            "tc_ad_010_k": 65.8,
+            "n_q_completed": 1,
+            "total_q_weight": 1.0
+          },
+          {
+            "sigma_ry": 0.025,
+            "dos_st_per_ry": 14.752,
+            "lambda_qavg": 1.0014,
+            "omega_log_k": 813.0,
+            "omega_2_k": 942.1,
+            "tc_ad_010_k": 56.7,
+            "n_q_completed": 1,
+            "total_q_weight": 1.0
+          }
+        ]
+      }
     }
   ]
 }
