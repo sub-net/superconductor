@@ -1,0 +1,128 @@
+[
+  {
+    "formula": "KB3C6N",
+    "family": "Round5_BCN_Clathrate",
+    "n_atoms": 11,
+    "min_dist_init": 1.5762,
+    "cif_file": "KB3C6N.cif"
+  },
+  {
+    "formula": "RbB3C6N",
+    "family": "Round5_BCN_Clathrate",
+    "n_atoms": 11,
+    "min_dist_init": 1.5897,
+    "cif_file": "RbB3C6N.cif"
+  },
+  {
+    "formula": "TlB3C6N",
+    "family": "Round5_BCN_Clathrate",
+    "n_atoms": 11,
+    "min_dist_init": 1.5807,
+    "cif_file": "TlB3C6N.cif"
+  },
+  {
+    "formula": "InB3C6N",
+    "family": "Round5_BCN_Clathrate",
+    "n_atoms": 11,
+    "min_dist_init": 1.5717,
+    "cif_file": "InB3C6N.cif"
+  },
+  {
+    "formula": "NaB3C6N",
+    "family": "Round5_BCN_Clathrate",
+    "n_atoms": 11,
+    "min_dist_init": 1.5582,
+    "cif_file": "NaB3C6N.cif"
+  },
+  {
+    "formula": "PbB4C5N",
+    "family": "Round5_BCN_Clathrate",
+    "n_atoms": 11,
+    "min_dist_init": 1.5897,
+    "cif_file": "PbB4C5N.cif"
+  },
+  {
+    "formula": "SnB4C5N",
+    "family": "Round5_BCN_Clathrate",
+    "n_atoms": 11,
+    "min_dist_init": 1.5807,
+    "cif_file": "SnB4C5N.cif"
+  },
+  {
+    "formula": "SrB4C5N",
+    "family": "Round5_BCN_Clathrate",
+    "n_atoms": 11,
+    "min_dist_init": 1.5852,
+    "cif_file": "SrB4C5N.cif"
+  },
+  {
+    "formula": "ZrB12",
+    "family": "Round5_XB12_Superatom",
+    "n_atoms": 13,
+    "min_dist_init": 1.7454,
+    "cif_file": "ZrB12.cif"
+  },
+  {
+    "formula": "CsB12",
+    "family": "Round5_XB12_Superatom",
+    "n_atoms": 13,
+    "min_dist_init": 1.8095,
+    "cif_file": "CsB12.cif"
+  },
+  {
+    "formula": "RbB12",
+    "family": "Round5_XB12_Superatom",
+    "n_atoms": 13,
+    "min_dist_init": 1.7906,
+    "cif_file": "RbB12.cif"
+  },
+  {
+    "formula": "KB12",
+    "family": "Round5_XB12_Superatom",
+    "n_atoms": 13,
+    "min_dist_init": 1.7718,
+    "cif_file": "KB12.cif"
+  },
+  {
+    "formula": "BaB12",
+    "family": "Round5_XB12_Superatom",
+    "n_atoms": 13,
+    "min_dist_init": 1.7953,
+    "cif_file": "BaB12.cif"
+  },
+  {
+    "formula": "SrB12",
+    "family": "Round5_XB12_Superatom",
+    "n_atoms": 13,
+    "min_dist_init": 1.7765,
+    "cif_file": "SrB12.cif"
+  },
+  {
+    "formula": "CaB12",
+    "family": "Round5_XB12_Superatom",
+    "n_atoms": 13,
+    "min_dist_init": 1.7576,
+    "cif_file": "CaB12.cif"
+  },
+  {
+    "formula": "TlB12",
+    "family": "Round5_XB12_Superatom",
+    "n_atoms": 13,
+    "min_dist_init": 1.7859,
+    "cif_file": "TlB12.cif"
+  },
+  {
+    "formula": "InB12",
+    "family": "Round5_XB12_Superatom",
+    "n_atoms": 13,
+    "min_dist_init": 1.7718,
+    "cif_file": "InB12.cif"
+  },
+  {
+    "formula": "PbB12",
+    "family": "Round5_XB12_Superatom",
+    "n_atoms": 13,
+    "min_dist_init": 1.7906,
+    "cif_file": "PbB12.cif"
+  }
+]

@@ -1,0 +1,25 @@
+data_SrB4C5N
+_cell_length_a   4.97803
+_cell_length_b   4.97803
+_cell_length_c   4.97803
+_cell_angle_alpha 60.0000
+_cell_angle_beta  60.0000
+_cell_angle_gamma 60.0000
+_symmetry_space_group_name_H-M 'P 1'
+loop_
+  _atom_site_label
+  _atom_site_type_symbol
+  _atom_site_fract_x
+  _atom_site_fract_y
+  _atom_site_fract_z
+  Sr1    Sr    0.000000   0.000000   0.000000
+  B1    B     0.250000   0.250000   0.250000
+  B2    B     0.750000   0.750000   0.750000
+  B3    B     0.380000   0.380000   0.380000
+  C1    C     0.860000   0.380000   0.380000
+  C2    C     0.380000   0.860000   0.380000
+  C3    C     0.380000   0.380000   0.860000
+  B4    B     0.620000   0.620000   0.620000
+  C4    C     0.140000   0.620000   0.620000
+  C5    C     0.620000   0.140000   0.620000
+  N1    N     0.620000   0.620000   0.140000

@@ -28,17 +28,13 @@ def main() -> None:
     print("Arming OS-level 20-minute systemd killswitch for Round-5 GPU (18 B-C-N + XB12)...", flush=True)
     with ColabSessionGuard(
         session="sc-round5-gpu",
-        gpu="G4",
-        fallback_gpus=("A100", "L4"),
-        alloc_timeout_s=50,
+        gpu="L4",
+        fallback_gpus=("T4", "G4", "A100"),
+        alloc_timeout_s=60,
         ttl_minutes=20,
     ) as cb:
         print(f"Active session '{cb.session}' on {cb.allocated_gpu} (killswitch: {cb.timer_unit})", flush=True)
         cb.upload(tar_path, "/content/r2_batch.tar.gz")
-        cb.exec_code(
-            "import tarfile, pathlib; p=pathlib.Path('/content/r2_work'); p.mkdir(exist_ok=True); "
-            "tarfile.open('/content/r2_batch.tar.gz').extractall(p)"
-        )
         run_res = cb.exec_file(REMOTE_SCRIPT, timeout_s=900, stream=True)
         if run_res.returncode != 0:
             raise RuntimeError(f"Round-5 GPU failed (rc={run_res.returncode})")

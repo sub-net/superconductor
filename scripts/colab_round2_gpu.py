@@ -34,6 +34,10 @@ def ensure_deps() -> None:
 
 def main() -> None:
     t0 = time.time()
+    WORK_DIR.mkdir(exist_ok=True)
+    if Path("/content/r2_batch.tar.gz").exists():
+        with tarfile.open("/content/r2_batch.tar.gz", "r:gz") as tf:
+            tf.extractall(WORK_DIR)
     ensure_deps()
 
     import numpy as np

@@ -345,6 +345,31 @@
           }
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-12T05:53:53.319294+00:00",
+      "objective": "Objective6_Round5_GPU",
+      "status": "ok",
+      "balance_cu": 4329.06,
+      "total_spent_cu": 10.32,
+      "summary": {
+        "n_stable": 13,
+        "stable_formulas": [
+          "KB3C6N",
+          "TlB3C6N",
+          "PbB4C5N",
+          "SnB4C5N",
+          "SrB4C5N",
+          "CsB12",
+          "RbB12",
+          "BaB12",
+          "SrB12",
+          "CaB12",
+          "TlB12",
+          "InB12",
+          "PbB12"
+        ]
+      }
     }
   ]
 }
