@@ -256,6 +256,55 @@
           }
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T10:58:13.666810+00:00",
+      "objective": "Phase4_Stage6_Li2BH6_3x3x3_Pressure_Dome",
+      "status": "ok",
+      "balance_cu": 4292.33,
+      "total_spent_cu": 15.16,
+      "summary": {
+        "pressures": [
+          {
+            "formula": "Li2BH6_5GPa",
+            "p_gpa": 5.16,
+            "bz_min": -1.541,
+            "a2f": [
+              {
+                "sigma_ry": 0.01,
+                "lambda": 3.1099,
+                "omega_log_k": 642.4,
+                "omega_2_k": 936.5
+              },
+              {
+                "sigma_ry": 0.02,
+                "lambda": 2.1897,
+                "omega_log_k": 622.9,
+                "omega_2_k": 918.0
+              }
+            ]
+          },
+          {
+            "formula": "Li2BH6_10GPa",
+            "p_gpa": 10.23,
+            "bz_min": 0.275,
+            "a2f": [
+              {
+                "sigma_ry": 0.01,
+                "lambda": 2.7318,
+                "omega_log_k": 819.0,
+                "omega_2_k": 1067.6
+              },
+              {
+                "sigma_ry": 0.02,
+                "lambda": 1.8343,
+                "omega_log_k": 820.6,
+                "omega_2_k": 1057.6
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
