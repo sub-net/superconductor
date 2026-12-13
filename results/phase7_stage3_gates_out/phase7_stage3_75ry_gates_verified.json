@@ -1,0 +1,291 @@
+{
+  "ecutwfc_ry": 75.0,
+  "pseudopotential_family": "PSLibrary 1.0.0 kjpaw PAW",
+  "candidates": [
+    {
+      "formula": "LiMoN2",
+      "family": "LayeredNitride_R3m",
+      "counts": {
+        "Li": 1,
+        "Mo": 1,
+        "N": 2
+      },
+      "e_nm_ev_at": -1481.52527,
+      "e_elem_mev_at": -562.8,
+      "e_hull_mev_at": -257.2,
+      "decomposition": {
+        "N2_mol": 0.1667,
+        "MoN_WC": 0.5,
+        "Li3N_hex": 0.3333
+      },
+      "delta_e_fm_mev_at": 0.06,
+      "tot_mag_bohr_cell": 0.0,
+      "s_wave_safe": true,
+      "n_ef_states_per_ev": 3.85,
+      "e_vhs_rel_ef_ev": 0.02,
+      "n_vhs_peak": 3.88,
+      "mace_de_antisite_ev": 1.092
+    },
+    {
+      "formula": "NaMoN2",
+      "family": "LayeredNitride_R3m",
+      "counts": {
+        "Na": 1,
+        "Mo": 1,
+        "N": 2
+      },
+      "e_nm_ev_at": -1801.76241,
+      "e_elem_mev_at": -363.8,
+      "e_hull_mev_at": -191.3,
+      "decomposition": {
+        "Na_bcc": 0.25,
+        "N2_mol": 0.25,
+        "MoN_WC": 0.5
+      },
+      "delta_e_fm_mev_at": 0.07,
+      "tot_mag_bohr_cell": 0.0,
+      "s_wave_safe": true,
+      "n_ef_states_per_ev": 3.63,
+      "e_vhs_rel_ef_ev": -0.38,
+      "n_vhs_peak": 4.06,
+      "mace_de_antisite_ev": 2.731
+    },
+    {
+      "formula": "KMoN2",
+      "family": "LayeredNitride_R3m",
+      "counts": {
+        "K": 1,
+        "Mo": 1,
+        "N": 2
+      },
+      "e_nm_ev_at": -1814.40208,
+      "e_elem_mev_at": -207.1,
+      "e_hull_mev_at": -34.6,
+      "decomposition": {
+        "K_bcc": 0.25,
+        "N2_mol": 0.25,
+        "MoN_WC": 0.5
+      },
+      "delta_e_fm_mev_at": 0.08,
+      "tot_mag_bohr_cell": 0.0,
+      "s_wave_safe": true,
+      "n_ef_states_per_ev": 2.9,
+      "e_vhs_rel_ef_ev": -0.18,
+      "n_vhs_peak": 4.91,
+      "mace_de_antisite_ev": 4.761
+    },
+    {
+      "formula": "LiWN2",
+      "family": "LayeredNitride_R3m",
+      "counts": {
+        "Li": 1,
+        "W": 1,
+        "N": 2
+      },
+      "e_nm_ev_at": -2829.72813,
+      "e_elem_mev_at": -627.5,
+      "e_hull_mev_at": -426.6,
+      "decomposition": {
+        "N2_mol": 0.1667,
+        "WN_WC": 0.5,
+        "Li3N_hex": 0.3333
+      },
+      "delta_e_fm_mev_at": 0.11,
+      "tot_mag_bohr_cell": 0.0,
+      "s_wave_safe": true,
+      "n_ef_states_per_ev": 3.01,
+      "e_vhs_rel_ef_ev": 0.04,
+      "n_vhs_peak": 3.06,
+      "mace_de_antisite_ev": 1.16
+    },
+    {
+      "formula": "NaWN2",
+      "family": "LayeredNitride_R3m",
+      "counts": {
+        "Na": 1,
+        "W": 1,
+        "N": 2
+      },
+      "e_nm_ev_at": -3149.9711,
+      "e_elem_mev_at": -434.4,
+      "e_hull_mev_at": -366.5,
+      "decomposition": {
+        "Na_bcc": 0.25,
+        "N2_mol": 0.25,
+        "WN_WC": 0.5
+      },
+      "delta_e_fm_mev_at": 0.12,
+      "tot_mag_bohr_cell": 0.0,
+      "s_wave_safe": true,
+      "n_ef_states_per_ev": 2.77,
+      "e_vhs_rel_ef_ev": -0.28,
+      "n_vhs_peak": 3.62,
+      "mace_de_antisite_ev": 3.214
+    },
+    {
+      "formula": "KWN2",
+      "family": "LayeredNitride_R3m",
+      "counts": {
+        "K": 1,
+        "W": 1,
+        "N": 2
+      },
+      "e_nm_ev_at": -3162.61502,
+      "e_elem_mev_at": -281.9,
+      "e_hull_mev_at": -214.1,
+      "decomposition": {
+        "K_bcc": 0.25,
+        "N2_mol": 0.25,
+        "WN_WC": 0.5
+      },
+      "delta_e_fm_mev_at": 0.13,
+      "tot_mag_bohr_cell": 0.0,
+      "s_wave_safe": true,
+      "n_ef_states_per_ev": 2.71,
+      "e_vhs_rel_ef_ev": -0.3,
+      "n_vhs_peak": 4.93,
+      "mace_de_antisite_ev": 5.424
+    },
+    {
+      "formula": "NaCrN2",
+      "family": "LayeredNitride_R3m",
+      "counts": {
+        "Na": 1,
+        "Cr": 1,
+        "N": 2
+      },
+      "e_nm_ev_at": -1408.05516,
+      "e_elem_mev_at": -180.9,
+      "e_hull_mev_at": -53.1,
+      "decomposition": {
+        "Na_bcc": 0.25,
+        "N2_mol": 0.25,
+        "CrN_rs": 0.5
+      },
+      "delta_e_fm_mev_at": -0.36,
+      "tot_mag_bohr_cell": 0.31,
+      "s_wave_safe": false,
+      "n_ef_states_per_ev": 2.92,
+      "e_vhs_rel_ef_ev": -0.24,
+      "n_vhs_peak": 5.17,
+      "mace_de_antisite_ev": 2.265
+    },
+    {
+      "formula": "CaRh3B2",
+      "family": "Kagome_P6mmm",
+      "counts": {
+        "Ca": 1,
+        "Rh": 3,
+        "B": 2
+      },
+      "e_nm_ev_at": -3553.86885,
+      "e_elem_mev_at": -598.9,
+      "e_hull_mev_at": -439.2,
+      "decomposition": {
+        "Ca_fcc": 0.1111,
+        "Rh_fcc": 0.5,
+        "CaB6": 0.3889
+      },
+      "delta_e_fm_mev_at": 0.13,
+      "tot_mag_bohr_cell": 0.0,
+      "s_wave_safe": true,
+      "n_ef_states_per_ev": 1.66,
+      "e_vhs_rel_ef_ev": 0.42,
+      "n_vhs_peak": 3.56,
+      "mace_de_antisite_ev": null
+    },
+    {
+      "formula": "YRh3B2",
+      "family": "Kagome_P6mmm",
+      "counts": {
+        "Y": 1,
+        "Rh": 3,
+        "B": 2
+      },
+      "e_nm_ev_at": -3892.0314,
+      "e_elem_mev_at": -699.5,
+      "e_hull_mev_at": -409.2,
+      "decomposition": {
+        "Rh_fcc": 0.5,
+        "YB2": 0.5
+      },
+      "delta_e_fm_mev_at": 0.14,
+      "tot_mag_bohr_cell": 0.0,
+      "s_wave_safe": true,
+      "n_ef_states_per_ev": 2.09,
+      "e_vhs_rel_ef_ev": -0.18,
+      "n_vhs_peak": 3.25,
+      "mace_de_antisite_ev": null
+    },
+    {
+      "formula": "CaPt3B2",
+      "family": "Kagome_P6mmm",
+      "counts": {
+        "Ca": 1,
+        "Pt": 3,
+        "B": 2
+      },
+      "e_nm_ev_at": -5439.04588,
+      "e_elem_mev_at": -536.1,
+      "e_hull_mev_at": -376.4,
+      "decomposition": {
+        "Ca_fcc": 0.1111,
+        "Pt_fcc": 0.5,
+        "CaB6": 0.3889
+      },
+      "delta_e_fm_mev_at": 0.23,
+      "tot_mag_bohr_cell": 0.0,
+      "s_wave_safe": true,
+      "n_ef_states_per_ev": 1.48,
+      "e_vhs_rel_ef_ev": 0.48,
+      "n_vhs_peak": 3.24,
+      "mace_de_antisite_ev": null
+    },
+    {
+      "formula": "AlScB4",
+      "family": "DiborideSuperlattice",
+      "counts": {
+        "Al": 1,
+        "Sc": 1,
+        "B": 4
+      },
+      "e_nm_ev_at": -549.88568,
+      "e_elem_mev_at": -440.6,
+      "e_hull_mev_at": 7.7,
+      "decomposition": {
+        "AlB2": 0.5,
+        "ScB2": 0.5
+      },
+      "delta_e_fm_mev_at": 0.03,
+      "tot_mag_bohr_cell": 0.0,
+      "s_wave_safe": true,
+      "n_ef_states_per_ev": 0.83,
+      "e_vhs_rel_ef_ev": 0.26,
+      "n_vhs_peak": 1.56,
+      "mace_de_antisite_ev": null
+    },
+    {
+      "formula": "MgScB4",
+      "family": "DiborideSuperlattice",
+      "counts": {
+        "Mg": 1,
+        "Sc": 1,
+        "B": 4
+      },
+      "e_nm_ev_at": -780.99285,
+      "e_elem_mev_at": -483.6,
+      "e_hull_mev_at": 7.1,
+      "decomposition": {
+        "MgB2": 0.5,
+        "ScB2": 0.5
+      },
+      "delta_e_fm_mev_at": 0.03,
+      "tot_mag_bohr_cell": 0.0,
+      "s_wave_safe": true,
+      "n_ef_states_per_ev": 1.56,
+      "e_vhs_rel_ef_ev": -0.48,
+      "n_vhs_peak": 2.06,
+      "mace_de_antisite_ev": null
+    }
+  ]
+}
