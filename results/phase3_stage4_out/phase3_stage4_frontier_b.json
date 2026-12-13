@@ -1,0 +1,153 @@
+{
+  "total_elapsed_s": 946.1,
+  "results": [
+    {
+      "formula": "La3Ni2O7_LAO",
+      "family": "nickelate",
+      "status": "ok",
+      "a_sub_a": 3.79,
+      "c_a": 20.45,
+      "mag_per_m_afm_ub": 1.33,
+      "tot_mag_afm_ub": 0.0,
+      "delta_e_fm_minus_afm_mev": 256.6,
+      "j_est_mev": 128.3,
+      "n_ef_cell_per_spin": 0.7089,
+      "elapsed_s": 87.8
+    },
+    {
+      "formula": "La3Ni2O7_YAO",
+      "family": "nickelate",
+      "status": "ok",
+      "a_sub_a": 3.71,
+      "c_a": 20.65,
+      "mag_per_m_afm_ub": 1.29,
+      "tot_mag_afm_ub": -0.0,
+      "delta_e_fm_minus_afm_mev": 297.49,
+      "j_est_mev": 148.74,
+      "n_ef_cell_per_spin": 0.553,
+      "elapsed_s": 87.8
+    },
+    {
+      "formula": "La3Ni2O7_LuAO",
+      "family": "nickelate",
+      "status": "ok",
+      "a_sub_a": 3.68,
+      "c_a": 20.75,
+      "mag_per_m_afm_ub": 1.275,
+      "tot_mag_afm_ub": -0.0,
+      "delta_e_fm_minus_afm_mev": 309.61,
+      "j_est_mev": 154.81,
+      "n_ef_cell_per_spin": 0.5038,
+      "elapsed_s": 83.3
+    },
+    {
+      "formula": "Pr3Ni2O7_SLAO",
+      "family": "nickelate",
+      "status": "ok",
+      "a_sub_a": 3.756,
+      "c_a": 20.25,
+      "mag_per_m_afm_ub": 1.315,
+      "tot_mag_afm_ub": -0.0,
+      "delta_e_fm_minus_afm_mev": 279.83,
+      "j_est_mev": 139.91,
+      "n_ef_cell_per_spin": 0.7034,
+      "elapsed_s": 70.4
+    },
+    {
+      "formula": "Pr3Ni2O7_YAO",
+      "family": "nickelate",
+      "status": "ok",
+      "a_sub_a": 3.71,
+      "c_a": 20.4,
+      "mag_per_m_afm_ub": 1.295,
+      "tot_mag_afm_ub": 0.0,
+      "delta_e_fm_minus_afm_mev": 306.2,
+      "j_est_mev": 153.1,
+      "n_ef_cell_per_spin": 0.5676,
+      "elapsed_s": 72.9
+    },
+    {
+      "formula": "Nd3Ni2O7_YAO",
+      "family": "nickelate",
+      "status": "ok",
+      "a_sub_a": 3.71,
+      "c_a": 20.25,
+      "mag_per_m_afm_ub": 1.295,
+      "tot_mag_afm_ub": 0.0,
+      "delta_e_fm_minus_afm_mev": 308.55,
+      "j_est_mev": 154.27,
+      "n_ef_cell_per_spin": 0.6021,
+      "elapsed_s": 72.9
+    },
+    {
+      "formula": "Y3Ni2O7_YAO",
+      "family": "nickelate",
+      "status": "err:Command '['/content/qe76/bin/mpirun', '--allow-run-as-root', '--oversubscribe', '-np', '8', 'pw.x', '-npool', '2', '-in', 'scf_fm.in']' timed out after 220 seconds"
+    },
+    {
+      "formula": "CaCuO2_bulk",
+      "family": "cuprate",
+      "status": "ok",
+      "a_sub_a": 3.855,
+      "c_a": 3.18,
+      "mag_per_m_afm_ub": 0.06,
+      "tot_mag_afm_ub": 0.0,
+      "delta_e_fm_minus_afm_mev": -0.16,
+      "j_est_mev": -0.08,
+      "n_ef_cell_per_spin": 0.7293,
+      "elapsed_s": 38.4
+    },
+    {
+      "formula": "CaCuO2_SLAO",
+      "family": "cuprate",
+      "status": "ok",
+      "a_sub_a": 3.756,
+      "c_a": 3.25,
+      "mag_per_m_afm_ub": 0.035,
+      "tot_mag_afm_ub": -0.0,
+      "delta_e_fm_minus_afm_mev": -0.08,
+      "j_est_mev": -0.04,
+      "n_ef_cell_per_spin": 0.5741,
+      "elapsed_s": 40.3
+    },
+    {
+      "formula": "CaCuO2_YAO",
+      "family": "cuprate",
+      "status": "ok",
+      "a_sub_a": 3.71,
+      "c_a": 3.3,
+      "mag_per_m_afm_ub": 0.015,
+      "tot_mag_afm_ub": 0.0,
+      "delta_e_fm_minus_afm_mev": -0.06,
+      "j_est_mev": -0.03,
+      "n_ef_cell_per_spin": 0.5436,
+      "elapsed_s": 38.9
+    },
+    {
+      "formula": "SrCuO2_bulk",
+      "family": "cuprate",
+      "status": "ok",
+      "a_sub_a": 3.926,
+      "c_a": 3.43,
+      "mag_per_m_afm_ub": 0.02,
+      "tot_mag_afm_ub": -0.0,
+      "delta_e_fm_minus_afm_mev": -0.07,
+      "j_est_mev": -0.04,
+      "n_ef_cell_per_spin": 0.7922,
+      "elapsed_s": 44.6
+    },
+    {
+      "formula": "SrCuO2_SLAO",
+      "family": "cuprate",
+      "status": "ok",
+      "a_sub_a": 3.756,
+      "c_a": 3.55,
+      "mag_per_m_afm_ub": 0.02,
+      "tot_mag_afm_ub": -0.0,
+      "delta_e_fm_minus_afm_mev": -0.11,
+      "j_est_mev": -0.05,
+      "n_ef_cell_per_spin": 0.5851,
+      "elapsed_s": 37.5
+    }
+  ]
+}

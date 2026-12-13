@@ -126,6 +126,84 @@
           }
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T03:59:06.798473+00:00",
+      "objective": "Phase3_Stage4_Extreme_Nickelate_And_Cuprate_Jpar",
+      "status": "ok",
+      "balance_cu": 4309.12,
+      "total_spent_cu": 5.56,
+      "summary": {
+        "n_ok": 11,
+        "highlights": [
+          {
+            "formula": "La3Ni2O7_LAO",
+            "j_mev": 128.3,
+            "mag": 1.33,
+            "n_ef": 0.7089
+          },
+          {
+            "formula": "La3Ni2O7_YAO",
+            "j_mev": 148.74,
+            "mag": 1.29,
+            "n_ef": 0.553
+          },
+          {
+            "formula": "La3Ni2O7_LuAO",
+            "j_mev": 154.81,
+            "mag": 1.275,
+            "n_ef": 0.5038
+          },
+          {
+            "formula": "Pr3Ni2O7_SLAO",
+            "j_mev": 139.91,
+            "mag": 1.315,
+            "n_ef": 0.7034
+          },
+          {
+            "formula": "Pr3Ni2O7_YAO",
+            "j_mev": 153.1,
+            "mag": 1.295,
+            "n_ef": 0.5676
+          },
+          {
+            "formula": "Nd3Ni2O7_YAO",
+            "j_mev": 154.27,
+            "mag": 1.295,
+            "n_ef": 0.6021
+          },
+          {
+            "formula": "CaCuO2_bulk",
+            "j_mev": -0.08,
+            "mag": 0.06,
+            "n_ef": 0.7293
+          },
+          {
+            "formula": "CaCuO2_SLAO",
+            "j_mev": -0.04,
+            "mag": 0.035,
+            "n_ef": 0.5741
+          },
+          {
+            "formula": "CaCuO2_YAO",
+            "j_mev": -0.03,
+            "mag": 0.015,
+            "n_ef": 0.5436
+          },
+          {
+            "formula": "SrCuO2_bulk",
+            "j_mev": -0.04,
+            "mag": 0.02,
+            "n_ef": 0.7922
+          },
+          {
+            "formula": "SrCuO2_SLAO",
+            "j_mev": -0.05,
+            "mag": 0.02,
+            "n_ef": 0.5851
+          }
+        ]
+      }
     }
   ]
 }
