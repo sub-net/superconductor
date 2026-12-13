@@ -142,8 +142,43 @@
           }
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T13:55:43Z",
+      "stage": "Phase5_Stage2_UltraLight_XB2H8",
+      "status": "ok",
+      "balance_cu": 4288.38,
+      "cumulative_spent_cu": 3.15,
+      "summary": {
+        "systems": [
+          {
+            "formula": "KB2H8_12GPa",
+            "p_gpa": 11.95,
+            "bz_min": -8.835,
+            "a2f": []
+          },
+          {
+            "formula": "KB2H8_0GPa",
+            "p_gpa": null,
+            "bz_min": null,
+            "a2f": []
+          },
+          {
+            "formula": "LiB2H8_10GPa",
+            "p_gpa": 9.79,
+            "bz_min": -19.956,
+            "a2f": []
+          },
+          {
+            "formula": "LiB2H8_0GPa",
+            "p_gpa": -0.3,
+            "bz_min": -20.859,
+            "a2f": []
+          }
+        ]
+      }
     }
   ],
-  "latest_balance_cu": 4289.24,
-  "total_spent_cu": 2.29
+  "latest_balance_cu": 4288.38,
+  "total_spent_cu": 3.15
 }

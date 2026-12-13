@@ -1,0 +1,60 @@
+{
+  "total_elapsed_s": 1325.5,
+  "results": [
+    {
+      "formula": "KB2H8_12GPa",
+      "mean_mass_u": 6.25,
+      "pressure_target_gpa": 12.0,
+      "p_verified_gpa": 11.95,
+      "a_opt_a": 6.6216,
+      "u_opt": 0.107102,
+      "d_bh_a": 1.2283,
+      "etot_ev": -1097.315,
+      "q_mins_thz": [
+        -8.835
+      ],
+      "ph_done": false,
+      "bz_crystal_asr_min_thz": -8.835,
+      "a2f_summary": [],
+      "elapsed_s": 504.2
+    },
+    {
+      "formula": "KB2H8_0GPa",
+      "status": "err:Command '['/content/qe720/bin/mpirun', '--allow-run-as-root', '--oversubscribe', '-np', '8', 'pw.x', '-npool', '4', '-in', 'vcrelax.in']' timed out after 220 seconds"
+    },
+    {
+      "formula": "LiB2H8_10GPa",
+      "mean_mass_u": 3.33,
+      "pressure_target_gpa": 10.0,
+      "p_verified_gpa": 9.79,
+      "a_opt_a": 6.369586,
+      "u_opt": 0.1105,
+      "d_bh_a": 1.2191,
+      "etot_ev": -498.7107,
+      "q_mins_thz": [
+        -19.956
+      ],
+      "ph_done": false,
+      "bz_crystal_asr_min_thz": -19.956,
+      "a2f_summary": [],
+      "elapsed_s": 235.5
+    },
+    {
+      "formula": "LiB2H8_0GPa",
+      "mean_mass_u": 3.33,
+      "pressure_target_gpa": 0.0,
+      "p_verified_gpa": -0.3,
+      "a_opt_a": 6.938699,
+      "u_opt": 0.102956,
+      "d_bh_a": 1.2373,
+      "etot_ev": -499.294,
+      "q_mins_thz": [
+        -20.859
+      ],
+      "ph_done": false,
+      "bz_crystal_asr_min_thz": -20.859,
+      "a2f_summary": [],
+      "elapsed_s": 350.0
+    }
+  ]
+}
