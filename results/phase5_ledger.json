@@ -261,8 +261,26 @@
           }
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T15:29:19Z",
+      "stage": "Phase5_Stage4b_Exact_46Ry_Hulls_And_CaB3C7",
+      "status": "ok",
+      "balance_cu": 4288.14,
+      "cumulative_spent_cu": 3.39,
+      "summary": {
+        "n_hulls": 9,
+        "cab3c7": {
+          "formula": "CaB3C7_0GPa",
+          "p_verified_gpa": 17.41,
+          "etot_ev": -2456.9239,
+          "dH_elem_mev_per_atom": 448.4,
+          "gamma_asr_min_opt_thz": null,
+          "gamma_asr_all_thz": []
+        }
+      }
     }
   ],
-  "latest_balance_cu": 4288.16,
-  "total_spent_cu": 3.37
+  "latest_balance_cu": 4288.14,
+  "total_spent_cu": 3.39
 }

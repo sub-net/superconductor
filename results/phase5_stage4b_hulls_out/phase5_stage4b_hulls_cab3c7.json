@@ -1,0 +1,67 @@
+{
+  "refs_46ry_ev_per_atom": {
+    "B": -85.89649,
+    "C": -168.9611,
+    "Li": -202.02897,
+    "Mg": -1723.99894,
+    "K": -799.6606,
+    "Ca": -1021.43942,
+    "N": -278.33748
+  },
+  "layered_hulls": [
+    {
+      "formula": "MgB2",
+      "etot_ev": -1896.1955,
+      "dH_elem_mev_per_atom": -134.5
+    },
+    {
+      "formula": "MgLiB4",
+      "etot_ev": -2269.9962,
+      "dH_elem_mev_per_atom": -63.7
+    },
+    {
+      "formula": "LiB2",
+      "etot_ev": -373.8563,
+      "dH_elem_mev_per_atom": -11.4
+    },
+    {
+      "formula": "LiB2C2",
+      "etot_ev": -711.9879,
+      "dH_elem_mev_per_atom": -48.7
+    },
+    {
+      "formula": "KB2C2",
+      "etot_ev": -1307.3131,
+      "dH_elem_mev_per_atom": 412.5
+    },
+    {
+      "formula": "LiB3C3",
+      "etot_ev": -965.8502,
+      "dH_elem_mev_per_atom": 107.4
+    },
+    {
+      "formula": "MgB3C3",
+      "etot_ev": -2487.4118,
+      "dH_elem_mev_per_atom": 165.7
+    },
+    {
+      "formula": "CaB3C3",
+      "etot_ev": -1784.0528,
+      "dH_elem_mev_per_atom": 279.9
+    },
+    {
+      "formula": "LiB2N2",
+      "etot_ev": -933.8063,
+      "dH_elem_mev_per_atom": -661.9
+    }
+  ],
+  "cab3c7": {
+    "formula": "CaB3C7_0GPa",
+    "p_verified_gpa": 17.41,
+    "etot_ev": -2456.9239,
+    "dH_elem_mev_per_atom": 448.4,
+    "gamma_asr_min_opt_thz": null,
+    "gamma_asr_all_thz": []
+  },
+  "total_elapsed_s": 434.3
+}
