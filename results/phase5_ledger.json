@@ -219,8 +219,50 @@
           }
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T15:21:15Z",
+      "stage": "Phase5_Stage3_Ambient_Layered_Honeycombs",
+      "status": "ok",
+      "balance_cu": 4288.16,
+      "cumulative_spent_cu": 3.37,
+      "summary": {
+        "systems": [
+          {
+            "formula": "MgB3C3",
+            "p_gpa": -1.39,
+            "bz_min": -3.112,
+            "a2f": []
+          },
+          {
+            "formula": "CaB3C3",
+            "p_gpa": -3.69,
+            "bz_min": -11.252,
+            "a2f": []
+          },
+          {
+            "formula": "LiB2N2",
+            "p_gpa": -0.24,
+            "bz_min": -11.877,
+            "a2f": [
+              {
+                "sigma_ry": 0.01,
+                "lambda": 1.8752,
+                "omega_log_k": 201.1,
+                "omega_2_k": 499.5
+              },
+              {
+                "sigma_ry": 0.02,
+                "lambda": 1.7333,
+                "omega_log_k": 186.1,
+                "omega_2_k": 474.8
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
-  "latest_balance_cu": 4288.21,
-  "total_spent_cu": 3.32
+  "latest_balance_cu": 4288.16,
+  "total_spent_cu": 3.37
 }
