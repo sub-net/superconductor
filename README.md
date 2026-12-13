@@ -1,5 +1,7 @@
 # Ambient-Pressure & Ultra-Light Superconductor Discovery Pipeline (`sc-discover`)
 
+> **Scientific Integrity Notice (Phase 6 Rigor Upgrade Active):** Independent peer review caught five classic DFT/DFPT traps in our Phase-5 draft (using elemental `ΔH_elem` instead of true multi-phase `E_hull`, coarse q-mesh inflation of isotropic `MgB2` to `~40 K` instead of `~24 K`, an odd `3×3×3` FCC q-mesh stepping over `Li2BH6`'s `X`-point instability, `46 Ry` under-convergence, and framing known literature benchmarks as discoveries). See `PHASE5_REPORT.md` (Errata) and `PHASE6_GOAL.md` — Phase 6 is currently executing `75 Ry` true convex hulls, even `4×4×4`/`6×6×4` q-mesh calibration, and a genuinely unexplored near-hull (`E_hull <= 35 meV/at`) ternary search.
+
 Open-source computational discovery and verification pipeline for ambient-pressure and low-pressure high-$T_c$ superconductors, spanning **~270 screened crystals** across **5 research phases** (`50.67 CU` total):
 - **Phase 1:** Boron–carbon clathrates (`75–95 K`, `InB2C8` reproduced at `91.6 K`; novel `PbB3C7` and lead-free `NH4SrB6C6`).
 - **Phase 2:** Bimodal complex hydrides (`Mg2IrH6` reproduced at `170.2 K`) + bilayer nickelate Goldilocks $J_\perp$ dome + strained `Hg1212`.

@@ -1,15 +1,16 @@
-# Tweet Draft (Plain-English Version — Phases 1–5 Complete)
+# Tweet Draft (Honest Peer-Reviewed Engineering & Science Summary — Phases 1–5, Phase 6 In Progress)
 
-We ran a 5-phase AI + quantum-physics hunt for ambient-pressure and ultra-light superconductors (~270 crystals tested with MACE + Quantum ESPRESSO, 50.7 Colab compute units total).
+> **Status:** Hold before posting until Phase 6 (`75 Ry`, true `E_hull`, calibrated even-grid `MgB2` & `Li2BH6`) finishes so every number is converged.
 
-No room-temperature (20 °C) miracle — here is what actually survived full-crystal quantum mechanics, exact thermodynamics, and 300 K molecular dynamics:
+We built an autonomous cloud quantum-physics pipeline (~270 crystals tested across 5 phases for ~51 Colab compute units using GPU MACE-MP-0 pre-relaxation + 0.07 CU/hr CPU-only Quantum ESPRESSO).
 
-• 4 landmark superconductors reproduced from scratch (zero tuning): real lab MgB₂ (38–42 K vs 39 K), InB₂C₈ (92 K), PdH₄ (136 → 142 K), and Mg₂IrH₆ (170 K).
-• All 4 stable ambient-pressure (1 atm), heavy-metal-free honeycombs are thermodynamically exothermic & 300 K intact: ordered LiB₂C₂ (66–83 K, above liquid N₂), novel LiB₂ (47–81 K), entropy-stabilized MgLiB₄ (= Mg₀.₅Li₀.₅B₂, 43–70 K), and MgB₂ (39 K) — all with extra 2-gap upside.
-• Ultra-light dry-ice hydride without heavy metals: Li₂BH₆ (3.4 u/atom) locks into full-crystal stability all the way down to 6.2 GPa (industrial diamond-press pressure, 30× lower than megabar hydrides) and hits 140–207 K across 6–10 GPa while staying intact at 300 K.
-• Ambient-pressure oxide bridge: squeezing thin-film CaCuO₂/LuAlO₃ or SrCuO₂/YAlO₃ boosts magnetic pairing glue +21–25% (J ∝ a⁻⁴.¹⁵), and Nd₃Ni₂O₇/YAlO₃ boosts interlayer glue +36%.
+No room-temperature miracle—and an independent physics audit just caught 5 classic computational-superconductivity traps in our own Phase-5 runs (which we are fixing right now in Phase 6):
 
-All code, quantum spectra, 46 Ry hulls, 300 K MD logs, and failed crystals are open source:
+• What held up: 12–45× cheaper QE orchestration on Colab CPU_HIGHMEM, catching double-sided MLIP errors (MACE passes collapsing KB₃C₃ and rejects bottle-stable Mg₂FeH₆), and epitaxial Mott-AFM strain laws (CaCuO₂/SrCuO₂ J∥ ∝ a⁻⁴.¹⁵, Nd₃Ni₂O₇/YAlO₃ +36%).
+• What peer review caught: ΔH_elem < 0 is NOT true convex-hull stability (E_hull vs competing phases like LiBC/B₄C/LiB); coarse q-grids inflated isotropic MgB₂ to ~40 K (should be ~24 K); and an odd 3×3×3 FCC grid skipped the X-point instability in Li₂BH₆!
+• Phase 6 is running right now: 75 Ry cutoffs, true LP multi-phase convex hulls, even 4×4×4/6×6×4 q-grids, and a search for genuinely unexplored near-hull (E_hull ≤ 35 meV/at) ternaries.
+
+Every spectrum, bug, erratum, and fix is open source:
 https://git.exil.es/Sub-Net-Public/superconductor
 
 ---

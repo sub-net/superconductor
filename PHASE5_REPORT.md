@@ -1,6 +1,17 @@
 # Phase 5 Extensive Sleep-Shift Discovery Report: Ambient-Pressure & Ultra-Light Superconductors
 
-> **30-Second Morning Executive Briefing (Plain English)**
+> **Peer-Review Audit & Errata (Added Prior to Phase 6 Rigor Upgrade)**
+>
+> Independent review flagged **five legitimate scientific defects** in the original Phase-5 framing below, all confirmed against our raw logs and now corrected in **Phase 6 (`PHASE6_GOAL.md`)**:
+> 1. **`ΔH_elem < 0` is NOT convex-hull stability (`E_hull`):** Exothermicity vs. pure elements ignores decomposition into competing binaries/ternaries (`LiBC + B4C + C` puts `Li_{0.5}BC` `~175–210 meV/at` above the hull; `LiB`–`LiB3`/`Li3B14` puts `AlB2`-type `LiB2` above the hull, invalidating `LiB2` as a hull endpoint for `MgLiB4`).
+> 2. **Isotropic `MgB2` (`38–42 K`) is an overestimate tell:** Converged isotropic Migdal–Eliashberg for `MgB2` gives `~22–26 K` (anisotropic two-gap Eliashberg reaches `~39 K`). Getting `41.6 K` isotropically at `σ = 0.02 Ry` (`30.9 K` at `0.03 Ry`) reflects coarse `3×3×2` q-mesh oversampling of the $\sigma$-band Kohn anomaly—not an uncalibrated match—and adding extra two-gap upside on top double-counted it.
+> 3. **Odd `3×3×3` q-mesh in FCC misses `X` and `L`:** In `Fm-3m`, an odd `3×3×3` grid does not contain the zone-boundary `X = (0,1,0)` point where `Li2BH6` softens (`2×2×2` saw `-2.99 THz` at `X`), artificially lowering `P_c` to `~5.6 GPa` vs. converged `80 Ry / 6×6×6` literature (`P_c ≈ 16 GPa`, `T_c ≈ 121 K`).
+> 4. **`Li2BH6` thermodynamics & `0.457 Å` H-RMSD:** `Li2BH6` requires `~100 GPa` synthesis against `LiBH4 + LiH + H2`, and `H RMSD = 0.515 Å` (`max = 1.26 Å`) on a `1.39 Å` `B–H` bond is borderline proton migration; quantum nuclear/SSCHA effects are mandatory.
+> 5. **Novelty:** `Li_{0.5}BC` (Rosner 2002), `LiB2`, `Mg_{0.5}Li_{0.5}B2`, and `Li2BH6` (Kokail, Heil & Boeri 2019) are known literature prototypes—Phase 5 validated our low-cost `CPU_HIGHMEM` + MACE pipeline rather than discovering new synthesizable compounds.
+>
+> The original Phase-5 data record is preserved below for full transparency; Phase 6 resolves every item above with `75 Ry` cutoffs, true multi-phase `E_hull`, even `4×4×4`/`6×6×4` q-meshes, and a genuinely unexplored near-hull (`E_hull <= 35 meV/at`) ternary search.
+
+> **Original 30-Second Morning Executive Briefing (See Errata Above)**
 >
 > **Bottom line:** Phase 5 focused squarely on **ambient-pressure (`0 GPa`, `1 atm`) and ultra-light (`Z <= 20`, zero heavy metals)** superconductors — screening `~25` new light-element hydrides, honeycombs, and clathrates (`~270` total across Phases 1–5) for just **`3.67` / `40.00` CU** (`9.2%` of budget, `0` active Colab sessions left, thanks to switching CPU-bound Quantum ESPRESSO to `0.07 CU/hr` `CPU_HIGHMEM` + GPU MACE pre-relaxation). Three standout results survived full quantum mechanics, exact DFT thermodynamics, and `300 K` molecular dynamics:
 > 1. **All 4 full-BZ-stable `0 GPa` heavy-metal-free honeycombs are thermodynamically EXOTHERMIC (`ΔH_elem < 0`) and rock-solid at `300 K`:** Exact `46 Ry` DFT hulls prove **`MgB2` (`-134.5 meV/at`, `39 K` lab)**, novel **`MgLiB4` (`= Mg_{0.5}Li_{0.5}B2`, `-63.7 meV/at`, `+0.127 THz`, `300 K` MD `0.123 Å`, `42.9–70.2 K` ME)**, **`LiB2C2` (`= ordered Li_{0.5}BC`, `-48.7 meV/at`, `+0.177 THz`, `300 K` MD `0.178 Å`, `65.9–83.2 K` ME)**, and **`LiB2` (`-11.4 meV/at`, `+0.260 THz`, `300 K` MD `0.141 Å`, `46.8–81.1 K` ME)** sit cleanly inside the exothermic + stable quadrant — and `MgLiB4` lies only `+9.3 meV/at` above `MgB2 + LiB2` (`< k_B T` at room temperature, meaning entropy stabilizes the `Mg_{0.5}Li_{0.5}B2` alloy at `1 atm`!).
