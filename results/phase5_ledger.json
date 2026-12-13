@@ -1,0 +1,56 @@
+{
+  "phase": "Phase 5: Ambient-Pressure & Ultra-Light Superconductors",
+  "start_balance_cu": 4291.53,
+  "budget_cap_cu": 40.0,
+  "stages": [
+    {
+      "timestamp_utc": "2026-12-13T12:37:49Z",
+      "stage": "Phase5_Stage1_UltraLight_A2MH6_0GPa",
+      "status": "ok",
+      "balance_cu": 4290.48,
+      "cumulative_spent_cu": 1.05,
+      "summary": {
+        "systems": [
+          {
+            "formula": "LiKBH6",
+            "p_gpa": null,
+            "bz_min": null,
+            "a2f": []
+          },
+          {
+            "formula": "K2BH6",
+            "p_gpa": null,
+            "bz_min": null,
+            "a2f": []
+          },
+          {
+            "formula": "LiMgBeH6",
+            "p_gpa": 1.03,
+            "bz_min": -15.321,
+            "a2f": []
+          },
+          {
+            "formula": "Mg2BH6",
+            "p_gpa": 4.18,
+            "bz_min": -17.055,
+            "a2f": []
+          },
+          {
+            "formula": "Li2BeH6",
+            "p_gpa": 0.24,
+            "bz_min": -8.964,
+            "a2f": []
+          },
+          {
+            "formula": "Be2CH6",
+            "p_gpa": 0.35,
+            "bz_min": -38.664,
+            "a2f": []
+          }
+        ]
+      }
+    }
+  ],
+  "latest_balance_cu": 4290.48,
+  "total_spent_cu": 1.05
+}
