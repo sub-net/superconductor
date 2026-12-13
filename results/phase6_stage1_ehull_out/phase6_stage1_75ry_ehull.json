@@ -1,0 +1,166 @@
+{
+  "ecutwfc_ry": 75.0,
+  "ecutrho_ry": 600.0,
+  "total_elapsed_s": 531.6,
+  "phases": [
+    {
+      "name": "Li_bcc",
+      "nat": 1,
+      "comp": {
+        "Li": 1
+      },
+      "etot_ev": -202.14544,
+      "e_per_atom_ev": -202.14544
+    },
+    {
+      "name": "Mg_hcp",
+      "nat": 2,
+      "comp": {
+        "Mg": 2
+      },
+      "etot_ev": -3448.22962,
+      "e_per_atom_ev": -1724.114811
+    },
+    {
+      "name": "alpha_B12",
+      "nat": 12,
+      "comp": {
+        "B": 12
+      },
+      "etot_ev": -1030.80065,
+      "e_per_atom_ev": -85.900054
+    },
+    {
+      "name": "C_graphite",
+      "nat": 4,
+      "comp": {
+        "C": 4
+      },
+      "etot_ev": -676.36112,
+      "e_per_atom_ev": -169.090281
+    },
+    {
+      "name": "C_diamond",
+      "nat": 2,
+      "comp": {
+        "C": 2
+      },
+      "etot_ev": -337.93645,
+      "e_per_atom_ev": -168.968223
+    },
+    {
+      "name": "H2_mol",
+      "nat": 2,
+      "comp": {
+        "H": 2
+      },
+      "etot_ev": -31.74525,
+      "e_per_atom_ev": -15.872624
+    },
+    {
+      "name": "LiBC",
+      "nat": 6,
+      "comp": {
+        "Li": 2,
+        "B": 2,
+        "C": 2
+      },
+      "etot_ev": -916.60663,
+      "e_per_atom_ev": -152.767772
+    },
+    {
+      "name": "B4C",
+      "nat": 15,
+      "comp": {
+        "B": 12,
+        "C": 3
+      },
+      "etot_ev": -1538.58249,
+      "e_per_atom_ev": -102.572166
+    },
+    {
+      "name": "LiB_chain",
+      "nat": 4,
+      "comp": {
+        "Li": 2,
+        "B": 2
+      },
+      "etot_ev": -576.80575,
+      "e_per_atom_ev": -144.201438
+    },
+    {
+      "name": "LiH",
+      "nat": 2,
+      "comp": {
+        "Li": 1,
+        "H": 1
+      },
+      "etot_ev": -218.84466,
+      "e_per_atom_ev": -109.422329
+    },
+    {
+      "name": "LiBH4",
+      "nat": 12,
+      "comp": {
+        "Li": 2,
+        "B": 2,
+        "H": 8
+      },
+      "etot_ev": -706.75233,
+      "e_per_atom_ev": -58.896027
+    },
+    {
+      "name": "MgB2",
+      "nat": 3,
+      "comp": {
+        "Mg": 1,
+        "B": 2
+      },
+      "etot_ev": -1896.32678,
+      "e_per_atom_ev": -632.108925
+    },
+    {
+      "name": "LiB2C2",
+      "nat": 5,
+      "comp": {
+        "Li": 1,
+        "B": 2,
+        "C": 2
+      },
+      "etot_ev": -712.11585,
+      "e_per_atom_ev": -142.423171
+    },
+    {
+      "name": "LiB2",
+      "nat": 3,
+      "comp": {
+        "Li": 1,
+        "B": 2
+      },
+      "etot_ev": -373.96749,
+      "e_per_atom_ev": -124.655831
+    },
+    {
+      "name": "MgLiB4",
+      "nat": 6,
+      "comp": {
+        "Mg": 1,
+        "Li": 1,
+        "B": 4
+      },
+      "etot_ev": -2270.23774,
+      "e_per_atom_ev": -378.372956
+    },
+    {
+      "name": "Li2BH6_0GPa",
+      "nat": 9,
+      "comp": {
+        "Li": 2,
+        "B": 1,
+        "H": 6
+      },
+      "etot_ev": -584.38787,
+      "e_per_atom_ev": -64.931985
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "phase": "Phase 6: High-Convergence Rigor Upgrade & True Near-Hull Discovery",
+  "start_balance_cu": 4287.86,
+  "budget_cap_cu": 40.0,
+  "stages": [
+    {
+      "timestamp_utc": "2026-12-13T16:06:31Z",
+      "stage": "Phase6_Stage1_True_75Ry_EHull_Audit",
+      "status": "ok",
+      "balance_cu": 4287.84,
+      "cumulative_spent_cu": 0.02,
+      "summary": {
+        "audited": [
+          {
+            "formula": "MgB2",
+            "e_per_atom_ev": -632.10892,
+            "e_elem_mev_per_atom": -137.3,
+            "e_hull_mev_per_atom": -137.3,
+            "decomposition": {
+              "Mg_hcp": 0.3333,
+              "alpha_B12": 0.6667
+            }
+          },
+          {
+            "formula": "LiB2C2",
+            "e_per_atom_ev": -142.42317,
+            "e_elem_mev_per_atom": 2.1,
+            "e_hull_mev_per_atom": 244.1,
+            "decomposition": {
+              "C_graphite": 0.15,
+              "LiBC": 0.6,
+              "B4C": 0.25
+            }
+          },
+          {
+            "formula": "LiB2",
+            "e_per_atom_ev": -124.65583,
+            "e_elem_mev_per_atom": -7.3,
+            "e_hull_mev_per_atom": 111.8,
+            "decomposition": {
+              "alpha_B12": 0.3333,
+              "LiB_chain": 0.6667
+            }
+          },
+          {
+            "formula": "MgLiB4",
+            "e_per_atom_ev": -378.37296,
+            "e_elem_mev_per_atom": -62.9,
+            "e_hull_mev_per_atom": 65.3,
+            "decomposition": {
+              "alpha_B12": 0.1667,
+              "LiB_chain": 0.3333,
+              "MgB2": 0.5
+            }
+          },
+          {
+            "formula": "Li2BH6_0GPa",
+            "e_per_atom_ev": -64.93198,
+            "e_elem_mev_per_atom": 115.4,
+            "e_hull_mev_per_atom": 411.7,
+            "decomposition": {
+              "H2_mol": 0.1111,
+              "LiH": 0.2222,
+              "LiBH4": 0.6667
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "latest_balance_cu": 4287.84,
+  "total_spent_cu": 0.02
+}
