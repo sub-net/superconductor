@@ -49,8 +49,101 @@
           }
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T13:06:17Z",
+      "stage": "Phase5_Stage3_Ambient_Layered_Honeycombs",
+      "status": "ok",
+      "balance_cu": 4289.89,
+      "cumulative_spent_cu": 1.64,
+      "summary": {
+        "systems": [
+          {
+            "formula": "MgLiB4",
+            "p_gpa": -0.83,
+            "bz_min": 3.116,
+            "a2f": []
+          },
+          {
+            "formula": "KB2C2",
+            "p_gpa": null,
+            "bz_min": null,
+            "a2f": []
+          },
+          {
+            "formula": "MgB3C3",
+            "p_gpa": null,
+            "bz_min": null,
+            "a2f": []
+          },
+          {
+            "formula": "CaB3C3",
+            "p_gpa": null,
+            "bz_min": null,
+            "a2f": []
+          }
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-13T13:10:22Z",
+      "stage": "Phase5_MACE_GPU_PreRelax_14_Crystals",
+      "status": "ok",
+      "balance_cu": 4289.89,
+      "cumulative_spent_cu": 1.64,
+      "summary": {
+        "n_relaxed": 14
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-13T13:30:51Z",
+      "stage": "Phase5_Stage3_Ambient_Layered_Honeycombs",
+      "status": "ok",
+      "balance_cu": 4289.24,
+      "cumulative_spent_cu": 2.29,
+      "summary": {
+        "systems": [
+          {
+            "formula": "MgLiB4",
+            "p_gpa": -0.83,
+            "bz_min": 0.127,
+            "a2f": [
+              {
+                "sigma_ry": 0.01,
+                "lambda": 1.1101,
+                "omega_log_k": 757.1,
+                "omega_2_k": 846.2
+              },
+              {
+                "sigma_ry": 0.02,
+                "lambda": 0.8291,
+                "omega_log_k": 753.4,
+                "omega_2_k": 839.7
+              }
+            ]
+          },
+          {
+            "formula": "KB2C2",
+            "p_gpa": null,
+            "bz_min": null,
+            "a2f": []
+          },
+          {
+            "formula": "LiB2N2",
+            "p_gpa": null,
+            "bz_min": null,
+            "a2f": []
+          },
+          {
+            "formula": "LiB3C3",
+            "p_gpa": null,
+            "bz_min": null,
+            "a2f": []
+          }
+        ]
+      }
     }
   ],
-  "latest_balance_cu": 4290.48,
-  "total_spent_cu": 1.05
+  "latest_balance_cu": 4289.24,
+  "total_spent_cu": 2.29
 }
