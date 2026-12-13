@@ -7,7 +7,7 @@
 2. **Double-Layer Failsafe:** Every Colab session MUST use `ColabSessionGuard` (OS-level `systemd-run --user` killswitch + `try/finally` stop). Prefer `G4` (48 vCPUs, ~4× faster QE per CU) -> `L4` -> `A100` for QE DFPT, and `T4` -> `L4` for GPU MACE-MP-0 MD. Respect 120 s cooldown between consecutive Colab allocations.
 3. **Zero Pulay-Stress & Canonical Parsing Gate:** Soft `-n-`/`-s-`/`-dn-` UPFs only, verify `|P - P_target| < 2 GPa` on every crystal, and compute EVERY Eliashberg $T_c^{\text{ME}}$ exclusively via canonical `sc_discover.eliashberg.parse_qe_a2f_dos` (uniform frequency grid, zero-clamped Gibbs lobes).
 4. **Honest Science & Escalation:** Only flag a room-temperature breakthrough if full-BZ DFPT (`ω_min > 0`), 300 K MD (`intact`), and RPA $\mu^* = 0.16$ Matsubara Eliashberg all agree. Zero fake hype.
-5. **Public Repo Hygiene:** Zero `/home/sub` paths, internal hostnames, credentials, `.tar.gz`, or `tmp/` in tracked files.
+5. **Public Repo Hygiene:** Zero local home-directory paths, internal hostnames, credentials, `.tar.gz`, or `tmp/` in tracked files.
 
 ## Research Objectives
 

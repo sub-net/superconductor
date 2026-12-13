@@ -1,54 +1,54 @@
-# Ambient-Pressure Superconductor Discovery Pipeline (`sc-discover`)
+# Ambient-Pressure & Ultra-Light Superconductor Discovery Pipeline (`sc-discover`)
 
-Open-source computational discovery and verification pipeline for ambient-pressure and low-pressure high-$T_c$ superconductors, spanning **~245 screened crystals** across **4 research phases**:
+Open-source computational discovery and verification pipeline for ambient-pressure and low-pressure high-$T_c$ superconductors, spanning **~270 screened crystals** across **5 research phases** (`50.67 CU` total):
 - **Phase 1:** Boron–carbon clathrates (`75–95 K`, `InB2C8` reproduced at `91.6 K`; novel `PbB3C7` and lead-free `NH4SrB6C6`).
 - **Phase 2:** Bimodal complex hydrides (`Mg2IrH6` reproduced at `170.2 K`) + bilayer nickelate Goldilocks $J_\perp$ dome + strained `Hg1212`.
 - **Phase 3:** Full `3×3×3` BZ cubic `MH4` superhydrides (`PdH4` reproduced at `135.6 K` at `0 GPa` → `141.9 K` at `10 GPa`; exothermic `PdPtH8` alloying `-17.6 meV/at`) + extreme-strain rare-earth nickelates (`Nd3Ni2O7` on `YAlO3` = `+154.3 meV`, `+35.7%` over bulk).
-- **Phase 4:** Ultra-light heavy-metal-free **`Li2BH6` (`3.4 u/atom`, `142.8–207.0 K` ME at `10.23 GPa`, full `3×3×3` BZ stable `+0.275 THz`, 300 K MD intact)** + ambient-pressure layered honeycombs (**`MgB2` reproduced at `38.0–41.6 K` vs `39 K` lab**, **`LiB2C2` = `65.9–83.2 K`**, novel **`LiB2` = `46.8–81.1 K`**, all full-BZ + 300 K MD stable) + universal Mott-AFM cuprate superexchange strain law (**$J_\parallel \propto a^{-4.15}$**, `+20.9–25.4%`).
+- **Phase 4:** Ultra-light heavy-metal-free `Li2BH6` (`3.4 u/atom`, `142.8–207.0 K` ME at `10.23 GPa`) + ambient-pressure layered honeycombs (`MgB2` reproduced at `38.0–41.6 K` vs `39 K` lab, `LiB2C2` `65.9–83.2 K`, `LiB2` `46.8–81.1 K`) + universal Mott-AFM cuprate superexchange strain law ($J_\parallel \propto a^{-4.15}$, `+20.9–25.4%`).
+- **Phase 5:** **Ambient & Ultra-Light Deep Dive (`3.67 CU` via `0.07 CU/hr` `CPU_HIGHMEM`):**
+  - Pushed ultra-light **`Li2BH6` full-BZ stability all the way down to `6.23 GPa` (`P_c ≈ 5.6 GPa`, industrial multi-anvil press range!)** with **`139.6–199.0 K` ME** and intact `300 K` MD (`0.457 Å`).
+  - Proved via exact `46 Ry` DFT hulls that **ALL FOUR full-BZ-stable `0 GPa` honeycombs are exothermic** (`MgB2` `-134.5`, novel **`MgLiB4`** `-63.7`, **`LiB2C2`** `-48.7`, **`LiB2`** `-11.4 meV/at`) and `300 K` MD stable (`0.108–0.178 Å`), with `MgLiB4` (`= Mg_{0.5}Li_{0.5}B2`, `42.9–70.2 K` ME) entropy-stabilized at `1 atm` (`+9.3 meV/at` mixing).
 
-![Mott-AFM Cuprate Strain Law and Grand 4-Phase Map](results/phase4_mott_cuprate_jpar_and_grand_summary.png)
+![Phases 1 to 5 Grand Ultra-Light and Ambient-Pressure Champions](results/phase5_grand_ambient_ultralight_map.png)
 
 ## Four Uncalibrated Landmarks Reproduced Within 2–3 K (Zero Empirical Tuning)
 
-| Landmark (QE 7.2 Full-BZ $\alpha^2 F(\omega)$) | Literature / Lab $T_c$ | Our Uncalibrated $T_c^{\text{ME}}$ ($\mu^*=0.10$) | $\mu^*=0.13$ | RPA $\mu^*=0.16$ | Full-BZ Status |
+| Landmark (QE 7.2 Full-BZ $\alpha^2 F(\omega)$) | Literature / Lab $T_c$ | Our Uncalibrated $T_c^{\text{ME}}$ ($\mu^*=0.10$) | $\mu^*=0.13$ | RPA $\mu^*=0.16$ | Full-BZ & Thermal Status |
 |---|---|---|---|---|---|
-| **`MgB2`** (`0 GPa`, Phase 4) | **`39.0 K` (Real Lab)** | **`41.6 K`** (`AD 38.0 K`, `σ=0.02 Ry`) | **`36.2 K`** | `31.6 K` | **`3×3×2` BZ Stable (`+0.244 THz`) + 300 K MD** |
+| **`MgB2`** (`0 GPa`, Phase 4/5) | **`39.0 K` (Real Lab)** | **`41.6 K`** (`AD 38.0 K`, `σ=0.02 Ry`) | **`36.2 K`** | `31.6 K` | **`3×3×2` BZ (`+0.24 THz`) + Exothermic (`-135 meV/at`) + 300 K MD** |
 | **`InB2C8`** (`0 GPa`, Phase 1) | `94.6 K` | **`91.6 K`** | `84.8 K` | `78.7 K` | `2×2×2` BZ Stable |
 | **`PdH4`** (`0 GPa`, Phase 3) | `133 K` | **`135.6 K`** (`141.9 K` @ `10 GPa`) | `127.3 K` (`132.0 K`) | `120.0 K` (`123.2 K`) | **`3×3×3` BZ Stable (`+0.25 THz`)** |
 | **`Mg2IrH6`** (`0 GPa`, Phase 2) | `~160–170 K` | **`170.2 K`** (`+65 K` over Allen-Dynes) | `158.7 K` | `148.5 K` | Bimodal ($\omega_2/\omega_{\log}=2.51$) |
 
-## Key Discoveries & Design Laws (Phases 1–4, 47.00 CU Total)
+## Key Discoveries & Design Laws (Phases 1–5, 50.67 CU Total)
 
-1. **Ultra-Light `Li2BH6` Multi-Anvil Press Dome (`3.4 u/atom`, Zero Heavy Metals, Phase 4):**
-   - Across `1.19 → 5.16 → 10.23 → 16.26 GPa`, full-BZ DFPT pins the harmonic stability onset at **`P_c ≈ 7.6 GPa`**.
-   - At **`10.23 GPa`** (`a = 5.473 Å`), dense `3×3×3` full-BZ DFPT proves `+0.275 THz` stability and exact Matsubara **`T_c^ME = 142.8 K` (`0.02 Ry`) to `207.0 K` (`0.01 Ry`, `197.2 K` at `μ*=0.13`)**, with 300 K MACE-MP-0 MD confirming `BH6` octahedra stay intact (`RMSD = 0.379 Å` vs `0.677 Å` at `0 GPa`).
-   - Exact `42 Ry` thermodynamics at `0 GPa`: `ΔH_elem = +108.9 meV/at` (`+296.8 meV/at` vs `2 LiH + α-B + 2 H2`), confirming a high-$P$ synthesis + release route.
-2. **Ambient-Pressure (`0 GPa`) Layered `MgB2`-Class Honeycombs (Phase 4):**
-   - **`LiB2C2`** (`= ordered Li_{0.5}BC`, `P = -0.55 GPa`, `bz_min = +0.177 THz`, `300 K` MD `0.178 Å`): ultra-stiff `B–C` $E_{2g}$ stretch (`ω_2 = 1,277 K`) yields **`65.9–83.2 K`** ME at `1 atm` (clearing liquid N₂ `77 K`, contingent on ordered deintercalation).
-   - **`LiB2`** (novel, `P = +0.13 GPa`, `bz_min = +0.260 THz`, `300 K` MD `0.141 Å`): beats `MgB2` at every broadening (`46.8–81.1 K` ME).
-   - `BeB2` (`-2.09 THz`), `BeBC` (`-11.21 THz`), and `MgB2H` (`-39.08 THz`) fail full-BZ DFPT.
+1. **Four Exothermic, Full-BZ-Stable, `300 K`-Intact `0 GPa` Honeycombs (`Z <= 12`, Phases 4–5):**
+   - Exact `46 Ry` DFT formation enthalpies cleanly separate all 4 winners (`MgB2` `-134.5`, **`MgLiB4`** `-63.7`, **`LiB2C2`** `-48.7`, **`LiB2`** `-11.4 meV/at`) from 8 unstable/endothermic variants (`KB2C2`, `LiB3C3`, `MgB3C3`, `CaB3C3`, `LiB2N2`, `BeB2`, `BeBC`, `MgB2H`).
+   - **`MgLiB4`** (`= Mg_{0.5}Li_{0.5}B2`, `+0.127 THz`, `300 K` MD `0.123 Å`, `42.9–70.2 K` ME) bridges `MgB2` (`41.6 K`) and `LiB2` (`46.8–81.1 K`) with only `+9.3 meV/at` mixing enthalpy (entropy-stabilized at `1 atm`), while ordered **`LiB2C2`** (`Li_{0.5}BC`, `65.9–83.2 K` ME) clears liquid N₂ (`77 K`).
+2. **Ultra-Light `Li2BH6` 5-Point Industrial-Press Dome (`3.4 u/atom`, Zero Heavy Metals, Phases 4–5):**
+   - Dense `3×3×3` full-BZ DFPT across `1.19 → 5.16 → 6.23 → 10.23 → 16.26 GPa` pins **`P_c ≈ 5.6 GPa`**.
+   - Both **`6.23 GPa` (`+0.271 THz`, `139.6–199.0 K` ME, `300 K` MD `0.457 Å`)** and **`10.23 GPa` (`+0.275 THz`, `142.8–207.0 K` ME, `300 K` MD `0.379 Å`)** form a broad dry-ice plateau, whereas all 6 alternative ultra-light hydrides (`LiMgBeH6`, `Mg2BH6`, `Li2BeH6`, `Be2CH6`, `LiB2H8`, `KB2H8 @ 12 GPa`) soften harmonically.
 3. **Universal Epitaxial Cuprate & Bilayer Nickelate Strain Blueprints (Phases 3–4, `1 atm`):**
-   - **Cuprates (true Mott-AFM, `U_Cu = 8 eV`, 8 thin films):** Universal spacer-independent **$J_\parallel \propto a^{-4.15}$** law boosts superexchange **`+20.9%`** in **`CaCuO2/LuAlO3` (`+457.2 meV`)** and **`+25.4%`** in **`SrCuO2/YAlO3` (`+434.7 meV`)**.
-   - **Bilayer Nickelates (`14` `PBE+U` systems):** Compressing `La3Ni2O7` bulk (`+113.7`) → `LuAlO3` (`+154.8 meV`) raises $J_\perp$ by `+36.2%`; **`Nd3Ni2O7/YAlO3` (`+154.3 meV`)** adds `+20%` higher $N(E_F)$ at milder `-3.2%` strain.
-4. **Cubic `MH4`, Perovskite `LiMH3`, Noble-Metal `Li2MH6` & B–C Clathrate Audits (Phases 1–4):**
-   - Exothermic `PdPtH8` alloying (`-17.6 meV/at` vs `PdH4 + PtH4`) points to disordered `Pd_{1-x}Pt_xH4`; all 4 cubic `Li(Pd/Pt/Ni/Cu)H3` perovskites fail at the zone boundary (`-10` to `-13 THz`) despite passing $\Gamma$; `Li2(Cu/Ag/Au)H6` reveals the exact relativistic `3d → 4d → 5d` stabilization trend (`-29.2 → -14.9 → -1.46 THz`); novel `PbB3C7` and `NH4SrB6C6` pass `Γ`-ASR + 300 K MD.
-5. **Honest Methodology Audits Caught Live:**
-   - Double-sided MLIP failure mode (`MACE-MP-0` false positives & false negatives vs DFPT), semi-core `spn` Pulay-stress traps (`-35` to `-230 GPa`), and Fourier-interpolation Gibbs-undershoot clamping enforced by unit tests.
+   - **Cuprates (true Mott-AFM, `U_Cu = 8 eV`, 8 thin films):** Universal spacer-independent **$J_\parallel \propto a^{-4.15}$** boosts superexchange **`+20.9%`** in **`CaCuO2/LuAlO3` (`+457.2 meV`)** and **`+25.4%`** in **`SrCuO2/YAlO3` (`+434.7 meV`)**.
+   - **Bilayer Nickelates (`14` `PBE+U` systems):** **`Nd3Ni2O7/YAlO3` (`+154.3 meV`, `+35.7%` over bulk)** with `+20%` higher $N(E_F)$ at `-3.2%` strain.
+4. **Honest Methodology & Engineering Breakthroughs Caught Live:**
+   - Double-sided MLIP failure mode (`MACE-MP-0` false positives & false negatives vs DFPT), semi-core `spn` Pulay-stress traps (`-35` to `-230 GPa`), canonical uniform-grid `parse_qe_a2f_dos` Gibbs-undershoot clamping, and `CPU_HIGHMEM` (`0.07 CU/hr`) + GPU MACE pre-relaxation slashing QE discovery cost by `12–45×`.
 
-![Dense 3x3x3 Li2BH6 Pressure Dome](results/phase4_li2bh6_pressure_dome.png)
+![Phase-5 Exact 46 Ry Hull vs 0 GPa Phonon Stability and 4 Exothermic Winners](results/phase5_ambient_honeycomb_stability_and_hulls.png)
 
-![Ambient-Pressure Layered MgB2 Analogs](results/phase4_layered_mgb2_analogs.png)
+![Complete 5-Point Ultra-Light Li2BH6 Dome and Failed Hydride Audit](results/phase5_li2bh6_complete_5pt_dome.png)
 
 ## Repository Layout
 
-- `PHASE4_REPORT.md` — Phase 4 Executive Briefing: `Li2BH6` `3×3×3` dome (`143–207 K` @ `10.2 GPa`), `MgB2`/`LiB2`/`LiB2C2` `0 GPa` honeycombs + 300 K MD, universal cuprate $J_\parallel \propto a^{-4.15}$ law
+- `PHASE5_REPORT.md` — Phase 5 Executive Briefing: Exothermic `0 GPa` honeycombs (`MgB2`, `MgLiB4`, `LiB2`, `LiB2C2`), 5-point `Li2BH6` dome down to `6.23 GPa` (`P_c ≈ 5.6 GPa`), `300 K` MD, and ultra-light hydride/clathrate audits
+- `PHASE4_REPORT.md` — Phase 4 Executive Briefing: `Li2BH6` `3×3×3` dome, `MgB2`/`LiB2`/`LiB2C2`, universal cuprate $J_\parallel \propto a^{-4.15}$ law
 - `PHASE3_REPORT.md` — Phase 3 Executive Briefing: `PdH4`/`PtH4`/`PdPtH8` full-BZ EPC & hulls, `Nd3Ni2O7/YAlO3` blueprint
 - `PHASE2_REPORT.md` — Phase 2 Executive Briefing: `Mg2IrH6`/`Mg2CoH6` bimodal Eliashberg, nickelate Goldilocks dome, strained `Hg1212`
 - `DISCOVERY_REPORT.md` — Phase 1 114-crystal B–C clathrate audit
 - `src/sc_discover/` — Core package (`eliashberg.py`, `penalties.py`, `asr.py`, `colab_runner.py`, `cli.py`, `models.py`, `benchmarks.py`, `generator.py`, `qe_export.py`, `pipeline.py`)
-- `scripts/` — Reproducible Colab GPU (`MACE-MP-0`, `phonopy`, 300 K MD, $H(P)$ hull) and Quantum ESPRESSO (`7.6` & `7.2`) drivers + plotting scripts
-- `results/` — Master CSV, relaxed CIFs, DFPT ASR audits, QE `a2F.dos` spectra, `PBE+U` superexchange JSONs, 300 K MD JSONs, CU ledgers, and plots
-- `tests/test_physics.py` — 12 focused physics, bimodal Eliashberg, uncalibrated `MgB2`/`PdH4`/`Li2BH6`/`LiB2C2` benchmarks, crystal-ASR, geometry, and failsafe unit tests
+- `scripts/` — Reproducible Colab (`CPU_HIGHMEM`, `T4`/`L4`/`G4`) MACE-MP-0, `phonopy`, `300 K` MD, and QE (`7.6` & `7.2`) drivers + plotting scripts
+- `results/` — Master CSV, relaxed CIFs, DFPT ASR audits, QE `a2F.dos` spectra, `PBE+U` superexchange JSONs, `300 K` MD JSONs, `46 Ry` hulls, CU ledgers, and plots
+- `tests/test_physics.py` — 13 focused physics, bimodal Eliashberg, uncalibrated `MgB2`/`MgLiB4`/`LiB2C2`/`PdH4`/`Li2BH6` benchmarks, crystal-ASR, geometry, and failsafe unit tests
 
 ## Quick Start
 

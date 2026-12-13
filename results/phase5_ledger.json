@@ -279,8 +279,34 @@
           "gamma_asr_all_thz": []
         }
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T15:45:43Z",
+      "stage": "Phase5_Stage5_300K_Thermal_MD",
+      "status": "ok",
+      "balance_cu": 4287.86,
+      "cumulative_spent_cu": 3.67,
+      "summary": {
+        "systems": [
+          {
+            "formula": "MgLiB4_0GPa",
+            "rmsd_a": 0.1233,
+            "intact": true
+          },
+          {
+            "formula": "Li2BH6_6p2GPa",
+            "rmsd_a": 0.4568,
+            "intact": true
+          },
+          {
+            "formula": "CaB3C7_0GPa",
+            "rmsd_a": 0.1241,
+            "intact": true
+          }
+        ]
+      }
     }
   ],
-  "latest_balance_cu": 4288.14,
-  "total_spent_cu": 3.39
+  "latest_balance_cu": 4287.86,
+  "total_spent_cu": 3.67
 }

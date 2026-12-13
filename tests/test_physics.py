@@ -206,3 +206,26 @@ def test_uncalibrated_3x3x3_li2bh6_10gpa_dome():
     w1, a1 = parse_qe_a2f_dos(p_001)
     tc1 = solve_eliashberg_tc_from_grid(w1, a1, mu_star=0.10)
     assert tc1 > 195.0  # exceeds dry ice (195 K) at 10.23 GPa!
+
+
+def test_phase5_mglib4_ambient_and_li2bh6_6p2gpa_dome():
+    """Phase-5: MgLiB4 (0 GPa) bridges MgB2/LiB2 and Li2BH6 @ 6.23 GPa exceeds dry ice at 0.01 Ry."""
+    mglib4_02 = Path("results/phase5_stage3_layered_out/MgLiB4/a2F.dos4")
+    li6_01 = Path("results/phase5_stage4_dense_clathrates_out/Li2BH6_7p5GPa/a2F.dos2")
+    li6_02 = Path("results/phase5_stage4_dense_clathrates_out/Li2BH6_7p5GPa/a2F.dos4")
+    if not (mglib4_02.exists() and li6_01.exists() and li6_02.exists()):
+        pytest.skip("Phase-5 QE a2F artifacts not present")
+
+    wm, am = parse_qe_a2f_dos(mglib4_02)
+    _, wlog_m, _ = spectral_moments(wm, am)
+    tc_m = solve_eliashberg_tc_from_grid(wm, am, mu_star=0.10)
+    assert 730.0 <= wlog_m <= 780.0
+    assert 40.0 <= tc_m <= 48.0
+
+    w6_2, a6_2 = parse_qe_a2f_dos(li6_02)
+    tc6_2 = solve_eliashberg_tc_from_grid(w6_2, a6_2, mu_star=0.10)
+    assert 135.0 <= tc6_2 <= 145.0
+
+    w6_1, a6_1 = parse_qe_a2f_dos(li6_01)
+    tc6_1 = solve_eliashberg_tc_from_grid(w6_1, a6_1, mu_star=0.10)
+    assert tc6_1 > 195.0  # dry-ice ceiling at just 6.23 GPa!
