@@ -1,0 +1,40 @@
+{
+  "PdPtH8_0GPa": [
+    {
+      "sigma_ry": 0.01,
+      "lambda": 12.5424,
+      "lambda_h_pct": 4.4,
+      "omega_log_k": 1.1,
+      "omega_2_k": 457.0,
+      "w2_over_wlog": 408.0,
+      "tc_ad_010_k": 0.6,
+      "tc_me_010_k": 141.5,
+      "tc_me_013_k": 131.6,
+      "tc_me_016_k": 122.9
+    },
+    {
+      "sigma_ry": 0.02,
+      "lambda": 10.7217,
+      "lambda_h_pct": 4.2,
+      "omega_log_k": 1.0,
+      "omega_2_k": 433.7,
+      "w2_over_wlog": 422.42,
+      "tc_ad_010_k": 0.5,
+      "tc_me_010_k": 105.0,
+      "tc_me_013_k": 96.0,
+      "tc_me_016_k": 88.1
+    },
+    {
+      "sigma_ry": 0.03,
+      "lambda": 10.0988,
+      "lambda_h_pct": 4.1,
+      "omega_log_k": 1.0,
+      "omega_2_k": 428.1,
+      "w2_over_wlog": 418.73,
+      "tc_ad_010_k": 0.5,
+      "tc_me_010_k": 95.7,
+      "tc_me_013_k": 87.1,
+      "tc_me_016_k": 79.4
+    }
+  ]
+}
