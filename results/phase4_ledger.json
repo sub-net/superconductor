@@ -114,6 +114,148 @@
         "Li2AlH6_bz": -14.47,
         "Be2BH6_bz": -36.94
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T08:59:06.646538+00:00",
+      "objective": "Phase4_Stage5_Layered_MgB2_Analogs_FullBZ",
+      "status": "ok",
+      "balance_cu": 4297.77,
+      "total_spent_cu": 9.72,
+      "summary": {
+        "systems": [
+          {
+            "formula": "MgB2",
+            "bz_min": null,
+            "a2f": []
+          },
+          {
+            "formula": "LiB2C2",
+            "bz_min": null,
+            "a2f": []
+          },
+          {
+            "formula": "BeBC",
+            "bz_min": -11.212,
+            "a2f": [
+              {
+                "sigma_ry": 0.01,
+                "lambda": 1.4809,
+                "omega_log_k": 221.7,
+                "omega_2_k": 483.8,
+                "tc_ad_010_k": 25.0
+              },
+              {
+                "sigma_ry": 0.02,
+                "lambda": 1.5395,
+                "omega_log_k": 208.3,
+                "omega_2_k": 419.3,
+                "tc_ad_010_k": 24.3
+              }
+            ]
+          },
+          {
+            "formula": "MgB2H",
+            "bz_min": null,
+            "a2f": []
+          },
+          {
+            "formula": "BeB2",
+            "bz_min": null,
+            "a2f": []
+          }
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-13T10:05:58.647962+00:00",
+      "objective": "Phase4_Stage5_Layered_MgB2_Analogs_FullBZ",
+      "status": "ok",
+      "balance_cu": 4296.01,
+      "total_spent_cu": 11.48,
+      "summary": {
+        "systems": [
+          {
+            "formula": "MgB2",
+            "bz_min": 0.244,
+            "a2f": [
+              {
+                "sigma_ry": 0.01,
+                "lambda": 1.0423,
+                "omega_log_k": 760.9,
+                "omega_2_k": 795.1,
+                "tc_ad_010_k": 56.4
+              },
+              {
+                "sigma_ry": 0.02,
+                "lambda": 0.8269,
+                "omega_log_k": 738.0,
+                "omega_2_k": 780.8,
+                "tc_ad_010_k": 36.9
+              }
+            ]
+          },
+          {
+            "formula": "LiB2",
+            "bz_min": 0.26,
+            "a2f": [
+              {
+                "sigma_ry": 0.01,
+                "lambda": 1.3307,
+                "omega_log_k": 686.3,
+                "omega_2_k": 796.9,
+                "tc_ad_010_k": 69.3
+              },
+              {
+                "sigma_ry": 0.02,
+                "lambda": 0.9171,
+                "omega_log_k": 686.0,
+                "omega_2_k": 800.8,
+                "tc_ad_010_k": 41.5
+              }
+            ]
+          },
+          {
+            "formula": "BeB2",
+            "bz_min": -2.091,
+            "a2f": [
+              {
+                "sigma_ry": 0.01,
+                "lambda": 1.7981,
+                "omega_log_k": 414.9,
+                "omega_2_k": 703.3,
+                "tc_ad_010_k": 55.2
+              },
+              {
+                "sigma_ry": 0.02,
+                "lambda": 1.4825,
+                "omega_log_k": 384.4,
+                "omega_2_k": 673.9,
+                "tc_ad_010_k": 43.3
+              }
+            ]
+          },
+          {
+            "formula": "LiB2C2",
+            "bz_min": 0.177,
+            "a2f": [
+              {
+                "sigma_ry": 0.01,
+                "lambda": 1.113,
+                "omega_log_k": 977.9,
+                "omega_2_k": 1310.4,
+                "tc_ad_010_k": 79.5
+              },
+              {
+                "sigma_ry": 0.02,
+                "lambda": 1.0512,
+                "omega_log_k": 994.9,
+                "omega_2_k": 1286.5,
+                "tc_ad_010_k": 74.6
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
