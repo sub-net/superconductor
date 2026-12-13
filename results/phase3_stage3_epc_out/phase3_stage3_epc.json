@@ -1,0 +1,87 @@
+{
+  "total_elapsed_s": 1388.1,
+  "results": [
+    {
+      "formula": "PdH4",
+      "qgrid": "3x3x3",
+      "a_opt_a": 4.0935,
+      "ph_done": true,
+      "bz_crystal_asr_min_thz": 0.247,
+      "a2f_summary": [
+        {
+          "sigma_ry": 0.01,
+          "lambda": 2.1549,
+          "omega_log_k": 610.1,
+          "omega_2_k": 976.4,
+          "tc_ad_010_k": 92.2
+        },
+        {
+          "sigma_ry": 0.02,
+          "lambda": 1.8102,
+          "omega_log_k": 571.1,
+          "omega_2_k": 959.8,
+          "tc_ad_010_k": 76.4
+        },
+        {
+          "sigma_ry": 0.03,
+          "lambda": 1.726,
+          "omega_log_k": 571.9,
+          "omega_2_k": 973.9,
+          "tc_ad_010_k": 73.7
+        },
+        {
+          "sigma_ry": 0.04,
+          "lambda": 1.6675,
+          "omega_log_k": 576.0,
+          "omega_2_k": 986.1,
+          "tc_ad_010_k": 72.2
+        }
+      ],
+      "matdyn_lambda_raw": "\n  Electron-phonon coupling constant, lambda \n\n Broadening   0.0050 lambda       3.7091 dos(Ef)  7.3316 omega_ln [K]    600.9420\n Broadening   0.0100 lambda       2.2241 dos(Ef)  6.2980 omega_ln [K]    507.7227\n Broadening   0.0150 lambda       1.9772 dos(Ef)  6.1073 omega_ln [K]    469.0078\n Broadening   0.0200 lambda       1.8873 dos(Ef)  5.9987 omega_ln [K]    459.4271\n Broadening   0.0250 lambda       1.8397 dos(Ef)  5.9560 omega_ln [K]    458.0897\n Broadening   0.0300 lambda       1.8025 dos(Ef)  5.9285 omega_ln [K]    458.7526\n Broadening   0.0350 lambda       1.7702 dos(Ef)  5.8896 omega_ln [K]    460.0925\n Broadening   0.0400 lambda       1.7421 dos(Ef)  5.8348 omega_ln [K]    462.0125\n Broadening   0.0450 lambda       1.7173 dos(Ef)  5.7697 omega_ln [K]    464.6289\n Broadening   0.0500 lambda       1.6946 dos(Ef)  5.7023 omega_ln [K]    467.9460\n",
+      "elapsed_s": 327.7
+    },
+    {
+      "formula": "PtH4",
+      "qgrid": "3x3x3",
+      "a_opt_a": 4.1335,
+      "ph_done": true,
+      "bz_crystal_asr_min_thz": 0.068,
+      "a2f_summary": [
+        {
+          "sigma_ry": 0.01,
+          "lambda": 0.6928,
+          "omega_log_k": 603.9,
+          "omega_2_k": 1154.4,
+          "tc_ad_010_k": 20.5
+        },
+        {
+          "sigma_ry": 0.02,
+          "lambda": 0.6457,
+          "omega_log_k": 693.1,
+          "omega_2_k": 1192.5,
+          "tc_ad_010_k": 19.6
+        },
+        {
+          "sigma_ry": 0.03,
+          "lambda": 0.7543,
+          "omega_log_k": 763.1,
+          "omega_2_k": 1230.0,
+          "tc_ad_010_k": 31.6
+        },
+        {
+          "sigma_ry": 0.04,
+          "lambda": 0.8282,
+          "omega_log_k": 798.2,
+          "omega_2_k": 1246.6,
+          "tc_ad_010_k": 40.1
+        }
+      ],
+      "matdyn_lambda_raw": "\n  Electron-phonon coupling constant, lambda \n\n Broadening   0.0050 lambda       1.0538 dos(Ef)  3.9933 omega_ln [K]    465.4787\n Broadening   0.0100 lambda       0.6996 dos(Ef)  3.4786 omega_ln [K]    510.4757\n Broadening   0.0150 lambda       0.6201 dos(Ef)  3.4854 omega_ln [K]    555.0017\n Broadening   0.0200 lambda       0.6577 dos(Ef)  3.5836 omega_ln [K]    591.7754\n Broadening   0.0250 lambda       0.7188 dos(Ef)  3.7459 omega_ln [K]    631.4429\n Broadening   0.0300 lambda       0.7720 dos(Ef)  3.9465 omega_ln [K]    666.2526\n Broadening   0.0350 lambda       0.8127 dos(Ef)  4.1446 omega_ln [K]    692.2514\n Broadening   0.0400 lambda       0.8444 dos(Ef)  4.3191 omega_ln [K]    710.6127\n Broadening   0.0450 lambda       0.8705 dos(Ef)  4.4637 omega_ln [K]    723.6220\n Broadening   0.0500 lambda       0.8922 dos(Ef)  4.5768 omega_ln [K]    733.1832\n",
+      "elapsed_s": 373.0
+    },
+    {
+      "formula": "PdPtH8",
+      "status": "err:Command '['/content/qe720/bin/mpirun', '--allow-run-as-root', '--oversubscribe', '-np', '8', 'ph.x', '-npool', '4', '-in', 'ph.in']' timed out after 520 seconds"
+    }
+  ]
+}

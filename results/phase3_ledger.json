@@ -70,6 +70,62 @@
           }
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T03:42:02.578240+00:00",
+      "objective": "Phase3_Stage3_PdH4_PtH4_PdPtH8_FullBZ_EPC",
+      "status": "ok",
+      "balance_cu": 4309.98,
+      "total_spent_cu": 4.7,
+      "summary": {
+        "systems": [
+          {
+            "formula": "PdH4",
+            "bz_min_thz": 0.247,
+            "a2f": [
+              {
+                "sigma_ry": 0.01,
+                "lambda": 2.1549,
+                "omega_log_k": 610.1,
+                "omega_2_k": 976.4,
+                "tc_ad_010_k": 92.2
+              },
+              {
+                "sigma_ry": 0.02,
+                "lambda": 1.8102,
+                "omega_log_k": 571.1,
+                "omega_2_k": 959.8,
+                "tc_ad_010_k": 76.4
+              }
+            ]
+          },
+          {
+            "formula": "PtH4",
+            "bz_min_thz": 0.068,
+            "a2f": [
+              {
+                "sigma_ry": 0.01,
+                "lambda": 0.6928,
+                "omega_log_k": 603.9,
+                "omega_2_k": 1154.4,
+                "tc_ad_010_k": 20.5
+              },
+              {
+                "sigma_ry": 0.02,
+                "lambda": 0.6457,
+                "omega_log_k": 693.1,
+                "omega_2_k": 1192.5,
+                "tc_ad_010_k": 19.6
+              }
+            ]
+          },
+          {
+            "formula": "PdPtH8",
+            "bz_min_thz": null,
+            "a2f": []
+          }
+        ]
+      }
     }
   ]
 }
