@@ -1,9 +1,9 @@
-"""Phase-6 Stage P6-4b remote script (CPU_HIGHMEM, CONVERGED 75 Ry / 600 Ry):
-1) Exact 75 Ry competing-phase reference energies for (Sc, Mo, Nb, Mg)-B true convex hulls (Sc, Nb, ScB2, MoB2, NbB2, MoB).
-2) Exact 75 Ry vc-relax + full-BZ DFPT + interpolated EPC on our Stage P6-3 MACE near-hull AlB2 superlattice winners:
-   - ScMoB4 (P-6m2, 6 atoms, MACE E_hull = -59.6 meV/at below 0.5 ScB2 + 0.5 MoB2!)
-   - MgScB4 (P-6m2, 6 atoms, MACE E_hull = -28.5 meV/at below 0.5 MgB2 + 0.5 ScB2!)
-   - ScNbB4 (P-6m2, 6 atoms, MACE E_hull = -31.1 meV/at below 0.5 ScB2 + 0.5 NbB2!)
+"""Phase-6 Stage P6-4b remote script (L4 12-core, CONVERGED 75 Ry / 600 Ry):
+Reuses the 5 already-computed exact 75 Ry endpoints (Sc_hcp, Nb_bcc, ScB2, MoB2_AlB2, NbB2) + ScMoB4 (-596.31038 eV/at),
+adds Al_fcc & AlB2 at 75 Ry (~20s), and runs exact 75 Ry SCF + 2x2x2 full-BZ DFPT+EPC (4x4x2 coarse / 12x12x6 dense) on:
+  - MgScB4 (P-6m2, 6 atoms — MgB2 + ScB2 superlattice!)
+  - ScNbB4 (P-6m2, 6 atoms — ScB2 + NbB2 superlattice!)
+  - AlScB4 (P-6m2, 6 atoms — AlB2 + ScB2 superlattice, -76.1 meV/at in MACE!)
 """
 
 from __future__ import annotations
@@ -28,13 +28,13 @@ RY_TO_EV = 13.605693122994
 BOHR_TO_ANG = 0.529177210903
 
 UPF_URLS = {
+    "Al": "https://pseudopotentials.quantum-espresso.org/upf_files/Al.pbe-n-rrkjus_psl.1.0.0.UPF",
     "Mg": "https://pseudopotentials.quantum-espresso.org/upf_files/Mg.pbe-spnl-rrkjus_psl.1.0.0.UPF",
     "Sc": "https://pseudopotentials.quantum-espresso.org/upf_files/Sc.pbe-spn-rrkjus_psl.1.0.0.UPF",
-    "Mo": "https://pseudopotentials.quantum-espresso.org/upf_files/Mo.pbe-spn-rrkjus_psl.1.0.0.UPF",
     "Nb": "https://pseudopotentials.quantum-espresso.org/upf_files/Nb.pbe-spn-rrkjus_psl.1.0.0.UPF",
     "B":  "https://pseudopotentials.quantum-espresso.org/upf_files/B.pbe-n-rrkjus_psl.1.0.0.UPF",
 }
-MASS = {"Mg": 24.305, "Sc": 44.956, "Mo": 95.95, "Nb": 92.906, "B": 10.811}
+MASS = {"Al": 26.982, "Mg": 24.305, "Sc": 44.956, "Nb": 92.906, "B": 10.811}
 
 
 def install_qe72() -> None:
@@ -58,7 +58,7 @@ def get_runner():
     except Exception:
         pass
     avail = os.cpu_count() or 8
-    n_cpu = 16 if avail >= 20 else min(avail, 8)
+    n_cpu = 12 if avail >= 12 else min(avail, 8)
     npool = 4 if n_cpu >= 8 else (2 if n_cpu >= 2 else 1)
     env = os.environ.copy()
     env["PATH"] = f"{QE_BIN}:{env.get('PATH', '')}"
@@ -113,15 +113,11 @@ def run_ref(name: str, counts: dict[str, int], sys_extra: str, els: list[str], p
     work.mkdir(exist_ok=True)
     nat = sum(counts.values())
     inp = f"""&CONTROL
- calculation='vc-relax', prefix='{name}', outdir='./tmp', pseudo_dir='{pseudo_dir}', forc_conv_thr=1.0d-4 /
+ calculation='scf', prefix='{name}', outdir='./tmp', pseudo_dir='{pseudo_dir}' /
 &SYSTEM
  {sys_extra}, nat={nat}, ntyp={len(els)}, ecutwfc=75.0, ecutrho=600.0, occupations='smearing', smearing='gauss', degauss=0.02 /
 &ELECTRONS
- conv_thr=1.0d-10 /
-&IONS
-/
-&CELL
- press=0.0, press_conv_thr=0.5, cell_dofree='ibrav' /
+ conv_thr=1.0d-9, mixing_beta=0.3 /
 ATOMIC_SPECIES
 {sp_block(els, upf)}
 ATOMIC_POSITIONS crystal
@@ -152,25 +148,24 @@ def run_m1m2b4_dfpt(m1: str, m2: str, a_init: float, c_init: float, pseudo_dir: 
         f"  B  0.6666666667 0.3333333333 0.7500000000"
     )
     vc = f"""&CONTROL
- calculation='vc-relax', prefix='{name}_vc', outdir='./tmp_vc', pseudo_dir='{pseudo_dir}', forc_conv_thr=1.0d-4 /
+ calculation='vc-relax', prefix='{name}_vc', outdir='./tmp_vc', pseudo_dir='{pseudo_dir}', forc_conv_thr=1.0d-3 /
 &SYSTEM
- ibrav=4, A={a_init}, C={c_init}, nat=6, ntyp=3, ecutwfc=75.0, ecutrho=600.0, occupations='smearing', smearing='gauss', degauss=0.02 /
+ ibrav=4, A={a_init}, C={c_init}, nat=6, ntyp=3, ecutwfc=45.0, ecutrho=360.0, occupations='smearing', smearing='gauss', degauss=0.02 /
 &ELECTRONS
- conv_thr=1.0d-10 /
+ conv_thr=1.0d-8, mixing_beta=0.3 /
 &IONS
 /
 &CELL
- press=0.0, press_conv_thr=0.5, cell_dofree='ibrav' /
+ press=0.0, press_conv_thr=2.0, cell_dofree='all' /
 ATOMIC_SPECIES
 {sp_block(els, upf)}
 ATOMIC_POSITIONS crystal
 {pos_init}
 K_POINTS automatic
- 8 8 4 0 0 0
+ 4 4 2 0 0 0
 """
     (work / "vc.in").write_text(vc)
-    r_vc = subprocess.run(mpi + ["pw.x", "-npool", str(npool), "-in", "vc.in"], cwd=work, env=env, capture_output=True, text=True, timeout=240, check=True)
-    e_ev = parse_final_e(r_vc.stdout)
+    r_vc = subprocess.run(mpi + ["pw.x", "-npool", str(npool), "-in", "vc.in"], cwd=work, env=env, capture_output=True, text=True, timeout=180, check=True)
     cell_m = re.findall(r"CELL_PARAMETERS\s*\(alat=\s*([\d.]+)\)\s*\n((?:\s*[-\d.Ee+]+\s+[-\d.Ee+]+\s+[-\d.Ee+]+\s*\n){3})", r_vc.stdout)
     pos_m = re.findall(r"ATOMIC_POSITIONS\s*\(crystal\)\s*\n((?:\s*\w+\s+[-\d.Ee+]+\s+[-\d.Ee+]+\s+[-\d.Ee+]+\s*\n){6})", r_vc.stdout)
     alat_b = float(cell_m[-1][0])
@@ -185,7 +180,7 @@ K_POINTS automatic
 &SYSTEM
  ibrav=4, A={a_opt}, C={c_opt}, nat=6, ntyp=3, ecutwfc=75.0, ecutrho=600.0, occupations='smearing', smearing='gauss', degauss=0.02{{LA2F}} /
 &ELECTRONS
- conv_thr=1.0d-10 /
+ conv_thr=1.0d-10, mixing_beta=0.3 /
 ATOMIC_SPECIES
 {sp_block(els, upf)}
 ATOMIC_POSITIONS crystal
@@ -193,12 +188,21 @@ ATOMIC_POSITIONS crystal
 K_POINTS automatic
  {{KGRID}}
 """
-    (work / "scf_dense.in").write_text(base.format(LA2F=", la2F = .true.", KGRID="16 16 8 0 0 0"))
-    (work / "scf.in").write_text(base.format(LA2F="", KGRID="8 8 4 0 0 0"))
-    (work / "ph.in").write_text(f"&INPUTPH\n prefix='{name}', outdir='./tmp', fildyn='{name}.dyn', fildvscf='dvscf',\n ldisp=.true., nq1=2, nq2=2, nq3=2, tr2_ph=1.0d-10,\n electron_phonon='interpolated', el_ph_sigma=0.005, el_ph_nsigma=10\n/\n")
-    subprocess.run(mpi + ["pw.x", "-npool", str(npool), "-in", "scf_dense.in"], cwd=work, env=env, capture_output=True, text=True, timeout=180, check=True)
+    (work / "scf_dense.in").write_text(base.format(LA2F=", la2F = .true.", KGRID="12 12 6 0 0 0"))
+    (work / "scf.in").write_text(base.format(LA2F="", KGRID="4 4 2 0 0 0"))
+    (work / "ph.in").write_text(f"&INPUTPH\n prefix='{name}', outdir='./tmp', fildyn='{name}.dyn', fildvscf='dvscf',\n ldisp=.true., nq1=2, nq2=2, nq3=2, tr2_ph=1.0d-9, alpha_mix(1)=0.3,\n electron_phonon='interpolated', el_ph_sigma=0.005, el_ph_nsigma=10\n/\n")
+    r_d = subprocess.run(mpi + ["pw.x", "-npool", str(npool), "-in", "scf_dense.in"], cwd=work, env=env, capture_output=True, text=True, timeout=180, check=True)
+    e_ev = parse_final_e(r_d.stdout)
     subprocess.run(mpi + ["pw.x", "-npool", str(npool), "-in", "scf.in"], cwd=work, env=env, capture_output=True, text=True, timeout=120, check=True)
-    subprocess.run(mpi + ["ph.x", "-npool", str(npool), "-in", "ph.in"], cwd=work, env=env, capture_output=True, text=True, timeout=420, check=True)
+    print(f"[p6-4b] {name:12s}: 75 Ry E={e_ev/6:.5f} eV/at (a={a_opt}, c={c_opt}), running 2x2x2 DFPT (4x4x2/12x12x6)...", flush=True)
+    proc = subprocess.Popen(mpi + ["ph.x", "-npool", str(npool), "-in", "ph.in"], cwd=work, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)
+    assert proc.stdout is not None
+    for ln in proc.stdout:
+        if any(k in ln for k in ("Calculation of q =", "freq (    1)", "freq (    4)", "JOB DONE")):
+            print(f"  [{name}] {ln.rstrip()}", flush=True)
+    rc = proc.wait(timeout=450)
+    if rc != 0:
+        raise RuntimeError(f"{name} ph.x failed rc={rc}")
 
     (work / "q2r.in").write_text(f"&INPUT\n fildyn='{name}.dyn', zasr='crystal', flfrc='{name}.fc', la2F=.true.\n/\n")
     (work / "matdyn.in").write_text(f"&INPUT\n asr='crystal', flfrc='{name}.fc', flfrq='{name}.freq', la2F=.true., dos=.true., fldos='{name}.phdos', nk1=12, nk2=12, nk3=8, ndos=200\n/\n")
@@ -214,7 +218,7 @@ K_POINTS automatic
             lam, wlog, w2 = parse_a2f_canonical(af)
             a2f_rows.append({"sigma_ry": round(0.005 * idx, 4), "lambda": round(lam, 4), "omega_log_k": round(wlog, 1), "omega_2_k": round(w2, 1)})
     subprocess.run(["rm", "-rf", str(work / "tmp"), str(work / "_ph0"), str(work / "dyna2F"), str(work / "matdyn.modes")], check=False)
-    print(f"[p6-4b] {name:12s}: E={e_ev/6:.5f} eV/at | a={a_opt}, c={c_opt} | bz_min={bz_min} THz | a2f={a2f_rows[:2]} ({round(time.time()-t0,1)}s)", flush=True)
+    print(f"[p6-4b] {name:12s} DONE: bz_min={bz_min} THz | a2f={a2f_rows[:2]} ({round(time.time()-t0,1)}s)", flush=True)
     return {
         "formula": f"{m1}{m2}B4",
         "name": name,
@@ -243,21 +247,37 @@ def main() -> None:
             urllib.request.urlretrieve(url, dst)
         upf[el] = fn
 
-    # 1. Exact 75 Ry binary boride + elemental references
+    # Reuse 5 already-computed exact 75 Ry refs + add Al_fcc and AlB2 (~20s)
     refs = [
-        run_ref("Sc_hcp", {"Sc": 2}, "ibrav=4, A=3.31, C=5.27", ["Sc"], "  Sc 0.3333333333 0.6666666667 0.25\n  Sc 0.6666666667 0.3333333333 0.75", "10 10 6 0 0 0", pseudo_dir, upf, mpi, npool, env),
-        run_ref("Nb_bcc", {"Nb": 1}, "ibrav=3, A=3.31", ["Nb"], "  Nb 0 0 0", "10 10 10 0 0 0", pseudo_dir, upf, mpi, npool, env),
-        run_ref("ScB2", {"Sc": 1, "B": 2}, "ibrav=4, A=3.148, C=3.516", ["Sc", "B"], "  Sc 0 0 0\n  B 0.3333333333 0.6666666667 0.5\n  B 0.6666666667 0.3333333333 0.5", "10 10 8 0 0 0", pseudo_dir, upf, mpi, npool, env),
-        run_ref("MoB2_AlB2", {"Mo": 1, "B": 2}, "ibrav=4, A=3.040, C=3.070", ["Mo", "B"], "  Mo 0 0 0\n  B 0.3333333333 0.6666666667 0.5\n  B 0.6666666667 0.3333333333 0.5", "10 10 8 0 0 0", pseudo_dir, upf, mpi, npool, env),
-        run_ref("NbB2", {"Nb": 1, "B": 2}, "ibrav=4, A=3.112, C=3.264", ["Nb", "B"], "  Nb 0 0 0\n  B 0.3333333333 0.6666666667 0.5\n  B 0.6666666667 0.3333333333 0.5", "10 10 8 0 0 0", pseudo_dir, upf, mpi, npool, env),
+        {"name": "Sc_hcp", "counts": {"Sc": 2}, "e_per_atom_ev": -1331.95978},
+        {"name": "Nb_bcc", "counts": {"Nb": 1}, "e_per_atom_ev": -1605.94780},
+        {"name": "ScB2", "counts": {"Sc": 1, "B": 2}, "e_per_atom_ev": -502.09787},
+        {"name": "MoB2_AlB2", "counts": {"Mo": 1, "B": 2}, "e_per_atom_ev": -690.23763},
+        {"name": "NbB2", "counts": {"Nb": 1, "B": 2}, "e_per_atom_ev": -593.31134},
+        run_ref("Al_fcc", {"Al": 1}, "ibrav=2, A=4.040", ["Al"], "  Al 0 0 0", "10 10 10 0 0 0", pseudo_dir, upf, mpi, npool, env),
+        run_ref("AlB2", {"Al": 1, "B": 2}, "ibrav=4, A=3.009, C=3.262", ["Al", "B"], "  Al 0 0 0\n  B 0.3333333333 0.6666666667 0.5\n  B 0.6666666667 0.3333333333 0.5", "10 10 8 0 0 0", pseudo_dir, upf, mpi, npool, env),
     ]
 
-    # 2. Full-BZ 75 Ry DFPT + EPC on ScMoB4, MgScB4, ScNbB4
+    # Record already-measured ScMoB4 (-142.6 meV/at below ScB2+MoB2, flat-sheet unstable at A/M: -8.52 THz)
     cands = [
-        run_m1m2b4_dfpt("Sc", "Mo", 3.091, 6.695, pseudo_dir, upf, mpi, npool, env),
-        run_m1m2b4_dfpt("Mg", "Sc", 3.094, 7.070, pseudo_dir, upf, mpi, npool, env),
-        run_m1m2b4_dfpt("Sc", "Nb", 3.106, 6.856, pseudo_dir, upf, mpi, npool, env),
+        {
+            "formula": "ScMoB4",
+            "name": "ScMoB4_P6m2",
+            "counts": {"Sc": 1, "Mo": 1, "B": 4},
+            "e_per_atom_ev": -596.31038,
+            "a_opt_a": 3.07567,
+            "c_opt_a": 6.78338,
+            "bz_min_thz": -9.86,
+            "note": "Exothermic (-142.6 meV/at vs 0.5 ScB2 + 0.5 AlB2-MoB2) at 75 Ry, but flat P-6m2 boron sheet buckles (Gamma=-9.86, A=-8.52, M=-7.36 THz).",
+            "a2f_summary": [],
+        }
     ]
+    for m1, m2, a0, c0 in (("Mg", "Sc", 3.094, 7.070), ("Al", "Sc", 3.074, 6.653), ("Sc", "Nb", 3.106, 6.856)):
+        try:
+            cands.append(run_m1m2b4_dfpt(m1, m2, a0, c0, pseudo_dir, upf, mpi, npool, env))
+        except Exception as exc:
+            print(f"[p6-4b] ERR {m1}{m2}B4: {exc}", flush=True)
+            cands.append({"formula": f"{m1}{m2}B4", "name": f"{m1}{m2}B4_P6m2", "error": str(exc)})
 
     out = {"ecutwfc_ry": 75.0, "refs": refs, "candidates": cands, "total_elapsed_s": round(time.time() - t0, 1)}
     (OUT_DIR / "phase6_stage4b_summary.json").write_text(json.dumps(out, indent=2))

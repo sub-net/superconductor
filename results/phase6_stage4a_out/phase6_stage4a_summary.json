@@ -1,0 +1,114 @@
+{
+  "ecutwfc_ry": 75.0,
+  "refs": [
+    {
+      "name": "Na_bcc",
+      "counts": {
+        "Na": 1
+      },
+      "e_per_atom_ev": -1319.93074
+    },
+    {
+      "name": "K_bcc",
+      "counts": {
+        "K": 1
+      },
+      "e_per_atom_ev": -799.67276
+    },
+    {
+      "name": "Mo_bcc",
+      "counts": {
+        "Mo": 1
+      },
+      "e_per_atom_ev": -1898.21096
+    },
+    {
+      "name": "N2_mol",
+      "counts": {
+        "N": 2
+      },
+      "e_per_atom_ev": -278.34991
+    },
+    {
+      "name": "MoN_WC",
+      "counts": {
+        "Mo": 1,
+        "N": 1
+      },
+      "e_per_atom_ev": -1088.62705
+    },
+    {
+      "name": "Li3N_hex",
+      "counts": {
+        "Li": 3,
+        "N": 1
+      },
+      "e_per_atom_ev": -221.59331
+    },
+    {
+      "name": "Na3N_cub",
+      "counts": {
+        "Na": 3,
+        "N": 1
+      },
+      "e_per_atom_ev": -1059.31389
+    },
+    {
+      "name": "K3N_hex",
+      "counts": {
+        "K": 3,
+        "N": 1
+      },
+      "e_per_atom_ev": -668.81551
+    },
+    {
+      "name": "Ca_fcc",
+      "counts": {
+        "Ca": 1
+      },
+      "e_per_atom_ev": -1021.45658
+    },
+    {
+      "name": "Rh_fcc",
+      "counts": {
+        "Rh": 1
+      },
+      "e_per_atom_ev": -3081.29285
+    },
+    {
+      "name": "CaB6",
+      "counts": {
+        "Ca": 1,
+        "B": 6
+      },
+      "e_per_atom_ev": -219.96141
+    },
+    {
+      "name": "RhB_NiAs",
+      "counts": {
+        "Rh": 2,
+        "B": 2
+      },
+      "e_per_atom_ev": -1582.34142
+    }
+  ],
+  "candidates": [
+    {
+      "name": "Li",
+      "error": "Command '['/content/qe720/bin/mpirun', '--allow-run-as-root', '--oversubscribe', '-np', '8', 'pw.x', '-npool', '4', '-in', 'vc.in']' timed out after 240 seconds"
+    },
+    {
+      "name": "Na",
+      "error": "Command '['/content/qe720/bin/mpirun', '--allow-run-as-root', '--oversubscribe', '-np', '8', 'ph.x', '-npool', '4', '-in', 'ph.in']' timed out after 420 seconds"
+    },
+    {
+      "name": "K",
+      "error": "Command '['/content/qe720/bin/mpirun', '--allow-run-as-root', '--oversubscribe', '-np', '8', 'pw.x', '-npool', '4', '-in', 'vc.in']' timed out after 240 seconds"
+    },
+    {
+      "name": "CaRh3B2",
+      "error": "Command '['/content/qe720/bin/mpirun', '--allow-run-as-root', '--oversubscribe', '-np', '8', 'pw.x', '-npool', '4', '-in', 'vc.in']' timed out after 180 seconds"
+    }
+  ],
+  "total_elapsed_s": 1499.7
+}

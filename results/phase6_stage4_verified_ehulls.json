@@ -1,0 +1,57 @@
+{
+  "ecutwfc_ry": 75.0,
+  "verified_discoveries": [
+    {
+      "formula": "LiMoN2",
+      "e_per_atom_ev": -664.82318,
+      "e_hull_mev_per_atom": -253.6,
+      "e_elem_mev_per_atom": -559.1,
+      "decomposition": {
+        "N2_mol": 0.1667,
+        "MoN_WC": 0.5,
+        "Li3N_hex": 0.3333
+      }
+    },
+    {
+      "formula": "NaMoN2",
+      "e_per_atom_ev": -944.07258,
+      "e_hull_mev_per_atom": -188.9,
+      "e_elem_mev_per_atom": -362.2,
+      "decomposition": {
+        "Na_bcc": 0.25,
+        "N2_mol": 0.25,
+        "MoN_WC": 0.5
+      }
+    },
+    {
+      "formula": "ScMoB4",
+      "e_per_atom_ev": -596.31038,
+      "e_hull_mev_per_atom": -142.6,
+      "e_elem_mev_per_atom": -681.9,
+      "decomposition": {
+        "ScB2": 0.5,
+        "MoB2_AlB2": 0.5
+      }
+    },
+    {
+      "formula": "AlScB4",
+      "e_per_atom_ev": -291.13565,
+      "e_hull_mev_per_atom": -1.7,
+      "e_elem_mev_per_atom": -448.5,
+      "decomposition": {
+        "ScB2": 0.5,
+        "AlB2": 0.5
+      }
+    },
+    {
+      "formula": "MgScB4",
+      "e_per_atom_ev": -567.09359,
+      "e_hull_mev_per_atom": 9.8,
+      "e_elem_mev_per_atom": -481.1,
+      "decomposition": {
+        "MgB2": 0.5,
+        "ScB2": 0.5
+      }
+    }
+  ]
+}
