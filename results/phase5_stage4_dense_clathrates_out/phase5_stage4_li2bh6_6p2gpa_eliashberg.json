@@ -1,0 +1,40 @@
+{
+  "formula": "Li2BH6_6p2GPa",
+  "p_verified_gpa": 6.23,
+  "a_opt_a": 5.529,
+  "d_bh_a": 1.3908,
+  "qgrid": "3x3x3",
+  "bz_crystal_asr_min_thz": 0.271,
+  "me_summary": [
+    {
+      "sigma_ry": 0.01,
+      "lambda": 2.8733,
+      "omega_log_k": 730.9,
+      "omega_2_k": 1004.8,
+      "tc_ad_010_k": 175.7,
+      "tc_me_010_k": 199.0,
+      "tc_me_013_k": 189.5,
+      "tc_me_016_k": 181.2
+    },
+    {
+      "sigma_ry": 0.02,
+      "lambda": 1.9601,
+      "omega_log_k": 732.7,
+      "omega_2_k": 995.3,
+      "tc_ad_010_k": 125.4,
+      "tc_me_010_k": 139.6,
+      "tc_me_013_k": 131.1,
+      "tc_me_016_k": 123.5
+    },
+    {
+      "sigma_ry": 0.03,
+      "lambda": 1.7829,
+      "omega_log_k": 731.7,
+      "omega_2_k": 994.1,
+      "tc_ad_010_k": 114.1,
+      "tc_me_010_k": 126.0,
+      "tc_me_013_k": 117.6,
+      "tc_me_016_k": 110.2
+    }
+  ]
+}

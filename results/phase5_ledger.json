@@ -177,8 +177,50 @@
           }
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T15:04:07Z",
+      "stage": "Phase5_Stage4_Li2BH6_7p5GPa_And_Light_Clathrates",
+      "status": "ok",
+      "balance_cu": 4288.21,
+      "cumulative_spent_cu": 3.32,
+      "summary": {
+        "systems": [
+          {
+            "formula": "Li2BH6_7p5GPa",
+            "p_gpa": 6.23,
+            "bz_min": 0.271,
+            "a2f": [
+              {
+                "sigma_ry": 0.01,
+                "lambda": 2.874,
+                "omega_log_k": 730.5,
+                "omega_2_k": 1004.7
+              },
+              {
+                "sigma_ry": 0.02,
+                "lambda": 1.9605,
+                "omega_log_k": 732.2,
+                "omega_2_k": 995.1
+              }
+            ]
+          },
+          {
+            "formula": "KB2C8_0GPa",
+            "p_gpa": 6.52,
+            "bz_min": null,
+            "a2f": []
+          },
+          {
+            "formula": "run_cab3c7_gamma",
+            "p_gpa": null,
+            "bz_min": null,
+            "a2f": []
+          }
+        ]
+      }
     }
   ],
-  "latest_balance_cu": 4288.38,
-  "total_spent_cu": 3.15
+  "latest_balance_cu": 4288.21,
+  "total_spent_cu": 3.32
 }

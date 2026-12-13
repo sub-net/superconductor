@@ -162,7 +162,9 @@ class ColabSessionGuard:
         try:
             for candidate_gpu in gpu_order:
                 cmd = [COLAB_BIN, "new", "-s", self.session]
-                if candidate_gpu:
+                if candidate_gpu == "CPU_HIGHMEM":
+                    cmd += ["--high-mem"]
+                elif candidate_gpu:
                     cmd += ["--gpu", candidate_gpu]
                 try:
                     res = subprocess.run(

@@ -1,0 +1,47 @@
+{
+  "total_elapsed_s": 1070.1,
+  "results": [
+    {
+      "formula": "Li2BH6_7p5GPa",
+      "p_verified_gpa": 6.23,
+      "a_opt_a": 5.529,
+      "d_bh_a": 1.3908,
+      "etot_ev": -583.8209,
+      "bz_crystal_asr_min_thz": 0.271,
+      "a2f_summary": [
+        {
+          "sigma_ry": 0.01,
+          "lambda": 2.874,
+          "omega_log_k": 730.5,
+          "omega_2_k": 1004.7
+        },
+        {
+          "sigma_ry": 0.02,
+          "lambda": 1.9605,
+          "omega_log_k": 732.2,
+          "omega_2_k": 995.1
+        },
+        {
+          "sigma_ry": 0.03,
+          "lambda": 1.7833,
+          "omega_log_k": 731.2,
+          "omega_2_k": 994.0
+        }
+      ],
+      "elapsed_s": 427.6
+    },
+    {
+      "formula": "KB2C8_0GPa",
+      "p_verified_gpa": 6.52,
+      "a_opt_a": 6.92145,
+      "etot_ev": -2317.175,
+      "bz_crystal_asr_min_thz": null,
+      "a2f_summary": [],
+      "elapsed_s": 451.7
+    },
+    {
+      "formula": "run_cab3c7_gamma",
+      "status": "err:Command '['/content/qe720/bin/mpirun', '--allow-run-as-root', '--oversubscribe', '-np', '8', 'pw.x', '-npool', '4', '-in', 'relax.in']' timed out after 180 seconds"
+    }
+  ]
+}
