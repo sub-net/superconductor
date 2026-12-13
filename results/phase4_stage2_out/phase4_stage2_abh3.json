@@ -1,0 +1,49 @@
+{
+  "stage": "Phase4_Stage2_Perovskite_ABH3_FullBZ",
+  "results": [
+    {
+      "formula": "LiPdH3",
+      "a_opt_a": 3.49,
+      "p_gpa": -1.18,
+      "abs_mag_ub": 0.0,
+      "n_ef_per_atom_per_spin": 0.002,
+      "h_pdos_pct": 41.9,
+      "gamma_min_thz": -9.578,
+      "bz_min_thz": -12.883,
+      "max_thz": 48.371
+    },
+    {
+      "formula": "LiPtH3",
+      "a_opt_a": 3.528,
+      "p_gpa": -0.86,
+      "abs_mag_ub": 0.0,
+      "n_ef_per_atom_per_spin": 0.015,
+      "h_pdos_pct": 29.2,
+      "gamma_min_thz": 4.056,
+      "bz_min_thz": -10.572,
+      "max_thz": 46.384
+    },
+    {
+      "formula": "LiNiH3",
+      "a_opt_a": 3.23,
+      "p_gpa": -1.89,
+      "abs_mag_ub": 0.0,
+      "n_ef_per_atom_per_spin": 0.011,
+      "h_pdos_pct": 25.3,
+      "gamma_min_thz": -6.915,
+      "bz_min_thz": -10.114,
+      "max_thz": 52.308
+    },
+    {
+      "formula": "LiCuH3",
+      "a_opt_a": 3.345,
+      "p_gpa": -1.37,
+      "abs_mag_ub": 0.0,
+      "n_ef_per_atom_per_spin": 0.022,
+      "h_pdos_pct": 42.2,
+      "gamma_min_thz": 6.38,
+      "bz_min_thz": -13.08,
+      "max_thz": 48.258
+    }
+  ]
+}

@@ -17,6 +17,20 @@
         "Li2CuH6_G_thz": -29.157,
         "Li2IrH6_G_thz": -23.669
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T07:58:08.129943+00:00",
+      "objective": "Phase4_Stage2_LiMH3_Perovskites_FullBZ",
+      "status": "ok",
+      "balance_cu": 4302.57,
+      "total_spent_cu": 4.92,
+      "summary": {
+        "gamma_pass": [
+          "LiPtH3 (+4.06 THz)",
+          "LiCuH3 (+6.38 THz)"
+        ],
+        "all_bz_soft_at_0GPa": true
+      }
     }
   ]
 }
