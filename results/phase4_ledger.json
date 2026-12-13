@@ -1,0 +1,22 @@
+{
+  "phase": "Phase4_Monovalent_A2MH6_Perovskites_And_MottCuprates",
+  "started_utc": "2026-12-13T07:26:09.504225+00:00",
+  "start_balance_cu": 4307.49,
+  "max_spend_cu": 40.0,
+  "hard_floor_cu": 4267.49,
+  "stages": [
+    {
+      "timestamp_utc": "2026-12-13T07:26:10.698435+00:00",
+      "objective": "Phase4_Stage1_Li2MH6_NobleMetal_Audit",
+      "status": "ok",
+      "balance_cu": 4306.5,
+      "total_spent_cu": 0.99,
+      "summary": {
+        "Li2AuH6_G_thz": -1.464,
+        "Li2AgH6_G_thz": -14.862,
+        "Li2CuH6_G_thz": -29.157,
+        "Li2IrH6_G_thz": -23.669
+      }
+    }
+  ]
+}
