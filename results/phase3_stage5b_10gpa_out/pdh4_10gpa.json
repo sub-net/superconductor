@@ -1,0 +1,25 @@
+{
+  "formula": "PdH4_10GPa",
+  "a_opt_a": 3.9983,
+  "p_verified_gpa": 10.03,
+  "bz_crystal_asr_min_thz": 0.282,
+  "bz_stable": true,
+  "sigma_0.01Ry": {
+    "lambda": 2.3439,
+    "omega_log_k": 536.7,
+    "omega_2_k": 969.3,
+    "tc_ad_010_k": 112.0,
+    "tc_me_010_k": 141.9,
+    "tc_me_013_k": 132.0,
+    "tc_me_016_k": 123.2
+  },
+  "sigma_0.02Ry": {
+    "lambda": 2.0082,
+    "omega_log_k": 505.2,
+    "omega_2_k": 933.1,
+    "tc_ad_010_k": 90.9,
+    "tc_me_010_k": 112.4,
+    "tc_me_013_k": 103.2,
+    "tc_me_016_k": 95.1
+  }
+}

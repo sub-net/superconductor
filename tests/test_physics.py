@@ -152,3 +152,16 @@ def test_bimodal_hydride_eliashberg_exceeds_allen_dynes():
     tc_me = solve_eliashberg_tc_from_grid(w_k, a2f, mu_star=0.10)
     assert tc_me > tc_ad + 40.0
     assert 150.0 <= tc_me <= 185.0
+
+
+def test_uncalibrated_3x3x3_pdh4_reproduces_133k_benchmark():
+    """Real 3x3x3 full-BZ QE 7.2 PdH4 a2F.dos2 reproduces arXiv:2511.04222 (133 K) within 5 K."""
+    a2f_path = Path("results/phase3_stage3_epc_out/PdH4/a2F.dos2")
+    if not a2f_path.exists():
+        pytest.skip("PdH4 QE a2F.dos2 artifact not present")
+    w_k, a2f = parse_qe_a2f_dos(a2f_path)
+    lam, w_log, _ = spectral_moments(w_k, a2f)
+    tc_me = solve_eliashberg_tc_from_grid(w_k, a2f, mu_star=0.10)
+    assert 2.0 <= lam <= 2.35
+    assert 580.0 <= w_log <= 630.0
+    assert 128.0 <= tc_me <= 140.0

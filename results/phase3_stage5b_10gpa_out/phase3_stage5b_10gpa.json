@@ -1,0 +1,83 @@
+{
+  "total_elapsed_s": 658.5,
+  "results": [
+    {
+      "formula": "PdPtH8_10GPa",
+      "a_opt_a": 4.03451,
+      "x_h_opt": 0.25536,
+      "p_verified_gpa": 10.01,
+      "bz_crystal_asr_min_thz": -16.021,
+      "q_points": [
+        {
+          "q": 1,
+          "first6_thz": [
+            -2.44,
+            -2.44,
+            -2.44,
+            5.24,
+            5.24,
+            5.24
+          ],
+          "max_thz": 54.33
+        },
+        {
+          "q": 2,
+          "first6_thz": [
+            -1.67,
+            -1.67,
+            4.37,
+            4.37,
+            4.68,
+            4.73
+          ],
+          "max_thz": 46.9
+        },
+        {
+          "q": 3,
+          "first6_thz": [
+            2.18,
+            2.18,
+            3.69,
+            4.95,
+            5.87,
+            5.87
+          ],
+          "max_thz": 55.57
+        },
+        {
+          "q": 4,
+          "first6_thz": [
+            -16.38,
+            -16.38,
+            -16.38,
+            -4.84,
+            -4.84,
+            -4.84
+          ],
+          "max_thz": 48.59
+        }
+      ],
+      "a2f_summary": [
+        {
+          "sigma_ry": 0.01,
+          "lambda": 3.1053,
+          "omega_log_k": 395.1,
+          "omega_2_k": 1029.7
+        },
+        {
+          "sigma_ry": 0.02,
+          "lambda": 2.5418,
+          "omega_log_k": 367.3,
+          "omega_2_k": 1006.7
+        },
+        {
+          "sigma_ry": 0.03,
+          "lambda": 2.3394,
+          "omega_log_k": 347.9,
+          "omega_2_k": 977.9
+        }
+      ],
+      "elapsed_s": 644.0
+    }
+  ]
+}
