@@ -1,0 +1,22 @@
+{
+  "phase": "Phase 7",
+  "started_utc": "2026-12-13T20:39:38.080245+00:00",
+  "baseline_cu": 4281.7,
+  "max_p7_cu": 60.0,
+  "hard_floor_cu": 4221.7,
+  "stages": [
+    {
+      "ts_utc": "2026-12-13T20:45:06.264721+00:00",
+      "stage": "Phase7_Stage2_GPU_124_Candidate_NearHull_Screen",
+      "status": "ok",
+      "balance_cu": 4281.64,
+      "p7_spent_cu": 0.06,
+      "summary": {
+        "n_refs": 105,
+        "n_candidates": 124,
+        "n_near_hull_30mev": 76,
+        "elapsed_s": 310.2
+      }
+    }
+  ]
+}
