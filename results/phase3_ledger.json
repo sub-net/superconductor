@@ -1,0 +1,36 @@
+{
+  "phase": "Phase3_Beyond_170K_Ambient_Pressure",
+  "started_utc": "2026-12-13T02:19:51.750778+00:00",
+  "start_balance_cu": 4314.68,
+  "max_spend_cu": 40.0,
+  "hard_floor_cu": 4274.68,
+  "stages": [
+    {
+      "timestamp_utc": "2026-12-13T02:19:52.910551+00:00",
+      "objective": "Phase3_Stage1_Fm3m_4b_Pulay_Audit",
+      "status": "diagnostic_catch",
+      "balance_cu": 4313.04,
+      "total_spent_cu": 1.64,
+      "summary": {
+        "finding": "Hard semi-core spn UPFs (Fe/Ru/Os) at 34 Ry caused -35 to -230 GPa Pulay stress; Mg2(Fe/Ru/Os)H7 & LiMg2(Fe/Ru/Os)H6 all failed Gamma-DFPT (-18.5 to -24.6 THz). Switched Stage P3-2 to soft -n- UPFs at 50/45 Ry with mandatory |P|<2 GPa gate."
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-13T03:02:17.554222+00:00",
+      "objective": "Phase3_Stage2_Part1_Im3m_MH4_FullBZ",
+      "status": "ok",
+      "balance_cu": 4311.5,
+      "total_spent_cu": 3.18,
+      "summary": {
+        "bz_stable": [
+          "PdH4 (+0.238 THz, 57.9% H)",
+          "PtH4 (+0.253 THz, 37.7% H)"
+        ],
+        "gamma_only": [
+          "NiH4 (+16.6 THz)",
+          "AuH4 (+15.1 THz)"
+        ]
+      }
+    }
+  ]
+}
