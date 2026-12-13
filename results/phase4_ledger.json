@@ -305,6 +305,47 @@
           }
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T11:47:30.638994+00:00",
+      "objective": "Phase4_Stage6b_300K_Thermal_MD",
+      "status": "ok",
+      "balance_cu": 4291.64,
+      "total_spent_cu": 15.85,
+      "summary": {
+        "systems": [
+          {
+            "formula": "MgB2_0GPa",
+            "rmsd_a": 0.108,
+            "host_rmsd_a": 0.108,
+            "intact": true
+          },
+          {
+            "formula": "LiB2_0GPa",
+            "rmsd_a": 0.141,
+            "host_rmsd_a": 0.141,
+            "intact": true
+          },
+          {
+            "formula": "LiB2C2_0GPa",
+            "rmsd_a": 0.1779,
+            "host_rmsd_a": 0.1779,
+            "intact": true
+          },
+          {
+            "formula": "Li2BH6_10GPa",
+            "rmsd_a": 0.3786,
+            "host_rmsd_a": 0.3181,
+            "intact": true
+          },
+          {
+            "formula": "Li2BH6_0GPa",
+            "rmsd_a": 0.677,
+            "host_rmsd_a": 0.4408,
+            "intact": true
+          }
+        ]
+      }
     }
   ]
 }

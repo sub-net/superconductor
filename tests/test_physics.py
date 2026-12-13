@@ -165,3 +165,44 @@ def test_uncalibrated_3x3x3_pdh4_reproduces_133k_benchmark():
     assert 2.0 <= lam <= 2.35
     assert 580.0 <= w_log <= 630.0
     assert 128.0 <= tc_me <= 140.0
+
+
+def test_uncalibrated_mgb2_and_lib2c2_ambient_honeycombs():
+    """Phase-4 Stage P4-5: QE 7.2 MgB2 reproduces 39 K lab benchmark & LiB2C2 exceeds 77 K at 0 GPa."""
+    mgb2 = Path("results/phase4_stage5_layered_out/MgB2/a2F.dos4")
+    lib2c2 = Path("results/phase4_stage5_layered_out/LiB2C2/a2F.dos4")
+    if not (mgb2.exists() and lib2c2.exists()):
+        pytest.skip("Phase-4 Stage P4-5 a2F artifacts not present")
+    w_m, a_m = parse_qe_a2f_dos(mgb2)
+    lam_m, wlog_m, w2_m = spectral_moments(w_m, a_m)
+    tc_ad_m = allen_dynes_tc(lam_m, wlog_m, mu_star=0.10, omega_2_k=w2_m)
+    tc_me_m = solve_eliashberg_tc_from_grid(w_m, a_m, mu_star=0.10)
+    assert 35.0 <= tc_ad_m <= 42.0
+    assert 37.0 <= tc_me_m <= 45.0
+
+    w_l, a_l = parse_qe_a2f_dos(lib2c2)
+    lam_l, wlog_l, _ = spectral_moments(w_l, a_l)
+    tc_me_l_002 = solve_eliashberg_tc_from_grid(w_l, a_l, mu_star=0.10)
+    assert wlog_l > 940.0
+    assert 60.0 <= tc_me_l_002 <= 72.0
+
+    w_l1, a_l1 = parse_qe_a2f_dos(Path("results/phase4_stage5_layered_out/LiB2C2/a2F.dos2"))
+    tc_me_l_001 = solve_eliashberg_tc_from_grid(w_l1, a_l1, mu_star=0.10)
+    assert tc_me_l_001 > 77.0  # exceeds liquid nitrogen (77 K) at 0 GPa!
+
+
+def test_uncalibrated_3x3x3_li2bh6_10gpa_dome():
+    """Phase-4 Stage P4-6: Dense 3x3x3 Li2BH6 @ 10.23 GPa reaches 143 K (0.02 Ry) / 207 K (0.01 Ry) ME."""
+    p_001 = Path("results/phase4_stage6_li2bh6_dome_out/Li2BH6_10GPa/a2F.dos2")
+    p_002 = Path("results/phase4_stage6_li2bh6_dome_out/Li2BH6_10GPa/a2F.dos4")
+    if not (p_001.exists() and p_002.exists()):
+        pytest.skip("Phase-4 Stage P4-6 Li2BH6_10GPa artifacts not present")
+    w2, a2 = parse_qe_a2f_dos(p_002)
+    lam2, wlog2, _ = spectral_moments(w2, a2)
+    tc2 = solve_eliashberg_tc_from_grid(w2, a2, mu_star=0.10)
+    assert 800.0 <= wlog2 <= 840.0
+    assert 138.0 <= tc2 <= 148.0
+
+    w1, a1 = parse_qe_a2f_dos(p_001)
+    tc1 = solve_eliashberg_tc_from_grid(w1, a1, mu_star=0.10)
+    assert tc1 > 195.0  # exceeds dry ice (195 K) at 10.23 GPa!

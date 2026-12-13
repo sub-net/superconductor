@@ -34,33 +34,33 @@
     "me_summary": [
       {
         "sigma_ry": 0.01,
-        "lambda": 1.0424,
-        "omega_log_k": 760.9,
-        "omega_2_k": 795.1,
-        "tc_ad_010_k": 59.7,
-        "tc_me_010_k": 64.2,
-        "tc_me_013_k": 57.9,
-        "tc_me_016_k": 52.6
+        "lambda": 1.0339,
+        "omega_log_k": 758.7,
+        "omega_2_k": 792.4,
+        "tc_ad_010_k": 58.8,
+        "tc_me_010_k": 63.2,
+        "tc_me_013_k": 57.2,
+        "tc_me_016_k": 51.7
       },
       {
         "sigma_ry": 0.02,
-        "lambda": 0.8269,
-        "omega_log_k": 738.0,
-        "omega_2_k": 780.8,
-        "tc_ad_010_k": 38.5,
-        "tc_me_010_k": 42.1,
-        "tc_me_013_k": 36.7,
-        "tc_me_016_k": 32.2
+        "lambda": 0.822,
+        "omega_log_k": 736.3,
+        "omega_2_k": 778.7,
+        "tc_ad_010_k": 38.0,
+        "tc_me_010_k": 41.6,
+        "tc_me_013_k": 36.2,
+        "tc_me_016_k": 31.6
       },
       {
         "sigma_ry": 0.03,
-        "lambda": 0.7189,
-        "omega_log_k": 729.5,
-        "omega_2_k": 775.0,
-        "tc_ad_010_k": 28.0,
-        "tc_me_010_k": 31.1,
-        "tc_me_013_k": 26.3,
-        "tc_me_016_k": 22.3
+        "lambda": 0.7169,
+        "omega_log_k": 728.7,
+        "omega_2_k": 774.0,
+        "tc_ad_010_k": 27.8,
+        "tc_me_010_k": 30.9,
+        "tc_me_013_k": 26.1,
+        "tc_me_016_k": 22.1
       }
     ]
   },
@@ -99,18 +99,18 @@
     "me_summary": [
       {
         "sigma_ry": 0.01,
-        "lambda": 1.3307,
-        "omega_log_k": 686.3,
-        "omega_2_k": 796.9,
-        "tc_ad_010_k": 76.1,
+        "lambda": 1.3302,
+        "omega_log_k": 686.2,
+        "omega_2_k": 796.7,
+        "tc_ad_010_k": 76.0,
         "tc_me_010_k": 81.1,
         "tc_me_013_k": 74.7,
-        "tc_me_016_k": 69.0
+        "tc_me_016_k": 68.9
       },
       {
         "sigma_ry": 0.02,
-        "lambda": 0.917,
-        "omega_log_k": 686.1,
+        "lambda": 0.9171,
+        "omega_log_k": 686.0,
         "omega_2_k": 800.9,
         "tc_ad_010_k": 43.8,
         "tc_me_010_k": 46.8,
@@ -119,8 +119,8 @@
       },
       {
         "sigma_ry": 0.03,
-        "lambda": 0.8056,
-        "omega_log_k": 683.2,
+        "lambda": 0.8057,
+        "omega_log_k": 683.1,
         "omega_2_k": 796.9,
         "tc_ad_010_k": 34.0,
         "tc_me_010_k": 36.5,
@@ -164,33 +164,33 @@
     "me_summary": [
       {
         "sigma_ry": 0.01,
-        "lambda": 1.7962,
-        "omega_log_k": 414.7,
-        "omega_2_k": 704.7,
-        "tc_ad_010_k": 66.3,
-        "tc_me_010_k": 75.2,
-        "tc_me_013_k": 69.5,
-        "tc_me_016_k": 64.6
+        "lambda": 1.7885,
+        "omega_log_k": 377.2,
+        "omega_2_k": 682.2,
+        "tc_ad_010_k": 60.2,
+        "tc_me_010_k": 71.1,
+        "tc_me_013_k": 65.7,
+        "tc_me_016_k": 61.0
       },
       {
         "sigma_ry": 0.02,
-        "lambda": 1.481,
-        "omega_log_k": 384.0,
-        "omega_2_k": 675.3,
-        "tc_ad_010_k": 49.7,
-        "tc_me_010_k": 56.1,
-        "tc_me_013_k": 51.2,
-        "tc_me_016_k": 47.0
+        "lambda": 1.4929,
+        "omega_log_k": 335.7,
+        "omega_2_k": 648.9,
+        "tc_ad_010_k": 43.9,
+        "tc_me_010_k": 52.9,
+        "tc_me_013_k": 48.3,
+        "tc_me_016_k": 44.3
       },
       {
         "sigma_ry": 0.03,
-        "lambda": 1.4029,
-        "omega_log_k": 357.7,
-        "omega_2_k": 642.9,
-        "tc_ad_010_k": 43.4,
-        "tc_me_010_k": 49.1,
-        "tc_me_013_k": 44.6,
-        "tc_me_016_k": 40.8
+        "lambda": 1.429,
+        "omega_log_k": 307.1,
+        "omega_2_k": 616.3,
+        "tc_ad_010_k": 38.2,
+        "tc_me_010_k": 46.7,
+        "tc_me_013_k": 42.4,
+        "tc_me_016_k": 38.7
       }
     ]
   },
@@ -229,33 +229,33 @@
     "me_summary": [
       {
         "sigma_ry": 0.01,
-        "lambda": 1.1091,
-        "omega_log_k": 980.0,
-        "omega_2_k": 1315.7,
-        "tc_ad_010_k": 86.0,
-        "tc_me_010_k": 94.3,
-        "tc_me_013_k": 84.4,
-        "tc_me_016_k": 75.8
+        "lambda": 1.0448,
+        "omega_log_k": 954.7,
+        "omega_2_k": 1302.1,
+        "tc_ad_010_k": 76.5,
+        "tc_me_010_k": 83.2,
+        "tc_me_013_k": 73.7,
+        "tc_me_016_k": 65.8
       },
       {
         "sigma_ry": 0.02,
-        "lambda": 1.0359,
-        "omega_log_k": 1004.2,
-        "omega_2_k": 1307.9,
-        "tc_ad_010_k": 79.2,
-        "tc_me_010_k": 85.3,
-        "tc_me_013_k": 75.9,
-        "tc_me_016_k": 68.0
+        "lambda": 0.9236,
+        "omega_log_k": 953.4,
+        "omega_2_k": 1276.6,
+        "tc_ad_010_k": 62.1,
+        "tc_me_010_k": 65.9,
+        "tc_me_013_k": 57.7,
+        "tc_me_016_k": 50.7
       },
       {
         "sigma_ry": 0.03,
-        "lambda": 0.712,
-        "omega_log_k": 931.5,
-        "omega_2_k": 1237.6,
-        "tc_ad_010_k": 35.2,
-        "tc_me_010_k": 37.1,
-        "tc_me_013_k": 30.9,
-        "tc_me_016_k": 25.8
+        "lambda": 0.7057,
+        "omega_log_k": 927.5,
+        "omega_2_k": 1234.8,
+        "tc_ad_010_k": 34.3,
+        "tc_me_010_k": 36.1,
+        "tc_me_013_k": 30.0,
+        "tc_me_016_k": 25.0
       }
     ]
   },
@@ -294,33 +294,33 @@
     "me_summary": [
       {
         "sigma_ry": 0.01,
-        "lambda": 1.487,
-        "omega_log_k": 218.8,
-        "omega_2_k": 482.8,
-        "tc_ad_010_k": 28.5,
+        "lambda": 2.4538,
+        "omega_log_k": 43.7,
+        "omega_2_k": 375.9,
+        "tc_ad_010_k": 8.9,
+        "tc_me_010_k": 31.1,
+        "tc_me_013_k": 28.4,
+        "tc_me_016_k": 26.1
+      },
+      {
+        "sigma_ry": 0.02,
+        "lambda": 2.5573,
+        "omega_log_k": 41.9,
+        "omega_2_k": 325.4,
+        "tc_ad_010_k": 8.9,
         "tc_me_010_k": 31.2,
         "tc_me_013_k": 28.6,
         "tc_me_016_k": 26.3
       },
       {
-        "sigma_ry": 0.02,
-        "lambda": 1.5458,
-        "omega_log_k": 205.6,
-        "omega_2_k": 418.5,
-        "tc_ad_010_k": 28.0,
-        "tc_me_010_k": 31.1,
-        "tc_me_013_k": 28.6,
-        "tc_me_016_k": 26.5
-      },
-      {
         "sigma_ry": 0.03,
-        "lambda": 1.4419,
-        "omega_log_k": 212.7,
-        "omega_2_k": 410.8,
-        "tc_ad_010_k": 26.7,
-        "tc_me_010_k": 29.5,
+        "lambda": 2.3037,
+        "omega_log_k": 46.7,
+        "omega_2_k": 325.0,
+        "tc_ad_010_k": 9.1,
+        "tc_me_010_k": 29.6,
         "tc_me_013_k": 27.0,
-        "tc_me_016_k": 24.9
+        "tc_me_016_k": 24.7
       }
     ]
   },

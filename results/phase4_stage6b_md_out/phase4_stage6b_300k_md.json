@@ -1,0 +1,158 @@
+{
+  "device": "cuda",
+  "total_elapsed_s": 998.2,
+  "results": [
+    {
+      "formula": "MgB2_0GPa",
+      "n_atoms": 54,
+      "duration_ps": 10.0,
+      "dt_fs": 1.0,
+      "temp_mean_k": 300.0,
+      "rmsd_total_a": 0.108,
+      "rmsd_host_a": 0.108,
+      "max_disp_a": 0.242,
+      "rmsd_by_species_a": {
+        "B": 0.0974,
+        "Mg": 0.1255
+      },
+      "intact_300k": true,
+      "elapsed_s": 488.2
+    },
+    {
+      "formula": "LiB2_0GPa",
+      "n_atoms": 54,
+      "duration_ps": 10.0,
+      "dt_fs": 1.0,
+      "temp_mean_k": 300.0,
+      "rmsd_total_a": 0.141,
+      "rmsd_host_a": 0.141,
+      "max_disp_a": 0.258,
+      "rmsd_by_species_a": {
+        "B": 0.1248,
+        "Li": 0.1678
+      },
+      "intact_300k": true,
+      "elapsed_s": 495.1
+    },
+    {
+      "formula": "LiB2C2_0GPa",
+      "n_atoms": 45,
+      "duration_ps": 4.0,
+      "dt_fs": 1.0,
+      "temp_mean_k": 305.0,
+      "rmsd_total_a": 0.1779,
+      "rmsd_host_a": 0.1779,
+      "max_disp_a": 0.3135,
+      "rmsd_by_species_a": {
+        "B": 0.2209,
+        "C": 0.129,
+        "Li": 0.1652
+      },
+      "rmsd_trajectory_a": [
+        0.0,
+        0.1902,
+        0.1735,
+        0.1597,
+        0.1911,
+        0.1809,
+        0.1851,
+        0.1812,
+        0.1924,
+        0.1713,
+        0.1974,
+        0.1484,
+        0.193,
+        0.1676,
+        0.1926,
+        0.176,
+        0.2026,
+        0.1699,
+        0.1863,
+        0.1946,
+        0.1779
+      ],
+      "intact_300k": true,
+      "elapsed_s": 206.9
+    },
+    {
+      "formula": "Li2BH6_10GPa",
+      "n_atoms": 72,
+      "duration_ps": 2.0,
+      "dt_fs": 0.5,
+      "temp_mean_k": 298.8,
+      "rmsd_total_a": 0.3786,
+      "rmsd_host_a": 0.3181,
+      "max_disp_a": 0.7392,
+      "rmsd_by_species_a": {
+        "B": 0.3044,
+        "H": 0.4055,
+        "Li": 0.3247
+      },
+      "rmsd_trajectory_a": [
+        0.0,
+        0.322,
+        0.3173,
+        0.3341,
+        0.3234,
+        0.3596,
+        0.3327,
+        0.3438,
+        0.3472,
+        0.3822,
+        0.3693,
+        0.3748,
+        0.3892,
+        0.4321,
+        0.3775,
+        0.3516,
+        0.38,
+        0.3762,
+        0.3843,
+        0.3639,
+        0.3786
+      ],
+      "intact_300k": true,
+      "elapsed_s": 400.1
+    },
+    {
+      "formula": "Li2BH6_0GPa",
+      "n_atoms": 72,
+      "duration_ps": 2.0,
+      "dt_fs": 0.5,
+      "temp_mean_k": 317.6,
+      "rmsd_total_a": 0.677,
+      "rmsd_host_a": 0.4408,
+      "max_disp_a": 1.7618,
+      "rmsd_by_species_a": {
+        "B": 0.3117,
+        "H": 0.7683,
+        "Li": 0.4928
+      },
+      "rmsd_trajectory_a": [
+        0.0,
+        0.3411,
+        0.3917,
+        0.452,
+        0.4911,
+        0.4624,
+        0.5089,
+        0.4497,
+        0.4914,
+        0.5172,
+        0.4734,
+        0.5328,
+        0.4662,
+        0.4879,
+        0.5459,
+        0.508,
+        0.5607,
+        0.5419,
+        0.5844,
+        0.656,
+        0.677
+      ],
+      "intact_300k": true,
+      "elapsed_s": 362.0
+    }
+  ]
+}

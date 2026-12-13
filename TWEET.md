@@ -1,22 +1,22 @@
-# Tweet Draft (Plain-English Version — Phases 1–3 Complete)
+# Tweet Draft (Plain-English Version — Phases 1–4 Complete)
 
-We ran a 3-phase AI + quantum-physics hunt for ambient-pressure superconductors (~200 crystals tested with MACE + Quantum ESPRESSO on Colab GPUs).
+We ran a 4-phase AI + quantum-physics hunt for practical high-temperature superconductors (~245 crystals tested with MACE + Quantum ESPRESSO on Colab GPUs).
 
-No room-temperature (20 °C) miracle — here is what actually survived real quantum mechanics:
+No ambient-pressure room-temperature (20 °C) miracle — here is what actually survived full quantum mechanics & 300 K thermal tests:
 
-• 3 landmark superconductors reproduced from scratch (zero tuning): InB₂C₈ at 92 K, PdH₄ at 136 K (142 K at mild 10 GPa press, 100% stable across the full crystal), and Mg₂IrH₆ at 170 K.
-• Best new thin-film lab recipe: Nd₃Ni₂O₇ grown on a YAlO₃ chip boosts the magnetic pairing glue +36% (+154 meV) at normal air pressure while keeping +20% more charge carriers than extreme-strain films.
-• New alloy insight: mixing Pt into PdH₄ is energetically favorable (−18 meV/atom, much closer to stable) — but ordered layers buckle, so disordered Pd₁₋ₓPtₓH₄ is the real target.
-• Biggest AI lesson: fast ML models failed BOTH ways — passing collapsing crystals (KB₃C₃) AND rejecting real stable hydrides (Mg₂IrH₆, Mg₂FeH₆).
+• 4 landmark superconductors reproduced from scratch (zero tuning): real lab MgB₂ (38–42 K vs 39 K), InB₂C₈ (92 K), PdH₄ (136 → 142 K), and Mg₂IrH₆ (170 K).
+• Ultra-light dry-ice hydride without heavy metals: Li₂BH₆ (3.4 u/atom) locks into full-crystal stability around 8–10 GPa (a standard benchtop press, 20× lower than megabar hydrides) and reaches 143–207 K while staying intact at 300 K.
+• Normal air-pressure (1 atm) layered honeycombs: ordered LiB₂C₂ (= Li₀.₅BC, 66–83 K, above liquid N₂) and novel LiB₂ (47–81 K) both beat MgB₂ and survive 300 K molecular dynamics.
+• Universal cuprate thin-film strain law: squeezing CaCuO₂ on LuAlO₃ or SrCuO₂ on YAlO₃ at 1 atm boosts the magnetic pairing glue +21% to +25% (J ∝ a⁻⁴.¹⁵).
 
-All code, quantum spectra, and failed runs are open source:
+All code, quantum spectra, 300 K MD logs, and failed crystals are open source:
 https://git.exil.es/Sub-Net-Public/superconductor
 
 ---
 
 ## Attach Images (in order)
 
-1. `results/phase3_all_frontiers_summary.png` — Complete ~200-crystal roadmap vs liquid N₂ (77 K), dry ice (195 K), and room temp (293 K)
-2. `results/phase3_nickelate_strain_blueprint.png` — How squeezing thin-film nickelates on YAlO₃ + swapping La → Pr → Nd boosts pairing glue to +154 meV at 1 atm
-3. `results/phase3_mh4_epc_and_hulls.png` — Full-BZ quantum spectrum of PdH₄ (136 → 142 K) + exothermic Pd–Pt mixing hull
-4. `results/phase2_master_landscape.png` — Right panel: proof that fast AI models fail in BOTH directions against real quantum mechanics
+1. `results/phase4_mott_cuprate_jpar_and_grand_summary.png` — Universal cuprate J ∝ a⁻⁴.¹⁵ strain law + Grand ~245-crystal 4-phase map
+2. `results/phase4_li2bh6_pressure_dome.png` — Dense 3×3×3 quantum spectrum & stability dome of ultra-light Li₂BH₆ (143–207 K at 10.2 GPa)
+3. `results/phase4_layered_mgb2_analogs.png` — Ambient-pressure (0 GPa) MgB₂ (39 K control) vs LiB₂ vs LiB₂C₂ (66–83 K) + failed analogs
+4. `results/phase3_nickelate_strain_blueprint.png` — Epitaxial Nd₃Ni₂O₇ on YAlO₃ (+154 meV pairing glue at 1 atm)
