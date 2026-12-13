@@ -31,6 +31,45 @@
           "AuH4 (+15.1 THz)"
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T03:17:46.089795+00:00",
+      "objective": "Phase3_Stage2b_Group10_11_M1M2H8",
+      "status": "ok",
+      "balance_cu": 4310.83,
+      "total_spent_cu": 3.85,
+      "summary": {
+        "systems": [
+          {
+            "formula": "PdNiH8",
+            "n_ef_at": 0.0635,
+            "h_pct": 38.9,
+            "g_min": -28.276,
+            "r_min": null
+          },
+          {
+            "formula": "PtNiH8",
+            "n_ef_at": 0.079,
+            "h_pct": 39.4,
+            "g_min": -10.715,
+            "r_min": null
+          },
+          {
+            "formula": "PdAuH8",
+            "n_ef_at": null,
+            "h_pct": null,
+            "g_min": null,
+            "r_min": null
+          },
+          {
+            "formula": "PtAuH8",
+            "n_ef_at": null,
+            "h_pct": null,
+            "g_min": null,
+            "r_min": null
+          }
+        ]
+      }
     }
   ]
 }

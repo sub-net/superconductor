@@ -1,0 +1,53 @@
+{
+  "total_elapsed_s": 912.5,
+  "results": [
+    {
+      "formula": "PdNiH8",
+      "prototype": "Pm-3m_M1M2H8",
+      "status": "ok",
+      "a_opt_a": 3.95966,
+      "x_h_opt": 0.266898,
+      "d_hh_min_a": 1.846,
+      "p_verified_gpa": -0.01,
+      "etot_ry": -177.413393,
+      "abs_mag_ub": 0.0,
+      "nonmagnetic": true,
+      "n_ef_cell_per_spin": 0.635,
+      "n_ef_per_atom_per_spin": 0.0635,
+      "h_pdos_pct": 38.9,
+      "gamma_asr_min_opt_thz": -28.276,
+      "r_point_min_thz": null,
+      "max_thz": 44.692,
+      "gamma_and_r_stable": false,
+      "elapsed_s": 267.2
+    },
+    {
+      "formula": "PtNiH8",
+      "prototype": "Pm-3m_M1M2H8",
+      "status": "ok",
+      "a_opt_a": 3.976042,
+      "x_h_opt": 0.257108,
+      "d_hh_min_a": 1.9315,
+      "p_verified_gpa": -0.01,
+      "etot_ry": -175.051585,
+      "abs_mag_ub": 0.0,
+      "nonmagnetic": true,
+      "n_ef_cell_per_spin": 0.79,
+      "n_ef_per_atom_per_spin": 0.079,
+      "h_pdos_pct": 39.4,
+      "gamma_asr_min_opt_thz": -10.715,
+      "r_point_min_thz": null,
+      "max_thz": 44.445,
+      "gamma_and_r_stable": false,
+      "elapsed_s": 266.2
+    },
+    {
+      "formula": "PdAuH8",
+      "status": "err:Command '['/content/qe720/bin/mpirun', '--allow-run-as-root', '--oversubscribe', '-np', '8', 'pw.x', '-npool', '4', '-in', 'vcrelax.in']' timed out after 180 seconds"
+    },
+    {
+      "formula": "PtAuH8",
+      "status": "err:Command '['/content/qe720/bin/mpirun', '--allow-run-as-root', '--oversubscribe', '-np', '8', 'pw.x', '-npool', '4', '-in', 'vcrelax.in']' timed out after 180 seconds"
+    }
+  ]
+}
