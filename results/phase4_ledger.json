@@ -31,6 +31,75 @@
         ],
         "all_bz_soft_at_0GPa": true
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T07:58:48.604297+00:00",
+      "objective": "Phase4_Stage4_Mott_Cuprate_Jpar_Strain",
+      "status": "ok",
+      "balance_cu": 4302.57,
+      "total_spent_cu": 4.92,
+      "summary": {
+        "systems": []
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-13T08:15:25.642684+00:00",
+      "objective": "Phase4_Stage4_Mott_Cuprate_Jpar_Strain",
+      "status": "ok",
+      "balance_cu": 4301.97,
+      "total_spent_cu": 5.52,
+      "summary": {
+        "systems": [
+          {
+            "formula": "CaCuO2_bulk",
+            "j_par_mev": 378.09,
+            "gap_ev": -0.636,
+            "mag_ub": 0.53
+          },
+          {
+            "formula": "CaCuO2_LAO",
+            "j_par_mev": 406.38,
+            "gap_ev": -0.619,
+            "mag_ub": 0.53
+          },
+          {
+            "formula": "CaCuO2_SLAO",
+            "j_par_mev": 422.1,
+            "gap_ev": -0.612,
+            "mag_ub": 0.535
+          },
+          {
+            "formula": "CaCuO2_YAO",
+            "j_par_mev": 442.89,
+            "gap_ev": -0.613,
+            "mag_ub": 0.53
+          },
+          {
+            "formula": "CaCuO2_LuAO",
+            "j_par_mev": 457.19,
+            "gap_ev": -0.614,
+            "mag_ub": 0.53
+          },
+          {
+            "formula": "SrCuO2_bulk",
+            "j_par_mev": 346.72,
+            "gap_ev": -0.719,
+            "mag_ub": 0.505
+          },
+          {
+            "formula": "SrCuO2_SLAO",
+            "j_par_mev": 417.84,
+            "gap_ev": -0.675,
+            "mag_ub": 0.515
+          },
+          {
+            "formula": "SrCuO2_YAO",
+            "j_par_mev": 434.69,
+            "gap_ev": -0.676,
+            "mag_ub": 0.515
+          }
+        ]
+      }
     }
   ]
 }
