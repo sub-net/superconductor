@@ -100,6 +100,20 @@
           }
         ]
       }
+    },
+    {
+      "timestamp_utc": "2026-12-13T08:48:18.231772+00:00",
+      "objective": "Phase4_Stage3_UltraLight_Hydrides_FullBZ",
+      "status": "ok",
+      "balance_cu": 4297.99,
+      "total_spent_cu": 9.5,
+      "summary": {
+        "Li2BH6_15GPa_bz_min_thz": 0.281,
+        "Li2BH6_15GPa_ME_010_K": 180.1,
+        "Li2BH6_0GPa_X_thz": -2.99,
+        "Li2AlH6_bz": -14.47,
+        "Be2BH6_bz": -36.94
+      }
     }
   ]
 }
