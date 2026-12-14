@@ -1,0 +1,90 @@
+{
+  "batch": "mgb2_p2_comm",
+  "results": [
+    {
+      "name": "MgB2_eps_p2_comm",
+      "formula": "MgB2",
+      "ecutwfc_ry": 75.0,
+      "pseudopotential": "PSLibrary_1.0.0_rrkjus",
+      "ibrav_line": "ibrav=4, A=3.136194, C=3.483771",
+      "pos_opt": "  Mg 0.0 0.0 0.0\n  B 0.3333333333 0.6666666667 0.5\n  B 0.6666666667 0.3333333333 0.5",
+      "e_per_atom_ev": -632.100643,
+      "qgrid": [
+        4,
+        4,
+        2
+      ],
+      "k_coarse": "8 8 4 0 0 0",
+      "k_dense": "24 24 12 0 0 0",
+      "bz_min_thz": 0.236,
+      "a2f_summary": [
+        {
+          "sigma_ry": 0.01,
+          "lambda": 0.7391,
+          "omega_log_k": 797.4,
+          "omega_2_k": 845.2
+        },
+        {
+          "sigma_ry": 0.02,
+          "lambda": 0.5628,
+          "omega_log_k": 786.7,
+          "omega_2_k": 835.8
+        },
+        {
+          "sigma_ry": 0.03,
+          "lambda": 0.495,
+          "omega_log_k": 780.5,
+          "omega_2_k": 830.8
+        },
+        {
+          "sigma_ry": 0.04,
+          "lambda": 0.4559,
+          "omega_log_k": 775.2,
+          "omega_2_k": 827.6
+        }
+      ],
+      "had_convergence_warning": false,
+      "elapsed_s": 1059.8,
+      "me_exact": [
+        {
+          "sigma_ry": 0.01,
+          "lambda": 0.7391,
+          "omega_log_k": 797.5,
+          "omega_2_k": 845.2,
+          "tc_me_010_k": 36.19,
+          "tc_me_013_k": 30.82,
+          "tc_ad_010_k": 32.66
+        },
+        {
+          "sigma_ry": 0.02,
+          "lambda": 0.5628,
+          "omega_log_k": 786.7,
+          "omega_2_k": 835.8,
+          "tc_me_010_k": 17.59,
+          "tc_me_013_k": 13.74,
+          "tc_ad_010_k": 15.04
+        },
+        {
+          "sigma_ry": 0.03,
+          "lambda": 0.4949,
+          "omega_log_k": 780.5,
+          "omega_2_k": 830.9,
+          "tc_me_010_k": 11.36,
+          "tc_me_013_k": 8.36,
+          "tc_ad_010_k": 9.29
+        },
+        {
+          "sigma_ry": 0.04,
+          "lambda": 0.4559,
+          "omega_log_k": 775.2,
+          "omega_2_k": 827.6,
+          "tc_me_010_k": 8.22,
+          "tc_me_013_k": 5.74,
+          "tc_ad_010_k": 6.47
+        }
+      ],
+      "zpe_mev_per_atom": 88.58
+    }
+  ],
+  "total_elapsed_s": 1072.6
+}

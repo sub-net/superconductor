@@ -1,0 +1,78 @@
+{
+  "batch": "mgb2_strain",
+  "pp_family": "rrkjus",
+  "jobs": [
+    {
+      "name": "MgB2_eps_m3",
+      "formula": "MgB2",
+      "els": [
+        "B",
+        "Mg"
+      ],
+      "nat": 3,
+      "ibrav_line": "ibrav=4, A=2.982459, C=3.561094",
+      "pos_txt": "  Mg 0.0 0.0 0.0\n  B 0.3333333333 0.6666666667 0.5\n  B 0.6666666667 0.3333333333 0.5",
+      "a_hex_a": 2.9825,
+      "c_hex_a": 3.5611,
+      "strain_pct": -3.0,
+      "do_relax": false,
+      "ecutwfc": 75.0,
+      "ecutrho": 600.0,
+      "k_coarse": "6 6 3 0 0 0",
+      "k_dense": "24 24 12 0 0 0",
+      "qgrid": [
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "name": "MgB2_eps_p3",
+      "formula": "MgB2",
+      "els": [
+        "B",
+        "Mg"
+      ],
+      "nat": 3,
+      "ibrav_line": "ibrav=4, A=3.166941, C=3.468306",
+      "pos_txt": "  Mg 0.0 0.0 0.0\n  B 0.3333333333 0.6666666667 0.5\n  B 0.6666666667 0.3333333333 0.5",
+      "a_hex_a": 3.1669,
+      "c_hex_a": 3.4683,
+      "strain_pct": 3.0,
+      "do_relax": false,
+      "ecutwfc": 75.0,
+      "ecutrho": 600.0,
+      "k_coarse": "6 6 3 0 0 0",
+      "k_dense": "24 24 12 0 0 0",
+      "qgrid": [
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "name": "MgB2_eps_p5",
+      "formula": "MgB2",
+      "els": [
+        "B",
+        "Mg"
+      ],
+      "nat": 3,
+      "ibrav_line": "ibrav=4, A=3.228435, C=3.437377",
+      "pos_txt": "  Mg 0.0 0.0 0.0\n  B 0.3333333333 0.6666666667 0.5\n  B 0.6666666667 0.3333333333 0.5",
+      "a_hex_a": 3.2284,
+      "c_hex_a": 3.4374,
+      "strain_pct": 5.0,
+      "do_relax": false,
+      "ecutwfc": 75.0,
+      "ecutrho": 600.0,
+      "k_coarse": "6 6 3 0 0 0",
+      "k_dense": "24 24 12 0 0 0",
+      "qgrid": [
+        4,
+        4,
+        2
+      ]
+    }
+  ]
+}

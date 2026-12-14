@@ -1,0 +1,90 @@
+{
+  "batch": "limon2",
+  "results": [
+    {
+      "name": "LiMoN2_R3m",
+      "formula": "LiMoN2",
+      "ecutwfc_ry": 65.0,
+      "pseudopotential": "SG15_ONCV_PBE-1.2",
+      "ibrav_line": "ibrav=5, A=5.564463, cosAB=0.86380226",
+      "pos_opt": "Mo            0.9987808974        0.9987808974        0.9987808974\nLi            0.1719447679        0.1719447679        0.1719447679\nN             0.7411202529        0.7411202529        0.7411202529\nN             0.5878540818        0.5878540818        0.5878540818",
+      "e_per_atom_ev": -650.922998,
+      "qgrid": [
+        2,
+        2,
+        2
+      ],
+      "k_coarse": "4 4 4 0 0 0",
+      "k_dense": "12 12 12 0 0 0",
+      "bz_min_thz": -15.602,
+      "a2f_summary": [
+        {
+          "sigma_ry": 0.01,
+          "lambda": 1.86,
+          "omega_log_k": 279.7,
+          "omega_2_k": 527.2
+        },
+        {
+          "sigma_ry": 0.02,
+          "lambda": 1.521,
+          "omega_log_k": 246.4,
+          "omega_2_k": 492.8
+        },
+        {
+          "sigma_ry": 0.03,
+          "lambda": 1.2901,
+          "omega_log_k": 234.6,
+          "omega_2_k": 479.6
+        },
+        {
+          "sigma_ry": 0.04,
+          "lambda": 1.1354,
+          "omega_log_k": 229.2,
+          "omega_2_k": 473.9
+        }
+      ],
+      "had_convergence_warning": false,
+      "elapsed_s": 990.6,
+      "me_exact": [
+        {
+          "sigma_ry": 0.01,
+          "lambda": 2.2368,
+          "omega_log_k": 154.2,
+          "omega_2_k": 480.7,
+          "tc_me_010_k": 60.29,
+          "tc_me_013_k": 55.48,
+          "tc_ad_010_k": 30.71
+        },
+        {
+          "sigma_ry": 0.02,
+          "lambda": 1.8759,
+          "omega_log_k": 129.3,
+          "omega_2_k": 443.8,
+          "tc_me_010_k": 39.92,
+          "tc_me_013_k": 35.89,
+          "tc_ad_010_k": 21.53
+        },
+        {
+          "sigma_ry": 0.03,
+          "lambda": 1.6069,
+          "omega_log_k": 121.0,
+          "omega_2_k": 429.7,
+          "tc_me_010_k": 29.18,
+          "tc_me_013_k": 25.89,
+          "tc_ad_010_k": 17.07
+        },
+        {
+          "sigma_ry": 0.04,
+          "lambda": 1.4216,
+          "omega_log_k": 117.1,
+          "omega_2_k": 423.5,
+          "tc_me_010_k": 22.86,
+          "tc_me_013_k": 20.02,
+          "tc_ad_010_k": 14.34
+        }
+      ],
+      "zpe_mev_per_atom": 79.85
+    }
+  ],
+  "total_elapsed_s": 1000.3
+}

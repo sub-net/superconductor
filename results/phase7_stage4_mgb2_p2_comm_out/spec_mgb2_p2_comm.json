@@ -1,0 +1,32 @@
+{
+  "batch": "mgb2_p2_comm",
+  "pp_family": "rrkjus",
+  "jobs": [
+    {
+      "name": "MgB2_eps_p2_comm",
+      "formula": "MgB2",
+      "els": [
+        "B",
+        "Mg"
+      ],
+      "nat": 3,
+      "ibrav_line": "ibrav=4, A=3.136194, C=3.483771",
+      "pos_txt": "  Mg 0.0 0.0 0.0\n  B 0.3333333333 0.6666666667 0.5\n  B 0.6666666667 0.3333333333 0.5",
+      "a_hex_a": 3.1362,
+      "c_hex_a": 3.4838,
+      "strain_pct": 2.0,
+      "do_relax": false,
+      "ecutwfc": 75.0,
+      "ecutrho": 600.0,
+      "k_coarse": "8 8 4 0 0 0",
+      "k_dense": "24 24 12 0 0 0",
+      "qgrid": [
+        4,
+        4,
+        2
+      ],
+      "tr2_ph": "1.0d-10",
+      "alpha_mix": "0.7"
+    }
+  ]
+}

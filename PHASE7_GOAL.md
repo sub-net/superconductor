@@ -35,7 +35,7 @@ On-hull (`E_hull <= 30 meV/at`) single-phase bulk conventional non-hydrides hit 
    - **Magnetic Gate (`nspin = 2`):** Every transition-metal candidate MUST be tested with spin-polarized `75 Ry` DFT (`starting_magnetization = 0.5` FM and AFM) before claiming conventional s-wave superconductivity.
    - **Disorder Gate (`ΔE_antisite`):** Ordered layered ternaries MUST pass an explicit `2×2×1` supercell cation-swap anti-site defect check (`ΔE_antisite >= +0.50 eV` preferred for clean synthesis).
    - **Calibrated Eliashberg Broadening:** Always report exact canonical Matsubara ME at our `MgB2`-calibrated `σ = 0.010 Ry` (both `μ* = 0.10` and `0.13`) alongside two-gap anisotropic estimates when applicable.
-4. **Public Repo Hygiene:** Zero local `/home/sub` paths, internal hostnames, credentials, `.tar.gz`, or scratch artifacts in git. Visually inspect EVERY generated plot via `read_file` before committing.
+4. **Public Repo Hygiene:** Zero local `/home/<user>` paths, internal hostnames, credentials, `.tar.gz`, or scratch artifacts in git. Visually inspect EVERY generated plot via `read_file` before committing.
 
 ---
 

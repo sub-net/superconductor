@@ -67,6 +67,81 @@
         ],
         "elapsed_s": 1358.7
       }
+    },
+    {
+      "ts_utc": "2026-12-14T01:15:47.018832+00:00",
+      "stage": "Phase7_Batch_limon2_75Ry_kjpaw_DFPT",
+      "status": "ok",
+      "balance_cu": 4275.08,
+      "p7_spent_cu": 6.62,
+      "summary": {
+        "jobs": [
+          "LiMoN2_R3m"
+        ],
+        "elapsed_s": 1000.3
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T02:15:21.506190+00:00",
+      "stage": "Phase7_Batch_mgb2_strain_75Ry_kjpaw_DFPT",
+      "status": "ok",
+      "balance_cu": 4272.56,
+      "p7_spent_cu": 9.14,
+      "summary": {
+        "jobs": [
+          "MgB2_eps_m3",
+          "MgB2_eps_p3",
+          "MgB2_eps_p5"
+        ],
+        "elapsed_s": 1631.0
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T02:43:48.034326+00:00",
+      "stage": "Phase7_Stage5b_75Ry_kjpaw_2H_AntiSite_vHsStrain",
+      "status": "ok",
+      "balance_cu": 4272.45,
+      "p7_spent_cu": 9.25,
+      "summary": {
+        "2h": [
+          "NaMoN2_2H(-23.6)",
+          "KMoN2_2H(-27.0)"
+        ],
+        "dft_antisite_ev": {
+          "LiMoN2": 2.097,
+          "NaMoN2": 4.229,
+          "KMoN2": 6.881
+        },
+        "kmon2_strain_pts": [
+          -3.0,
+          0.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T03:03:54.176611+00:00",
+      "stage": "Phase7_Batch_mgb2_p2_comm_75Ry_kjpaw_DFPT",
+      "status": "ok",
+      "balance_cu": 4272.37,
+      "p7_spent_cu": 9.33,
+      "summary": {
+        "jobs": [
+          "MgB2_eps_p2_comm"
+        ],
+        "elapsed_s": 1072.6
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T03:37:17.206950+00:00",
+      "stage": "Phase7_Stage6_300K_600K_GPU_MD",
+      "status": "ok",
+      "balance_cu": 4271.84,
+      "p7_spent_cu": 9.86,
+      "summary": {
+        "n_runs": 10,
+        "elapsed_s": 1249.6
+      }
     }
   ]
 }

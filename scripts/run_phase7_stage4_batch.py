@@ -88,8 +88,8 @@ def build_batch_spec(batch: str) -> dict:
             "ibrav_line": f"ibrav=4, A={a:.6f}, C={c:.6f}",
             "pos_txt": pos,
             "do_relax": False,  # Zero free internal coordinates by P6/mmm symmetry!
-            "ecutwfc": 65.0,
-            "ecutrho": 260.0,
+            "ecutwfc": 60.0,
+            "ecutrho": 480.0,
             "k_coarse": "4 4 6 0 0 0",
             "k_dense": "8 8 12 0 0 0",
             "qgrid": [2, 2, 2],
@@ -125,9 +125,62 @@ def build_batch_spec(batch: str) -> dict:
             "qgrid": [2, 2, 2],
         }
 
+    def make_mgb2(name: str, strain_pct: float = 0.0, commensurate: bool = False) -> dict:
+        eps = strain_pct / 100.0
+        a = 3.0747 * (1.0 + eps)
+        # Poisson c-axis relaxation for MgB2 (nu_xz ~ 0.22 -> dc/c ~ -0.44 * eps)
+        c = 3.5147 * (1.0 - 0.44 * eps)
+        return {
+            "name": name,
+            "formula": "MgB2",
+            "els": ["B", "Mg"],
+            "nat": 3,
+            "ibrav_line": f"ibrav=4, A={a:.6f}, C={c:.6f}",
+            "pos_txt": "  Mg 0.0 0.0 0.0\n  B 0.3333333333 0.6666666667 0.5\n  B 0.6666666667 0.3333333333 0.5",
+            "a_hex_a": round(a, 4),
+            "c_hex_a": round(c, 4),
+            "strain_pct": strain_pct,
+            "do_relax": False,
+            "ecutwfc": 75.0,
+            "ecutrho": 600.0,
+            "k_coarse": "8 8 4 0 0 0" if commensurate else "6 6 3 0 0 0",
+            "k_dense": "24 24 12 0 0 0",
+            "qgrid": [4, 4, 2],
+            "tr2_ph": "1.0d-10" if commensurate else "1.0d-9",
+            "alpha_mix": "0.7" if commensurate else "0.3",
+        }
+
+    def make_2h_namon2() -> dict:
+        # 2H-P63/mmc (Delmas P2, 8 atoms, 24 sym ops! MACE E_hull -19.8 meV/at deeper than R3m, min_f=+1.67 THz!)
+        pos = (
+            "  Na 0.0000000000 0.0000000000 0.250000\n"
+            "  Na 0.0000000000 0.0000000000 0.750000\n"
+            "  Mo 0.3333333333 0.6666666667 0.000000\n"
+            "  Mo 0.6666666667 0.3333333333 0.500000\n"
+            "  N  0.6666666667 0.3333333333 0.110000\n"
+            "  N  0.6666666667 0.3333333333 0.890000\n"
+            "  N  0.3333333333 0.6666666667 0.390000\n"
+            "  N  0.3333333333 0.6666666667 0.610000"
+        )
+        return {
+            "name": "NaMoN2_2H",
+            "formula": "NaMoN2",
+            "els": ["Mo", "N", "Na"],
+            "nat": 8,
+            "ibrav_line": "ibrav=4, A=2.931000, C=11.813000",
+            "pos_txt": pos,
+            "do_relax": True,
+            "ecutwfc": 65.0,
+            "ecutrho": 260.0,
+            "k_coarse": "4 4 2 0 0 0",
+            "k_dense": "12 12 4 0 0 0",
+            "qgrid": [2, 2, 1],
+        }
+
     single_map = {
         "limon2": [make_r3m("LiMoN2")],
         "namon2": [make_r3m("NaMoN2")],
+        "namon2_2h": [make_2h_namon2()],
         "kmon2":  [make_r3m("KMoN2")],
         "nawn2":  [make_r3m("NaWN2")],
         "kwn2":   [make_r3m("KWN2")],
@@ -135,6 +188,17 @@ def build_batch_spec(batch: str) -> dict:
         "carh3b2":[make_kagome("CaRh3B2")],
         "mgscb4": [make_diboride("MgScB4")],
         "alscb4": [make_diboride("AlScB4")],
+        "mgb2_strain": [
+            make_mgb2("MgB2_eps_m3", -3.0),
+            make_mgb2("MgB2_eps_p3", +3.0),
+            make_mgb2("MgB2_eps_p5", +5.0),
+        ],
+        "mgb2_p2_comm": [
+            make_mgb2("MgB2_eps_p2_comm", +2.0, commensurate=True),
+        ],
+        "limon2_m3": [make_r3m("LiMoN2", name="LiMoN2_eps_m3", strain_pct=-3.0)],
+        "limon2_p3": [make_r3m("LiMoN2", name="LiMoN2_eps_p3", strain_pct=+3.0)],
+        "limon2_p5": [make_r3m("LiMoN2", name="LiMoN2_eps_p5", strain_pct=+5.0)],
         "namon2_m3": [make_r3m("NaMoN2", name="NaMoN2_eps_m3", strain_pct=-3.0)],
         "namon2_p3": [make_r3m("NaMoN2", name="NaMoN2_eps_p3", strain_pct=+3.0)],
         "namon2_p5": [make_r3m("NaMoN2", name="NaMoN2_eps_p5", strain_pct=+5.0)],
@@ -166,7 +230,8 @@ def build_batch_spec(batch: str) -> dict:
         ]
     else:
         raise ValueError(f"Unknown batch: {batch}")
-    return {"batch": batch, "jobs": jobs}
+    pp_family = "rrkjus" if batch in ("yrh3b2", "carh3b2", "mgb2_strain", "mgb2_p2_comm") else "sg15"
+    return {"batch": batch, "pp_family": pp_family, "jobs": jobs}
 
 
 def main() -> None:

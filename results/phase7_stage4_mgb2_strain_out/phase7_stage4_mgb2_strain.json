@@ -1,0 +1,258 @@
+{
+  "batch": "mgb2_strain",
+  "results": [
+    {
+      "name": "MgB2_eps_m3",
+      "formula": "MgB2",
+      "ecutwfc_ry": 75.0,
+      "pseudopotential": "SG15_ONCV_PBE-1.2",
+      "ibrav_line": "ibrav=4, A=2.982459, C=3.561094",
+      "pos_opt": "  Mg 0.0 0.0 0.0\n  B 0.3333333333 0.6666666667 0.5\n  B 0.6666666667 0.3333333333 0.5",
+      "e_per_atom_ev": -632.082174,
+      "qgrid": [
+        4,
+        4,
+        2
+      ],
+      "k_coarse": "6 6 3 0 0 0",
+      "k_dense": "24 24 12 0 0 0",
+      "bz_min_thz": -6.07,
+      "a2f_summary": [
+        {
+          "sigma_ry": 0.01,
+          "lambda": 0.6739,
+          "omega_log_k": 755.2,
+          "omega_2_k": 928.5
+        },
+        {
+          "sigma_ry": 0.02,
+          "lambda": 0.5512,
+          "omega_log_k": 726.2,
+          "omega_2_k": 905.5
+        },
+        {
+          "sigma_ry": 0.03,
+          "lambda": 0.5148,
+          "omega_log_k": 709.9,
+          "omega_2_k": 890.7
+        },
+        {
+          "sigma_ry": 0.04,
+          "lambda": 0.4896,
+          "omega_log_k": 697.8,
+          "omega_2_k": 879.4
+        }
+      ],
+      "had_convergence_warning": false,
+      "elapsed_s": 438.3,
+      "me_exact": [
+        {
+          "sigma_ry": 0.01,
+          "lambda": 0.6785,
+          "omega_log_k": 733.0,
+          "omega_2_k": 925.3,
+          "tc_me_010_k": 27.35,
+          "tc_me_013_k": 22.44,
+          "tc_ad_010_k": 24.47
+        },
+        {
+          "sigma_ry": 0.02,
+          "lambda": 0.5556,
+          "omega_log_k": 701.4,
+          "omega_2_k": 901.9,
+          "tc_me_010_k": 14.68,
+          "tc_me_013_k": 11.19,
+          "tc_ad_010_k": 12.89
+        },
+        {
+          "sigma_ry": 0.03,
+          "lambda": 0.5191,
+          "omega_log_k": 684.9,
+          "omega_2_k": 887.0,
+          "tc_me_010_k": 11.34,
+          "tc_me_013_k": 8.38,
+          "tc_ad_010_k": 9.86
+        },
+        {
+          "sigma_ry": 0.04,
+          "lambda": 0.4937,
+          "omega_log_k": 672.8,
+          "omega_2_k": 875.7,
+          "tc_me_010_k": 9.26,
+          "tc_me_013_k": 6.64,
+          "tc_ad_010_k": 7.96
+        }
+      ],
+      "zpe_mev_per_atom": 96.35
+    },
+    {
+      "name": "MgB2_eps_p3",
+      "formula": "MgB2",
+      "ecutwfc_ry": 75.0,
+      "pseudopotential": "SG15_ONCV_PBE-1.2",
+      "ibrav_line": "ibrav=4, A=3.166941, C=3.468306",
+      "pos_opt": "  Mg 0.0 0.0 0.0\n  B 0.3333333333 0.6666666667 0.5\n  B 0.6666666667 0.3333333333 0.5",
+      "e_per_atom_ev": -632.087785,
+      "qgrid": [
+        4,
+        4,
+        2
+      ],
+      "k_coarse": "6 6 3 0 0 0",
+      "k_dense": "24 24 12 0 0 0",
+      "bz_min_thz": -8.628,
+      "a2f_summary": [
+        {
+          "sigma_ry": 0.01,
+          "lambda": 0.7802,
+          "omega_log_k": 593.1,
+          "omega_2_k": 816.8
+        },
+        {
+          "sigma_ry": 0.02,
+          "lambda": 0.5499,
+          "omega_log_k": 604.1,
+          "omega_2_k": 817.9
+        },
+        {
+          "sigma_ry": 0.03,
+          "lambda": 0.4884,
+          "omega_log_k": 587.7,
+          "omega_2_k": 809.2
+        },
+        {
+          "sigma_ry": 0.04,
+          "lambda": 0.4575,
+          "omega_log_k": 575.0,
+          "omega_2_k": 802.2
+        }
+      ],
+      "had_convergence_warning": false,
+      "elapsed_s": 598.7,
+      "me_exact": [
+        {
+          "sigma_ry": 0.01,
+          "lambda": 0.8228,
+          "omega_log_k": 483.9,
+          "omega_2_k": 795.4,
+          "tc_me_010_k": 31.27,
+          "tc_me_013_k": 26.28,
+          "tc_ad_010_k": 25.35
+        },
+        {
+          "sigma_ry": 0.02,
+          "lambda": 0.5791,
+          "omega_log_k": 495.0,
+          "omega_2_k": 797.0,
+          "tc_me_010_k": 11.98,
+          "tc_me_013_k": 9.0,
+          "tc_ad_010_k": 10.47
+        },
+        {
+          "sigma_ry": 0.03,
+          "lambda": 0.5156,
+          "omega_log_k": 477.5,
+          "omega_2_k": 787.5,
+          "tc_me_010_k": 7.52,
+          "tc_me_013_k": 5.31,
+          "tc_ad_010_k": 6.71
+        },
+        {
+          "sigma_ry": 0.04,
+          "lambda": 0.4838,
+          "omega_log_k": 465.1,
+          "omega_2_k": 780.1,
+          "tc_me_010_k": 5.61,
+          "tc_me_013_k": 3.72,
+          "tc_ad_010_k": 5.06
+        }
+      ],
+      "zpe_mev_per_atom": 90.96
+    },
+    {
+      "name": "MgB2_eps_p5",
+      "formula": "MgB2",
+      "ecutwfc_ry": 75.0,
+      "pseudopotential": "SG15_ONCV_PBE-1.2",
+      "ibrav_line": "ibrav=4, A=3.228435, C=3.437377",
+      "pos_opt": "  Mg 0.0 0.0 0.0\n  B 0.3333333333 0.6666666667 0.5\n  B 0.6666666667 0.3333333333 0.5",
+      "e_per_atom_ev": -632.048638,
+      "qgrid": [
+        4,
+        4,
+        2
+      ],
+      "k_coarse": "6 6 3 0 0 0",
+      "k_dense": "24 24 12 0 0 0",
+      "bz_min_thz": -10.324,
+      "a2f_summary": [
+        {
+          "sigma_ry": 0.01,
+          "lambda": 0.6639,
+          "omega_log_k": 689.1,
+          "omega_2_k": 807.4
+        },
+        {
+          "sigma_ry": 0.02,
+          "lambda": 0.5113,
+          "omega_log_k": 680.0,
+          "omega_2_k": 801.8
+        },
+        {
+          "sigma_ry": 0.03,
+          "lambda": 0.4535,
+          "omega_log_k": 659.1,
+          "omega_2_k": 791.7
+        },
+        {
+          "sigma_ry": 0.04,
+          "lambda": 0.4237,
+          "omega_log_k": 644.2,
+          "omega_2_k": 785.6
+        }
+      ],
+      "had_convergence_warning": false,
+      "elapsed_s": 579.6,
+      "me_exact": [
+        {
+          "sigma_ry": 0.01,
+          "lambda": 0.699,
+          "omega_log_k": 524.8,
+          "omega_2_k": 786.9,
+          "tc_me_010_k": 24.55,
+          "tc_me_013_k": 20.07,
+          "tc_ad_010_k": 18.96
+        },
+        {
+          "sigma_ry": 0.02,
+          "lambda": 0.5389,
+          "omega_log_k": 515.2,
+          "omega_2_k": 780.9,
+          "tc_me_010_k": 10.86,
+          "tc_me_013_k": 8.0,
+          "tc_ad_010_k": 8.52
+        },
+        {
+          "sigma_ry": 0.03,
+          "lambda": 0.4806,
+          "omega_log_k": 486.5,
+          "omega_2_k": 769.1,
+          "tc_me_010_k": 6.55,
+          "tc_me_013_k": 4.46,
+          "tc_ad_010_k": 5.15
+        },
+        {
+          "sigma_ry": 0.04,
+          "lambda": 0.4508,
+          "omega_log_k": 467.0,
+          "omega_2_k": 761.6,
+          "tc_me_010_k": 4.71,
+          "tc_me_013_k": 2.82,
+          "tc_ad_010_k": 3.71
+        }
+      ],
+      "zpe_mev_per_atom": 87.36
+    }
+  ],
+  "total_elapsed_s": 1631.0
+}

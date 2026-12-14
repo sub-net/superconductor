@@ -1,0 +1,30 @@
+{
+  "batch": "limon2",
+  "jobs": [
+    {
+      "name": "LiMoN2_R3m",
+      "formula": "LiMoN2",
+      "els": [
+        "Li",
+        "Mo",
+        "N"
+      ],
+      "nat": 4,
+      "ibrav_line": "ibrav=5, A=5.564463, cosAB=0.86380226",
+      "pos_txt": "  Mo   0.998445   0.998445   0.998445\n  Li   0.171000   0.171000   0.171000\n  N    0.743194   0.743194   0.743194\n  N    0.587061   0.587061   0.587061",
+      "a_hex_a": 2.9042,
+      "c_hex_a": 15.9175,
+      "strain_pct": 0.0,
+      "do_relax": true,
+      "ecutwfc": 65.0,
+      "ecutrho": 260.0,
+      "k_coarse": "4 4 4 0 0 0",
+      "k_dense": "12 12 12 0 0 0",
+      "qgrid": [
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}

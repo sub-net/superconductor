@@ -1,0 +1,90 @@
+{
+  "ecutwfc_ry": 75.0,
+  "ecutrho_ry": 600.0,
+  "pseudopotential_family": "PSLibrary 1.0.0 kjpaw PAW",
+  "note": "Captured from live QE 7.2 75 Ry kjpaw run on CPU_HIGHMEM (sc-p7-5b); eps=+5% timed out cleanly at 1560s killswitch guard after all 2H polymorphs, all 3 DFT anti-site energies, and -3%/0%/+3% strain points completed.",
+  "polymorph_2h": [
+    {
+      "name": "NaMoN2_2H",
+      "formula": "NaMoN2",
+      "spacegroup": "P63/mmc (Delmas P2)",
+      "e_2h_ev_at": -1801.78599,
+      "e_r3m_ev_at": -1801.76241,
+      "de_2h_vs_r3m_mev_at": -23.6,
+      "e_hull_2h_mev_at": -214.9,
+      "n_ef_states_per_ev_fu": 3.42,
+      "vhs_peak_states_per_ev_fu": 3.7,
+      "e_vhs_rel_ef_ev": -0.36,
+      "tot_mag_bohr_per_fu": 0.0,
+      "s_wave_safe": true,
+      "elapsed_s": 234.2
+    },
+    {
+      "name": "KMoN2_2H",
+      "formula": "KMoN2",
+      "spacegroup": "P63/mmc (Delmas P2)",
+      "e_2h_ev_at": -1814.42904,
+      "e_r3m_ev_at": -1814.40208,
+      "de_2h_vs_r3m_mev_at": -27.0,
+      "e_hull_2h_mev_at": -61.6,
+      "n_ef_states_per_ev_fu": 3.35,
+      "vhs_peak_states_per_ev_fu": 4.11,
+      "e_vhs_rel_ef_ev": -0.3,
+      "tot_mag_bohr_per_fu": 0.0,
+      "s_wave_safe": true,
+      "elapsed_s": 283.3
+    }
+  ],
+  "dft_antisite_law": [
+    {
+      "formula": "LiMoN2",
+      "spacer_ion": "Li+",
+      "ionic_radius_a": 0.76,
+      "mace_de_antisite_ev": 1.092,
+      "dft_75ry_de_antisite_ev": 2.097,
+      "elapsed_s": 142.1
+    },
+    {
+      "formula": "NaMoN2",
+      "spacer_ion": "Na+",
+      "ionic_radius_a": 1.02,
+      "mace_de_antisite_ev": 2.731,
+      "dft_75ry_de_antisite_ev": 4.229,
+      "elapsed_s": 228.6
+    },
+    {
+      "formula": "KMoN2",
+      "spacer_ion": "K+",
+      "ionic_radius_a": 1.38,
+      "mace_de_antisite_ev": 4.761,
+      "dft_75ry_de_antisite_ev": 6.881,
+      "elapsed_s": 359.5
+    }
+  ],
+  "kmon2_strain_75ry": [
+    {
+      "strain_pct": -3.0,
+      "a_hex_a": 2.897,
+      "n_ef_states_per_ev_fu": 3.05,
+      "vhs_peak_states_per_ev_fu": 4.1,
+      "e_vhs_rel_ef_ev": -0.24,
+      "elapsed_s": 136.0
+    },
+    {
+      "strain_pct": 0.0,
+      "a_hex_a": 2.987,
+      "n_ef_states_per_ev_fu": 2.73,
+      "vhs_peak_states_per_ev_fu": 3.95,
+      "e_vhs_rel_ef_ev": -0.24,
+      "elapsed_s": 124.6
+    },
+    {
+      "strain_pct": 3.0,
+      "a_hex_a": 3.077,
+      "n_ef_states_per_ev_fu": 2.89,
+      "vhs_peak_states_per_ev_fu": 4.38,
+      "e_vhs_rel_ef_ev": -0.26,
+      "elapsed_s": 124.9
+    }
+  ]
+}

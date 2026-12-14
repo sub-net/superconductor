@@ -83,3 +83,60 @@ def test_descriptors_magnetism_antisite_zpe_and_xrd() -> None:
     peaks = compute_xrd_peaks(cell, ["Mg", "B", "B"], frac)
     main_peak = max(peaks, key=lambda p: p["rel_intensity"])
     assert 41.8 <= main_peak["two_theta_deg"] <= 43.2, f"MgB2 (101) peak mismatch: {main_peak}"
+
+
+def test_phase6_75ry_true_hull_and_li2bh6_even_grid_audit() -> None:
+    """Phase-6: exact 75 Ry LP hull exposes metastable traps & even-grid Li2BH6 fixes L-mode."""
+    import json
+
+    hull_path = Path("results/phase6_stage1_hull_out/phase6_stage1_true_hull_75ry.json")
+    li_path = Path("results/phase6_stage2b_li2bh6_out/phase6_stage2b_li2bh6_75ry_even.json")
+    if not (hull_path.exists() and li_path.exists()):
+        return
+
+    h_doc = json.loads(hull_path.read_text())
+    by_name = {r["name"]: r["e_hull_mev_at"] for r in h_doc["candidates"]}
+    assert by_name["MgB2"] < -100.0
+    assert by_name["LiB2C2"] > 200.0
+    assert by_name["LiB2"] > 100.0
+    assert by_name["MgLiB4"] > 50.0
+
+    l_doc = json.loads(li_path.read_text())
+    by_p = {r["name"]: r for r in l_doc["results"]}
+    assert by_p["Li2BH6_6GPa"]["l_mode_min_thz"] < -5.0
+    assert by_p["Li2BH6_10GPa"]["l_mode_min_thz"] < -3.0
+    assert by_p["Li2BH6_16GPa"]["bz_min_thz"] > 0.1
+    assert 115.0 <= by_p["Li2BH6_16GPa"]["me_exact"][0]["tc_me_010_k"] <= 130.0
+
+
+def test_phase7_75ry_gates_2h_polymorph_steric_law_and_mgb2_strain() -> None:
+    """Phase-7: 75 Ry kjpaw magnetism/hull gates, 2H polymorphs, steric law, and MgB2 +2% strain."""
+    import json
+
+    s3 = json.loads(Path("results/phase7_stage3_gates_out/phase7_stage3_75ry_gates_verified.json").read_text())
+    by_f = {c["formula"]: c for c in s3["candidates"]}
+    assert by_f["NaMoN2"]["e_hull_mev_at"] < -150.0 and by_f["NaMoN2"]["s_wave_safe"] is True
+    assert by_f["KMoN2"]["e_hull_mev_at"] < 0.0 and by_f["KMoN2"]["s_wave_safe"] is True
+    assert by_f["NaCrN2"]["s_wave_safe"] is False and by_f["NaCrN2"]["tot_mag_bohr_cell"] >= 0.25
+
+    s5b = json.loads(Path("results/phase7_stage5b_kjpaw_out/phase7_stage5b_kjpaw_results.json").read_text())
+    poly = {p["name"]: p for p in s5b["polymorph_2h"]}
+    assert poly["NaMoN2_2H"]["de_2h_vs_r3m_mev_at"] < -20.0
+    assert poly["KMoN2_2H"]["de_2h_vs_r3m_mev_at"] < -20.0
+
+    anti = [r["dft_75ry_de_antisite_ev"] for r in s5b["dft_antisite_law"]]
+    assert anti[0] < anti[1] < anti[2] and anti[2] > 6.0
+
+    # Commensurate 75 Ry MgB2 +2% tensile strain must be strictly dynamically stable and boost Tc
+    p2_doc = json.loads(Path("results/phase7_stage4_mgb2_p2_comm_out/phase7_stage4_mgb2_p2_comm.json").read_text())
+    p2 = p2_doc["results"][0]
+    assert p2["bz_min_thz"] > 0.1
+    assert p2["me_exact"][0]["tc_me_010_k"] > 34.0
+
+    # Stage P7-6 300 K MD thermal integrity (when artifact exists)
+    md_path = Path("results/phase7_stage6_md_out/phase7_stage6_md_results.json")
+    if md_path.exists():
+        md_doc = json.loads(md_path.read_text())
+        r300 = [r for r in md_doc["results"] if int(r["temp_k"]) == 300]
+        assert len(r300) >= 5
+        assert all(r["mean_rmsd_a"] < 0.25 for r in r300)

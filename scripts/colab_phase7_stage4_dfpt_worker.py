@@ -25,20 +25,37 @@ QE_BIN = QE_PREFIX / "bin"
 
 RY_TO_EV = 13.605693122994
 
-UPF_URLS = {
-    "Li": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Li_ONCV_PBE-1.2.upf",
-    "Na": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Na_ONCV_PBE-1.2.upf",
-    "K":  "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/K_ONCV_PBE-1.2.upf",
-    "Mg": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Mg_ONCV_PBE-1.2.upf",
-    "Al": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Al_ONCV_PBE-1.2.upf",
-    "Ca": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Ca_ONCV_PBE-1.2.upf",
-    "Sc": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Sc_ONCV_PBE-1.2.upf",
-    "Y":  "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Y_ONCV_PBE-1.2.upf",
-    "Mo": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Mo_ONCV_PBE-1.2.upf",
-    "W":  "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/W_ONCV_PBE-1.2.upf",
-    "Rh": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Rh_ONCV_PBE-1.2.upf",
-    "B":  "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/B_ONCV_PBE-1.2.upf",
-    "N":  "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/N_ONCV_PBE-1.2.upf",
+UPF_SETS = {
+    "sg15": {
+        "Li": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Li_ONCV_PBE-1.2.upf",
+        "Na": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Na_ONCV_PBE-1.2.upf",
+        "K":  "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/K_ONCV_PBE-1.2.upf",
+        "Mg": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Mg_ONCV_PBE-1.2.upf",
+        "Al": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Al_ONCV_PBE-1.2.upf",
+        "Ca": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Ca_ONCV_PBE-1.2.upf",
+        "Sc": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Sc_ONCV_PBE-1.2.upf",
+        "Y":  "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Y_ONCV_PBE-1.2.upf",
+        "Mo": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Mo_ONCV_PBE-1.2.upf",
+        "W":  "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/W_ONCV_PBE-1.2.upf",
+        "Rh": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Rh_ONCV_PBE-1.2.upf",
+        "B":  "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/B_ONCV_PBE-1.2.upf",
+        "N":  "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/N_ONCV_PBE-1.2.upf",
+    },
+    "rrkjus": {
+        "Li": "https://pseudopotentials.quantum-espresso.org/upf_files/Li.pbe-s-rrkjus_psl.1.0.0.UPF",
+        "Na": "https://pseudopotentials.quantum-espresso.org/upf_files/Na.pbe-spn-rrkjus_psl.1.0.0.UPF",
+        "K":  "https://pseudopotentials.quantum-espresso.org/upf_files/K.pbe-spn-rrkjus_psl.1.0.0.UPF",
+        "Mg": "https://pseudopotentials.quantum-espresso.org/upf_files/Mg.pbe-spnl-rrkjus_psl.1.0.0.UPF",
+        "Al": "https://pseudopotentials.quantum-espresso.org/upf_files/Al.pbe-n-rrkjus_psl.1.0.0.UPF",
+        "Ca": "https://pseudopotentials.quantum-espresso.org/upf_files/Ca.pbe-spn-rrkjus_psl.1.0.0.UPF",
+        "Sc": "https://pseudopotentials.quantum-espresso.org/upf_files/Sc.pbe-spn-rrkjus_psl.1.0.0.UPF",
+        "Y":  "https://pseudopotentials.quantum-espresso.org/upf_files/Y.pbe-spn-rrkjus_psl.1.0.0.UPF",
+        "Mo": "https://pseudopotentials.quantum-espresso.org/upf_files/Mo.pbe-spn-rrkjus_psl.1.0.0.UPF",
+        "W":  "https://pseudopotentials.quantum-espresso.org/upf_files/W.pbe-spn-rrkjus_psl.1.0.0.UPF",
+        "Rh": "https://pseudopotentials.quantum-espresso.org/upf_files/Rh.pbe-spn-rrkjus_psl.1.0.0.UPF",
+        "B":  "https://pseudopotentials.quantum-espresso.org/upf_files/B.pbe-n-rrkjus_psl.1.0.0.UPF",
+        "N":  "https://pseudopotentials.quantum-espresso.org/upf_files/N.pbe-n-rrkjus_psl.1.0.0.UPF",
+    },
 }
 MASS = {
     "Li": 6.941, "Na": 22.990, "K": 39.098, "Mg": 24.305, "Al": 26.982,
@@ -113,7 +130,7 @@ def parse_e(stdout: str) -> float:
     return float(ms[-1]) * RY_TO_EV
 
 
-def run_crystal(spec: dict, pdir: Path, upf: dict[str, str], mpi, npool, env) -> dict:
+def run_crystal(spec: dict, pdir: Path, upf: dict[str, str], mpi, npool, env, pp_fam: str = "rrkjus") -> dict:
     t0 = time.time()
     name = spec["name"]
     work = OUT_DIR / name
@@ -170,9 +187,11 @@ K_POINTS automatic
     (work / "scf_dense.in").write_text(base.format(LA2F=", la2F = .true.", KGRID=spec["k_dense"]))
     (work / "scf.in").write_text(base.format(LA2F="", KGRID=spec["k_coarse"]))
     nq1, nq2, nq3 = spec["qgrid"]
+    tr2_ph = spec.get("tr2_ph", "1.0d-9")
+    alpha_mix = spec.get("alpha_mix", "0.3")
     (work / "ph.in").write_text(
         f"&INPUTPH\n prefix='{name}', outdir='./tmp', fildyn='{name}.dyn', fildvscf='dvscf',\n"
-        f" ldisp=.true., nq1={nq1}, nq2={nq2}, nq3={nq3}, tr2_ph=1.0d-9, alpha_mix(1)=0.3,\n"
+        f" ldisp=.true., nq1={nq1}, nq2={nq2}, nq3={nq3}, tr2_ph={tr2_ph}, alpha_mix(1)={alpha_mix},\n"
         f" electron_phonon='interpolated', el_ph_sigma=0.005, el_ph_nsigma=10\n/\n"
     )
     r_d = subprocess.run(mpi + ["pw.x", "-npool", str(npool), "-in", "scf_dense.in"], cwd=work, env=env, capture_output=True, text=True, timeout=480, check=True)
@@ -213,7 +232,7 @@ K_POINTS automatic
         "name": name,
         "formula": spec["formula"],
         "ecutwfc_ry": ecut,
-        "pseudopotential": "SG15_ONCV_PBE-1.2",
+        "pseudopotential": "PSLibrary_1.0.0_rrkjus" if pp_fam == "rrkjus" else "SG15_ONCV_PBE-1.2",
         "ibrav_line": lat,
         "pos_opt": pos_opt,
         "e_per_atom_ev": round(e_ev / nat, 6),
@@ -233,12 +252,14 @@ def main() -> None:
     mpi, npool, env = get_runner()
 
     spec_doc = json.loads(Path("/content/p7_stage4_spec.json").read_text())
-    pdir = Path("/content/p7_4_sg15_oncv")
+    pp_fam = spec_doc.get("pp_family", "rrkjus")
+    upf_urls = UPF_SETS[pp_fam]
+    pdir = Path(f"/content/p7_4_{pp_fam}")
     pdir.mkdir(exist_ok=True)
     upf = {}
     needed = {el for s in spec_doc["jobs"] for el in s["els"]}
     for el in sorted(needed):
-        url = UPF_URLS[el]
+        url = upf_urls[el]
         fn = url.rsplit("/", 1)[-1]
         dst = pdir / fn
         if not dst.exists():
@@ -248,7 +269,7 @@ def main() -> None:
     results = []
     for s in spec_doc["jobs"]:
         try:
-            results.append(run_crystal(s, pdir, upf, mpi, npool, env))
+            results.append(run_crystal(s, pdir, upf, mpi, npool, env, pp_fam=pp_fam))
         except Exception as exc:
             print(f"[p7-4 ERR] {s['name']}: {exc}", flush=True)
             results.append({"name": s["name"], "formula": s["formula"], "error": str(exc)})
