@@ -1,0 +1,161 @@
+{
+  "results": [
+    {
+      "formula": "LiMoN2",
+      "polytype": "LayeredNitride_R3m",
+      "e_per_atom_ev": -7.843285,
+      "mace_min_thz": -0.198,
+      "low6_thz": [
+        -0.2,
+        -0.2,
+        1.94,
+        1.94,
+        1.94,
+        2.44
+      ]
+    },
+    {
+      "formula": "NaMoN2",
+      "polytype": "LayeredNitride_R3m",
+      "e_per_atom_ev": -7.536046,
+      "mace_min_thz": 1.261,
+      "low6_thz": [
+        1.26,
+        1.26,
+        1.8,
+        1.8,
+        1.8,
+        2.06
+      ]
+    },
+    {
+      "formula": "KMoN2",
+      "polytype": "LayeredNitride_R3m",
+      "e_per_atom_ev": -7.36937,
+      "mace_min_thz": -0.654,
+      "low6_thz": [
+        -0.65,
+        -0.65,
+        1.07,
+        1.07,
+        1.07,
+        1.45
+      ]
+    },
+    {
+      "formula": "NaWN2",
+      "polytype": "LayeredNitride_R3m",
+      "e_per_atom_ev": -8.143159,
+      "mace_min_thz": 1.024,
+      "low6_thz": [
+        1.02,
+        1.02,
+        2.17,
+        2.23,
+        2.24,
+        2.24
+      ]
+    },
+    {
+      "formula": "KWN2",
+      "polytype": "LayeredNitride_R3m",
+      "e_per_atom_ev": -7.978801,
+      "mace_min_thz": 0.983,
+      "low6_thz": [
+        0.98,
+        0.98,
+        2.2,
+        2.2,
+        2.23,
+        2.23
+      ]
+    },
+    {
+      "formula": "YRh3B2",
+      "polytype": "Kagome_P6mmm",
+      "e_per_atom_ev": -7.673661,
+      "mace_min_thz": 0.998,
+      "low6_thz": [
+        1.0,
+        1.0,
+        1.0,
+        1.13,
+        1.13,
+        1.13
+      ]
+    },
+    {
+      "formula": "CaRh3B2",
+      "polytype": "Kagome_P6mmm",
+      "e_per_atom_ev": -6.843319,
+      "mace_min_thz": 1.833,
+      "low6_thz": [
+        1.83,
+        1.83,
+        1.83,
+        2.19,
+        2.19,
+        2.19
+      ]
+    },
+    {
+      "formula": "MgScB4",
+      "polytype": "DiborideSuperlattice",
+      "e_per_atom_ev": -6.273032,
+      "mace_min_thz": 3.93,
+      "low6_thz": [
+        3.93,
+        3.93,
+        4.93,
+        4.93,
+        4.93,
+        6.11
+      ]
+    },
+    {
+      "formula": "AlScB4",
+      "polytype": "DiborideSuperlattice",
+      "e_per_atom_ev": -6.653856,
+      "mace_min_thz": 5.287,
+      "low6_thz": [
+        5.29,
+        5.29,
+        6.03,
+        6.03,
+        6.03,
+        6.24
+      ]
+    },
+    {
+      "formula": "NaMoN2_2H",
+      "polytype": "P63/mmc_2H",
+      "e_per_atom_ev": -7.555835,
+      "de_vs_r3m_mev_at": -19.8,
+      "mace_min_thz": 1.666,
+      "low6_thz": [
+        1.67,
+        1.67,
+        2.01,
+        2.01,
+        2.01,
+        2.17
+      ]
+    },
+    {
+      "formula": "KMoN2_2H",
+      "polytype": "P63/mmc_2H",
+      "e_per_atom_ev": -7.377343,
+      "de_vs_r3m_mev_at": -8.0,
+      "mace_min_thz": -0.57,
+      "low6_thz": [
+        -0.57,
+        -0.57,
+        1.42,
+        1.42,
+        1.42,
+        1.53
+      ]
+    }
+  ],
+  "elapsed_s": 398.7
+}

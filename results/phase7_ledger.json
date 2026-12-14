@@ -17,6 +17,56 @@
         "n_near_hull_30mev": 76,
         "elapsed_s": 310.2
       }
+    },
+    {
+      "ts_utc": "2026-12-13T22:40:59.687733+00:00",
+      "stage": "Phase7_Batch_4a_75Ry_kjpaw_DFPT",
+      "status": "ok",
+      "balance_cu": 4280.91,
+      "p7_spent_cu": 0.79,
+      "summary": {
+        "jobs": [
+          "LiMoN2_R3m",
+          "NaMoN2_R3m"
+        ],
+        "elapsed_s": 625.5
+      }
+    },
+    {
+      "ts_utc": "2026-12-13T23:33:26.081939+00:00",
+      "stage": "Phase7_Batch_kmon2_75Ry_kjpaw_DFPT",
+      "status": "ok",
+      "balance_cu": 4278.93,
+      "p7_spent_cu": 2.77,
+      "summary": {
+        "jobs": [
+          "KMoN2_R3m"
+        ],
+        "elapsed_s": 424.0
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T00:11:37.946372+00:00",
+      "stage": "Phase7_MACE_Phonons_And_2H_Polymorph_Check",
+      "status": "ok",
+      "balance_cu": 4277.58,
+      "p7_spent_cu": 4.12,
+      "summary": {
+        "file": "results/phase7_stage4_mace_phonons_out/p7_mace_phonons.json"
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T00:58:26.426126+00:00",
+      "stage": "Phase7_Batch_namon2_75Ry_kjpaw_DFPT",
+      "status": "ok",
+      "balance_cu": 4275.68,
+      "p7_spent_cu": 6.02,
+      "summary": {
+        "jobs": [
+          "NaMoN2_R3m"
+        ],
+        "elapsed_s": 1358.7
+      }
     }
   ]
 }
