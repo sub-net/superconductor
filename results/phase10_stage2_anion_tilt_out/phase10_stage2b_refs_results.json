@@ -1,0 +1,120 @@
+{
+  "ecutwfc_ry": 55.0,
+  "refs": {
+    "LaOF_P4nmm": {
+      "tag": "LaOF_P4nmm",
+      "nat": 6,
+      "counts": {
+        "La": 2,
+        "O": 2,
+        "F": 2
+      },
+      "e_tot_ev": -15233.192366,
+      "e_ev_per_atom": -2538.865394,
+      "elapsed_s": 62.6
+    },
+    "LaF3_tysonite": {
+      "tag": "LaF3_tysonite",
+      "nat": 8,
+      "counts": {
+        "La": 2,
+        "F": 6
+      },
+      "e_tot_ev": -17335.483563,
+      "e_ev_per_atom": -2166.935445,
+      "elapsed_s": 35.8
+    },
+    "SrF2": {
+      "tag": "SrF2",
+      "nat": 3,
+      "counts": {
+        "Sr": 1,
+        "F": 2
+      },
+      "e_tot_ev": -5163.804416,
+      "e_ev_per_atom": -1721.268139,
+      "elapsed_s": 7.3
+    },
+    "YOF": {
+      "tag": "YOF",
+      "nat": 6,
+      "counts": {
+        "Y": 2,
+        "O": 2,
+        "F": 2
+      },
+      "e_tot_ev": -10454.202773,
+      "e_ev_per_atom": -1742.367129,
+      "elapsed_s": 31.6
+    },
+    "Y2O3": {
+      "tag": "Y2O3",
+      "nat": 5,
+      "counts": {
+        "Y": 2,
+        "O": 3
+      },
+      "e_tot_ev": -9402.360265,
+      "e_ev_per_atom": -1880.472053,
+      "elapsed_s": 18.6
+    },
+    "NiF2_U4": {
+      "tag": "NiF2_U4",
+      "nat": 6,
+      "counts": {
+        "Ni": 2,
+        "F": 4
+      },
+      "e_tot_ev": -8284.789397,
+      "e_ev_per_atom": -1380.798233,
+      "elapsed_s": 56.6
+    },
+    "La2NiO4_U4": {
+      "tag": "La2NiO4_U4",
+      "nat": 7,
+      "counts": {
+        "La": 2,
+        "Ni": 1,
+        "O": 4
+      },
+      "e_tot_ev": -17272.409698,
+      "e_ev_per_atom": -2467.4871,
+      "elapsed_s": 106.3
+    },
+    "CuF2_U4": {
+      "tag": "CuF2_U4",
+      "nat": 6,
+      "counts": {
+        "Cu": 2,
+        "F": 4
+      },
+      "e_tot_ev": -9028.972094,
+      "e_ev_per_atom": -1504.828682,
+      "elapsed_s": 87.3
+    },
+    "CuO_U4": {
+      "tag": "CuO_U4",
+      "nat": 4,
+      "counts": {
+        "Cu": 2,
+        "O": 2
+      },
+      "e_tot_ev": -6929.164199,
+      "e_ev_per_atom": -1732.29105,
+      "elapsed_s": 55.6
+    },
+    "LaBa2Ni2O6_precursor": {
+      "tag": "LaBa2Ni2O6_precursor",
+      "nat": 11,
+      "counts": {
+        "La": 1,
+        "Ba": 2,
+        "Ni": 2,
+        "O": 6
+      },
+      "e_tot_ev": -26566.538025,
+      "e_ev_per_atom": -2415.13982,
+      "elapsed_s": 379.8
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "phase": "Phase 10 \u2014 Self-Consistent 4-Orbital FLEX, Anion-Order & 24-Atom Tilt Proof, Topotactic Synthesis & Next-Gen Oxyfluoride Frontier",
+  "started_utc": "2026-12-14T17:55:45.387339+00:00",
+  "baseline_cu": 4269.76,
+  "max_p10_cu": 15.0,
+  "hard_floor_cu": 4254.76,
+  "stages": [
+    {
+      "ts_utc": "2026-12-14T17:55:45.387359+00:00",
+      "stage": "Phase10_Stage1_T4_MACE_PreRelax17_and_300K_MD",
+      "status": "ok",
+      "balance_cu": 4269.13,
+      "p10_spent_cu": 0.63,
+      "summary": {
+        "n_relaxed": 17,
+        "md_300k": {
+          "LaSr2Ni2O5F2": {
+            "mean_rmsd_a": 0.2347,
+            "pass": true
+          },
+          "LaBaSrNi2O5F2": {
+            "mean_rmsd_a": 0.2277,
+            "pass": true
+          },
+          "YBa2Ni2O5F2": {
+            "mean_rmsd_a": 0.3781,
+            "pass": false
+          },
+          "La2Ba2Ni3O8F2": {
+            "mean_rmsd_a": 0.2583,
+            "pass": false
+          }
+        }
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T18:10:51.503591+00:00",
+      "stage": "Phase10_Stage2b_55Ry_Strict5ElemRefs_Topotactic",
+      "status": "ok",
+      "balance_cu": 4269.0,
+      "p10_spent_cu": 0.76,
+      "summary": {
+        "n_refs": 10
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T19:12:39.698351+00:00",
+      "stage": "Phase10_Stage3b_55Ry_FullBZ_eg_Bands",
+      "status": "ok",
+      "balance_cu": 4268.44,
+      "p10_spent_cu": 1.32,
+      "summary": {
+        "n_band_systems": 4
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T19:23:41.108449+00:00",
+      "stage": "Phase10_Stage3c_55Ry_Trilayer_La2Ba2Ni3O8F2",
+      "status": "ok",
+      "balance_cu": 4268.35,
+      "p10_spent_cu": 1.41,
+      "summary": {
+        "a_a": 3.8993,
+        "d_ni_oap_a": 1.927,
+        "j_perp_mev_per_bridge": -47.59
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T19:50:54.485605+00:00",
+      "stage": "Phase10_Complete_AnionOrder_TiltPES_Topotactic_ConvergedFLEX",
+      "status": "ok",
+      "balance_cu": 4268.24,
+      "p10_spent_cu": 1.52,
+      "summary": {
+        "de_inner_F_ev_fu": 0.8105,
+        "de_eq_F_ev_fu": 0.8346,
+        "tilt_172p6_vs_180_mev_at": 4.04,
+        "topotactic_dh_ev_fu": -1.8332,
+        "flex_la1p7ba1p3_100k": 0.777,
+        "flex_ratio_vs_la3ni2o7_20gpa": 1.5,
+        "trilayer_j_perp_mev": -47.6,
+        "active_colab_sessions": 0
+      }
+    }
+  ]
+}

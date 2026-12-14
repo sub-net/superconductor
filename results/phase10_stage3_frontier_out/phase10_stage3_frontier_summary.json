@@ -1,0 +1,61 @@
+{
+  "ecutwfc_ry": 55.0,
+  "u_ni_ev": 4.0,
+  "oxyfluoride_family": [
+    {
+      "name": "LaBa2Ni2O5F2",
+      "type": "bilayer",
+      "a_a": 3.913,
+      "d_ni_oap_a": 1.9577,
+      "e_gs_ev_at": -2301.52293,
+      "e_hull_bin_tern_mev_at": 14.3,
+      "j_perp_mev_per_bridge": 250.26,
+      "md_300k_rmsd_a": 0.2189,
+      "md_300k_pass": true
+    },
+    {
+      "name": "LaBaSrNi2O5F2",
+      "type": "bilayer",
+      "a_a": 3.893,
+      "d_ni_oap_a": 1.9712,
+      "e_gs_ev_at": -2102.065726,
+      "e_hull_bin_tern_mev_at": 36.9,
+      "j_perp_mev_per_bridge": 132.9,
+      "md_300k_rmsd_a": 0.2277,
+      "md_300k_pass": true
+    },
+    {
+      "name": "LaSr2Ni2O5F2",
+      "type": "bilayer",
+      "a_a": 3.875,
+      "d_ni_oap_a": 1.9814,
+      "e_gs_ev_at": -1902.612474,
+      "e_hull_bin_tern_mev_at": 30.5,
+      "j_perp_mev_per_bridge": 123.2,
+      "md_300k_rmsd_a": 0.2347,
+      "md_300k_pass": true
+    },
+    {
+      "name": "La2Ba2Ni3O8F2",
+      "type": "trilayer",
+      "a_a": 3.899,
+      "d_ni_oap_a": 1.927,
+      "e_gs_ev_at": -2240.179645,
+      "e_hull_bin_tern_mev_at": 19.5,
+      "j_perp_mev_per_bridge": -47.6,
+      "md_300k_rmsd_a": 0.2583,
+      "md_300k_pass": false
+    },
+    {
+      "name": "YBa2Ni2O5F2",
+      "type": "bilayer",
+      "a_a": 3.886,
+      "d_ni_oap_a": null,
+      "e_gs_ev_at": null,
+      "e_hull_bin_tern_mev_at": null,
+      "j_perp_mev_per_bridge": null,
+      "md_300k_rmsd_a": 0.3781,
+      "md_300k_pass": false
+    }
+  ]
+}

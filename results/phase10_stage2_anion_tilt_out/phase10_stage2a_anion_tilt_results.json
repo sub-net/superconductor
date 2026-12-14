@@ -1,0 +1,66 @@
+{
+  "ecutwfc_ry": 55.0,
+  "u_ni_ev": 4.0,
+  "anion_site_preference": {
+    "runs": {
+      "LaBa2Ni2O5F2_outer_F2": {
+        "tag": "LaBa2Ni2O5F2_outer_F2",
+        "nat": 12,
+        "e_tot_ev": -27618.26664,
+        "e_ev_per_atom": -2301.52222,
+        "abs_mag_per_ni": 1.6,
+        "elapsed_s": 316.7
+      },
+      "LaBa2Ni2O5F2_inner_F_swap": {
+        "tag": "LaBa2Ni2O5F2_inner_F_swap",
+        "nat": 12,
+        "e_tot_ev": -27617.456124,
+        "e_ev_per_atom": -2301.454677,
+        "abs_mag_per_ni": 1.72,
+        "elapsed_s": 399.2
+      },
+      "LaBa2Ni2O5F2_eq_F_swap": {
+        "tag": "LaBa2Ni2O5F2_eq_F_swap",
+        "nat": 12,
+        "e_tot_ev": -27617.432064,
+        "e_ev_per_atom": -2301.452672,
+        "abs_mag_per_ni": 1.68,
+        "elapsed_s": 447.3
+      }
+    },
+    "de_inner_minus_outer_ev_per_fu": 0.8105,
+    "de_inner_minus_outer_mev_at": 67.54,
+    "de_eq_minus_outer_ev_per_fu": 0.8346,
+    "de_eq_minus_outer_mev_at": 69.55,
+    "outer_F2_is_ground_state": true
+  },
+  "tilt_pes_24atom_50ry": [
+    {
+      "tag": "tilt24_flat_180deg",
+      "nat": 24,
+      "amp_a": 0.0,
+      "ni_o_ni_angle_deg": 180.0,
+      "e_ev_per_atom": -2301.519604,
+      "de_vs_flat_mev_at": 0.0,
+      "elapsed_s": 781.5
+    },
+    {
+      "tag": "tilt24_tilt_173deg",
+      "nat": 24,
+      "amp_a": 0.09,
+      "ni_o_ni_angle_deg": 172.56,
+      "e_ev_per_atom": -2301.515568,
+      "de_vs_flat_mev_at": 4.04,
+      "elapsed_s": 1072.3
+    }
+  ],
+  "topotactic_synthesis": {
+    "reaction": "LaBa2Ni2O6 + CuF2 -> LaBa2Ni2O5F2 + CuO",
+    "precursor_e_hull_mev_at": -86.5,
+    "dh_rxn_ev_per_fu": -1.8332,
+    "dh_rxn_kj_per_mol": -176.9,
+    "spontaneous_exothermic": true,
+    "strict_28_bin_tern_hull_mev_at": 14.3,
+    "strict_29_with_o6_precursor_hull_mev_at": 53.9
+  }
+}

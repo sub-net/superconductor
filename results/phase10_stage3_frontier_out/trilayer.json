@@ -1,0 +1,19 @@
+{
+  "name": "La2Ba2Ni3O8F2",
+  "is_trilayer": true,
+  "nat": 17,
+  "counts": {
+    "La": 2,
+    "Ba": 2,
+    "Ni": 3,
+    "O": 8,
+    "F": 2
+  },
+  "a_a": 3.8993,
+  "c_a": 30.6566,
+  "d_ni_oap_a": 1.927,
+  "e_afm_ev_at": -2240.174046,
+  "e_fm_ev_at": -2240.179645,
+  "j_perp_mev_per_bridge": -47.59,
+  "elapsed_s": 2476.6
+}
