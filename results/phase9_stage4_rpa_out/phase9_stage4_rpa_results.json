@@ -1,0 +1,367 @@
+{
+  "u_fraction_of_uc": 0.92,
+  "jh_ratio": 0.15,
+  "nk": 20,
+  "results": [
+    {
+      "name": "La3Ni2O7_0GPa",
+      "dft_e_gamma_M_ev": -0.0249,
+      "dft_t_perp_ev": -0.5916,
+      "dft_w_dx2_ev": 3.6443,
+      "tb_delta_eg_ev": 0.8501,
+      "tb_n_e_dimer": 3.0,
+      "rpa": {
+        "name": "La3Ni2O7_0GPa",
+        "n_electrons_per_dimer": 3.0,
+        "u_crit_ev": 1.1976,
+        "u_used_ev": 1.1018,
+        "stoner_ratio_u_over_uc": 0.92,
+        "q_peak_pi": [
+          0.6,
+          1.0
+        ],
+        "chi_s_max": 3.28,
+        "lambda_rpa_leading": 0.8592,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "overlap_spm": 0.817,
+        "overlap_d_wave": 0.0,
+        "lambda_spm_proj": 0.2911,
+        "lambda_dwave_proj": -0.2909,
+        "gamma_pocket": {
+          "mu_ev": -0.2685,
+          "e_gamma_top_ev": -0.0252,
+          "gamma_pocket_active": false,
+          "dz2_splitting_2tperp_ev": 1.1832,
+          "dos_dz2_ef": 0.594,
+          "dos_dx2y2_ef": 0.747,
+          "dos_tot_ef": 1.34
+        },
+        "n_fs_points": 93
+      }
+    },
+    {
+      "name": "La3Ni2O7_20GPa",
+      "dft_e_gamma_M_ev": -0.0008,
+      "dft_t_perp_ev": -0.6937,
+      "dft_w_dx2_ev": 4.1313,
+      "tb_delta_eg_ev": 0.8008,
+      "tb_n_e_dimer": 3.0,
+      "rpa": {
+        "name": "La3Ni2O7_20GPa",
+        "n_electrons_per_dimer": 3.0,
+        "u_crit_ev": 1.3533,
+        "u_used_ev": 1.2451,
+        "stoner_ratio_u_over_uc": 0.92,
+        "q_peak_pi": [
+          0.0,
+          1.0
+        ],
+        "chi_s_max": 3.68,
+        "lambda_rpa_leading": 1.0906,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "overlap_spm": 0.834,
+        "overlap_d_wave": 0.0,
+        "lambda_spm_proj": 0.6669,
+        "lambda_dwave_proj": -0.1892,
+        "gamma_pocket": {
+          "mu_ev": -0.332,
+          "e_gamma_top_ev": -0.0145,
+          "gamma_pocket_active": true,
+          "dz2_splitting_2tperp_ev": 1.3874,
+          "dos_dz2_ef": 0.647,
+          "dos_dx2y2_ef": 0.656,
+          "dos_tot_ef": 1.303
+        },
+        "n_fs_points": 85
+      }
+    },
+    {
+      "name": "Sr3Ni2O5Cl2_Yamane2024",
+      "dft_e_gamma_M_ev": -0.3554,
+      "dft_t_perp_ev": -0.7429,
+      "dft_w_dx2_ev": 3.8346,
+      "tb_delta_eg_ev": 2.276,
+      "tb_n_e_dimer": 2.0,
+      "rpa": {
+        "name": "Sr3Ni2O5Cl2_Yamane2024",
+        "n_electrons_per_dimer": 2.0,
+        "u_crit_ev": null,
+        "u_used_ev": null,
+        "stoner_ratio_u_over_uc": null,
+        "q_peak_pi": [
+          0.0,
+          0.0
+        ],
+        "chi_s_max": 0.0,
+        "lambda_rpa_leading": 0.0,
+        "leading_symmetry": "gapped_insulator (0 FS)",
+        "overlap_spm": 0.0,
+        "overlap_d_wave": 0.0,
+        "lambda_spm_proj": 0.0,
+        "lambda_dwave_proj": 0.0,
+        "gamma_pocket": {
+          "mu_ev": -1.6027,
+          "e_gamma_top_ev": -0.2682,
+          "gamma_pocket_active": false,
+          "dz2_splitting_2tperp_ev": 1.4858,
+          "dos_dz2_ef": 0.0,
+          "dos_dx2y2_ef": 0.0,
+          "dos_tot_ef": 0.0
+        },
+        "n_fs_points": 0
+      }
+    },
+    {
+      "name": "LaSr2Ni2O5Cl2_0GPa",
+      "dft_e_gamma_M_ev": -0.432,
+      "dft_t_perp_ev": -0.6454,
+      "dft_w_dx2_ev": 3.4393,
+      "tb_delta_eg_ev": 1.2711,
+      "tb_n_e_dimer": 3.0,
+      "rpa": {
+        "name": "LaSr2Ni2O5Cl2_0GPa",
+        "n_electrons_per_dimer": 3.0,
+        "u_crit_ev": 1.5142,
+        "u_used_ev": 1.3931,
+        "stoner_ratio_u_over_uc": 0.92,
+        "q_peak_pi": [
+          1.0,
+          1.0
+        ],
+        "chi_s_max": 6.99,
+        "lambda_rpa_leading": 0.056,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "overlap_spm": 0.022,
+        "overlap_d_wave": 0.0,
+        "lambda_spm_proj": -0.954,
+        "lambda_dwave_proj": -0.6259,
+        "gamma_pocket": {
+          "mu_ev": -0.3449,
+          "e_gamma_top_ev": -0.4236,
+          "gamma_pocket_active": false,
+          "dz2_splitting_2tperp_ev": 1.2908,
+          "dos_dz2_ef": 0.71,
+          "dos_dx2y2_ef": 0.577,
+          "dos_tot_ef": 1.288
+        },
+        "n_fs_points": 89
+      }
+    },
+    {
+      "name": "LaSr2Ni2O5Cl2_hole15",
+      "dft_e_gamma_M_ev": -0.2289,
+      "dft_t_perp_ev": -0.6667,
+      "dft_w_dx2_ev": 3.5138,
+      "tb_delta_eg_ev": 1.1318,
+      "tb_n_e_dimer": 2.7,
+      "rpa": {
+        "name": "LaSr2Ni2O5Cl2_hole15",
+        "n_electrons_per_dimer": 2.7,
+        "u_crit_ev": 1.3351,
+        "u_used_ev": 1.2283,
+        "stoner_ratio_u_over_uc": 0.92,
+        "q_peak_pi": [
+          1.0,
+          1.0
+        ],
+        "chi_s_max": 4.56,
+        "lambda_rpa_leading": 0.1473,
+        "leading_symmetry": "extended-s-wave",
+        "overlap_spm": 0.0,
+        "overlap_d_wave": 0.401,
+        "lambda_spm_proj": -0.1399,
+        "lambda_dwave_proj": -0.3291,
+        "gamma_pocket": {
+          "mu_ev": -0.4334,
+          "e_gamma_top_ev": -0.2171,
+          "gamma_pocket_active": false,
+          "dz2_splitting_2tperp_ev": 1.3334,
+          "dos_dz2_ef": 0.465,
+          "dos_dx2y2_ef": 0.914,
+          "dos_tot_ef": 1.379
+        },
+        "n_fs_points": 92
+      }
+    },
+    {
+      "name": "LaSr2Ni2O5Cl2_hole30",
+      "dft_e_gamma_M_ev": -0.1296,
+      "dft_t_perp_ev": -0.6806,
+      "dft_w_dx2_ev": 3.5798,
+      "tb_delta_eg_ev": 1.1248,
+      "tb_n_e_dimer": 2.4,
+      "rpa": {
+        "name": "LaSr2Ni2O5Cl2_hole30",
+        "n_electrons_per_dimer": 2.4,
+        "u_crit_ev": 1.197,
+        "u_used_ev": 1.1012,
+        "stoner_ratio_u_over_uc": 0.92,
+        "q_peak_pi": [
+          0.0,
+          1.0
+        ],
+        "chi_s_max": 4.54,
+        "lambda_rpa_leading": 0.0172,
+        "leading_symmetry": "extended-s-wave",
+        "overlap_spm": 0.0,
+        "overlap_d_wave": 0.252,
+        "lambda_spm_proj": -1.1764,
+        "lambda_dwave_proj": -0.8087,
+        "gamma_pocket": {
+          "mu_ev": -0.5288,
+          "e_gamma_top_ev": -0.1286,
+          "gamma_pocket_active": false,
+          "dz2_splitting_2tperp_ev": 1.3612,
+          "dos_dz2_ef": 0.64,
+          "dos_dx2y2_ef": 1.262,
+          "dos_tot_ef": 1.901
+        },
+        "n_fs_points": 110
+      }
+    },
+    {
+      "name": "LaBa2Ni2O5F2_0GPa",
+      "dft_e_gamma_M_ev": -0.8848,
+      "dft_t_perp_ev": -0.5857,
+      "dft_w_dx2_ev": 3.5496,
+      "tb_delta_eg_ev": 2.276,
+      "tb_n_e_dimer": 3.0,
+      "rpa": {
+        "name": "LaBa2Ni2O5F2_0GPa",
+        "n_electrons_per_dimer": 3.0,
+        "u_crit_ev": 1.2055,
+        "u_used_ev": 1.1091,
+        "stoner_ratio_u_over_uc": 0.92,
+        "q_peak_pi": [
+          0.6,
+          1.4
+        ],
+        "chi_s_max": 21.57,
+        "lambda_rpa_leading": 0.5451,
+        "leading_symmetry": "d_{x2-y2}-wave",
+        "overlap_spm": 0.0,
+        "overlap_d_wave": 0.881,
+        "lambda_spm_proj": -3.4371,
+        "lambda_dwave_proj": 0.3552,
+        "gamma_pocket": {
+          "mu_ev": -1.1174,
+          "e_gamma_top_ev": -0.5963,
+          "gamma_pocket_active": false,
+          "dz2_splitting_2tperp_ev": 1.1714,
+          "dos_dz2_ef": 0.894,
+          "dos_dx2y2_ef": 0.079,
+          "dos_tot_ef": 0.973
+        },
+        "n_fs_points": 56
+      }
+    },
+    {
+      "name": "LaBa2Ni2O5F2_LSAT",
+      "dft_e_gamma_M_ev": -0.9892,
+      "dft_t_perp_ev": -0.5678,
+      "dft_w_dx2_ev": 3.6954,
+      "tb_delta_eg_ev": 2.276,
+      "tb_n_e_dimer": 3.0,
+      "rpa": {
+        "name": "LaBa2Ni2O5F2_LSAT",
+        "n_electrons_per_dimer": 3.0,
+        "u_crit_ev": 1.2178,
+        "u_used_ev": 1.1204,
+        "stoner_ratio_u_over_uc": 0.92,
+        "q_peak_pi": [
+          0.6,
+          0.6
+        ],
+        "chi_s_max": 21.43,
+        "lambda_rpa_leading": 0.4403,
+        "leading_symmetry": "d_{x2-y2}-wave",
+        "overlap_spm": 0.0,
+        "overlap_d_wave": 0.836,
+        "lambda_spm_proj": -3.1895,
+        "lambda_dwave_proj": 0.2164,
+        "gamma_pocket": {
+          "mu_ev": -1.1427,
+          "e_gamma_top_ev": -0.5531,
+          "gamma_pocket_active": false,
+          "dz2_splitting_2tperp_ev": 1.1356,
+          "dos_dz2_ef": 0.869,
+          "dos_dx2y2_ef": 0.077,
+          "dos_tot_ef": 0.946
+        },
+        "n_fs_points": 60
+      }
+    },
+    {
+      "name": "LaBa2Ni2O5F2_hole15",
+      "dft_e_gamma_M_ev": -0.6521,
+      "dft_t_perp_ev": -0.6183,
+      "dft_w_dx2_ev": 3.628,
+      "tb_delta_eg_ev": 2.276,
+      "tb_n_e_dimer": 2.7,
+      "rpa": {
+        "name": "LaBa2Ni2O5F2_hole15",
+        "n_electrons_per_dimer": 2.7,
+        "u_crit_ev": 1.0697,
+        "u_used_ev": 0.9841,
+        "stoner_ratio_u_over_uc": 0.92,
+        "q_peak_pi": [
+          1.6,
+          0.4
+        ],
+        "chi_s_max": 25.39,
+        "lambda_rpa_leading": 0.3557,
+        "leading_symmetry": "extended-s-wave",
+        "overlap_spm": 0.0,
+        "overlap_d_wave": 0.025,
+        "lambda_spm_proj": -3.4131,
+        "lambda_dwave_proj": -0.7223,
+        "gamma_pocket": {
+          "mu_ev": -1.2265,
+          "e_gamma_top_ev": -0.5198,
+          "gamma_pocket_active": false,
+          "dz2_splitting_2tperp_ev": 1.2366,
+          "dos_dz2_ef": 1.319,
+          "dos_dx2y2_ef": 0.173,
+          "dos_tot_ef": 1.492
+        },
+        "n_fs_points": 84
+      }
+    },
+    {
+      "name": "LaBa2Ni2O5F2_LSAT_hole15",
+      "dft_e_gamma_M_ev": -0.7405,
+      "dft_t_perp_ev": -0.6,
+      "dft_w_dx2_ev": 3.7731,
+      "tb_delta_eg_ev": 2.276,
+      "tb_n_e_dimer": 2.7,
+      "rpa": {
+        "name": "LaBa2Ni2O5F2_LSAT_hole15",
+        "n_electrons_per_dimer": 2.7,
+        "u_crit_ev": 1.0754,
+        "u_used_ev": 0.9893,
+        "stoner_ratio_u_over_uc": 0.92,
+        "q_peak_pi": [
+          1.6,
+          0.4
+        ],
+        "chi_s_max": 25.27,
+        "lambda_rpa_leading": 0.3322,
+        "leading_symmetry": "extended-s-wave",
+        "overlap_spm": 0.0,
+        "overlap_d_wave": 0.024,
+        "lambda_spm_proj": -3.2145,
+        "lambda_dwave_proj": -0.7058,
+        "gamma_pocket": {
+          "mu_ev": -1.2574,
+          "e_gamma_top_ev": -0.4706,
+          "gamma_pocket_active": false,
+          "dz2_splitting_2tperp_ev": 1.2,
+          "dos_dz2_ef": 1.288,
+          "dos_dx2y2_ef": 0.17,
+          "dos_tot_ef": 1.458
+        },
+        "n_fs_points": 92
+      }
+    }
+  ]
+}

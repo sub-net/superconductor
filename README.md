@@ -1,19 +1,27 @@
 # Ambient-Pressure Superconductor Discovery & Verification Pipeline (`sc-discover`)
 
-Open-source computational discovery, auditing, and verification pipeline for ambient-pressure and low-pressure superconductors — spanning **~490 screened crystals across 8 research phases** with exact `55–75 Ry` Quantum ESPRESSO 7.2 PAW hulls, spin-polarized magnetism & `PBE+U` superexchange ($J_\perp, J_\parallel$) gates, commensurate full-BZ DFPT+EPC, coupled two-gap Matsubara Eliashberg (`anisotropic_me.py`), and `300 K / 600 K` GPU MACE-MP-0 molecular dynamics.
+Open-source computational discovery, auditing, and verification pipeline for ambient-pressure and low-pressure superconductors — spanning **~490 screened crystals across 9 research phases** with exact `55–75 Ry` Quantum ESPRESSO 7.2 PAW hulls, `24-atom` `PBE+U` superexchange ($J_\perp, J_\parallel$) gates, DFT-parameterized 4-band multi-orbital RPA spin-fluctuation pairing (`rpa_bilayer.py`), commensurate full-BZ DFPT+EPC, coupled two-gap Matsubara Eliashberg (`anisotropic_me.py`), and `300 K / 600 K` GPU MACE-MP-0 molecular dynamics.
 
 > **Peer-Review Rigor Standard (Phases 6–7 Complete):** After an independent physics audit exposed five classic DFT/DFPT shortcuts in our early Phase-5 draft (`ΔH_elem` instead of true multi-phase LP `E_hull`, coarse q-grid inflation of isotropic `MgB2`, odd `3×3×3` FCC grid skipping `Li2BH6`'s zone-boundary `L`-mode instability, `46 Ry` under-convergence, and literature novelty framing), **Phase 6** calibrated the entire pipeline to `75 Ry` (`MgB2` isotropic `22.2–27.0 K` / two-gap `39.7–43.5 K` vs `39.0 K` lab; `Li2BH6` `L`-mode stabilization at `16 GPa`, `122.4 K` vs `~121 K` published), and **Phase 7** (`9.97 CU`) screened **124 genuinely unexplored ambient-pressure crystals** with strict `E_hull <= 30 meV/at`, `nspin=2` magnetism, anti-site disorder, and `300 K / 600 K` MD gates.
 
 ![Phase 7 Ambient-Pressure Discovery Funnel: True Multi-Phase Convex Hull and Electronic DOS](results/phase7_124_candidate_hull_landscape.png)
 
-## Headline Verified Findings (Phases 6–8)
+## Headline Verified Findings (Phases 6–9)
 
-1. **Phase 8 — Brand-New Ambient-Pressure Unconventional Bilayer Nickelate Oxyhalides ([PHASE8_REPORT.md](PHASE8_REPORT.md), `1.61 CU`):**
-   - Designed centrosymmetric di-apical `I4/mmm` **`Ln Ae2 Ni2 O5 X2`** (`Ni^{2.5+}` exact, 0 prior papers on arXiv/web) that eliminates both the oxygen-vacancy chaos of `La2SrNi2O7` and the polar mirror-symmetry breaking of `La2BaNi2O6F`, using the trans-influence to compress the inner `Ni–O–Ni` bridge to `1.91–1.96 Å` at **`1 atm`**.
+1. **Phase 9 — Deep Proof, 4-Band Multi-Orbital RPA & Exhaustive Novelty Audit ([PHASE9_REPORT.md](PHASE9_REPORT.md), `0.36 CU`):**
+   - **Exact Lab Calibration (`Yamane 2024` / `Ochi 2025`):** Our `55 Ry` PAW DFT reproduces Ochi et al.'s `Sr3Ni2O5Cl2` hopping to `0.001 eV` (`|t_perp| = 0.743` vs `0.744 eV`), and our 4-band RPA solver (`rpa_bilayer.py`) reproduces **both** `La3Ni2O7` (`0 → 20 GPa`: `λ_RPA = 0.859 → 1.091`, pure `s±`) **and** Yamane's non-superconducting `Sr3Ni2O5Cl2` (`λ_RPA = 0.000`, `gapped_insulator`).
+   - **100% Novel Flagship Discovery — `LaBa2Ni2O5F2` & `La_{1+y}Ba_{2-y}Ni2O5F2` (`0` prior hits across arXiv `1991–Dec 2026` + journals):** Outer `F-` ligands bury the `d_{z^2}` bonding band `-0.885 eV` below $E_F$, isolating `d_{x^2-y^2}` and **spontaneously flipping RPA pairing symmetry from `s±` to pure cuprate-like `d_{x^2-y^2}`-wave at `1 atm`** (`λ_RPA = 0.545`, `ov = 0.881`). Electron-doping `La_{1+y}Ba_{2-y}Ni2O5F2` (`y = 0.40–0.74`, `n_{x^2-y^2} = 0.70–0.87/Ni`) lifts **`λ_RPA` to `0.72–0.77`** and Stoner $U_c$ to **`1.40–2.18 eV`**.
+   - **24-Atom `PBE+U` Magnetic Competition:** Both `LaBa2Ni2O5F2` (`|J_perp / J_par| = 3.95`, `J_par = -63.4 meV`) and `LaSr2Ni2O5Cl2` (`|J_perp / J_par| = 3.00`, `J_par = -64.2 meV`) favor metallic `A-AFM` (`-21 meV/at` below `G-AFM`) with **zero Néel Mott-insulating collapse** (`N(E_F) = 0.32–1.67 st/eV/fu` in both orders).
+   - **Accurate Prior-Art Framing:** `LaSr2Ni2O5Cl2` (`x = 1` stoichiometric `Ni^{2.5+}`) has `0` exact `x = 1` hits but sits on Ochi et al.'s (*PRB* 111, 064511, 2025, Appendix C `La0.3Sr2.7Ni2O5Cl2`) La-doped `Sr3Ni2O5Cl2` tie-line; `LaBa2Ni2O5F2`, `La_{1+y}Ba_{2-y}Ni2O5F2`, `LaBa2Ni2O5Cl2`, and `LaSr2Ni2O5F2` are **100% unexplored**.
+
+![Phase 9 Many-Body RPA Pairing and La_{1+y}Ba_{2-y}Ni2O5F2 Cuprate Dome](results/phase9_rpa_pairing_and_doping_dome.png)
+
+2. **Phase 8 — Ambient-Pressure Centrosymmetric Bilayer Nickelate Oxyhalides ([PHASE8_REPORT.md](PHASE8_REPORT.md), `1.61 CU`):**
+   - Designed centrosymmetric di-apical `I4/mmm` **`Ln Ae2 Ni2 O5 X2`** (`Ni^{2.5+}` exact) that eliminates both the oxygen-vacancy chaos of `La2SrNi2O7` and the inner-bridge `Ni–F–Ni` collapse of *Wu et al.* (`arXiv:2403.11713`), compressing the inner `Ni–O–Ni` bridge to `1.91–1.96 Å` at **`1 atm`**.
    - Exact `55 Ry` `PBE+U` (`U_Ni = 4.0 eV`, calibrated on `La3Ni2O7`: `0 GPa` `+52.3 meV` / `E_hull = -0.1 meV/at` → `20 GPa` `80 K` exp `+98.4 meV`):
-     - **`LaSr2Ni2O5Cl2` (`0 GPa`):** **Strictly on-hull (`E_hull = -8.6 meV/at`)**, **`J_perp = +192.3 meV/dimer` (`1.96×` `20 GPa` `80 K` `La3Ni2O7`!)**, `3.3×` lower tilt driving energy, **PASSES `300 K` (10 ps) MD (`0.206 Å`)**.
-     - **`LaBa2Ni2O5F2` (`0 GPa`):** **`E_hull = +14.3 meV/at`** (`18 meV/at` more stable than *Wu 2024* `La2BaNi2O6F`), **`J_perp = +250.3 meV/dimer` (`2.54×` `20 GPa` `80 K` `La3Ni2O7`!)**, matches `SrTiO3(001)` wafers to `-0.20%`, **PASSES `300 K` MD (`0.219 Å`)**.
-     - **`LaBa2Ni2O5Cl2` (`0 GPa`):** **`E_hull = +20.5 meV/at`**, **`J_perp = +235.2 meV/dimer` (`2.39×`)**, **PASSES `300 K` MD (`0.246 Å`)**.
+     - **`LaBa2Ni2O5F2` (`0 GPa`, 100% NEW):** **`E_hull = +14.3 meV/at`** (`18 meV/at` more stable than *Wu 2024* `La2BaNi2O6F`), **`J_perp = +250.3 meV/dimer` (`2.54×` `20 GPa` `80 K` `La3Ni2O7`!)**, matches `SrTiO3(001)` wafers to `-0.20%`, **PASSES `300 K` MD (`0.219 Å`)**.
+     - **`LaSr2Ni2O5Cl2` (`0 GPa`, `x = 1` endpoint):** **Strictly on-hull (`E_hull = -8.6 meV/at`)**, **`J_perp = +192.3 meV/dimer` (`1.96×` `20 GPa` `La3Ni2O7`)**, `3.3×` lower tilt driving energy, **PASSES `300 K` (10 ps) MD (`0.206 Å`)**.
+     - **`LaBa2Ni2O5Cl2` (`0 GPa`, 100% NEW):** **`E_hull = +20.5 meV/at`**, **`J_perp = +235.2 meV/dimer` (`2.39×`)**, **PASSES `300 K` MD (`0.246 Å`)**.
 
 ![Phase 8 Discovery: Centrosymmetric Di-Apical Bilayer Oxyhalides Double J_perp at 1 atm and Pass True Hull](results/phase8_unconventional_jperp_and_hull.png)
 
@@ -37,14 +45,15 @@ Open-source computational discovery, auditing, and verification pipeline for amb
 
 ## Repository Layout
 
-- **`PHASE8_REPORT.md`** — Phase 8 Unconventional Discovery Report: `87`-candidate screen, centrosymmetric `LaSr2Ni2O5Cl2` (`-8.6 meV/at`, `192 meV`) & `LaBa2Ni2O5F2` (`+14.3 meV/at`, `250 meV`) at `1 atm`, `55 Ry` `PBE+U` hulls & `projwfc.x`, `300/600 K` MD, and Cu-Kα XRD synthesis blueprint
+- **`PHASE9_REPORT.md`** — Phase 9 Deep Proof (`0.36 CU`): `55 Ry` PAW band calibration (`Sr3Ni2O5Cl2` `|t_perp|=0.743` vs Ochi `0.744 eV`), `24-atom` `PBE+U` `J_perp/J_par` & metallicity audit (`|J_perp/J_par| = 3.0–3.95`), calibrated 4-band multi-orbital RPA (`LaBa2Ni2O5F2` `d_{x^2-y^2}`-wave `0.545` → `0.77` cuprate dome; Yamane `0.000` insulator), and exhaustive `1991–2026` literature novelty audit
+- **`PHASE8_REPORT.md`** — Phase 8 Unconventional Discovery Report: `87`-candidate screen, centrosymmetric `LaBa2Ni2O5F2` (`+14.3 meV/at`, `250 meV`) & `LaSr2Ni2O5Cl2` (`-8.6 meV/at`, `192 meV`) at `1 atm`, `55 Ry` `PBE+U` hulls & `projwfc.x`, `300/600 K` MD, and Cu-Kα XRD synthesis blueprint
 - **`PHASE7_REPORT.md`** — Phase 7 Final Report: 124-candidate screen, `75 Ry` hulls/magnetism/steric anti-site law, Delmas `2H-NaMoN2`/`2H-KMoN2`, `300/600 K` MD, commensurate `+2% MgB2` (`49.5–53.7 K`), Lab Synthesis Blueprint + Cu-Kα XRD peaks, and late-2026 unconventional watchlist
 - **`PHASE6_REPORT.md`** — Phase 6 Calibration & Peer-Review Audit: `75 Ry` true LP hulls, converged `MgB2` (`22–27 K` iso / `40–44 K` two-gap), and even-grid `Li2BH6` (`16 GPa`, `122.4 K`)
 - `PHASE5_REPORT.md` .. `DISCOVERY_REPORT.md` — Earlier Phases 1–5 reports (with explicit Phase-5 Errata documenting all methodological lessons)
-- `src/sc_discover/` — Core package (`eliashberg.py`, `anisotropic_me.py`, `hull.py`, `descriptors.py`, `penalties.py`, `asr.py`, `colab_runner.py`, `cli.py`, `models.py`, `benchmarks.py`, `generator.py`, `qe_export.py`, `pipeline.py`)
-- `scripts/` — Reproducible Colab (`CPU_HIGHMEM`, `T4`, `L4`) MACE-MP-0, QE 7.2 `75 Ry` PAW/DFPT, GPU MD, XRD, and plotting pipelines with double-layer OS `systemd` failsafe guards
-- `results/` — Verified `75 Ry` JSONs, `a2F.dos` spectra, Cu-Kα XRD tables, CU ledgers (`phase6_ledger.json`, `phase7_ledger.json`), and visually verified figures
-- `tests/` — `19` focused unit & regression tests (`tests/test_physics.py`, `tests/test_anisotropic_me.py`)
+- `src/sc_discover/` — Core package (`rpa_bilayer.py`, `eliashberg.py`, `anisotropic_me.py`, `hull.py`, `descriptors.py`, `penalties.py`, `asr.py`, `colab_runner.py`, `cli.py`, `models.py`, `benchmarks.py`, `generator.py`, `qe_export.py`, `pipeline.py`)
+- `scripts/` — Reproducible Colab (`CPU_HIGHMEM`, `T4`, `L4`) MACE-MP-0, QE 7.2 `55–75 Ry` PAW/DFPT, GPU MD, RPA, XRD, and plotting pipelines with double-layer OS `systemd` failsafe guards
+- `results/` — Verified `55–75 Ry` JSONs, `a2F.dos` spectra, Cu-Kα XRD tables, CU ledgers (`phase6_ledger.json` .. `phase9_ledger.json`), and visually verified figures
+- `tests/` — `22` focused unit & regression tests (`tests/test_physics.py`, `tests/test_anisotropic_me.py`, `tests/test_rpa_bilayer.py`)
 
 ## Quick Start
 

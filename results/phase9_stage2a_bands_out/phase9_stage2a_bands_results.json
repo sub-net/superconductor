@@ -1,0 +1,17 @@
+{
+  "ecutwfc_ry": 55.0,
+  "ecutrho_ry": 440.0,
+  "pseudopotential_family": "PSLibrary kjpaw PAW",
+  "results": [
+    {"name": "La3Ni2O7_0GPa", "a_a": 3.862, "tot_charge": 0.0, "e_gamma_M_rel_ef_ev": -0.0249, "dz2_splitting_2tperp_ev": 1.1831, "t_perp_ev": -0.5916, "dx2_bandwidth_ev": 3.6443, "elapsed_s": 167.3},
+    {"name": "La3Ni2O7_20GPa", "a_a": 3.720, "tot_charge": 0.0, "e_gamma_M_rel_ef_ev": -0.0008, "dz2_splitting_2tperp_ev": 1.3874, "t_perp_ev": -0.6937, "dx2_bandwidth_ev": 4.1313, "elapsed_s": 145.5},
+    {"name": "Sr3Ni2O5Cl2_Yamane2024", "a_a": 3.900, "tot_charge": 0.0, "e_gamma_M_rel_ef_ev": -0.3554, "dz2_splitting_2tperp_ev": 1.4857, "t_perp_ev": -0.7429, "dx2_bandwidth_ev": 3.8346, "elapsed_s": 120.3},
+    {"name": "LaSr2Ni2O5Cl2_0GPa", "a_a": 3.956, "tot_charge": 0.0, "e_gamma_M_rel_ef_ev": -0.4320, "dz2_splitting_2tperp_ev": 1.2907, "t_perp_ev": -0.6454, "dx2_bandwidth_ev": 3.4393, "elapsed_s": 140.0},
+    {"name": "LaSr2Ni2O5Cl2_hole15", "a_a": 3.956, "tot_charge": 0.30, "e_gamma_M_rel_ef_ev": -0.2289, "dz2_splitting_2tperp_ev": 1.3333, "t_perp_ev": -0.6667, "dx2_bandwidth_ev": 3.5138, "elapsed_s": 179.4},
+    {"name": "LaSr2Ni2O5Cl2_hole30", "a_a": 3.956, "tot_charge": 0.60, "e_gamma_M_rel_ef_ev": -0.1296, "dz2_splitting_2tperp_ev": 1.3611, "t_perp_ev": -0.6806, "dx2_bandwidth_ev": 3.5798, "elapsed_s": 160.9},
+    {"name": "LaBa2Ni2O5F2_0GPa", "a_a": 3.913, "tot_charge": 0.0, "e_gamma_M_rel_ef_ev": -0.8848, "dz2_splitting_2tperp_ev": 1.1713, "t_perp_ev": -0.5857, "dx2_bandwidth_ev": 3.5496, "elapsed_s": 216.5},
+    {"name": "LaBa2Ni2O5F2_LSAT", "a_a": 3.868, "tot_charge": 0.0, "e_gamma_M_rel_ef_ev": -0.9892, "dz2_splitting_2tperp_ev": 1.1355, "t_perp_ev": -0.5678, "dx2_bandwidth_ev": 3.6954, "elapsed_s": 179.5},
+    {"name": "LaBa2Ni2O5F2_hole15", "a_a": 3.913, "tot_charge": 0.30, "e_gamma_M_rel_ef_ev": -0.6521, "dz2_splitting_2tperp_ev": 1.2365, "t_perp_ev": -0.6183, "dx2_bandwidth_ev": 3.6280, "elapsed_s": 159.0},
+    {"name": "LaBa2Ni2O5F2_LSAT_hole15", "a_a": 3.868, "tot_charge": 0.30, "e_gamma_M_rel_ef_ev": -0.7405, "dz2_splitting_2tperp_ev": 1.1999, "t_perp_ev": -0.6000, "dx2_bandwidth_ev": 3.7731, "elapsed_s": 170.9}
+  ]
+}

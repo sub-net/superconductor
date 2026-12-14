@@ -1,0 +1,30 @@
+{
+  "name": "LaBa2Ni2O5F2",
+  "ecutwfc_ry": 50.0,
+  "ecutrho_ry": 400.0,
+  "u_ni_ev": 4.0,
+  "a_bulk_a": 3.913,
+  "bulk_AAFM": {
+    "tag": "LaBa2Ni2O5F2_bulk_AAFM",
+    "e_ev_per_atom": -2301.51727,
+    "e_total_ev": -55236.41447,
+    "tot_mag": -0.0,
+    "abs_mag_per_ni": 1.502,
+    "n_ef_per_fu": 0.323,
+    "elapsed_s": 652.9
+  },
+  "bulk_GAFM": {
+    "tag": "LaBa2Ni2O5F2_bulk_GAFM",
+    "e_ev_per_atom": -2301.496145,
+    "e_total_ev": -55235.90749,
+    "tot_mag": 0.0,
+    "abs_mag_per_ni": 1.345,
+    "n_ef_per_fu": 1.489,
+    "elapsed_s": 537.1
+  },
+  "de_aafm_minus_gafm_mev_at": -21.12,
+  "j_par_bond_mev": -63.37,
+  "gs_inplane_order": "A-AFM (interlayer AFM + in-plane FM double-exchange)",
+  "stays_metallic": true,
+  "total_elapsed_s": 1214.9
+}

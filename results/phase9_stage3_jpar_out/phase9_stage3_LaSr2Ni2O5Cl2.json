@@ -1,0 +1,15 @@
+{
+  "name": "LaSr2Ni2O5Cl2",
+  "ecutwfc_ry": 50.0,
+  "ecutrho_ry": 400.0,
+  "u_ni_ev": 4.0,
+  "a_bulk_a": 3.9556,
+  "j_perp_dimer_mev_from_p8": 192.34,
+  "bulk_AAFM": {"e_ev_per_atom": -1947.922874, "abs_mag_per_ni": 1.50, "n_ef_per_fu": 0.422, "elapsed_s": 839.2},
+  "bulk_GAFM": {"e_ev_per_atom": -1947.901478, "abs_mag_per_ni": 1.37, "n_ef_per_fu": 1.667, "elapsed_s": 858.7},
+  "de_aafm_minus_gafm_mev_at": -21.4,
+  "j_par_bond_mev": -64.19,
+  "abs_jperp_over_jpar": 3.00,
+  "gs_inplane_order": "A-AFM (interlayer AFM + in-plane FM double-exchange)",
+  "stays_metallic": true
+}

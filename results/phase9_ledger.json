@@ -1,0 +1,50 @@
+{
+  "phase": "Phase 9 \u2014 Bilayer Nickelate Oxyhalide Deep Proof (J_par/G-AFM, DFT Tilt, Gamma-Pocket Doping & Multi-Orbital RPA)",
+  "started_utc": "2026-12-14T14:41:09.699202+00:00",
+  "baseline_cu": 4270.12,
+  "max_p9_cu": 15.0,
+  "hard_floor_cu": 4255.12,
+  "stages": [
+    {
+      "ts_utc": "2026-12-14T15:17:09.929500+00:00",
+      "stage": "Phase9_Stage2a_55Ry_Bands_GammaPocket_Sr3Ni2O5Cl2_LSAT",
+      "status": "ok",
+      "balance_cu": 4269.99,
+      "p9_spent_cu": 0.13,
+      "summary": {
+        "n_done": 10,
+        "Sr3Ni2O5Cl2_tperp": -0.743,
+        "LaSr2Ni2O5Cl2_hole30_tperp": -0.681,
+        "LaSr2Ni2O5Cl2_hole30_Egamma": -0.13,
+        "LaBa2Ni2O5F2_Egamma": -0.885
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T15:54:16.926044+00:00",
+      "stage": "Phase9_Stage3a_24atom_Jpar_GAFM_LaSr2Ni2O5Cl2",
+      "status": "ok",
+      "balance_cu": 4269.84,
+      "p9_spent_cu": 0.28,
+      "summary": {
+        "j_par_bond_mev": -64.19,
+        "abs_jperp_over_jpar": 3.0,
+        "n_ef_aafm": 0.422,
+        "n_ef_gafm": 1.667
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T16:15:05.476824+00:00",
+      "stage": "Phase9_Stage3_24atom_Jpar_GAFM_LaBa2Ni2O5F2",
+      "status": "ok",
+      "balance_cu": 4269.76,
+      "p9_spent_cu": 0.36,
+      "summary": {
+        "j_par_bond_mev": -63.37,
+        "gs_inplane_order": "A-AFM (interlayer AFM + in-plane FM double-exchange)",
+        "n_ef_aafm": 0.323,
+        "n_ef_gafm": 1.489,
+        "elapsed_s": 1214.9
+      }
+    }
+  ]
+}
