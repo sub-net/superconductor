@@ -14,43 +14,43 @@ from pathlib import Path
 
 from sc_discover.rpa_bilayer import BilayerTBParams, LA3NI2O7_20GPA_TB
 from sc_discover.flex_bilayer import solve_bilayer_flex
+from scripts.run_phase10_flex_sweep import fit_4obs_tb
 
 OUT_DIR = Path("results/phase10_stage4_flex_out")
-PREV_JSON = OUT_DIR / "phase10_stage4_flex_results.json"
 
 
 def main() -> None:
-    prev = json.loads(PREV_JSON.read_text())
-    tb_meta = prev["tb_fits"]
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    # Self-contained 4-observable 55 Ry DFT tight-binding fits (zero dependency on intermediate files!)
+    tb_models: dict[str, BilayerTBParams] = {"La3Ni2O7_20GPa": LA3NI2O7_20GPA_TB}
+    tb_meta: dict[str, dict] = {}
+    for nm, eg, tp, wx, zf in [
+        ("La3Ni2O7_0GPa",      -0.025, 1.1831, 3.6443, 0.440),
+        ("LaBa2Ni2O5F2_0GPa",  -0.885, 1.1713, 3.5496, 0.112),
+        ("LaBa2Ni2O5F2_LSAT",  -0.989, 1.1355, 3.6954, 0.112),
+        ("LaSr2Ni2O5Cl2_0GPa", -0.432, 1.2907, 3.4393, 0.194),
+    ]:
+        tb, meta = fit_4obs_tb(nm, eg, tp, wx, zf, ne=3.0)
+        tb_models[nm] = tb
+        tb_meta[nm] = meta
 
-    def _from_meta(name: str, ne: float | None = None) -> BilayerTBParams:
-        if name == "La3Ni2O7_20GPa":
-            return LA3NI2O7_20GPA_TB
-        m = tb_meta[name]
-        w_ratio = abs(m["t1_x"]) / 0.483
+    b_f2 = tb_models["LaBa2Ni2O5F2_0GPa"]
+
+    def _doped_f2(name: str, ne: float) -> BilayerTBParams:
         return BilayerTBParams(
-            name=name,
-            eps_x=m["eps_x"],
-            eps_z=m["eps_z"],
-            t1_x=m["t1_x"],
-            t2_x=0.069 * w_ratio,
-            t1_z=m["t1_z"],
-            t2_z=-0.015,
-            t_xz=m["t_xz"],
-            t_perp_z=m["t_perp_z"],
-            t_perp_x=0.005,
-            t_perp_xz=-0.025,
-            n_electrons_per_dimer=m.get("n_e_dimer", 3.0) if ne is None else ne,
+            name=name, eps_x=b_f2.eps_x, eps_z=b_f2.eps_z, t1_x=b_f2.t1_x, t2_x=b_f2.t2_x,
+            t1_z=b_f2.t1_z, t2_z=b_f2.t2_z, t_xz=b_f2.t_xz, t_perp_z=b_f2.t_perp_z,
+            t_perp_x=b_f2.t_perp_x, t_perp_xz=b_f2.t_perp_xz, n_electrons_per_dimer=ne,
         )
 
     targets = [
-        ("La3Ni2O7_20GPa", _from_meta("La3Ni2O7_20GPa")),
-        ("La3Ni2O7_0GPa", _from_meta("La3Ni2O7_0GPa")),
-        ("LaBa2Ni2O5F2_0GPa", _from_meta("LaBa2Ni2O5F2_0GPa")),
-        ("LaBa2Ni2O5F2_LSAT", _from_meta("LaBa2Ni2O5F2_LSAT")),
-        ("La1.5Ba1.5Ni2O5F2", _from_meta("LaBa2Ni2O5F2_0GPa", ne=3.50)),
-        ("La1.7Ba1.3Ni2O5F2", _from_meta("LaBa2Ni2O5F2_0GPa", ne=3.70)),
-        ("LaSr2Ni2O5Cl2_0GPa", _from_meta("LaSr2Ni2O5Cl2_0GPa")),
+        ("La3Ni2O7_20GPa", tb_models["La3Ni2O7_20GPa"]),
+        ("La3Ni2O7_0GPa", tb_models["La3Ni2O7_0GPa"]),
+        ("LaBa2Ni2O5F2_0GPa", tb_models["LaBa2Ni2O5F2_0GPa"]),
+        ("LaBa2Ni2O5F2_LSAT", tb_models["LaBa2Ni2O5F2_LSAT"]),
+        ("La1.5Ba1.5Ni2O5F2", _doped_f2("La1.5Ba1.5Ni2O5F2", 3.50)),
+        ("La1.7Ba1.3Ni2O5F2", _doped_f2("La1.7Ba1.3Ni2O5F2", 3.70)),
+        ("LaSr2Ni2O5Cl2_0GPa", tb_models["LaSr2Ni2O5Cl2_0GPa"]),
         ("Sr3Ni2O5Cl2_Yamane2024", BilayerTBParams(
             name="Sr3Ni2O5Cl2_Yamane2024", eps_x=0.776, eps_z=-1.50, t_perp_z=-0.743, n_electrons_per_dimer=2.0
         )),

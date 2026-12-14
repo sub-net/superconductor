@@ -37,7 +37,7 @@ Early Phase-10 testing caught a classic numerical pitfall: holding `nw = 64` fix
 | **`La3Ni2O7` (`20 GPa`, `80 K` exp)** | 0.492 | **0.5185** | **0.518** | 0.338 | **`1.00×` (anchor)** | `0.40 / 0.27` | **`$s_\pm$-wave`** |
 | **`Sr3Ni2O5Cl2` (`Yamane '24` lab)** | 0.000 | **0.0000** | 0.000 | 0.000 | **`0.00×`** | `1.00 / 1.00` | **`gapped_insulator`** |
 
-> **Honest Scientific Note:** Untitled `La3Ni2O7 (0 GPa)` in a flat 2D tight-binding model also scores `0.615` in FLEX because the 2D TB model omits `0 GPa La3Ni2O7`'s real `12°` `Amam` octahedral tilt and inner apical oxygen vacancies (*Wang et al., arXiv:2406.04837*). That is precisely why Section 2's 24-atom `PBE+U` flat-bridge proof (`+4.04 meV/at` tilt penalty!) is the decisive physical advantage of `LaBa2Ni2O5F2` at `1 atm`. Furthermore, 2D single-site FLEX does not output an exact experimental $T_c$ in Kelvin without vertex corrections/CDMFT; lab synthesis and transport measurements remain the final arbiter.
+> **Honest Scientific Note:** Untilted `La3Ni2O7 (0 GPa)` in a flat 2D tight-binding model also scores `0.615` in FLEX because the 2D TB model omits `0 GPa La3Ni2O7`'s real `12°` `Amam` octahedral tilt and inner apical oxygen vacancies (*Wang et al., arXiv:2406.04837*). That is precisely why Section 2's 24-atom `PBE+U` flat-bridge proof (`+4.04 meV/at` tilt penalty!) is the decisive physical advantage of `LaBa2Ni2O5F2` at `1 atm`. Furthermore, 2D single-site FLEX does not output an exact experimental $T_c$ in Kelvin without vertex corrections/CDMFT; lab synthesis and transport measurements remain the final arbiter.
 
 ![Phase 10 Converged 4-Orbital Matsubara FLEX Pairing and Cuprate Dome Symmetry Crossover](results/phase10_flex_converged_pairing.png)
 
