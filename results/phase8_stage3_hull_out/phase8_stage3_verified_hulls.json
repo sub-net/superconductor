@@ -1,0 +1,83 @@
+{
+  "ecutwfc_ry": 55.0,
+  "ecutrho_ry": 440.0,
+  "hulls": [
+    {
+      "name": "La3Ni2O7_0GPa_bench",
+      "e_gs_ev_at": -2311.46136,
+      "e_hull_55ry_pbeu_mev_at": -0.1,
+      "decomposition": {
+        "NiO_U4": 0.1667,
+        "La2O3_hex": 0.4167,
+        "LaNiO3_U4": 0.4167
+      }
+    },
+    {
+      "name": "La2BaNi2O6F_bench",
+      "e_gs_ev_at": -2306.46692,
+      "e_hull_55ry_pbeu_mev_at": 32.3,
+      "decomposition": {
+        "BaO_rs": 0.0833,
+        "NiO_U4": 0.1667,
+        "La2O3_hex": 0.2083,
+        "BaF2": 0.125,
+        "LaNiO3_U4": 0.4167
+      }
+    },
+    {
+      "name": "LaSr2Ni2O5Cl2",
+      "e_gs_ev_at": -1947.925821,
+      "e_hull_55ry_pbeu_mev_at": -8.6,
+      "decomposition": {
+        "SrO_rs": 0.1667,
+        "NiO_U4": 0.1667,
+        "SrCl2": 0.25,
+        "LaNiO3_U4": 0.4167
+      }
+    },
+    {
+      "name": "LaBa2Ni2O5F2",
+      "e_gs_ev_at": -2301.52293,
+      "e_hull_55ry_pbeu_mev_at": 14.3,
+      "decomposition": {
+        "BaO_rs": 0.1667,
+        "NiO_U4": 0.1667,
+        "BaF2": 0.25,
+        "LaNiO3_U4": 0.4167
+      }
+    },
+    {
+      "name": "LaBa2Ni2O5Cl2",
+      "e_gs_ev_at": -2346.825125,
+      "e_hull_55ry_pbeu_mev_at": 20.5,
+      "decomposition": {
+        "BaO_rs": 0.1667,
+        "NiO_U4": 0.1667,
+        "BaCl2": 0.25,
+        "LaNiO3_U4": 0.4167
+      }
+    },
+    {
+      "name": "LaBa2Co2O5F2",
+      "e_gs_ev_at": -2734.57502,
+      "e_hull_55ry_pbeu_mev_at": -60.7,
+      "decomposition": {
+        "BaO_rs": 0.1667,
+        "CoO_U4": 0.1667,
+        "BaF2": 0.25,
+        "LaCoO3_U4": 0.4167
+      }
+    },
+    {
+      "name": "NaCrN2_2H",
+      "e_gs_ev_at": -1407.052903,
+      "de_2h_vs_3r_55ry_u35_mev_at": -22.1,
+      "e_hull_55ry_pbeu_mev_at": -75.2,
+      "decomposition": {
+        "Na_bcc": 0.25,
+        "CrN_rs": 0.5,
+        "N2_mol": 0.25
+      }
+    }
+  ]
+}

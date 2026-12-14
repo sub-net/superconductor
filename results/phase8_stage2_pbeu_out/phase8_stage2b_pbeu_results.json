@@ -1,0 +1,109 @@
+{
+  "ecutwfc_ry": 55.0,
+  "ecutrho_ry": 440.0,
+  "results": [
+    {
+      "name": "LaSr2Ni2O5Cl2",
+      "family": "FamilyA_NiO5Cl2",
+      "m_el": "Ni",
+      "u_ev": 4.0,
+      "nat": 12,
+      "counts": {
+        "La": 1,
+        "Sr": 2,
+        "Ni": 2,
+        "O": 5,
+        "Cl": 2
+      },
+      "d_m_xin_a": 1.9494,
+      "d_m_xout_a": 2.7732,
+      "e_fm_ev_at": -1947.909793,
+      "e_afm_ev_at": -1947.925821,
+      "e_gs_ev_at": -1947.925821,
+      "j_perp_mev_per_dimer": 192.34,
+      "gs_magnetic_order": "A-AFM (interlayer AFM)",
+      "abs_mag_per_m_afm": 1.55,
+      "abs_mag_per_m_fm": 1.62,
+      "tot_mag_fm": 3.0,
+      "pdos_ef": {
+        "n_ef_tot": 1.633,
+        "m_3d_tot_ef": 0.54,
+        "m_3dz2_ef": 0.103,
+        "m_3dx2y2_ef": 0.427,
+        "dz2_to_dx2y2_ratio": 0.242,
+        "ligand_2p_ef": 0.911,
+        "ligand_2p_frac": 0.557
+      },
+      "elapsed_s": 463.7
+    },
+    {
+      "name": "LaBa2Ni2O5F2",
+      "family": "FamilyA_NiO5F2",
+      "m_el": "Ni",
+      "u_ev": 4.0,
+      "nat": 12,
+      "counts": {
+        "La": 1,
+        "Ba": 2,
+        "Ni": 2,
+        "O": 5,
+        "F": 2
+      },
+      "d_m_xin_a": 1.9577,
+      "d_m_xout_a": 2.7472,
+      "e_fm_ev_at": -2301.502075,
+      "e_afm_ev_at": -2301.52293,
+      "e_gs_ev_at": -2301.52293,
+      "j_perp_mev_per_dimer": 250.26,
+      "gs_magnetic_order": "A-AFM (interlayer AFM)",
+      "abs_mag_per_m_afm": 1.545,
+      "abs_mag_per_m_fm": 1.655,
+      "tot_mag_fm": 3.0,
+      "pdos_ef": {
+        "n_ef_tot": 1.44,
+        "m_3d_tot_ef": 0.484,
+        "m_3dz2_ef": 0.053,
+        "m_3dx2y2_ef": 0.42,
+        "dz2_to_dx2y2_ratio": 0.126,
+        "ligand_2p_ef": 0.804,
+        "ligand_2p_frac": 0.558
+      },
+      "elapsed_s": 541.0
+    },
+    {
+      "name": "LaBa2Ni2O5Cl2",
+      "family": "FamilyA_NiO5Cl2",
+      "m_el": "Ni",
+      "u_ev": 4.0,
+      "nat": 12,
+      "counts": {
+        "La": 1,
+        "Ba": 2,
+        "Ni": 2,
+        "O": 5,
+        "Cl": 2
+      },
+      "d_m_xin_a": 1.908,
+      "d_m_xout_a": null,
+      "e_fm_ev_at": -2346.805526,
+      "e_afm_ev_at": -2346.825125,
+      "e_gs_ev_at": -2346.825125,
+      "j_perp_mev_per_dimer": 235.19,
+      "gs_magnetic_order": "A-AFM (interlayer AFM)",
+      "abs_mag_per_m_afm": 1.595,
+      "abs_mag_per_m_fm": 1.66,
+      "tot_mag_fm": 3.0,
+      "pdos_ef": {
+        "n_ef_tot": 1.551,
+        "m_3d_tot_ef": 0.462,
+        "m_3dz2_ef": 0.066,
+        "m_3dx2y2_ef": 0.372,
+        "dz2_to_dx2y2_ratio": 0.179,
+        "ligand_2p_ef": 0.928,
+        "ligand_2p_frac": 0.598
+      },
+      "elapsed_s": 672.6
+    }
+  ],
+  "total_elapsed_s": 1687.0
+}

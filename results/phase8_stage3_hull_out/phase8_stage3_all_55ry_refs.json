@@ -1,0 +1,175 @@
+{
+  "ecutwfc_ry": 55.0,
+  "ecutrho_ry": 440.0,
+  "refs": [
+    {
+      "name": "O2_mol",
+      "counts": {
+        "O": 2
+      },
+      "e_per_atom_ev": -564.89776
+    },
+    {
+      "name": "F2_mol",
+      "counts": {
+        "F": 2
+      },
+      "e_per_atom_ev": -805.56548
+    },
+    {
+      "name": "Cl2_mol",
+      "counts": {
+        "Cl": 2
+      },
+      "e_per_atom_ev": -1079.30453
+    },
+    {
+      "name": "BaO_rs",
+      "counts": {
+        "Ba": 1,
+        "O": 1
+      },
+      "e_per_atom_ev": -3252.23071
+    },
+    {
+      "name": "SrO_rs",
+      "counts": {
+        "Sr": 1,
+        "O": 1
+      },
+      "e_per_atom_ev": -2055.62343
+    },
+    {
+      "name": "NiO_U4",
+      "counts": {
+        "Ni": 1,
+        "O": 1
+      },
+      "e_per_atom_ev": -1545.86276
+    },
+    {
+      "name": "CoO_U4",
+      "counts": {
+        "Co": 1,
+        "O": 1
+      },
+      "e_per_atom_ev": -2844.62967
+    },
+    {
+      "name": "La2O3_hex",
+      "counts": {
+        "La": 2,
+        "O": 3
+      },
+      "e_per_atom_ev": -2836.17415
+    },
+    {
+      "name": "BaF2",
+      "counts": {
+        "Ba": 1,
+        "F": 2
+      },
+      "e_per_atom_ev": -2519.10688
+    },
+    {
+      "name": "SrF2",
+      "counts": {
+        "Sr": 1,
+        "F": 2
+      },
+      "e_per_atom_ev": -1721.26782
+    },
+    {
+      "name": "BaCl2",
+      "counts": {
+        "Ba": 1,
+        "Cl": 2
+      },
+      "e_per_atom_ev": -2700.34073
+    },
+    {
+      "name": "SrCl2",
+      "counts": {
+        "Sr": 1,
+        "Cl": 2
+      },
+      "e_per_atom_ev": -1902.36528
+    },
+    {
+      "name": "LaOF",
+      "counts": {
+        "La": 2,
+        "O": 2,
+        "F": 2
+      },
+      "e_per_atom_ev": -2538.70444
+    },
+    {
+      "name": "LaOCl",
+      "counts": {
+        "La": 2,
+        "O": 2,
+        "Cl": 2
+      },
+      "e_per_atom_ev": -2629.42806
+    },
+    {
+      "name": "LaNiO3_U4",
+      "counts": {
+        "La": 1,
+        "Ni": 1,
+        "O": 3
+      },
+      "e_per_atom_ev": -2092.98774
+    },
+    {
+      "name": "SrNiO3_U4",
+      "counts": {
+        "Sr": 1,
+        "Ni": 1,
+        "O": 3
+      },
+      "e_per_atom_ev": -1553.59542
+    },
+    {
+      "name": "BaNiO3_U4",
+      "counts": {
+        "Ba": 1,
+        "Ni": 1,
+        "O": 3
+      },
+      "e_per_atom_ev": -2032.263203,
+      "elapsed_s": 63.6
+    },
+    {
+      "name": "LaCoO3_U4",
+      "counts": {
+        "La": 1,
+        "Co": 1,
+        "O": 3
+      },
+      "e_per_atom_ev": -2612.625969,
+      "elapsed_s": 64.0
+    },
+    {
+      "name": "BaCoO3_U4",
+      "counts": {
+        "Ba": 1,
+        "Co": 1,
+        "O": 3
+      },
+      "e_per_atom_ev": -2551.979252,
+      "elapsed_s": 45.0
+    },
+    {
+      "name": "NaCrN2_3R_U35",
+      "counts": {
+        "Na": 1,
+        "Cr": 1,
+        "N": 2
+      },
+      "e_per_atom_ev": -1407.030825,
+      "elapsed_s": 67.9
+    }
+  ]
+}

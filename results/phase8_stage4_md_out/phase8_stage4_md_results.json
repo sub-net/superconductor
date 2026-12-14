@@ -1,0 +1,182 @@
+{
+  "device": "cuda",
+  "results": [
+    {
+      "name": "LaSr2Ni2O5Cl2",
+      "temp_k": 300.0,
+      "duration_ps": 10.0,
+      "nat_supercell": 48,
+      "mean_rmsd_a": 0.2057,
+      "max_rmsd_a": 0.2633,
+      "mean_temp_k": 309.1,
+      "species_rmsd_a": {
+        "Cl": 0.1823,
+        "La": 0.1778,
+        "Ni": 0.1148,
+        "O": 0.2302,
+        "Sr": 0.1309
+      },
+      "passed_strict_gate": true,
+      "elapsed_s": 184.6
+    },
+    {
+      "name": "LaSr2Ni2O5Cl2",
+      "temp_k": 600.0,
+      "duration_ps": 5.0,
+      "nat_supercell": 48,
+      "mean_rmsd_a": 0.2626,
+      "max_rmsd_a": 0.3034,
+      "mean_temp_k": 596.6,
+      "species_rmsd_a": {
+        "Cl": 0.1885,
+        "La": 0.2693,
+        "Ni": 0.1289,
+        "O": 0.309,
+        "Sr": 0.2147
+      },
+      "passed_strict_gate": false,
+      "elapsed_s": 91.0
+    },
+    {
+      "name": "LaBa2Ni2O5F2",
+      "temp_k": 300.0,
+      "duration_ps": 10.0,
+      "nat_supercell": 48,
+      "mean_rmsd_a": 0.2189,
+      "max_rmsd_a": 0.2627,
+      "mean_temp_k": 307.7,
+      "species_rmsd_a": {
+        "Ba": 0.1167,
+        "F": 0.2237,
+        "La": 0.1703,
+        "Ni": 0.1164,
+        "O": 0.2822
+      },
+      "passed_strict_gate": true,
+      "elapsed_s": 178.2
+    },
+    {
+      "name": "LaBa2Ni2O5F2",
+      "temp_k": 600.0,
+      "duration_ps": 5.0,
+      "nat_supercell": 48,
+      "mean_rmsd_a": 0.2746,
+      "max_rmsd_a": 0.3167,
+      "mean_temp_k": 612.6,
+      "species_rmsd_a": {
+        "Ba": 0.1862,
+        "F": 0.267,
+        "La": 0.2854,
+        "Ni": 0.1275,
+        "O": 0.2754
+      },
+      "passed_strict_gate": false,
+      "elapsed_s": 89.6
+    },
+    {
+      "name": "LaBa2Ni2O5Cl2",
+      "temp_k": 300.0,
+      "duration_ps": 10.0,
+      "nat_supercell": 48,
+      "mean_rmsd_a": 0.2461,
+      "max_rmsd_a": 0.2921,
+      "mean_temp_k": 311.6,
+      "species_rmsd_a": {
+        "Ba": 0.1605,
+        "Cl": 0.2244,
+        "La": 0.2012,
+        "Ni": 0.1086,
+        "O": 0.3327
+      },
+      "passed_strict_gate": true,
+      "elapsed_s": 175.9
+    },
+    {
+      "name": "LaBa2Ni2O5Cl2",
+      "temp_k": 600.0,
+      "duration_ps": 5.0,
+      "nat_supercell": 48,
+      "mean_rmsd_a": 0.2946,
+      "max_rmsd_a": 0.3521,
+      "mean_temp_k": 605.5,
+      "species_rmsd_a": {
+        "Ba": 0.2129,
+        "Cl": 0.2104,
+        "La": 0.3139,
+        "Ni": 0.172,
+        "O": 0.3644
+      },
+      "passed_strict_gate": false,
+      "elapsed_s": 86.0
+    },
+    {
+      "name": "LaBa2Co2O5F2",
+      "temp_k": 300.0,
+      "duration_ps": 10.0,
+      "nat_supercell": 48,
+      "mean_rmsd_a": 0.2676,
+      "max_rmsd_a": 0.3026,
+      "mean_temp_k": 308.7,
+      "species_rmsd_a": {
+        "Ba": 0.1406,
+        "Co": 0.1324,
+        "F": 0.2444,
+        "La": 0.1728,
+        "O": 0.3222
+      },
+      "passed_strict_gate": false,
+      "elapsed_s": 181.4
+    },
+    {
+      "name": "LaBa2Co2O5F2",
+      "temp_k": 600.0,
+      "duration_ps": 5.0,
+      "nat_supercell": 48,
+      "mean_rmsd_a": 0.3042,
+      "max_rmsd_a": 0.3556,
+      "mean_temp_k": 593.4,
+      "species_rmsd_a": {
+        "Ba": 0.195,
+        "Co": 0.1483,
+        "F": 0.2604,
+        "La": 0.181,
+        "O": 0.4246
+      },
+      "passed_strict_gate": false,
+      "elapsed_s": 89.3
+    },
+    {
+      "name": "NaCrN2_2H",
+      "temp_k": 300.0,
+      "duration_ps": 10.0,
+      "nat_supercell": 32,
+      "mean_rmsd_a": 0.847,
+      "max_rmsd_a": 0.9325,
+      "mean_temp_k": 291.4,
+      "species_rmsd_a": {
+        "Cr": 0.8935,
+        "N": 0.7939,
+        "Na": 0.8413
+      },
+      "passed_strict_gate": false,
+      "elapsed_s": 180.6
+    },
+    {
+      "name": "NaCrN2_2H",
+      "temp_k": 600.0,
+      "duration_ps": 5.0,
+      "nat_supercell": 32,
+      "mean_rmsd_a": 0.8363,
+      "max_rmsd_a": 0.9263,
+      "mean_temp_k": 612.0,
+      "species_rmsd_a": {
+        "Cr": 0.8672,
+        "N": 0.8427,
+        "Na": 0.821
+      },
+      "passed_strict_gate": false,
+      "elapsed_s": 90.8
+    }
+  ],
+  "total_elapsed_s": 1386.3
+}

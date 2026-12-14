@@ -140,3 +140,43 @@ def test_phase7_75ry_gates_2h_polymorph_steric_law_and_mgb2_strain() -> None:
         r300 = [r for r in md_doc["results"] if int(r["temp_k"]) == 300]
         assert len(r300) >= 5
         assert all(r["mean_rmsd_a"] < 0.25 for r in r300)
+
+
+def test_phase8_unconventional_bilayer_oxyhalide_jperp_hull_and_md() -> None:
+    """Phase-8: 55 Ry PBE+U calibration (La3Ni2O7 0->20 GPa), novel NiO5X2 J_perp>190 meV, hull, and 300 K MD."""
+    import json
+
+    p_a = Path("results/phase8_stage2_pbeu_out/phase8_stage2a_benchmarks.json")
+    p_b = Path("results/phase8_stage2_pbeu_out/phase8_stage2b_pbeu_results.json")
+    p_h = Path("results/phase8_stage3_hull_out/phase8_stage3_verified_hulls.json")
+    p_m = Path("results/phase8_stage4_md_out/phase8_stage4_md_results.json")
+    if not (p_a.exists() and p_b.exists() and p_h.exists() and p_m.exists()):
+        return
+
+    by_n = {}
+    for p in (p_a, p_b):
+        for r in json.loads(p.read_text())["results"]:
+            by_n[r["name"]] = r
+
+    # Benchmark calibration: 20 GPa La3Ni2O7 must strongly boost J_perp over 0 GPa
+    assert 40.0 <= by_n["La3Ni2O7_0GPa_bench"]["j_perp_mev_per_dimer"] <= 65.0
+    assert 85.0 <= by_n["La3Ni2O7_20GPa_bench"]["j_perp_mev_per_dimer"] <= 115.0
+
+    # Novel centrosymmetric di-apical bilayer oxyhalides at 0 GPa beat 20 GPa La3Ni2O7 by >1.9x!
+    assert by_n["LaSr2Ni2O5Cl2"]["j_perp_mev_per_dimer"] > 180.0
+    assert by_n["LaBa2Ni2O5F2"]["j_perp_mev_per_dimer"] > 230.0
+    assert by_n["LaBa2Ni2O5Cl2"]["j_perp_mev_per_dimer"] > 220.0
+
+    # Exact 55 Ry PBE+U multi-phase LP convex hull calibration & synthesis window
+    h_by_n = {r["name"]: r["e_hull_55ry_pbeu_mev_at"] for r in json.loads(p_h.read_text())["hulls"]}
+    assert abs(h_by_n["La3Ni2O7_0GPa_bench"]) < 5.0
+    assert h_by_n["LaSr2Ni2O5Cl2"] < 0.0
+    assert h_by_n["LaBa2Ni2O5F2"] <= 20.0
+    assert h_by_n["LaBa2Ni2O5Cl2"] <= 25.0
+
+    # 300 K MD: all 3 novel NiO5X2 pass <0.25 A; 2H-NaCrN2 honestly flagged as shear-unstable (>0.5 A)
+    md300 = {r["name"]: r["mean_rmsd_a"] for r in json.loads(p_m.read_text())["results"] if int(r["temp_k"]) == 300}
+    assert md300["LaSr2Ni2O5Cl2"] < 0.25
+    assert md300["LaBa2Ni2O5F2"] < 0.25
+    assert md300["LaBa2Ni2O5Cl2"] < 0.25
+    assert md300["NaCrN2_2H"] > 0.50

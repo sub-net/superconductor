@@ -1,0 +1,439 @@
+{
+  "wavelength_a": 1.5406,
+  "xrd_cu_kalpha_deg": {
+    "La3Ni2O7_0GPa_bench": [
+      {
+        "two_theta_deg": 31.79,
+        "d_hkl_a": 2.8124,
+        "hkl": [
+          -1,
+          0,
+          -3
+        ],
+        "rel_intensity": 100.0
+      },
+      {
+        "two_theta_deg": 32.77,
+        "d_hkl_a": 2.7309,
+        "hkl": [
+          -1,
+          1,
+          0
+        ],
+        "rel_intensity": 69.4
+      },
+      {
+        "two_theta_deg": 42.32,
+        "d_hkl_a": 2.134,
+        "hkl": [
+          -1,
+          -1,
+          -4
+        ],
+        "rel_intensity": 35.4
+      },
+      {
+        "two_theta_deg": 47.02,
+        "d_hkl_a": 1.931,
+        "hkl": [
+          -2,
+          0,
+          -1
+        ],
+        "rel_intensity": 50.7
+      },
+      {
+        "two_theta_deg": 57.88,
+        "d_hkl_a": 1.5919,
+        "hkl": [
+          -2,
+          -1,
+          -4
+        ],
+        "rel_intensity": 49.7
+      },
+      {
+        "two_theta_deg": 68.69,
+        "d_hkl_a": 1.3654,
+        "hkl": [
+          -2,
+          2,
+          0
+        ],
+        "rel_intensity": 20.6
+      }
+    ],
+    "La2BaNi2O6F_bench": [
+      {
+        "two_theta_deg": 30.86,
+        "d_hkl_a": 2.8956,
+        "hkl": [
+          -1,
+          0,
+          -3
+        ],
+        "rel_intensity": 100.0
+      },
+      {
+        "two_theta_deg": 32.52,
+        "d_hkl_a": 2.7508,
+        "hkl": [
+          -1,
+          -1,
+          -1
+        ],
+        "rel_intensity": 83.2
+      },
+      {
+        "two_theta_deg": 37.07,
+        "d_hkl_a": 2.423,
+        "hkl": [
+          -1,
+          0,
+          -4
+        ],
+        "rel_intensity": 39.2
+      },
+      {
+        "two_theta_deg": 41.21,
+        "d_hkl_a": 2.1887,
+        "hkl": [
+          -1,
+          -1,
+          -4
+        ],
+        "rel_intensity": 49.1
+      },
+      {
+        "two_theta_deg": 46.66,
+        "d_hkl_a": 1.9451,
+        "hkl": [
+          -2,
+          0,
+          -1
+        ],
+        "rel_intensity": 60.8
+      },
+      {
+        "two_theta_deg": 56.99,
+        "d_hkl_a": 1.6147,
+        "hkl": [
+          -2,
+          -1,
+          -4
+        ],
+        "rel_intensity": 48.3
+      }
+    ],
+    "LaBa2Ni2O5F2": [
+      {
+        "two_theta_deg": 30.0,
+        "d_hkl_a": 2.9767,
+        "hkl": [
+          -1,
+          0,
+          -3
+        ],
+        "rel_intensity": 100.0
+      },
+      {
+        "two_theta_deg": 32.33,
+        "d_hkl_a": 2.7669,
+        "hkl": [
+          -1,
+          -1,
+          -1
+        ],
+        "rel_intensity": 95.4
+      },
+      {
+        "two_theta_deg": 35.72,
+        "d_hkl_a": 2.5117,
+        "hkl": [
+          -1,
+          0,
+          -4
+        ],
+        "rel_intensity": 76.1
+      },
+      {
+        "two_theta_deg": 40.21,
+        "d_hkl_a": 2.2412,
+        "hkl": [
+          -1,
+          -1,
+          -4
+        ],
+        "rel_intensity": 57.6
+      },
+      {
+        "two_theta_deg": 46.37,
+        "d_hkl_a": 1.9565,
+        "hkl": [
+          -2,
+          0,
+          -1
+        ],
+        "rel_intensity": 69.8
+      },
+      {
+        "two_theta_deg": 56.22,
+        "d_hkl_a": 1.635,
+        "hkl": [
+          -2,
+          -1,
+          -4
+        ],
+        "rel_intensity": 46.9
+      }
+    ],
+    "LaSr2Ni2O5Cl2": [
+      {
+        "two_theta_deg": 7.56,
+        "d_hkl_a": 11.6914,
+        "hkl": [
+          0,
+          0,
+          -1
+        ],
+        "rel_intensity": 47.6
+      },
+      {
+        "two_theta_deg": 31.97,
+        "d_hkl_a": 2.797,
+        "hkl": [
+          -1,
+          1,
+          0
+        ],
+        "rel_intensity": 64.0
+      },
+      {
+        "two_theta_deg": 35.13,
+        "d_hkl_a": 2.5521,
+        "hkl": [
+          -1,
+          0,
+          -4
+        ],
+        "rel_intensity": 100.0
+      },
+      {
+        "two_theta_deg": 39.63,
+        "d_hkl_a": 2.2723,
+        "hkl": [
+          -1,
+          -1,
+          -4
+        ],
+        "rel_intensity": 26.4
+      },
+      {
+        "two_theta_deg": 45.84,
+        "d_hkl_a": 1.9778,
+        "hkl": [
+          -2,
+          0,
+          -1
+        ],
+        "rel_intensity": 49.1
+      },
+      {
+        "two_theta_deg": 59.04,
+        "d_hkl_a": 1.5633,
+        "hkl": [
+          -2,
+          -1,
+          -5
+        ],
+        "rel_intensity": 59.2
+      }
+    ],
+    "LaBa2Ni2O5Cl2": [
+      {
+        "two_theta_deg": 7.02,
+        "d_hkl_a": 12.5792,
+        "hkl": [
+          0,
+          0,
+          -1
+        ],
+        "rel_intensity": 27.2
+      },
+      {
+        "two_theta_deg": 31.47,
+        "d_hkl_a": 2.8402,
+        "hkl": [
+          -1,
+          1,
+          0
+        ],
+        "rel_intensity": 55.3
+      },
+      {
+        "two_theta_deg": 33.43,
+        "d_hkl_a": 2.6784,
+        "hkl": [
+          -1,
+          0,
+          -4
+        ],
+        "rel_intensity": 100.0
+      },
+      {
+        "two_theta_deg": 38.24,
+        "d_hkl_a": 2.3515,
+        "hkl": [
+          -1,
+          -1,
+          -4
+        ],
+        "rel_intensity": 26.0
+      },
+      {
+        "two_theta_deg": 45.11,
+        "d_hkl_a": 2.0084,
+        "hkl": [
+          -2,
+          0,
+          -1
+        ],
+        "rel_intensity": 39.5
+      },
+      {
+        "two_theta_deg": 57.29,
+        "d_hkl_a": 1.6068,
+        "hkl": [
+          -2,
+          -1,
+          -5
+        ],
+        "rel_intensity": 56.9
+      }
+    ],
+    "LaBa2Co2O5F2": [
+      {
+        "two_theta_deg": 29.95,
+        "d_hkl_a": 2.9807,
+        "hkl": [
+          -1,
+          0,
+          2
+        ],
+        "rel_intensity": 100.0
+      },
+      {
+        "two_theta_deg": 32.33,
+        "d_hkl_a": 2.7666,
+        "hkl": [
+          -1,
+          1,
+          0
+        ],
+        "rel_intensity": 93.3
+      },
+      {
+        "two_theta_deg": 35.65,
+        "d_hkl_a": 2.5166,
+        "hkl": [
+          -1,
+          0,
+          3
+        ],
+        "rel_intensity": 72.5
+      },
+      {
+        "two_theta_deg": 40.16,
+        "d_hkl_a": 2.2436,
+        "hkl": [
+          -1,
+          -1,
+          2
+        ],
+        "rel_intensity": 57.9
+      },
+      {
+        "two_theta_deg": 46.38,
+        "d_hkl_a": 1.9563,
+        "hkl": [
+          -2,
+          0,
+          -1
+        ],
+        "rel_intensity": 68.6
+      },
+      {
+        "two_theta_deg": 56.2,
+        "d_hkl_a": 1.6355,
+        "hkl": [
+          -2,
+          -1,
+          1
+        ],
+        "rel_intensity": 46.8
+      }
+    ],
+    "NaCrN2_2H": [
+      {
+        "two_theta_deg": 15.62,
+        "d_hkl_a": 5.6703,
+        "hkl": [
+          0,
+          0,
+          -2
+        ],
+        "rel_intensity": 59.3
+      },
+      {
+        "two_theta_deg": 31.53,
+        "d_hkl_a": 2.8352,
+        "hkl": [
+          0,
+          0,
+          -4
+        ],
+        "rel_intensity": 25.1
+      },
+      {
+        "two_theta_deg": 40.01,
+        "d_hkl_a": 2.2515,
+        "hkl": [
+          0,
+          -1,
+          -2
+        ],
+        "rel_intensity": 100.0
+      },
+      {
+        "two_theta_deg": 43.97,
+        "d_hkl_a": 2.0578,
+        "hkl": [
+          0,
+          -1,
+          -3
+        ],
+        "rel_intensity": 77.4
+      },
+      {
+        "two_theta_deg": 55.1,
+        "d_hkl_a": 1.6654,
+        "hkl": [
+          0,
+          -1,
+          -5
+        ],
+        "rel_intensity": 80.6
+      },
+      {
+        "two_theta_deg": 65.89,
+        "d_hkl_a": 1.4163,
+        "hkl": [
+          -1,
+          -1,
+          0
+        ],
+        "rel_intensity": 58.4
+      }
+    ]
+  }
+}

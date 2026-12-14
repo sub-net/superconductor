@@ -1,0 +1,81 @@
+{
+  "phase": "Phase 8 \u2014 Unconventional Ambient-Pressure Superconductors (Bilayer Oxyhalides, Oxynitrides & Cr-Nitrides)",
+  "started_utc": "2026-12-14T09:02:36.765665+00:00",
+  "baseline_cu": 4271.73,
+  "max_p8_cu": 15.0,
+  "hard_floor_cu": 4256.73,
+  "stages": [
+    {
+      "ts_utc": "2026-12-14T09:33:07.939719+00:00",
+      "stage": "Phase8_Stage1_GPU_Unconventional_Screen_And_TiltTest",
+      "status": "ok",
+      "balance_cu": 4271.14,
+      "p8_spent_cu": 0.59,
+      "summary": {
+        "n_refs": 111,
+        "n_candidates": 87,
+        "n_near_hull_50mev": 6,
+        "n_snaps_180": 0,
+        "elapsed_s": 1085.7
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T10:40:00.527320+00:00",
+      "stage": "Phase8_Stage2a_55Ry_PBEU_Benchmarks",
+      "status": "ok",
+      "balance_cu": 4270.92,
+      "p8_spent_cu": 0.81,
+      "summary": {
+        "La3Ni2O7_0GPa_Jperp": 52.3,
+        "La3Ni2O7_20GPa_Jperp": 98.37,
+        "La2BaNi2O6F_Jperp": 111.68
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T11:09:08.303444+00:00",
+      "stage": "Phase8_Stage2b_55Ry_PBEU_Jperp_Projwfc",
+      "status": "ok",
+      "balance_cu": 4270.8,
+      "p8_spent_cu": 0.93,
+      "summary": {
+        "batch": "2b",
+        "n_done": 3,
+        "elapsed_s": 1687.0
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T11:27:11.566866+00:00",
+      "stage": "Phase8_Stage2c_55Ry_PBEU_Jperp_Projwfc",
+      "status": "ok",
+      "balance_cu": 4270.75,
+      "p8_spent_cu": 0.98,
+      "summary": {
+        "batch": "2c",
+        "n_done": 2,
+        "elapsed_s": 970.0
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T12:05:34.183385+00:00",
+      "stage": "Phase8_Stage3b_Complete_55Ry_PBEU_LP_Hull",
+      "status": "ok",
+      "balance_cu": 4270.59,
+      "p8_spent_cu": 1.14,
+      "summary": {
+        "n_refs": 20,
+        "n_hulls": 7
+      }
+    },
+    {
+      "ts_utc": "2026-12-14T12:29:20.876771+00:00",
+      "stage": "Phase8_Stage4_300K_600K_GPU_MD",
+      "status": "ok",
+      "balance_cu": 4270.12,
+      "p8_spent_cu": 1.61,
+      "summary": {
+        "n_runs": 10,
+        "elapsed_s": 1386.3
+      }
+    }
+  ]
+}
