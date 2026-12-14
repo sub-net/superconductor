@@ -54,6 +54,8 @@ Open-source computational discovery, auditing, and verification pipeline for amb
 
 ## Repository Layout
 
+- **`PAPER_DRAFT.md`** — Preprint manuscript draft (*PRL*/arXiv style) synthesizing the `La_{1+y}Ba_{2-y}Ni2O5F2` discovery, exact `55 Ry` `PBE+U` self-assembly/tilt/synthesis proofs, oxyfluoride design laws, and constant-cutoff 4-orbital FLEX results (with full references 1–16)
+- **`LAB_BRIEF.md`** — 1-page experimental synthesis brief & outreach email template for solid-state topotactic chemistry and oxide MBE/PLD thin-film groups (`CuF2`/`PVDF`/`XeF2` recipe, `SrTiO3`/`LSAT` wafer match, Day-1 Cu-Kα XRD peaks)
 - **`PHASE10_REPORT.md`** — Phase 10 Final Proof (`1.52 CU`): Fixed-cutoff converged 4-orbital Matsubara FLEX (`La_{1.7}Ba_{1.3}Ni2O5F2` `1.50×` `La3Ni2O7` in pure `d_{x^2-y^2}` at `1 atm`), `55 Ry` `PBE+U` anion self-assembly (`+0.81–0.83 eV/f.u.`), `24-atom` flat `180°` tilt stability (`+4.04 meV/at`), exothermic `CuF2` benchtop topotactic synthesis (`-1.83 eV/f.u.`), and large-$\text{Ba}^{2+}$ / bilayer-vs-trilayer design laws
 - **`PHASE9_REPORT.md`** — Phase 9 Deep Proof (`0.36 CU`): `55 Ry` PAW band calibration (`Sr3Ni2O5Cl2` `|t_perp|=0.743` vs Ochi `0.744 eV`), `24-atom` `PBE+U` `J_perp/J_par` & metallicity audit (`|J_perp/J_par| = 3.0–3.95`), calibrated 4-band multi-orbital RPA (`LaBa2Ni2O5F2` `d_{x^2-y^2}`-wave `0.545` → `0.77` cuprate dome; Yamane `0.000` insulator), and exhaustive `1991–2026` literature novelty audit
 - **`PHASE8_REPORT.md`** — Phase 8 Unconventional Discovery Report: `87`-candidate screen, centrosymmetric `LaBa2Ni2O5F2` (`+14.3 meV/at`, `250 meV`) & `LaSr2Ni2O5Cl2` (`-8.6 meV/at`, `192 meV`) at `1 atm`, `55 Ry` `PBE+U` hulls & `projwfc.x`, `300/600 K` MD, and Cu-Kα XRD synthesis blueprint
