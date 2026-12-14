@@ -1,0 +1,33 @@
+{
+  "tilt_curve_24atom_50ry": [
+    {
+      "tag": "tilt24_flat_180deg",
+      "amp_a": 0.0,
+      "ni_o_ni_angle_deg": 180.0,
+      "e_ev_per_atom": -2301.519604,
+      "de_vs_flat_mev_at": 0.0
+    },
+    {
+      "tag": "tilt24_176deg",
+      "nat": 24,
+      "ecutwfc_ry": 50.0,
+      "e_tot_ev": -55236.438867,
+      "e_ev_per_atom": -2301.518286,
+      "abs_mag_per_ni": 1.61,
+      "tot_mag_bohr": -0.0,
+      "fermi_ev": 9.454,
+      "elapsed_s": 1127.6,
+      "amp_a": 0.045,
+      "ni_o_ni_angle_deg": 176.28,
+      "de_vs_flat_mev_at": 1.32
+    },
+    {
+      "tag": "tilt24_tilt_173deg",
+      "amp_a": 0.09,
+      "ni_o_ni_angle_deg": 172.56,
+      "e_ev_per_atom": -2301.515568,
+      "de_vs_flat_mev_at": 4.04
+    }
+  ],
+  "ordered_la1p5ba1p5_supercell": {}
+}

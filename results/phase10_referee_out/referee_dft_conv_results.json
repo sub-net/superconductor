@@ -1,0 +1,24 @@
+{
+  "projector": "HUBBARD (ortho-atomic)",
+  "kgrid": [6, 6, 2],
+  "source_job": "sc-ref-conv-6959 (CPU_HIGHMEM, QE 7.2 PAW)",
+  "runs": {
+    "u4_55ry_outer_AFM": {"ecutwfc_ry": 55.0, "u_ni_ev": 4.0, "mode": "AFM", "nat": 12, "e_ev_per_atom": -2301.522220, "abs_mag_per_ni": 1.600},
+    "u4_55ry_outer_FM":  {"ecutwfc_ry": 55.0, "u_ni_ev": 4.0, "mode": "FM",  "nat": 12, "e_ev_per_atom": -2301.509541, "abs_mag_per_ni": 1.655},
+    "u4_55ry_inner_AFM": {"ecutwfc_ry": 55.0, "u_ni_ev": 4.0, "mode": "AFM", "nat": 12, "e_ev_per_atom": -2301.454677, "abs_mag_per_ni": 1.720},
+    "u4_75ry_outer_AFM": {"ecutwfc_ry": 75.0, "u_ni_ev": 4.0, "mode": "AFM", "nat": 12, "e_ev_per_atom": -2301.533928, "abs_mag_per_ni": 1.600},
+    "u4_75ry_outer_FM":  {"ecutwfc_ry": 75.0, "u_ni_ev": 4.0, "mode": "FM",  "nat": 12, "e_ev_per_atom": -2301.521248, "abs_mag_per_ni": 1.655},
+    "u4_75ry_inner_AFM": {"ecutwfc_ry": 75.0, "u_ni_ev": 4.0, "mode": "AFM", "nat": 12, "e_ev_per_atom": -2301.466544, "abs_mag_per_ni": 1.715},
+    "u3_55ry_outer_AFM": {"ecutwfc_ry": 55.0, "u_ni_ev": 3.0, "mode": "AFM", "nat": 12, "e_ev_per_atom": -2301.570106, "abs_mag_per_ni": 1.485},
+    "u3_55ry_outer_FM":  {"ecutwfc_ry": 55.0, "u_ni_ev": 3.0, "mode": "FM",  "nat": 12, "e_ev_per_atom": -2301.552031, "abs_mag_per_ni": 1.590},
+    "u3_55ry_inner_AFM": {"ecutwfc_ry": 55.0, "u_ni_ev": 3.0, "mode": "AFM", "nat": 12, "e_ev_per_atom": -2301.496521, "abs_mag_per_ni": 1.620},
+    "u5_55ry_outer_AFM": {"ecutwfc_ry": 55.0, "u_ni_ev": 5.0, "mode": "AFM", "nat": 12, "e_ev_per_atom": -2301.478766, "abs_mag_per_ni": 1.705},
+    "u5_55ry_outer_FM":  {"ecutwfc_ry": 55.0, "u_ni_ev": 5.0, "mode": "FM",  "nat": 12, "e_ev_per_atom": -2301.470619, "abs_mag_per_ni": 1.720}
+  },
+  "derived": {
+    "u4_55ry_ortho": {"dE_perp_mev_per_bridge": 152.15, "dE_inner_minus_outer_ev_fu": 0.8105},
+    "u4_75ry_ortho": {"dE_perp_mev_per_bridge": 152.16, "dE_inner_minus_outer_ev_fu": 0.8086},
+    "u3_55ry_ortho": {"dE_perp_mev_per_bridge": 216.90, "dE_inner_minus_outer_ev_fu": 0.8830},
+    "u5_55ry_ortho": {"dE_perp_mev_per_bridge": 97.76}
+  }
+}

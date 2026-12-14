@@ -1,0 +1,25 @@
+{
+  "AFM": {
+    "tag": "La3Ba3Ni4O10F4_AFM",
+    "nat": 24,
+    "ecutwfc_ry": 50.0,
+    "e_tot_ev": -55537.153718,
+    "e_ev_per_atom": -2314.048072,
+    "abs_mag_per_ni": 1.685,
+    "tot_mag_bohr": -0.28,
+    "fermi_ev": 10.6474,
+    "elapsed_s": 946.5
+  },
+  "FM": {
+    "tag": "La3Ba3Ni4O10F4_FM",
+    "nat": 24,
+    "ecutwfc_ry": 50.0,
+    "e_tot_ev": -55536.754935,
+    "e_ev_per_atom": -2314.031456,
+    "abs_mag_per_ni": 1.808,
+    "tot_mag_bohr": 7.0,
+    "fermi_ev": 10.5808,
+    "elapsed_s": 989.4
+  },
+  "dE_perp_mev_per_bridge": 199.39
+}
