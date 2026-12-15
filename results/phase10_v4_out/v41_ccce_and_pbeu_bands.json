@@ -135,46 +135,5 @@
       ]
     }
   },
-  "pbeu_24atom_3x3x1": {
-    "ref_I4mmm_pbeu": {
-      "tag": "ref_I4mmm_pbeu",
-      "nat": 24,
-      "calc": "scf",
-      "kgrid": [
-        3,
-        3,
-        1
-      ],
-      "e_tot_ev": -55236.537223,
-      "e_ev_per_atom": -2301.522384,
-      "abs_mag_per_ni": 0.0,
-      "tot_mag_bohr": -0.0,
-      "total_force_ev_a": 0.14398,
-      "converged_bfgs": true,
-      "elapsed_s": 751.6
-    },
-    "Ccce_rot5_pbeu": {
-      "tag": "Ccce_rot5_pbeu",
-      "nat": 24,
-      "calc": "scf",
-      "kgrid": [
-        3,
-        3,
-        1
-      ],
-      "e_tot_ev": -55235.687808,
-      "e_ev_per_atom": -2301.486992,
-      "abs_mag_per_ni": 0.0,
-      "tot_mag_bohr": 0.02,
-      "total_force_ev_a": 5.51792,
-      "converged_bfgs": true,
-      "elapsed_s": 669.6
-    }
-  },
-  "ccce_rot5_pbeu_derived": {
-    "space_group": "Ccce (No. 68)",
-    "de_rot5_minus_i4mmm_mev_at": 35.392,
-    "de_rot5_minus_i4mmm_mev_fu": 424.7,
-    "de_rot5_minus_i4mmm_mev_per_ni": 212.35
-  }
+  "ccce_pointer": "Superseded earlier axis-swapped 24-atom Ccce block removed; see results/phase10_v4_out/v41_ccce_relax_pbeu.json for the verified Ccce (No. 68) relaxation."
 }

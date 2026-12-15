@@ -83,7 +83,7 @@ def main() -> None:
     e_f2_pbeu = float(v4_lbnof["scf_6x6x2_on_pbeu_geom"]["A_AFM"]["e_ev_per_atom"])
     e_f2_mace = float(p10_st2a["anion_site_preference"]["runs"]["LaBa2Ni2O5F2_outer_F2"]["e_ev_per_atom"])
 
-    # 1. PURE 55 Ry HUBBARD (ortho-atomic) 16-phase La-Ba-Ni-O-F pool (zero projector mixing!)
+    # 1. PURE 55 Ry HUBBARD (ortho-atomic) 15-phase La-Ba-Ni-O-F pool (zero projector mixing!)
     # Non-Ni references have zero +U dependence; Ni-bearing phases are strictly 55 Ry ortho-atomic.
     allowed_els = {"La", "Ba", "Ni", "O", "F"}
     pool_ortho: dict[str, tuple[dict[str, int], float]] = {}

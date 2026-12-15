@@ -267,11 +267,14 @@ def main():
         }
         _save()
 
-        # 4. FM single-point on relaxed Ccce geometry for exact dE_perp in Ccce!
-        rec_fm, _, _ = run_pw_24("Ccce_relax_FM", sc_cell, sp_fm, coords_rel, (3, 3, 1), upfs, pdir, mpi_cmd, npool, env, reuse_tmp=rel_tmp)
+        # 4. FM single-point on relaxed Ccce geometry (must converge to magnetic state |m|>0.5 to derive dE_perp!)
+        rec_fm, _, _ = run_pw_24("Ccce_relax_FM", sc_cell, sp_fm, coords_rel, (3, 3, 1), upfs, pdir, mpi_cmd, npool, env, reuse_tmp=None)
         out["runs"]["Ccce_relax_FM"] = rec_fm
-        de_perp_ccce = (rec_fm["e_tot_ev"] - rec_rel["e_tot_ev"]) / 2.0 * 1000.0
-        out["ccce_relax_derived"]["dE_perp_ccce_mev_per_bridge"] = round(de_perp_ccce, 2)
+        if rec_fm["abs_mag_per_ni"] > 0.5:
+            de_perp_ccce = (rec_fm["e_tot_ev"] - rec_rel["e_tot_ev"]) / 2.0 * 1000.0
+            out["ccce_relax_derived"]["dE_perp_ccce_mev_per_bridge"] = round(de_perp_ccce, 2)
+        else:
+            out["ccce_relax_derived"]["dE_perp_ccce_status"] = "invalid_fm_collapsed_to_nm"
         _save()
 
     shutil.rmtree(ref_tmp, ignore_errors=True)

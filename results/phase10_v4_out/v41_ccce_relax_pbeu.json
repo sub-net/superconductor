@@ -67,7 +67,9 @@
       "tot_mag_bohr": 0.0,
       "total_force_ev_a": 1.14365,
       "converged_bfgs": true,
-      "elapsed_s": 422.6
+      "elapsed_s": 422.6,
+      "invalid": true,
+      "invalid_reason": "Seeded from A-AFM charge density; collapsed to non-magnetic state (|m|=0.0). Do not use for dE_perp."
     }
   },
   "ccce_rot5_derived": {
@@ -85,6 +87,7 @@
     "d_ni_oeq_rel_a": 1.9661,
     "d_ni_oap_rel_a": 1.9227,
     "ni_oap_ni_bridge_angle_deg": 180.0,
-    "dE_perp_ccce_mev_per_bridge": 1264.49
+    "bridge_angle_note": "180 deg is enforced by Ccce (No. 68) symmetry during symmetry-preserving BFGS.",
+    "dE_perp_ccce_status": "not_evaluated_fm_collapsed_to_nm"
   }
 }

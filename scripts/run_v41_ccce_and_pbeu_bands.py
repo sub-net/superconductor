@@ -224,88 +224,6 @@ def run_nm_bands_pdos(pdir, upfs, mpi_cmd, env):
         "sym_bands": sym_bands,
     }
 
-def run_pw_24(tag, cell, species, coords_cart, kgrid, upfs, pdir, mpi_cmd, npool, env, calc="scf", reuse_tmp=None, keep_tmp=False, nstep=25):
-    tmp = OUT_DIR / f"tmp_{tag}"
-    if reuse_tmp is not None and reuse_tmp.exists():
-        if tmp.exists(): shutil.rmtree(tmp)
-        shutil.copytree(reuse_tmp, tmp)
-    else:
-        tmp.mkdir(parents=True, exist_ok=True)
-    inp = OUT_DIR / f"{tag}.in"
-    outp = OUT_DIR / f"{tag}.out"
-    start_pot = "  startingpot = 'file'\n  startingwfc = 'file'\n" if reuse_tmp is not None else ""
-    ions_blk = "&IONS\n  ion_dynamics = 'bfgs'\n/\n" if calc == "relax" else ""
-    extra_ctrl = f"  nstep = {nstep}\n  forc_conv_thr = 1.0d-3\n  etot_conv_thr = 1.0d-4\n" if calc == "relax" else ""
-    lines = [
-        "&CONTROL", f"  calculation = '{calc}'", "  prefix = 'sc24'",
-        f"  pseudo_dir = '{pdir}'", f"  outdir = '{tmp}'",
-        "  tprnfor = .true.", "  tstress = .false.", extra_ctrl.rstrip(), "/",
-        "&SYSTEM", "  ibrav = 0", f"  nat = {len(species)}", "  ntyp = 6",
-        "  ecutwfc = 50.0", "  ecutrho = 400.0",
-        "  occupations = 'smearing'", "  smearing = 'mp'", "  degauss = 0.015",
-        "  nspin = 2",
-        "  starting_magnetization(3) =  0.5",
-        "  starting_magnetization(4) = -0.5", "/",
-        "&ELECTRONS", "  conv_thr = 1.0d-7", "  mixing_beta = 0.35", "  electron_maxstep = 120",
-        start_pot.rstrip(), "/",
-        ions_blk.rstrip(),
-        "ATOMIC_SPECIES",
-        f"  La  {MASSES['La']:.3f} {upfs['La']}",
-        f"  Ba  {MASSES['Ba']:.3f} {upfs['Ba']}",
-        f"  Ni1 {MASSES['Ni']:.3f} {upfs['Ni']}",
-        f"  Ni2 {MASSES['Ni']:.3f} {upfs['Ni']}",
-        f"  O   {MASSES['O']:.3f} {upfs['O']}",
-        f"  F   {MASSES['F']:.3f} {upfs['F']}",
-        "CELL_PARAMETERS angstrom",
-    ]
-    for v in cell:
-        lines.append(f"  {v[0]:.10f} {v[1]:.10f} {v[2]:.10f}")
-    lines.append("ATOMIC_POSITIONS angstrom")
-    for s, p in zip(species, coords_cart):
-        lines.append(f"  {s:3s} {p[0]:.10f} {p[1]:.10f} {p[2]:.10f}")
-    lines += [
-        "K_POINTS automatic",
-        f"  {kgrid[0]} {kgrid[1]} {kgrid[2]} 0 0 0",
-        "HUBBARD (ortho-atomic)",
-        "  U Ni1-3d 4.0",
-        "  U Ni2-3d 4.0",
-    ]
-    inp.write_text("\n".join([ln for ln in lines if ln != ""]) + "\n")
-    rc, dt = run_cmd_hb(mpi_cmd + [str(QE_BIN / "pw.x"), "-nk", str(npool)], inp, outp, env, tag, timeout_s=2400)
-    txt = outp.read_text(errors="ignore")
-    m_e = re.findall(r"!\s+total energy\s+=\s+([-0-9.]+)\s+Ry", txt)
-    if not m_e:
-        raise RuntimeError(f"{tag} failed rc={rc}:\n" + txt[-1200:])
-    e_ev = float(m_e[-1]) * RY_TO_EV
-    mags = [float(x) for x in re.findall(r"atom:\s*\d+\s+charge:\s*[-0-9.]+\s+magn:\s*([-0-9.]+)", txt)]
-    m_ni = [abs(x) for x in mags[-len(species):] if abs(x) > 0.35]
-    tm = re.findall(r"total magnetization\s+=\s+([-0-9.]+)", txt)
-    m_f = re.findall(r"Total force =\s+([0-9.]+)", txt)
-    # Parse final relaxed atomic positions if calc == 'relax'
-    final_coords = None
-    if calc == "relax":
-        blks = re.findall(r"ATOMIC_POSITIONS \(angstrom\)\s*\n((?:\s*[A-Za-z0-9]+\s+[-0-9.eE+]+\s+[-0-9.eE+]+\s+[-0-9.eE+]+\s*\n)+)", txt)
-        if blks:
-            rows = []
-            for ln in blks[-1].strip().splitlines():
-                ps = ln.split()
-                rows.append([float(ps[1]), float(ps[2]), float(ps[3])])
-            final_coords = np.array(rows, dtype=float)
-    rec = {
-        "tag": tag, "nat": len(species), "calc": calc, "kgrid": list(kgrid),
-        "e_tot_ev": round(e_ev, 6), "e_ev_per_atom": round(e_ev / len(species), 6),
-        "abs_mag_per_ni": round(float(np.mean(m_ni)), 3) if m_ni else 0.0,
-        "tot_mag_bohr": round(float(tm[-1]), 2) if tm else 0.0,
-        "total_force_ev_a": round(float(m_f[-1]) * RY_TO_EV / 0.5291772109, 5) if m_f else None,
-        "converged_bfgs": ("bfgs converged" in txt.lower()) if calc == "relax" else True,
-        "elapsed_s": dt,
-    }
-    print(f"  [OK] {tag}: E={rec['e_ev_per_atom']:.6f} eV/at | |m|={rec['abs_mag_per_ni']} F={rec['total_force_ev_a']} bfgs={rec['converged_bfgs']} ({dt}s)", flush=True)
-    if not keep_tmp:
-        shutil.rmtree(tmp, ignore_errors=True)
-        return rec, None, final_coords
-    return rec, tmp, final_coords
-
 def main():
     resource.setrlimit(resource.RLIMIT_STACK, (resource.RLIM_INFINITY, resource.RLIM_INFINITY))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -313,114 +231,16 @@ def main():
     pdir = OUT_DIR / "pseudo"
     upfs = ensure_upfs(pdir)
     n_cpu = max(1, os.cpu_count() or 8)
-    npool = min(4, n_cpu)
     mpi_cmd = ["mpirun", "--allow-run-as-root", "--oversubscribe", "-np", str(n_cpu)]
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", OMPI_MCA_btl_vader_single_copy_mechanism="none")
 
-    out = {"method": "v4.1: PBE+U-relaxed I4/mmm LaBa2Ni2O5F2 NM bands/PDOS (55 Ry, 12x12x4) + 24-atom 3x3x1 PBE+U Ccce (No. 68) ionic relax & dE_perp on PBE+U-relaxed cell"}
-    def _save():
-        (OUT_DIR / "v41_ccce_and_pbeu_bands.json").write_text(json.dumps(out, indent=2))
-
-    # 1. Non-magnetic bands & PDOS on TRUE PBE+U vc-relaxed I4/mmm geometry
-    out["pbeu_geom_nm_bands_pdos"] = run_nm_bands_pdos(pdir, upfs, mpi_cmd, env)
-    _save()
-
-    # 2. Build 24-atom sqrt(2)xsqrt(2)x1 cell strictly on TRUE PBE+U vc-relaxed geometry (a=3.91418, c=22.65198 A)
-    a, c = VC_DATA["a_a"], VC_DATA["c_a"]
-    zw = VC_DATA["z_wyckoff"]
-    sc_cell = np.array([[a, a, 0.0], [a, -a, 0.0], [a / 2.0, a / 2.0, c / 2.0]], dtype=float)
-    z_ba, z_ni, z_f, z_oeq = zw["Ba_4e"], zw["Ni_4e"], zw["F_4e"], zw["Oeq_8g"]
-    # Exact 12-atom primitive motif mapped to sublattice 0=(0,0,0) and sublattice 1=(a,0,0)
-    sp_afm, sp_fm, roles, subs, coords0 = [], [], [], [], []
-    for sub, (ox, oy) in enumerate([(0.0, 0.0), (a, 0.0)]):
-        def add(el_afm, el_fm, role, x, y, z):
-            sp_afm.append(el_afm); sp_fm.append(el_fm); roles.append(role); subs.append(sub)
-            coords0.append([ox + x, oy + y, z])
-        add("La",  "La",  "La",     a / 2.0, a / 2.0, 0.0)
-        add("O",   "O",   "O_in",   0.0,     0.0,     0.0)
-        add("Ba",  "Ba",  "Ba_top", a / 2.0, a / 2.0, +z_ba * c)
-        add("Ba",  "Ba",  "Ba_bot", a / 2.0, a / 2.0, -z_ba * c)
-        add("Ni1", "Ni1", "Ni_top", 0.0,     0.0,     +z_ni * c)
-        add("Ni2", "Ni1", "Ni_bot", 0.0,     0.0,     -z_ni * c)
-        add("F",   "F",   "F_top",  0.0,     0.0,     +z_f * c)
-        add("F",   "F",   "F_bot",  0.0,     0.0,     -z_f * c)
-        add("O",   "O",   "Oeq_tx", a / 2.0, 0.0,     +z_oeq * c)
-        add("O",   "O",   "Oeq_ty", 0.0,     a / 2.0, +z_oeq * c)
-        add("O",   "O",   "Oeq_bx", a / 2.0, 0.0,     -z_oeq * c)
-        add("O",   "O",   "Oeq_by", 0.0,     a / 2.0, -z_oeq * c)
-    coords0 = np.array(coords0, dtype=float)
-
-    out["pbeu_24atom_3x3x1"] = {}
-    rec_ref, ref_tmp, _ = run_pw_24("ref_I4mmm_pbeu", sc_cell, sp_afm, coords0, (3, 3, 1), upfs, pdir, mpi_cmd, npool, env, keep_tmp=True)
-    out["pbeu_24atom_3x3x1"]["ref_I4mmm_pbeu"] = rec_ref
-    _save()
-
-    # Start Ccce (No. 68) ionic relaxation from 5 deg rigid a0a0c- rotation
-    d_rot = 0.5 * a * math.tan(math.radians(5.0))
-    pos_ccce0 = coords0.copy()
-    for i, (r, s) in enumerate(zip(roles, subs)):
-        sgn = 1.0 if s == 0 else -1.0
-        if r == "Oeq_tx": pos_ccce0[i, 1] += sgn * d_rot
-        elif r == "Oeq_ty": pos_ccce0[i, 0] -= sgn * d_rot
-        elif r == "Oeq_bx": pos_ccce0[i, 0] -= sgn * d_rot
-        elif r == "Oeq_by": pos_ccce0[i, 1] += sgn * d_rot
-
-    # 2a. Rigid 5 deg Ccce check directly on the TRUE PBE+U-relaxed cell (saves immediately!)
-    rec_ccce5, ccce5_tmp, _ = run_pw_24("Ccce_rot5_pbeu", sc_cell, sp_afm, pos_ccce0, (3, 3, 1), upfs, pdir, mpi_cmd, npool, env, reuse_tmp=ref_tmp, keep_tmp=True)
-    out["pbeu_24atom_3x3x1"]["Ccce_rot5_pbeu"] = rec_ccce5
-    de5_at = (rec_ccce5["e_ev_per_atom"] - rec_ref["e_ev_per_atom"]) * 1000.0
-    out["ccce_rot5_pbeu_derived"] = {
-        "space_group": "Ccce (No. 68)",
-        "de_rot5_minus_i4mmm_mev_at": round(de5_at, 3),
-        "de_rot5_minus_i4mmm_mev_fu": round(de5_at * 12.0, 2),
-        "de_rot5_minus_i4mmm_mev_per_ni": round(de5_at * 6.0, 2),
+    out = {
+        "method": "v4.1: PBE+U-relaxed I4/mmm LaBa2Ni2O5F2 NM bands/PDOS (55 Ry, 8x8x2 SCF + 10x10x2 NSCF/projwfc)",
+        "pbeu_geom_nm_bands_pdos": run_nm_bands_pdos(pdir, upfs, mpi_cmd, env),
+        "ccce_pointer": "See results/phase10_v4_out/v41_ccce_relax_pbeu.json (scripts/run_v41_ccce_relax.py) for the verified symmetry-preserving Ccce (No. 68) relaxation on the PBE+U-relaxed cell.",
     }
-    _save()
-
-    # 2b. BFGS ionic relaxation of Ccce (No. 68) starting from 5 deg rigid a0a0c- rotation
-    rec_ccce_rel, ccce_tmp, coords_rel = run_pw_24("Ccce_relax_A_AFM", sc_cell, sp_afm, pos_ccce0, (3, 3, 1), upfs, pdir, mpi_cmd, npool, env, calc="relax", reuse_tmp=ccce5_tmp, keep_tmp=True, nstep=18)
-    shutil.rmtree(ccce5_tmp, ignore_errors=True)
-    out["pbeu_24atom_3x3x1"]["Ccce_relax_A_AFM"] = rec_ccce_rel
-
-    # Measure relaxed Ccce rotation angle, Ni-Oeq bond, and Ni-Oap-Ni bridge angle!
-    if coords_rel is not None:
-        # Oeq_tx at sub=0 moved in y from 0.0; angle = atan(|dy| / (a/2))
-        idx_tx0 = [i for i, (r, s) in enumerate(zip(roles, subs)) if r == "Oeq_tx" and s == 0][0]
-        idx_ni0 = [i for i, (r, s) in enumerate(zip(roles, subs)) if r == "Ni_top" and s == 0][0]
-        idx_oin0 = [i for i, (r, s) in enumerate(zip(roles, subs)) if r == "O_in" and s == 0][0]
-        idx_nib0 = [i for i, (r, s) in enumerate(zip(roles, subs)) if r == "Ni_bot" and s == 0][0]
-        v_eq = coords_rel[idx_tx0] - coords_rel[idx_ni0]
-        theta_rot = math.degrees(math.atan2(abs(v_eq[1]), abs(v_eq[0])))
-        d_ni_oeq_rel = float(np.linalg.norm(v_eq))
-        v1 = coords_rel[idx_ni0] - coords_rel[idx_oin0]
-        v2 = coords_rel[idx_nib0] - coords_rel[idx_oin0]
-        cos_ang = float(np.dot(v1, v2) / (np.linalg.norm(v1) * np.linalg.norm(v2)))
-        bridge_ang = math.degrees(math.acos(max(-1.0, min(1.0, cos_ang))))
-        d_ni_oap_rel = 0.5 * (float(np.linalg.norm(v1)) + float(np.linalg.norm(v2)))
-        de_at = (rec_ccce_rel["e_ev_per_atom"] - rec_ref["e_ev_per_atom"]) * 1000.0
-        out["ccce_derived"] = {
-            "space_group": "Ccce (No. 68)",
-            "de_ccce_minus_i4mmm_mev_at": round(de_at, 3),
-            "de_ccce_minus_i4mmm_mev_fu": round(de_at * 12.0, 2),
-            "de_ccce_minus_i4mmm_mev_per_ni": round(de_at * 6.0, 2),
-            "theta_rot_deg": round(theta_rot, 2),
-            "d_ni_oeq_rel_a": round(d_ni_oeq_rel, 4),
-            "d_ni_oap_rel_a": round(d_ni_oap_rel, 4),
-            "ni_oap_ni_bridge_angle_deg": round(bridge_ang, 3),
-        }
-        _save()
-
-        # Run FM on the exact relaxed Ccce geometry to measure dE_perp in Ccce!
-        rec_ccce_fm, _, _ = run_pw_24("Ccce_relax_FM", sc_cell, sp_fm, coords_rel, (3, 3, 1), upfs, pdir, mpi_cmd, npool, env, reuse_tmp=ccce_tmp)
-        out["pbeu_24atom_3x3x1"]["Ccce_relax_FM"] = rec_ccce_fm
-        # 2 bridges in 24-atom cell -> dE_perp = (E_FM - E_AFM) / 2
-        de_perp_ccce = (rec_ccce_fm["e_tot_ev"] - rec_ccce_rel["e_tot_ev"]) / 2.0 * 1000.0
-        out["ccce_derived"]["dE_perp_ccce_mev_per_bridge"] = round(de_perp_ccce, 2)
-        _save()
-
-    shutil.rmtree(ref_tmp, ignore_errors=True)
-    if ccce_tmp: shutil.rmtree(ccce_tmp, ignore_errors=True)
-    print("V4.1 JOB DONE:", (OUT_DIR / "v41_ccce_and_pbeu_bands.json").read_text(), flush=True)
+    (OUT_DIR / "v41_ccce_and_pbeu_bands.json").write_text(json.dumps(out, indent=2))
+    print("V4.1 BANDS/PDOS JOB DONE:", (OUT_DIR / "v41_ccce_and_pbeu_bands.json").read_text(), flush=True)
 
 if __name__ == "__main__":
     main()
