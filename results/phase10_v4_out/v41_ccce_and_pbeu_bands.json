@@ -1,5 +1,5 @@
 {
-  "method": "v4.1: PBE+U-relaxed I4/mmm LaBa2Ni2O5F2 NM bands/PDOS (55 Ry, 12x12x4) + 24-atom 3x3x1 PBE+U Ccce (No. 68) ionic relax & dE_perp on PBE+U-relaxed cell",
+  "method": "v4.1: PBE+U-relaxed I4/mmm LaBa2Ni2O5F2 NM bands/PDOS (55 Ry, 8x8x2 SCF + 10x10x2 NSCF/projwfc)",
   "pbeu_geom_nm_bands_pdos": {
     "ef_scf_ev": 10.3879,
     "ef_nscf_12x12x4_ev": 10.3257,
@@ -135,5 +135,5 @@
       ]
     }
   },
-  "ccce_pointer": "Superseded earlier axis-swapped 24-atom Ccce block removed; see results/phase10_v4_out/v41_ccce_relax_pbeu.json for the verified Ccce (No. 68) relaxation."
+  "ccce_pointer": "See results/phase10_v4_out/v41_ccce_relax_pbeu.json (scripts/run_v41_ccce_relax.py) for the verified symmetry-preserving Ccce (No. 68) relaxation on the PBE+U-relaxed cell."
 }

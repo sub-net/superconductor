@@ -254,7 +254,7 @@ def main() -> None:
     remote.write_text(REMOTE_TEMPLATE.replace("__VC_JSON__", json.dumps(vc), 1))
 
     sess_name = f"sc-v41-{int(time.time()) % 10000}"
-    print("Arming OS-level 75-min systemd killswitch for v4.1 (PBE+U-geom bands + Ccce relax & dE_perp)...", flush=True)
+    print("Arming OS-level 75-min systemd killswitch for v4.1 (PBE+U-geom NM bands & PDOS)...", flush=True)
     with ColabSessionGuard(session=sess_name, gpu="CPU_HIGHMEM", fallback_gpus=(), alloc_timeout_s=90, ttl_minutes=75) as cb:
         print(f"Active session '{cb.session}' on {cb.allocated_gpu} (killswitch: {cb.timer_unit})", flush=True)
         time.sleep(6)

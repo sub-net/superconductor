@@ -27,6 +27,7 @@
       "F_4e": 0.20512,
       "Oeq_8g": 0.08854
     },
+    "z_wyckoff_frame_note": "Ba_4e = 0.17061 is stored in the simulation's (1/2, 1/2, z) frame; shifting by the BCT centering vector (1/2, 1/2, 1/2) gives standard I4/mmm Wyckoff 4e (0, 0, z) with z/c = 0.5 - 0.17061 = 0.32939 (as reported in Table 1).",
     "bonds_a": {
       "d_Ni_Oap": 1.9191,
       "d_Ni_F": 2.7273,
