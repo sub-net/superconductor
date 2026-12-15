@@ -1,7 +1,7 @@
 # Experimental Synthesis Brief: Ambient-Pressure Bilayer Nickelate Oxyfluorides La_{1+y}Ba_{2-y}Ni2O5F2
 
 **Target Audience:** Oxide MBE/PLD thin-film growth groups & solid-state oxyfluoride chemistry groups  
-**Preprint PDF & Code:** `https://github.com/sub-net/superconductor` (mirror of `https://git.exil.es/Sub-Net-Public/superconductor`) · `paper/manuscript.pdf`
+**Preprint PDF & Code:** `https://git.exil.es/Sub-Net-Public/superconductor` (GitHub mirror: `https://github.com/sub-net/superconductor`) · `paper/manuscript.pdf`
 
 ---
 
