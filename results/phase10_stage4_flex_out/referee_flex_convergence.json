@@ -1,67 +1,4 @@
 {
-  "lp_audit": {
-    "LaBa2Ni2O6_precursor": {
-      "n_refs": 27,
-      "de_dec_mev_at": -86.45,
-      "e_hull_mev_at": 0.0,
-      "decomp_per_fu": {
-        "BaO_rs": 2.0,
-        "LaNiO3_U4": 1.0,
-        "NiO_U4": 1.0
-      }
-    },
-    "LaBa2Ni2O5F2_28pool": {
-      "n_refs": 27,
-      "de_dec_mev_at": 14.97,
-      "e_hull_mev_at": 14.97,
-      "decomp_per_fu": {
-        "BaF2": 1.0,
-        "BaO_rs": 1.0,
-        "LaNiO3_U4": 1.0,
-        "NiO_U4": 1.0
-      }
-    },
-    "LaBa2Ni2O5F2_29pool": {
-      "n_refs": 28,
-      "de_dec_mev_at": 54.59,
-      "e_hull_mev_at": 54.59,
-      "decomp_per_fu": {
-        "BaF2": 1.0,
-        "LaBa2Ni2O6": 0.5,
-        "LaNiO3_U4": 0.5,
-        "NiO_U4": 0.5
-      }
-    },
-    "ref_names_28": [
-      "BaCl2",
-      "BaCoO3_U4",
-      "BaF2",
-      "BaNiO3_U4",
-      "BaO_rs",
-      "Cl2_mol",
-      "CoO_U4",
-      "CuF2_U4",
-      "CuO_U4",
-      "F2_mol",
-      "La2NiO4_U4",
-      "La2O3_hex",
-      "LaCoO3_U4",
-      "LaF3_tysonite",
-      "LaNiO3_U4",
-      "LaOCl",
-      "LaOF",
-      "NaCrN2_3R_U35",
-      "NiF2_U4",
-      "NiO_U4",
-      "O2_mol",
-      "SrCl2",
-      "SrF2",
-      "SrNiO3_U4",
-      "SrO_rs",
-      "Y2O3",
-      "YOF"
-    ]
-  },
   "nk_sweep": {
     "La3Ni2O7_20GPa": [
       {
@@ -295,6 +232,162 @@
         "leading_symmetry": "d_{x2-y2}-wave",
         "elapsed_s": 328.9,
         "stoner_capped": true
+      }
+    ],
+    "La3Ni2O7_0GPa": [
+      {
+        "nk": 12,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 30,
+        "alpha_stoner": 0.8757,
+        "stoner_capped": false,
+        "z_dx2": 0.284,
+        "z_dz2": 0.444,
+        "lambda_flex": 0.6149,
+        "lambda_a1g": 0.6149,
+        "lambda_b1g": 0.1181,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "elapsed_s": 44.7
+      },
+      {
+        "nk": 16,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 32,
+        "alpha_stoner": 0.8864,
+        "stoner_capped": false,
+        "z_dx2": 0.309,
+        "z_dz2": 0.456,
+        "lambda_flex": 0.6189,
+        "lambda_a1g": 0.6189,
+        "lambda_b1g": 0.2012,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "elapsed_s": 84.6
+      },
+      {
+        "nk": 20,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 32,
+        "alpha_stoner": 0.9087,
+        "stoner_capped": false,
+        "z_dx2": 0.3,
+        "z_dz2": 0.454,
+        "lambda_flex": 0.6183,
+        "lambda_a1g": 0.6183,
+        "lambda_b1g": 0.1763,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "elapsed_s": 179.9
+      },
+      {
+        "nk": 24,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 30,
+        "alpha_stoner": 0.9079,
+        "stoner_capped": false,
+        "z_dx2": 0.29,
+        "z_dz2": 0.45,
+        "lambda_flex": 0.6207,
+        "lambda_a1g": 0.6207,
+        "lambda_b1g": 0.1828,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "elapsed_s": 454.9
+      }
+    ],
+    "LaSr2Ni2O5Cl2_0GPa": [
+      {
+        "nk": 12,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 35,
+        "alpha_stoner": 0.9028,
+        "stoner_capped": false,
+        "z_dx2": 0.266,
+        "z_dz2": 0.524,
+        "lambda_flex": 0.5649,
+        "lambda_a1g": 0.5649,
+        "lambda_b1g": 0.1284,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "elapsed_s": 58.4
+      },
+      {
+        "nk": 16,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 34,
+        "alpha_stoner": 0.9118,
+        "stoner_capped": false,
+        "z_dx2": 0.23,
+        "z_dz2": 0.523,
+        "lambda_flex": 0.5632,
+        "lambda_a1g": 0.5632,
+        "lambda_b1g": 0.1256,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "elapsed_s": 137.5
+      },
+      {
+        "nk": 20,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 35,
+        "alpha_stoner": 0.9088,
+        "stoner_capped": false,
+        "z_dx2": 0.245,
+        "z_dz2": 0.523,
+        "lambda_flex": 0.5635,
+        "lambda_a1g": 0.5635,
+        "lambda_b1g": 0.1266,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "elapsed_s": 215.8
+      },
+      {
+        "nk": 24,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 34,
+        "alpha_stoner": 0.9116,
+        "stoner_capped": false,
+        "z_dx2": 0.236,
+        "z_dz2": 0.523,
+        "lambda_flex": 0.5634,
+        "lambda_a1g": 0.5634,
+        "lambda_b1g": 0.1264,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "elapsed_s": 346.0
       }
     ]
   },
@@ -892,5 +985,6 @@
       }
     ]
   },
-  "total_elapsed_s": 4709.2
+  "total_elapsed_s": 4709.2,
+  "hull_provenance_note": "Authoritative pure ortho-atomic LP convex hull lives in results/phase10_referee_out/hull_lp_audit.json."
 }

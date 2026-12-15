@@ -1,0 +1,53 @@
+{
+  "projector": "HUBBARD (ortho-atomic)",
+  "ecutwfc_ry": 55.0,
+  "u_ni_ev": 4.0,
+  "runs": {
+    "Cu_fcc": {
+      "tag": "Cu_fcc",
+      "nat": 1,
+      "counts": {
+        "Cu": 1
+      },
+      "calc": "scf",
+      "kgrid": [
+        12,
+        12,
+        12
+      ],
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 0.0,
+      "projector": "PAW-PBE",
+      "e_tot_ev": -2899.323239,
+      "e_ev_per_atom": -2899.323239,
+      "abs_mag_per_ni": 0.0,
+      "tot_mag_bohr": 0.0,
+      "converged_bfgs": true
+    },
+    "BaNiO2_Cmcm_NM": {
+      "tag": "BaNiO2_Cmcm_NM",
+      "nat": 8,
+      "counts": {
+        "Ba": 2,
+        "Ni": 2,
+        "O": 4
+      },
+      "calc": "scf",
+      "kgrid": [
+        6,
+        6,
+        6
+      ],
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -19193.237118,
+      "e_ev_per_atom": -2399.15464,
+      "abs_mag_per_ni": 0.0,
+      "tot_mag_bohr": 0.0,
+      "converged_bfgs": true,
+      "vol_a3": 124.873,
+      "elapsed_s": 414.2
+    }
+  }
+}

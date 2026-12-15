@@ -1,0 +1,71 @@
+{
+  "method": "QE 7.2 PBE+U (50 Ry PAW, U_Ni=4.0 eV, HUBBARD ortho-atomic) 3x3x1 (16.6 A) 24-atom M_tet + ortho G-AFM + narrow-smearing 6x6x1 doped DOS",
+  "runs_3x3x1": {
+    "ref_A_AFM_3x3x1": {
+      "tag": "ref_A_AFM_3x3x1",
+      "nat": 24,
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55236.470972,
+      "e_ev_per_atom": -2301.519624,
+      "fermi_ev": 9.5166,
+      "abs_mag_per_ni": 1.577,
+      "tot_mag_bohr": -0.0,
+      "elapsed_s": 664.5
+    },
+    "G_AFM_3x3x1": {
+      "tag": "G_AFM_3x3x1",
+      "nat": 24,
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55235.888006,
+      "e_ev_per_atom": -2301.495334,
+      "fermi_ev": 9.2839,
+      "abs_mag_per_ni": 1.44,
+      "tot_mag_bohr": -0.01,
+      "elapsed_s": 624.7
+    },
+    "M_rot_c_outphase_3x3x1": {
+      "tag": "M_rot_c_outphase_3x3x1",
+      "nat": 24,
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55236.499956,
+      "e_ev_per_atom": -2301.520831,
+      "fermi_ev": 9.4453,
+      "abs_mag_per_ni": 1.583,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 540.2
+    },
+    "M_Oin_La_counter_3x3x1": {
+      "tag": "M_Oin_La_counter_3x3x1",
+      "nat": 24,
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55236.401851,
+      "e_ev_per_atom": -2301.516744,
+      "fermi_ev": 9.5143,
+      "abs_mag_per_ni": 1.58,
+      "tot_mag_bohr": -0.0,
+      "elapsed_s": 700.0
+    }
+  },
+  "delta_e_mev_per_atom_3x3x1": {
+    "G_AFM_3x3x1": 24.29,
+    "M_rot_c_outphase_3x3x1": -1.207,
+    "M_Oin_La_counter_3x3x1": 2.88
+  },
+  "dE_par_ortho_mev_per_bond": -72.87
+}

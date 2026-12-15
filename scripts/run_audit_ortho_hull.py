@@ -1,11 +1,13 @@
 """Colab CPU_HIGHMEM Job A (~0.02 CU, 55-min OS killswitch):
-100% Pure HUBBARD (ortho-atomic) 55 Ry PBE+U (U_Ni=4.0 eV) recalculation of ALL Ni-containing
-hull references & La3Ni2O7 benchmarks to eliminate any Phase-8 atomic vs Phase-10 ortho-atomic mixing:
-  - NiO_AFM2 (true 4-atom Type-II [111] AFM rocksalt) + NiO_FM (2-atom)
-  - LaNiO3 (5-atom cubic + 10-atom R-3c rhombohedral)
-  - BaNiO3 (10-atom hexagonal 2H-P63/mmc + 5-atom cubic)
-  - SrNiO3 (5-atom cubic)
-  - La3Ni2O7 (0 GPa & 20 GPa, 12-atom A-AFM & FM -> apples-to-apples ortho-atomic dE_perp & hull)
+Pure HUBBARD (ortho-atomic) 55 Ry PBE+U (U_Ni=4.0 eV) recalculation of initial Ni-containing
+hull references to eliminate Phase-8 atomic vs Phase-10 ortho-atomic projector mixing:
+  - NiO_AFM2 (4-atom Type-II [111] AFM rocksalt) + NiO_FM (2-atom)
+  - LaNiO3 (5-atom cubic)
+  - BaNiO3 (10-atom hexagonal 2H-P63/mmc)
+(Additional relaxed/expanded ortho-atomic references — R-3c LaNiO3, cubic BaNiO3, Cmcm BaNiO2,
+Cmc21 BaNiF4, AFM La2NiO4, vc-relaxed NiO/2H-BaNiO3, and La3Ni2O7 — live in
+run_audit_la3ni2o7_ortho.py, run_v4_relaxed_ortho_hull_refs.py,
+run_v4_topotactic_and_ba_phases.py, and run_v4_fast_remaining_refs.py.)
 """
 
 from __future__ import annotations

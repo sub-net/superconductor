@@ -1,0 +1,164 @@
+{
+  "projector": "HUBBARD (ortho-atomic)",
+  "ecutwfc_ry": 55.0,
+  "u_ni_ev": 4.0,
+  "runs": {
+    "BaNiO3_cubic_NM_ortho": {
+      "tag": "BaNiO3_cubic_NM_ortho",
+      "nat": 5,
+      "counts": {
+        "Ba": 1,
+        "Ni": 1,
+        "O": 3
+      },
+      "kgrid": [
+        6,
+        6,
+        6
+      ],
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -10160.751595,
+      "e_ev_per_atom": -2032.150319,
+      "abs_mag_per_ni": 0.0,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 22.4
+    },
+    "BaNiF4_Cmc21_AFM": {
+      "tag": "BaNiF4_Cmc21_AFM",
+      "nat": 12,
+      "counts": {
+        "Ba": 2,
+        "Ni": 2,
+        "F": 8
+      },
+      "kgrid": [
+        4,
+        2,
+        2
+      ],
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -23396.769371,
+      "e_ev_per_atom": -1949.730781,
+      "abs_mag_per_ni": 1.985,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 227.2
+    },
+    "LaBa2Ni2O5_topo_c20": {
+      "tag": "LaBa2Ni2O5_topo_c20",
+      "nat": 10,
+      "counts": {
+        "La": 1,
+        "Ba": 2,
+        "Ni": 2,
+        "O": 5
+      },
+      "kgrid": [
+        6,
+        6,
+        2
+      ],
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -25993.770796,
+      "e_ev_per_atom": -2599.37708,
+      "abs_mag_per_ni": 1.725,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 305.2
+    },
+    "LaBa2Ni2O5_topo_c21": {
+      "tag": "LaBa2Ni2O5_topo_c21",
+      "nat": 10,
+      "counts": {
+        "La": 1,
+        "Ba": 2,
+        "Ni": 2,
+        "O": 5
+      },
+      "kgrid": [
+        6,
+        6,
+        2
+      ],
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -25995.354922,
+      "e_ev_per_atom": -2599.535492,
+      "abs_mag_per_ni": 1.695,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 350.7
+    },
+    "LaBa2Ni2O6_outer_vac_AFM": {
+      "tag": "LaBa2Ni2O6_outer_vac_AFM",
+      "nat": 11,
+      "counts": {
+        "La": 1,
+        "Ba": 2,
+        "Ni": 2,
+        "O": 6
+      },
+      "kgrid": [
+        6,
+        6,
+        2
+      ],
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -26564.16583,
+      "e_ev_per_atom": -2414.924166,
+      "abs_mag_per_ni": 1.605,
+      "tot_mag_bohr": -0.53,
+      "elapsed_s": 409.2
+    },
+    "LaNiO3_R3c_AFM_ortho": {
+      "tag": "LaNiO3_R3c_AFM_ortho",
+      "nat": 10,
+      "counts": {
+        "La": 2,
+        "Ni": 2,
+        "O": 6
+      },
+      "kgrid": [
+        4,
+        4,
+        4
+      ],
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -20929.328746,
+      "e_ev_per_atom": -2092.932875,
+      "abs_mag_per_ni": 0.81,
+      "tot_mag_bohr": -0.0,
+      "elapsed_s": 446.7
+    },
+    "La2NiO4_AFM_ortho": {
+      "tag": "La2NiO4_AFM_ortho",
+      "nat": 14,
+      "counts": {
+        "La": 4,
+        "Ni": 2,
+        "O": 8
+      },
+      "kgrid": [
+        4,
+        4,
+        2
+      ],
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -34545.056561,
+      "e_ev_per_atom": -2467.50404,
+      "abs_mag_per_ni": 1.855,
+      "tot_mag_bohr": -0.0,
+      "elapsed_s": 436.2
+    }
+  }
+}

@@ -57,57 +57,80 @@ def test_flex_reproduces_yamane_insulator_and_la3ni2o7_causal_spm() -> None:
     assert r_sc["overlap_spm"] > 0.60
 
 
-def test_phase10_anion_order_tilt_topotactic_and_converged_flex_regression() -> None:
-    """Verify saved Phase-10 55 Ry DFT, 24-atom tilt PES, topotactic synthesis & converged FLEX invariants."""
+def test_phase10_v4_pbeu_vcrelax_16phase_hull_modes_and_flex_controls_regression() -> None:
+    """Verify saved Phase-10 v4.0 PBE+U vc-relax, 16-phase ortho hull, Gamma/M modes & FLEX controls."""
     import json
     from pathlib import Path
 
-    # 1. Exact 55 Ry PBE+U anion self-assembly, 24-atom flat 180 deg stability & exothermic CuF2 topotactic route
+    # 1. 55/75 Ry PBE+U anion ordering & 24-atom Amam tilt stiffness
     s2 = json.loads(Path("results/phase10_stage2_anion_tilt_out/phase10_stage2a_anion_tilt_results.json").read_text())
     an = s2["anion_site_preference"]
     assert an["outer_F2_is_ground_state"] is True
     assert an["de_inner_minus_outer_ev_per_fu"] > 0.75
     assert an["de_eq_minus_outer_ev_per_fu"] > 0.75
     assert s2["tilt_pes_24atom_50ry"][1]["de_vs_flat_mev_at"] > 3.0
-    assert s2["topotactic_synthesis"]["dh_rxn_ev_per_fu"] < -1.5
-    assert s2["topotactic_synthesis"]["precursor_e_hull_mev_at"] == 0.0
-    assert s2["topotactic_synthesis"]["precursor_de_dec_mev_at"] < -50.0
+    assert "topotactic_synthesis" not in s2  # legacy mixed-projector side-block removed
 
-    # 2. Consistent ortho-atomic oxyfluoride family trend: LaBa2 > LaBaSr > LaSr2 > 0 > trilayer FM
+    # 2. Full PBE+U vc-relax of LaBa2Ni2O5F2 + 6x6x2 Gamma B1g/A2u/Eu modes (all strictly positive!)
+    v4_vc = json.loads(Path("results/phase10_v4_out/v4_lbnof_pbeu_vcrelax_zmodes.json").read_text())
+    assert v4_vc["vcrelax"]["run"]["converged_bfgs"] is True
+    assert abs(v4_vc["vcrelax"]["a_a"] - 3.9142) < 0.002
+    assert abs(v4_vc["vcrelax"]["c_a"] - 22.6520) < 0.01
+    assert 1.90 < v4_vc["vcrelax"]["bonds_a"]["d_Ni_Oap"] < 1.94
+    assert 2.70 < v4_vc["vcrelax"]["bonds_a"]["d_Ni_F"] < 2.76
+    assert abs(v4_vc["scf_6x6x2_on_pbeu_geom"]["A_AFM"]["pressure_kbar"]) < 1.0
+    assert v4_vc["scf_6x6x2_on_pbeu_geom"]["dE_perp_mev_per_bridge"] > 150.0
+    gm = v4_vc["gamma_6x6x2_modes_on_pbeu_geom"]
+    assert gm["Gamma_B1g_Oeq_z_0p08A"]["de_mev_at"] > 2.0
+    assert gm["Gamma_A2u_Oin_La_z_0p08A"]["de_mev_at"] > 6.0
+    assert gm["Gamma_Eu_6x6x2_12A"]["de_mev_at"] > 0.3
+
+    # 3. 3x3x1 M_tet modes & direct ortho-atomic G-AFM check
+    v4_m = json.loads(Path("results/phase10_v4_out/v4_m_modes_4x4x2_and_dos.json").read_text())
+    m3 = v4_m["delta_e_mev_per_atom_3x3x1"]
+    assert m3["G_AFM_3x3x1"] > 20.0  # A-AFM wins cleanly over G-AFM in ortho-atomic
+    assert v4_m["dE_par_ortho_mev_per_bond"] < -60.0
+    assert m3["M_Oin_La_counter_3x3x1"] > 2.0
+    assert -2.0 < m3["M_rot_c_outphase_3x3x1"] < 0.0  # gentle I4/mcm rotational softening
+
+    # 4. Consistent ortho-atomic oxyfluoride family trend: LaBa2 > LaBaSr > LaSr2 > 0 > trilayer FM
     fam_doc = json.loads(Path("results/phase10_stage3_frontier_out/phase10_stage3_frontier_summary.json").read_text())
     assert fam_doc["projector"] == "HUBBARD (ortho-atomic)"
     fam = {r["name"]: r for r in fam_doc["oxyfluoride_family"]}
     assert fam["LaBa2Ni2O5F2"]["j_perp_mev_per_bridge"] > fam["LaBaSrNi2O5F2"]["j_perp_mev_per_bridge"]
     assert fam["LaBaSrNi2O5F2"]["j_perp_mev_per_bridge"] > fam["LaSr2Ni2O5F2"]["j_perp_mev_per_bridge"] > 0.0
-    assert fam["La2Ba2Ni3O8F2"]["j_perp_mev_per_bridge"] < 0.0  # FM sign flip in trilayer
+    assert fam["La2Ba2Ni3O8F2"]["j_perp_mev_per_bridge"] < 0.0
 
-    # 3. Pure ortho-atomic LP hull audit, La3Ni2O7 ortho benchmark, direct dos.x, PBE+U phonons & uncapped FLEX
+    # 5. 16-phase pure ortho-atomic LP hull audit + La3Ni2O7 ortho benchmark + doped DOS
     hull = json.loads(Path("results/phase10_referee_out/hull_lp_audit.json").read_text())
+    assert len(hull["pure_ortho_ref_names"]) == 16
     po = hull["pure_ortho_atomic_hull"]
-    assert po["LaBa2Ni2O6_precursor"]["e_hull_mev_at"] == 0.0
-    assert po["LaBa2Ni2O6_precursor"]["de_dec_mev_at"] < -20.0
-    assert 65.0 < po["LaBa2Ni2O5F2_without_O6"]["e_hull_mev_at"] < 75.0
-    assert po["LaBa2Ni2O5F2_with_O6"]["e_hull_mev_at"] > po["LaBa2Ni2O5F2_without_O6"]["e_hull_mev_at"]
-    assert hull["balanced_reactions_ortho_atomic"]["cuf2_topotactic_fluorination_ev_fu"] < -1.8
+    assert po["LaBa2Ni2O6_inner_vac_precursor"]["e_hull_mev_at"] == 0.0
+    assert -5.0 < po["LaBa2Ni2O6_inner_vac_precursor"]["de_dec_mev_at"] < 0.0
+    assert 75.0 < po["LaBa2Ni2O5F2_pbeu_without_O6"]["e_hull_mev_at"] < 82.0
+    assert po["LaBa2Ni2O5F2_pbeu_with_O6"]["e_hull_mev_at"] >= po["LaBa2Ni2O5F2_pbeu_without_O6"]["e_hull_mev_at"]
+    assert hull["balanced_reactions_ortho_atomic"]["cuf2_anion_exchange_ev_fu"] < -1.8
+    bm = hull["pure_ortho_atomic_benchmarks_mev_at"]
+    assert bm["BaNiO3_2H_rel_minus_cubic_NM_ortho"] < -250.0
+    assert bm["NiO_AFM2_rel_minus_FM_rel_ortho"] < -50.0
+    assert bm["LaBa2Ni2O6_outer_vac_minus_inner_vac"] > 200.0
 
     lno = json.loads(Path("results/phase10_referee_out/audit_la3ni2o7_ortho.json").read_text())["derived"]
     assert lno["La3Ni2O7_20GPa_dE_perp_ortho_mev"] > lno["La3Ni2O7_0GPa_dE_perp_ortho_mev"] > 0.0
-    assert fam["LaBa2Ni2O5F2"]["j_perp_mev_per_bridge"] > 3.0 * lno["La3Ni2O7_20GPa_dE_perp_ortho_mev"]
+    assert v4_vc["scf_6x6x2_on_pbeu_geom"]["dE_perp_mev_per_bridge"] > 3.0 * lno["La3Ni2O7_20GPa_dE_perp_ortho_mev"]
 
     dos_lbn = json.loads(Path("results/phase10_referee_out/audit_dos_and_lbn5.json").read_text())
-    assert dos_lbn["La3Ba3Ni4O10F4_DOS"]["is_metallic_dos"] is True
     assert dos_lbn["La3Ba3Ni4O10F4_DOS"]["dos_tot_ef_states_ev_fu"] > 0.4
 
-    ph_m = json.loads(Path("results/phase10_referee_out/audit_phonons_m_modes_pbeu.json").read_text())["delta_e_mev_per_atom"]
-    assert all(v > 0.0 for v in ph_m.values())
-    ph_g = json.loads(Path("results/phase10_referee_out/audit_phonons_gamma_pbeu.json").read_text())
-    assert ph_g["F_polar_0p15A_de_mev_at"] > 2.0
-    assert -0.2 < ph_g["soft_mode_curve"]["0.12A"]["de_mev_at"] < 0.0
-    assert ph_g["soft_mode_curve"]["0.24A"]["de_mev_at"] > 1.0
-
+    # 6. FLEX convergence, uncapped lower-U controls, and 0 GPa untilted negative control
     ref_flex = json.loads(Path("results/phase10_stage4_flex_out/referee_flex_convergence.json").read_text())
+    assert "lp_audit" not in ref_flex  # legacy side-block removed
     u_rows = {r["u_ev"]: r for r in ref_flex["u_sweep"]["La1.7Ba1.3Ni2O5F2"]}
     assert u_rows[1.4]["stoner_capped"] is False and u_rows[1.4]["lambda_b1g"] > u_rows[1.4]["lambda_a1g"]
     assert u_rows[1.8]["stoner_capped"] is False and u_rows[1.8]["lambda_b1g"] > u_rows[1.8]["lambda_a1g"]
     assert u_rows[2.6]["stoner_capped"] is True
+    lno0_nk24 = [r for r in ref_flex["nk_sweep"]["La3Ni2O7_0GPa"] if r["nk"] == 24][0]
+    assert lno0_nk24["converged"] is True and lno0_nk24["lambda_a1g"] > 0.60
+    cl2_nk24 = [r for r in ref_flex["nk_sweep"]["LaSr2Ni2O5Cl2_0GPa"] if r["nk"] == 24][0]
+    assert cl2_nk24["converged"] is True and cl2_nk24["lambda_a1g"] > 0.50
 

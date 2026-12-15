@@ -130,6 +130,48 @@
         "Gamma_F_polar_0p15A_mev_at": 2.269,
         "active_colab_sessions": 0
       }
+    },
+    {
+      "ts_utc": "2026-12-15T13:45:00+00:00",
+      "stage": "Phase10_v4_BulletproofAudit_PBEUvcrelax_16PhaseHull_3x3x1Mmodes_OrthoGAFM_FLEXControls",
+      "status": "ok",
+      "balance_cu": 4262.86,
+      "p10_spent_cu": 6.9,
+      "summary": {
+        "pbeu_vcrelax_a_c_A": [3.9142, 22.652],
+        "pbeu_vcrelax_d_Ni_Oap_d_Ni_F_A": [1.9191, 2.7273],
+        "pbeu_vcrelax_6x6x2_press_kbar_force_ev_A": [0.32, 0.0457],
+        "pbeu_vcrelax_6x6x2_dE_perp_mev_bridge": 153.52,
+        "pbeu_vcrelax_6x6x2_gamma_modes_mev_at": {
+          "Gamma_B1g_Oeq_z_0p08A": 2.403,
+          "Gamma_A2u_Oin_La_z_0p08A": 6.995,
+          "Gamma_Eu_Oin_La_0p12A": 0.474
+        },
+        "m_modes_3x3x1_ortho_mev_at": {
+          "G_AFM_vs_A_AFM": 24.29,
+          "dE_par_ortho_mev_bond": -72.87,
+          "M_rot_c_outphase_a0a0c_minus": -1.207,
+          "M_Oin_La_counter": 2.88
+        },
+        "pure_ortho_16phase_hull_mev_at": {
+          "LaBa2Ni2O5F2_pbeu_without_O6": 78.03,
+          "LaBa2Ni2O5F2_pbeu_with_O6": 78.35,
+          "LaBa2Ni2O6_inner_vac_de_dec": -1.05,
+          "LaBa2Ni2O6_outer_vac_minus_inner_vac": 215.65,
+          "La2Ba2Ni3O8F2_trilayer": 86.32,
+          "La3Ni2O7_0GPa_calib": 19.75,
+          "La2BaNiO5_AFM_calib": 48.7,
+          "BaNiO3_2H_minus_cubic_ortho": -314.97,
+          "NiO_AFM2_minus_FM_ortho": -61.42,
+          "BaNiO2_vs_BaO_NiO": -38.85,
+          "CuF2_anion_exchange_ev_fu": -1.852
+        },
+        "flex_negative_controls_nk24": {
+          "La3Ni2O7_0GPa_untilted_s_pm": 0.6207,
+          "LaSr2Ni2O5Cl2_0GPa_s_pm": 0.5634
+        },
+        "active_colab_sessions": 0
+      }
     }
   ]
 }

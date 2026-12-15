@@ -54,14 +54,5 @@
       "elapsed_s": 1072.3
     }
   ],
-  "topotactic_synthesis": {
-    "reaction": "LaBa2Ni2O6 + CuF2 -> LaBa2Ni2O5F2 + CuO",
-    "precursor_de_dec_mev_at": -86.45,
-    "precursor_e_hull_mev_at": 0.0,
-    "dh_rxn_ev_per_fu": -1.8247,
-    "dh_rxn_kj_per_mol": -176.0,
-    "spontaneous_exothermic": true,
-    "primary_27_bin_tern_hull_mev_at": 14.97,
-    "primary_28_with_o6_precursor_hull_mev_at": 54.59
-  }
+  "hull_audit_pointer": "Superseded mixed-projector side-block removed in v4.0; see results/phase10_referee_out/hull_lp_audit.json for the 16-phase pure ortho-atomic LP hull and balanced anion-exchange enthalpies."
 }

@@ -1,0 +1,241 @@
+{
+  "method": "QE 7.2 PBE+U (55 Ry PAW, U_Ni=4.0 eV, HUBBARD ortho-atomic, A-AFM) full vc-relax + Gamma z-modes + 6x6x2 E_u check",
+  "vcrelax": {
+    "run": {
+      "tag": "vcrelax_lbnof",
+      "nat": 12,
+      "ecutwfc_ry": 50.0,
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -27618.352461,
+      "e_ev_per_atom": -2301.529372,
+      "abs_mag_per_ni": 1.63,
+      "tot_mag_bohr": 0.0,
+      "pressure_kbar": -0.41,
+      "total_force_ev_a": 0.05037,
+      "converged_bfgs": true,
+      "elapsed_s": 1852.7
+    },
+    "a_a": 3.91418,
+    "c_a": 22.65198,
+    "z_wyckoff": {
+      "Ba_4e": 0.17061,
+      "Ni_4e": 0.08472,
+      "F_4e": 0.20512,
+      "Oeq_8g": 0.08854
+    },
+    "bonds_a": {
+      "d_Ni_Oap": 1.9191,
+      "d_Ni_F": 2.7273,
+      "d_Ni_Oeq": 1.959
+    },
+    "cell_ang": [
+      [
+        3.914181398,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        3.914181398,
+        0.0
+      ],
+      [
+        1.957090699,
+        1.957090699,
+        11.325991436
+      ]
+    ],
+    "spos_clean": [
+      [
+        0.5,
+        0.5,
+        0.0
+      ],
+      [
+        0.67061363955,
+        0.67061363955,
+        0.6587727209
+      ],
+      [
+        0.32938636045,
+        0.32938636045,
+        0.34122727909999995
+      ],
+      [
+        0.915277332975,
+        0.915277332975,
+        0.16944533405
+      ],
+      [
+        0.08472266702500002,
+        0.08472266702500002,
+        0.8305546659499999
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.794875552775,
+        0.794875552775,
+        0.41024889445
+      ],
+      [
+        0.20512444722500003,
+        0.20512444722500003,
+        0.58975110555
+      ],
+      [
+        0.41146452155,
+        0.91146452155,
+        0.17707095690000002
+      ],
+      [
+        0.91146452155,
+        0.41146452155,
+        0.17707095690000002
+      ],
+      [
+        0.58853547845,
+        0.08853547845000001,
+        0.8229290431
+      ],
+      [
+        0.08853547845000001,
+        0.58853547845,
+        0.8229290431
+      ]
+    ]
+  },
+  "scf_6x6x2_on_pbeu_geom": {
+    "A_AFM": {
+      "tag": "scf6_afm",
+      "nat": 12,
+      "ecutwfc_ry": 55.0,
+      "kgrid": [
+        6,
+        6,
+        2
+      ],
+      "e_tot_ev": -27618.293916,
+      "e_ev_per_atom": -2301.524493,
+      "abs_mag_per_ni": 1.59,
+      "tot_mag_bohr": -0.0,
+      "pressure_kbar": 0.32,
+      "total_force_ev_a": 0.04574,
+      "converged_bfgs": true,
+      "elapsed_s": 491.8
+    },
+    "FM": {
+      "tag": "scf6_fm",
+      "nat": 12,
+      "ecutwfc_ry": 55.0,
+      "kgrid": [
+        6,
+        6,
+        2
+      ],
+      "e_tot_ev": -27618.140397,
+      "e_ev_per_atom": -2301.5117,
+      "abs_mag_per_ni": 1.64,
+      "tot_mag_bohr": 3.0,
+      "pressure_kbar": null,
+      "total_force_ev_a": 0.25428,
+      "converged_bfgs": true,
+      "elapsed_s": 290.3
+    },
+    "inner_F_swap": {
+      "tag": "scf6_innerF",
+      "nat": 12,
+      "ecutwfc_ry": 55.0,
+      "kgrid": [
+        6,
+        6,
+        2
+      ],
+      "e_tot_ev": -27616.077489,
+      "e_ev_per_atom": -2301.339791,
+      "abs_mag_per_ni": 1.875,
+      "tot_mag_bohr": -0.5,
+      "pressure_kbar": null,
+      "total_force_ev_a": 5.62295,
+      "converged_bfgs": true,
+      "elapsed_s": 326.8
+    },
+    "dE_perp_mev_per_bridge": 153.52,
+    "dE_inner_minus_outer_ev_fu": 2.2164
+  },
+  "gamma_6x6x2_modes_on_pbeu_geom": {
+    "Gamma_B1g_Oeq_z_0p08A": {
+      "run": {
+        "tag": "Gamma_B1g_Oeq_z_0p08A",
+        "nat": 12,
+        "ecutwfc_ry": 55.0,
+        "kgrid": [
+          6,
+          6,
+          2
+        ],
+        "e_tot_ev": -27618.265084,
+        "e_ev_per_atom": -2301.52209,
+        "abs_mag_per_ni": 1.59,
+        "tot_mag_bohr": 0.0,
+        "pressure_kbar": null,
+        "total_force_ev_a": 0.3752,
+        "converged_bfgs": true,
+        "elapsed_s": 364.6
+      },
+      "de_mev_at": 2.403,
+      "de_mev_fu": 28.84
+    },
+    "Gamma_A2u_Oin_La_z_0p08A": {
+      "run": {
+        "tag": "Gamma_A2u_Oin_La_z_0p08A",
+        "nat": 12,
+        "ecutwfc_ry": 55.0,
+        "kgrid": [
+          6,
+          6,
+          2
+        ],
+        "e_tot_ev": -27618.209978,
+        "e_ev_per_atom": -2301.517498,
+        "abs_mag_per_ni": 1.585,
+        "tot_mag_bohr": -0.15,
+        "pressure_kbar": null,
+        "total_force_ev_a": 2.30132,
+        "converged_bfgs": true,
+        "elapsed_s": 260.4
+      },
+      "de_mev_at": 6.995,
+      "de_mev_fu": 83.94
+    },
+    "Gamma_Eu_6x6x2_12A": {
+      "run": {
+        "tag": "Gamma_Eu_6x6x2_12A",
+        "nat": 12,
+        "ecutwfc_ry": 55.0,
+        "kgrid": [
+          6,
+          6,
+          2
+        ],
+        "e_tot_ev": -27618.288226,
+        "e_ev_per_atom": -2301.524019,
+        "abs_mag_per_ni": 1.59,
+        "tot_mag_bohr": 0.0,
+        "pressure_kbar": null,
+        "total_force_ev_a": 0.40981,
+        "converged_bfgs": true,
+        "elapsed_s": 581.4
+      },
+      "de_mev_at": 0.474,
+      "de_mev_fu": 5.69
+    }
+  }
+}

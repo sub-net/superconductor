@@ -1,0 +1,79 @@
+{
+  "projector": "HUBBARD (ortho-atomic)",
+  "ecutwfc_ry": 55.0,
+  "u_ni_ev": 4.0,
+  "runs": {
+    "NiO_AFM2_rel": {
+      "tag": "NiO_AFM2_rel",
+      "nat": 4,
+      "counts": {
+        "Ni": 2,
+        "O": 2
+      },
+      "calc": "scf",
+      "kgrid": [
+        6,
+        6,
+        6
+      ],
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -6184.00352,
+      "e_ev_per_atom": -1546.00088,
+      "abs_mag_per_ni": 1.755,
+      "tot_mag_bohr": 0.0,
+      "converged_bfgs": true
+    },
+    "NiO_FM_rel": {
+      "tag": "NiO_FM_rel",
+      "nat": 2,
+      "counts": {
+        "Ni": 1,
+        "O": 1
+      },
+      "calc": "scf",
+      "kgrid": [
+        8,
+        8,
+        8
+      ],
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -3091.87892,
+      "e_ev_per_atom": -1545.93946,
+      "abs_mag_per_ni": 2.0,
+      "tot_mag_bohr": 2.0,
+      "converged_bfgs": true
+    },
+    "BaNiO3_2H_rel": {
+      "tag": "BaNiO3_2H_rel",
+      "nat": 10,
+      "counts": {
+        "Ba": 2,
+        "Ni": 2,
+        "O": 6
+      },
+      "calc": "scf",
+      "kgrid": [
+        5,
+        5,
+        5
+      ],
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -20324.652862,
+      "e_ev_per_atom": -2032.465286,
+      "abs_mag_per_ni": 0.0,
+      "tot_mag_bohr": -0.0,
+      "converged_bfgs": true,
+      "vol_a3": 136.949,
+      "elapsed_s": 313.6
+    }
+  },
+  "derived": {
+    "NiO_AFM2_minus_FM_ortho_mev_at": -61.42
+  }
+}

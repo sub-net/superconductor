@@ -1,7 +1,9 @@
 """Colab CPU_HIGHMEM Audit Job 2 (~0.025 CU, 55-min OS killswitch):
-Ab-initio PBE+U (50 Ry PAW, U_Ni=4.0 eV, HUBBARD ortho-atomic, A-AFM, 3x3x2 k-mesh)
-M_tet = (1/2, 1/2, 0) zone-boundary stability audit in the 24-atom sqrt(2)xsqrt(2)x1 supercell
-of I4/mmm LaBa2Ni2O5F2 (0 GPa).
+Ab-initio PBE+U (50 Ry PAW, U_Ni=4.0 eV, HUBBARD ortho-atomic, A-AFM, 2x2x1 k-mesh on MACE geometry)
+M_tet zone-boundary [q = (pi/a, -pi/a, 0) in star of X_BCT] stability audit in the 24-atom
+sqrt(2)xsqrt(2)x1 supercell of I4/mmm LaBa2Ni2O5F2 (0 GPa).
+(Superseded for a0a0c-, G-AFM, and M_Oin_La_counter by 3x3x1 PBE+U-relaxed checks in
+run_v4_m_modes_4x4x2_and_dos.py.)
 
 Tests ALL 5 distinct bilayer nickelate / oxyfluoride zone-boundary soft-mode candidates
 beyond the already-tested Amam (a-a-c0) tilt:
