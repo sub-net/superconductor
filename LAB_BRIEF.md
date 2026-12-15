@@ -57,5 +57,5 @@ Superconductivity near 80 K in La3Ni2O7 requires 14–20 GPa to suppress *Amam* 
 > All structures, DFT/FLEX scripts, and convergence datasets are openly available in the repository. I would welcome any perspective on epitaxial growth feasibility or competing-phase chemistry.
 >
 > Best regards,  
-> Florian Berthold  
+> Florian Andrew George Berthold  
 > Sub-Net e.U.

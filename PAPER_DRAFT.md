@@ -1,6 +1,6 @@
 # First-Principles Design of Bilayer Nickelate Oxyfluorides $\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$: Anion Ordering, Interlayer Exchange, and Competing $s_\pm / d_{x^2-y^2}$ Pairing Channels
 
-**Florian Berthold**  
+**Florian Andrew George Berthold**  
 *Sub-Net e.U., 8224 Hartl, Austria*  
 *Date: December 15, 2026 (v4.2 — Synchronized with [paper/manuscript.pdf](paper/manuscript.pdf))*
 
