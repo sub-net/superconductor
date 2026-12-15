@@ -172,6 +172,38 @@
         },
         "active_colab_sessions": 0
       }
+    },
+    {
+      "ts_utc": "2026-12-15T16:50:00+00:00",
+      "stage": "Phase10_v41_PureD4hFLEX_CcceRelax_PBEUBands_15PhaseHull_Table1BaFix",
+      "status": "ok",
+      "balance_cu": 4262.26,
+      "p10_spent_cu": 7.5,
+      "summary": {
+        "wyckoff_Ba_4e_z_standard": 0.32939,
+        "pbeu_geom_bands_pdos": {
+          "E_z2_b_M_ev": -0.7843,
+          "t_perp_z_M_ev": 0.6123,
+          "W_dx2_ev": 3.541,
+          "N_dz2_over_N_eg": 0.2285
+        },
+        "ccce_relax_on_pbeu_cell": {
+          "space_group": "Ccce (No. 68)",
+          "theta_rot_deg": 4.97,
+          "de_mev_fu": -13.09,
+          "de_mev_at": -1.091,
+          "d_ni_oap_rel_a": 1.9227,
+          "bridge_angle_deg": 180.0
+        },
+        "pure_ortho_15phase_hull_mev_at": {
+          "LaBa2Ni2O5F2_pbeu_with_O6_lower_bound": 78.35,
+          "LaBa2Ni2O5F2_pbeu_without_O6": 78.03,
+          "LaBa2Ni2O6_inner_vac_de_dec": -1.05,
+          "calibration_controls": [19.75, 44.33, 48.7, 49.24]
+        },
+        "pure_d4h_flex_table4_equals_fig3": true,
+        "active_colab_sessions": 0
+      }
     }
   ]
 }

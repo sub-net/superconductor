@@ -1,0 +1,51 @@
+{
+  "method": "Pure-D4h (k=4 ARPACK) FLEX sensitivity on PBE+U-relaxed I4/mmm band parameters (nk=12, nw=128, T=100 K, J_H/U=0.15)",
+  "tb_fit_meta": {
+    "eps_x": 0.776,
+    "eps_z": -0.1572,
+    "delta_eg_ev": 0.9332,
+    "t1_x": -0.414,
+    "t1_z": -0.0218,
+    "t_xz": 0.1482,
+    "t_perp_z": -0.6123,
+    "e_gamma_fit_ev": -0.6661,
+    "e_gamma_dft_ev": -0.7843,
+    "z_frac_fit": 0.312,
+    "z_frac_dft": 0.2285
+  },
+  "runs": {
+    "y0_U2p6": {
+      "converged": true,
+      "n_iter": 35,
+      "alpha_stoner": 0.8963,
+      "stoner_capped": false,
+      "lambda_a1g": 0.5792,
+      "lambda_b1g": 0.1166,
+      "overlap_spm_a1g": 1.0,
+      "overlap_d_wave_b1g": 0.069,
+      "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)"
+    },
+    "y0p7_U1p8": {
+      "converged": true,
+      "n_iter": 28,
+      "alpha_stoner": 0.9453,
+      "stoner_capped": false,
+      "lambda_a1g": 0.4441,
+      "lambda_b1g": 0.3357,
+      "overlap_spm_a1g": 0.99,
+      "overlap_d_wave_b1g": 0.63,
+      "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)"
+    },
+    "y0p7_U2p6": {
+      "converged": true,
+      "n_iter": 41,
+      "alpha_stoner": 0.985,
+      "stoner_capped": true,
+      "lambda_a1g": 0.6618,
+      "lambda_b1g": 0.6198,
+      "overlap_spm_a1g": 0.992,
+      "overlap_d_wave_b1g": 0.71,
+      "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)"
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "method": "v4.1: PBE+U-relaxed I4/mmm LaBa2Ni2O5F2 NM bands/PDOS (55 Ry, 12x12x4) + 24-atom 3x3x1 PBE+U Ccce (No. 68) ionic relax & dE_perp on PBE+U-relaxed cell",
+  "pbeu_geom_nm_bands_pdos": {
+    "ef_scf_ev": 10.3879,
+    "ef_nscf_12x12x4_ev": 10.3257,
+    "N_dz2_ef": 0.366,
+    "N_dx2_ef": 1.236,
+    "N_dz2_over_N_eg": 0.2285,
+    "dx2_fraction_pct": 77.2,
+    "M_dz2_bands_ev": [
+      -0.7843,
+      0.4404
+    ],
+    "M_dx2_bands_ev": [
+      2.5738,
+      2.5755
+    ],
+    "Gamma_dx2_bands_ev": [
+      -0.9655,
+      -0.9474
+    ],
+    "E_z2_b_M_ev": -0.7843,
+    "t_perp_z_M_ev": 0.6123,
+    "W_dx2_M_minus_Gamma_ev": 3.541,
+    "sym_bands": {
+      "Gamma": [
+        {
+          "band": 45,
+          "e_rel_ev": -0.9655,
+          "w_dz2": 0.0,
+          "w_dx2": 0.94
+        },
+        {
+          "band": 46,
+          "e_rel_ev": -0.9474,
+          "w_dz2": 0.0,
+          "w_dx2": 0.928
+        },
+        {
+          "band": 47,
+          "e_rel_ev": -0.9054,
+          "w_dz2": 0.902,
+          "w_dx2": 0.0
+        },
+        {
+          "band": 50,
+          "e_rel_ev": 0.4537,
+          "w_dz2": 0.65,
+          "w_dx2": 0.0
+        }
+      ],
+      "X": [
+        {
+          "band": 42,
+          "e_rel_ev": -0.9176,
+          "w_dz2": 0.752,
+          "w_dx2": 0.146
+        },
+        {
+          "band": 48,
+          "e_rel_ev": -0.2502,
+          "w_dz2": 0.252,
+          "w_dx2": 0.536
+        },
+        {
+          "band": 49,
+          "e_rel_ev": 0.3768,
+          "w_dz2": 0.082,
+          "w_dx2": 0.564
+        },
+        {
+          "band": 50,
+          "e_rel_ev": 1.2187,
+          "w_dz2": 0.344,
+          "w_dx2": 0.176
+        }
+      ],
+      "M": [
+        {
+          "band": 41,
+          "e_rel_ev": -0.7843,
+          "w_dz2": 0.784,
+          "w_dx2": 0.0
+        },
+        {
+          "band": 48,
+          "e_rel_ev": 0.4404,
+          "w_dz2": 0.526,
+          "w_dx2": 0.0
+        },
+        {
+          "band": 49,
+          "e_rel_ev": 2.5738,
+          "w_dz2": 0.0,
+          "w_dx2": 0.508
+        },
+        {
+          "band": 50,
+          "e_rel_ev": 2.5755,
+          "w_dz2": 0.0,
+          "w_dx2": 0.508
+        }
+      ],
+      "HalfM": [
+        {
+          "band": 42,
+          "e_rel_ev": -0.9888,
+          "w_dz2": 0.446,
+          "w_dx2": 0.0
+        },
+        {
+          "band": 47,
+          "e_rel_ev": -0.464,
+          "w_dz2": 0.352,
+          "w_dx2": 0.0
+        },
+        {
+          "band": 48,
+          "e_rel_ev": 0.8215,
+          "w_dz2": 0.528,
+          "w_dx2": 0.0
+        },
+        {
+          "band": 49,
+          "e_rel_ev": 0.9743,
+          "w_dz2": 0.0,
+          "w_dx2": 0.578
+        },
+        {
+          "band": 50,
+          "e_rel_ev": 1.0362,
+          "w_dz2": 0.0,
+          "w_dx2": 0.55
+        }
+      ]
+    }
+  },
+  "pbeu_24atom_3x3x1": {
+    "ref_I4mmm_pbeu": {
+      "tag": "ref_I4mmm_pbeu",
+      "nat": 24,
+      "calc": "scf",
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55236.537223,
+      "e_ev_per_atom": -2301.522384,
+      "abs_mag_per_ni": 0.0,
+      "tot_mag_bohr": -0.0,
+      "total_force_ev_a": 0.14398,
+      "converged_bfgs": true,
+      "elapsed_s": 751.6
+    },
+    "Ccce_rot5_pbeu": {
+      "tag": "Ccce_rot5_pbeu",
+      "nat": 24,
+      "calc": "scf",
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55235.687808,
+      "e_ev_per_atom": -2301.486992,
+      "abs_mag_per_ni": 0.0,
+      "tot_mag_bohr": 0.02,
+      "total_force_ev_a": 5.51792,
+      "converged_bfgs": true,
+      "elapsed_s": 669.6
+    }
+  },
+  "ccce_rot5_pbeu_derived": {
+    "space_group": "Ccce (No. 68)",
+    "de_rot5_minus_i4mmm_mev_at": 35.392,
+    "de_rot5_minus_i4mmm_mev_fu": 424.7,
+    "de_rot5_minus_i4mmm_mev_per_ni": 212.35
+  }
+}

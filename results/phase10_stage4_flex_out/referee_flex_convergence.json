@@ -1,4 +1,6 @@
 {
+  "method": "Pure-D4h (sigma_x, sigma_y, sigma_d, sigma_h; k=4 ARPACK, tol=1e-4) 4-orbital FLEX convergence & negative-control audit at T=100 K",
+  "hull_provenance_note": "Authoritative pure ortho-atomic LP convex hull lives in results/phase10_referee_out/hull_lp_audit.json.",
   "nk_sweep": {
     "La3Ni2O7_20GPa": [
       {
@@ -11,14 +13,16 @@
         "converged": true,
         "n_iter": 34,
         "alpha_stoner": 0.8924,
+        "stoner_capped": false,
         "z_dx2": 0.397,
         "z_dz2": 0.265,
         "lambda_flex": 0.5185,
         "lambda_a1g": 0.5185,
-        "lambda_b1g": 0.3376,
+        "lambda_b1g": 0.221,
+        "overlap_spm_a1g": 0.788,
+        "overlap_d_wave_b1g": 0.381,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 86.8,
-        "stoner_capped": false
+        "elapsed_s": 55.6
       },
       {
         "nk": 16,
@@ -30,14 +34,16 @@
         "converged": true,
         "n_iter": 33,
         "alpha_stoner": 0.8854,
+        "stoner_capped": false,
         "z_dx2": 0.363,
         "z_dz2": 0.278,
         "lambda_flex": 0.5717,
         "lambda_a1g": 0.5717,
         "lambda_b1g": 0.2158,
+        "overlap_spm_a1g": 0.982,
+        "overlap_d_wave_b1g": 0.249,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 83.6,
-        "stoner_capped": false
+        "elapsed_s": 96.8
       },
       {
         "nk": 20,
@@ -49,14 +55,16 @@
         "converged": true,
         "n_iter": 41,
         "alpha_stoner": 0.8917,
+        "stoner_capped": false,
         "z_dx2": 0.334,
         "z_dz2": 0.268,
         "lambda_flex": 0.6184,
         "lambda_a1g": 0.6184,
         "lambda_b1g": 0.2191,
+        "overlap_spm_a1g": 0.978,
+        "overlap_d_wave_b1g": 0.21,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 249.2,
-        "stoner_capped": false
+        "elapsed_s": 178.0
       },
       {
         "nk": 24,
@@ -68,170 +76,16 @@
         "converged": true,
         "n_iter": 47,
         "alpha_stoner": 0.8998,
+        "stoner_capped": false,
         "z_dx2": 0.335,
         "z_dz2": 0.26,
         "lambda_flex": 0.6057,
         "lambda_a1g": 0.6057,
         "lambda_b1g": 0.2364,
+        "overlap_spm_a1g": 0.967,
+        "overlap_d_wave_b1g": 0.228,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 308.7,
-        "stoner_capped": false
-      }
-    ],
-    "LaBa2Ni2O5F2_0GPa": [
-      {
-        "nk": 12,
-        "nw": 128,
-        "omega_max_ev": 3.438,
-        "u_ev": 2.6,
-        "jh_ratio": 0.15,
-        "temp_k": 100.0,
-        "converged": true,
-        "n_iter": 41,
-        "alpha_stoner": 0.9065,
-        "z_dx2": 0.287,
-        "z_dz2": 0.527,
-        "lambda_flex": 0.5922,
-        "lambda_a1g": 0.5922,
-        "lambda_b1g": 0.434,
-        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 56.7,
-        "stoner_capped": false
-      },
-      {
-        "nk": 16,
-        "nw": 128,
-        "omega_max_ev": 3.438,
-        "u_ev": 2.6,
-        "jh_ratio": 0.15,
-        "temp_k": 100.0,
-        "converged": true,
-        "n_iter": 41,
-        "alpha_stoner": 0.9167,
-        "z_dx2": 0.247,
-        "z_dz2": 0.526,
-        "lambda_flex": 0.5925,
-        "lambda_a1g": 0.5925,
-        "lambda_b1g": 0.3967,
-        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 101.4,
-        "stoner_capped": false
-      },
-      {
-        "nk": 20,
-        "nw": 128,
-        "omega_max_ev": 3.438,
-        "u_ev": 2.6,
-        "jh_ratio": 0.15,
-        "temp_k": 100.0,
-        "converged": true,
-        "n_iter": 41,
-        "alpha_stoner": 0.9089,
-        "z_dx2": 0.264,
-        "z_dz2": 0.526,
-        "lambda_flex": 0.5924,
-        "lambda_a1g": 0.5924,
-        "lambda_b1g": 0.4124,
-        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 158.0,
-        "stoner_capped": false
-      },
-      {
-        "nk": 24,
-        "nw": 128,
-        "omega_max_ev": 3.438,
-        "u_ev": 2.6,
-        "jh_ratio": 0.15,
-        "temp_k": 100.0,
-        "converged": true,
-        "n_iter": 42,
-        "alpha_stoner": 0.9121,
-        "z_dx2": 0.255,
-        "z_dz2": 0.526,
-        "lambda_flex": 0.5924,
-        "lambda_a1g": 0.5924,
-        "lambda_b1g": 0.4008,
-        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 237.9,
-        "stoner_capped": false
-      }
-    ],
-    "La1.7Ba1.3Ni2O5F2": [
-      {
-        "nk": 12,
-        "nw": 128,
-        "omega_max_ev": 3.438,
-        "u_ev": 2.6,
-        "jh_ratio": 0.15,
-        "temp_k": 100.0,
-        "converged": true,
-        "n_iter": 53,
-        "alpha_stoner": 0.985,
-        "z_dx2": 0.209,
-        "z_dz2": 0.503,
-        "lambda_flex": 0.7769,
-        "lambda_a1g": 0.5482,
-        "lambda_b1g": 0.7769,
-        "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 70.2,
-        "stoner_capped": true
-      },
-      {
-        "nk": 16,
-        "nw": 128,
-        "omega_max_ev": 3.438,
-        "u_ev": 2.6,
-        "jh_ratio": 0.15,
-        "temp_k": 100.0,
-        "converged": true,
-        "n_iter": 53,
-        "alpha_stoner": 0.985,
-        "z_dx2": 0.176,
-        "z_dz2": 0.489,
-        "lambda_flex": 0.7438,
-        "lambda_a1g": 0.554,
-        "lambda_b1g": 0.7438,
-        "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 125.3,
-        "stoner_capped": true
-      },
-      {
-        "nk": 20,
-        "nw": 128,
-        "omega_max_ev": 3.438,
-        "u_ev": 2.6,
-        "jh_ratio": 0.15,
-        "temp_k": 100.0,
-        "converged": true,
-        "n_iter": 47,
-        "alpha_stoner": 0.985,
-        "z_dx2": 0.247,
-        "z_dz2": 0.539,
-        "lambda_flex": 0.6448,
-        "lambda_a1g": 0.4956,
-        "lambda_b1g": 0.6448,
-        "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 205.9,
-        "stoner_capped": true
-      },
-      {
-        "nk": 24,
-        "nw": 128,
-        "omega_max_ev": 3.438,
-        "u_ev": 2.6,
-        "jh_ratio": 0.15,
-        "temp_k": 100.0,
-        "converged": true,
-        "n_iter": 51,
-        "alpha_stoner": 0.985,
-        "z_dx2": 0.243,
-        "z_dz2": 0.532,
-        "lambda_flex": 0.6816,
-        "lambda_a1g": 0.5076,
-        "lambda_b1g": 0.6816,
-        "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 328.9,
-        "stoner_capped": true
+        "elapsed_s": 298.4
       }
     ],
     "La3Ni2O7_0GPa": [
@@ -251,8 +105,10 @@
         "lambda_flex": 0.6149,
         "lambda_a1g": 0.6149,
         "lambda_b1g": 0.1181,
+        "overlap_spm_a1g": 0.999,
+        "overlap_d_wave_b1g": 0.112,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 44.7
+        "elapsed_s": 58.0
       },
       {
         "nk": 16,
@@ -270,8 +126,10 @@
         "lambda_flex": 0.6189,
         "lambda_a1g": 0.6189,
         "lambda_b1g": 0.2012,
+        "overlap_spm_a1g": 0.999,
+        "overlap_d_wave_b1g": 0.122,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 84.6
+        "elapsed_s": 89.9
       },
       {
         "nk": 20,
@@ -289,8 +147,10 @@
         "lambda_flex": 0.6183,
         "lambda_a1g": 0.6183,
         "lambda_b1g": 0.1763,
+        "overlap_spm_a1g": 0.999,
+        "overlap_d_wave_b1g": 0.112,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 179.9
+        "elapsed_s": 190.4
       },
       {
         "nk": 24,
@@ -308,8 +168,10 @@
         "lambda_flex": 0.6207,
         "lambda_a1g": 0.6207,
         "lambda_b1g": 0.1828,
+        "overlap_spm_a1g": 0.999,
+        "overlap_d_wave_b1g": 0.128,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 454.9
+        "elapsed_s": 380.0
       }
     ],
     "LaSr2Ni2O5Cl2_0GPa": [
@@ -329,8 +191,10 @@
         "lambda_flex": 0.5649,
         "lambda_a1g": 0.5649,
         "lambda_b1g": 0.1284,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.136,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 58.4
+        "elapsed_s": 59.6
       },
       {
         "nk": 16,
@@ -348,8 +212,10 @@
         "lambda_flex": 0.5632,
         "lambda_a1g": 0.5632,
         "lambda_b1g": 0.1256,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.104,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 137.5
+        "elapsed_s": 96.0
       },
       {
         "nk": 20,
@@ -367,8 +233,10 @@
         "lambda_flex": 0.5635,
         "lambda_a1g": 0.5635,
         "lambda_b1g": 0.1266,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.12,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 215.8
+        "elapsed_s": 150.4
       },
       {
         "nk": 24,
@@ -386,8 +254,182 @@
         "lambda_flex": 0.5634,
         "lambda_a1g": 0.5634,
         "lambda_b1g": 0.1264,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.113,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 346.0
+        "elapsed_s": 220.3
+      }
+    ],
+    "LaBa2Ni2O5F2_0GPa": [
+      {
+        "nk": 12,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 41,
+        "alpha_stoner": 0.9065,
+        "stoner_capped": false,
+        "z_dx2": 0.287,
+        "z_dz2": 0.527,
+        "lambda_flex": 0.5922,
+        "lambda_a1g": 0.5922,
+        "lambda_b1g": 0.1215,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.038,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "elapsed_s": 60.0
+      },
+      {
+        "nk": 16,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 41,
+        "alpha_stoner": 0.9167,
+        "stoner_capped": false,
+        "z_dx2": 0.247,
+        "z_dz2": 0.526,
+        "lambda_flex": 0.5925,
+        "lambda_a1g": 0.5925,
+        "lambda_b1g": 0.12,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.035,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "elapsed_s": 109.4
+      },
+      {
+        "nk": 20,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 41,
+        "alpha_stoner": 0.9089,
+        "stoner_capped": false,
+        "z_dx2": 0.264,
+        "z_dz2": 0.526,
+        "lambda_flex": 0.5924,
+        "lambda_a1g": 0.5924,
+        "lambda_b1g": 0.12,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.038,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "elapsed_s": 164.9
+      },
+      {
+        "nk": 24,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 42,
+        "alpha_stoner": 0.9121,
+        "stoner_capped": false,
+        "z_dx2": 0.255,
+        "z_dz2": 0.526,
+        "lambda_flex": 0.5924,
+        "lambda_a1g": 0.5924,
+        "lambda_b1g": 0.1201,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.035,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "elapsed_s": 250.0
+      }
+    ],
+    "La1.7Ba1.3Ni2O5F2": [
+      {
+        "nk": 12,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 53,
+        "alpha_stoner": 0.985,
+        "stoner_capped": true,
+        "z_dx2": 0.209,
+        "z_dz2": 0.503,
+        "lambda_flex": 0.7769,
+        "lambda_a1g": 0.5482,
+        "lambda_b1g": 0.7769,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.871,
+        "leading_symmetry": "d_{x2-y2}-wave",
+        "elapsed_s": 77.6
+      },
+      {
+        "nk": 16,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 53,
+        "alpha_stoner": 0.985,
+        "stoner_capped": true,
+        "z_dx2": 0.176,
+        "z_dz2": 0.489,
+        "lambda_flex": 0.7438,
+        "lambda_a1g": 0.554,
+        "lambda_b1g": 0.7438,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.88,
+        "leading_symmetry": "d_{x2-y2}-wave",
+        "elapsed_s": 153.3
+      },
+      {
+        "nk": 20,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 47,
+        "alpha_stoner": 0.985,
+        "stoner_capped": true,
+        "z_dx2": 0.247,
+        "z_dz2": 0.539,
+        "lambda_flex": 0.6448,
+        "lambda_a1g": 0.4956,
+        "lambda_b1g": 0.6448,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.825,
+        "leading_symmetry": "d_{x2-y2}-wave",
+        "elapsed_s": 202.3
+      },
+      {
+        "nk": 24,
+        "nw": 128,
+        "omega_max_ev": 3.438,
+        "u_ev": 2.6,
+        "jh_ratio": 0.15,
+        "temp_k": 100.0,
+        "converged": true,
+        "n_iter": 51,
+        "alpha_stoner": 0.985,
+        "stoner_capped": true,
+        "z_dx2": 0.243,
+        "z_dz2": 0.532,
+        "lambda_flex": 0.6816,
+        "lambda_a1g": 0.5076,
+        "lambda_b1g": 0.6816,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.834,
+        "leading_symmetry": "d_{x2-y2}-wave",
+        "elapsed_s": 319.6
       }
     ]
   },
@@ -403,14 +445,16 @@
         "converged": true,
         "n_iter": 27,
         "alpha_stoner": 0.8266,
+        "stoner_capped": false,
         "z_dx2": 0.468,
         "z_dz2": 0.286,
         "lambda_flex": 0.2589,
         "lambda_a1g": 0.2589,
         "lambda_b1g": 0.1071,
+        "overlap_spm_a1g": 0.89,
+        "overlap_d_wave_b1g": 0.172,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 18.2,
-        "stoner_capped": false
+        "elapsed_s": 22.8
       },
       {
         "nk": 12,
@@ -422,14 +466,16 @@
         "converged": true,
         "n_iter": 34,
         "alpha_stoner": 0.8924,
+        "stoner_capped": false,
         "z_dx2": 0.397,
         "z_dz2": 0.265,
         "lambda_flex": 0.5185,
         "lambda_a1g": 0.5185,
-        "lambda_b1g": 0.3376,
+        "lambda_b1g": 0.221,
+        "overlap_spm_a1g": 0.788,
+        "overlap_d_wave_b1g": 0.381,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 50.1,
-        "stoner_capped": false
+        "elapsed_s": 55.0
       },
       {
         "nk": 12,
@@ -441,14 +487,16 @@
         "converged": false,
         "n_iter": 70,
         "alpha_stoner": 0.9173,
+        "stoner_capped": false,
         "z_dx2": 0.314,
         "z_dz2": 0.266,
         "lambda_flex": 0.7751,
         "lambda_a1g": 0.7751,
         "lambda_b1g": 0.2743,
+        "overlap_spm_a1g": 0.956,
+        "overlap_d_wave_b1g": 0.274,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 286.1,
-        "stoner_capped": false
+        "elapsed_s": 193.4
       }
     ],
     "LaBa2Ni2O5F2_0GPa": [
@@ -462,14 +510,16 @@
         "converged": true,
         "n_iter": 39,
         "alpha_stoner": 0.8817,
+        "stoner_capped": false,
         "z_dx2": 0.302,
         "z_dz2": 0.475,
-        "lambda_flex": 0.6696,
-        "lambda_a1g": 0.6696,
-        "lambda_b1g": 0.3384,
-        "leading_symmetry": "extended-s-wave",
-        "elapsed_s": 48.6,
-        "stoner_capped": false
+        "lambda_flex": 0.5333,
+        "lambda_a1g": 0.5333,
+        "lambda_b1g": 0.0931,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.017,
+        "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
+        "elapsed_s": 27.8
       },
       {
         "nk": 12,
@@ -481,14 +531,16 @@
         "converged": true,
         "n_iter": 41,
         "alpha_stoner": 0.9065,
+        "stoner_capped": false,
         "z_dx2": 0.287,
         "z_dz2": 0.527,
         "lambda_flex": 0.5922,
         "lambda_a1g": 0.5922,
-        "lambda_b1g": 0.434,
+        "lambda_b1g": 0.1215,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.038,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 78.6,
-        "stoner_capped": false
+        "elapsed_s": 59.2
       },
       {
         "nk": 12,
@@ -500,14 +552,16 @@
         "converged": true,
         "n_iter": 42,
         "alpha_stoner": 0.9185,
+        "stoner_capped": false,
         "z_dx2": 0.276,
         "z_dz2": 0.551,
         "lambda_flex": 0.6157,
         "lambda_a1g": 0.6157,
-        "lambda_b1g": 0.472,
+        "lambda_b1g": 0.1356,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.069,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 222.5,
-        "stoner_capped": false
+        "elapsed_s": 128.6
       }
     ],
     "La1.7Ba1.3Ni2O5F2": [
@@ -521,14 +575,16 @@
         "converged": false,
         "n_iter": 70,
         "alpha_stoner": 0.9389,
+        "stoner_capped": false,
         "z_dx2": 0.152,
         "z_dz2": 0.238,
         "lambda_flex": 0.4182,
         "lambda_a1g": 0.4182,
         "lambda_b1g": 0.2295,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.818,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 51.9,
-        "stoner_capped": false
+        "elapsed_s": 49.3
       },
       {
         "nk": 12,
@@ -540,14 +596,16 @@
         "converged": true,
         "n_iter": 53,
         "alpha_stoner": 0.985,
+        "stoner_capped": true,
         "z_dx2": 0.209,
         "z_dz2": 0.503,
         "lambda_flex": 0.7769,
         "lambda_a1g": 0.5482,
         "lambda_b1g": 0.7769,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.871,
         "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 70.9,
-        "stoner_capped": true
+        "elapsed_s": 77.5
       },
       {
         "nk": 12,
@@ -559,14 +617,16 @@
         "converged": true,
         "n_iter": 44,
         "alpha_stoner": 0.985,
+        "stoner_capped": true,
         "z_dx2": 0.255,
         "z_dz2": 0.579,
         "lambda_flex": 0.8573,
         "lambda_a1g": 0.5325,
         "lambda_b1g": 0.8573,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.874,
         "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 137.8,
-        "stoner_capped": true
+        "elapsed_s": 129.4
       }
     ]
   },
@@ -582,14 +642,16 @@
         "converged": true,
         "n_iter": 28,
         "alpha_stoner": 0.8516,
+        "stoner_capped": false,
         "z_dx2": 0.521,
         "z_dz2": 0.348,
         "lambda_flex": 0.4364,
         "lambda_a1g": 0.4364,
-        "lambda_b1g": 0.2992,
+        "lambda_b1g": 0.1676,
+        "overlap_spm_a1g": 0.745,
+        "overlap_d_wave_b1g": 0.395,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 77.6,
-        "stoner_capped": false
+        "elapsed_s": 47.3
       },
       {
         "nk": 12,
@@ -601,14 +663,16 @@
         "converged": true,
         "n_iter": 34,
         "alpha_stoner": 0.8924,
+        "stoner_capped": false,
         "z_dx2": 0.397,
         "z_dz2": 0.265,
         "lambda_flex": 0.5185,
         "lambda_a1g": 0.5185,
-        "lambda_b1g": 0.3376,
+        "lambda_b1g": 0.221,
+        "overlap_spm_a1g": 0.788,
+        "overlap_d_wave_b1g": 0.381,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 55.1,
-        "stoner_capped": false
+        "elapsed_s": 53.4
       },
       {
         "nk": 12,
@@ -620,14 +684,16 @@
         "converged": true,
         "n_iter": 64,
         "alpha_stoner": 0.9216,
+        "stoner_capped": false,
         "z_dx2": 0.291,
         "z_dz2": 0.203,
         "lambda_flex": 0.5729,
         "lambda_a1g": 0.5729,
         "lambda_b1g": 0.2701,
+        "overlap_spm_a1g": 0.872,
+        "overlap_d_wave_b1g": 0.354,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 107.4,
-        "stoner_capped": false
+        "elapsed_s": 90.7
       }
     ],
     "LaBa2Ni2O5F2_0GPa": [
@@ -641,14 +707,16 @@
         "converged": true,
         "n_iter": 35,
         "alpha_stoner": 0.8849,
+        "stoner_capped": false,
         "z_dx2": 0.363,
         "z_dz2": 0.587,
         "lambda_flex": 0.5483,
         "lambda_a1g": 0.5483,
-        "lambda_b1g": 0.4408,
+        "lambda_b1g": 0.0937,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.06,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 51.8,
-        "stoner_capped": false
+        "elapsed_s": 53.3
       },
       {
         "nk": 12,
@@ -660,14 +728,16 @@
         "converged": true,
         "n_iter": 41,
         "alpha_stoner": 0.9065,
+        "stoner_capped": false,
         "z_dx2": 0.287,
         "z_dz2": 0.527,
         "lambda_flex": 0.5922,
         "lambda_a1g": 0.5922,
-        "lambda_b1g": 0.434,
+        "lambda_b1g": 0.1215,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.038,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 90.6,
-        "stoner_capped": false
+        "elapsed_s": 60.8
       },
       {
         "nk": 12,
@@ -679,14 +749,16 @@
         "converged": true,
         "n_iter": 47,
         "alpha_stoner": 0.9212,
+        "stoner_capped": false,
         "z_dx2": 0.227,
         "z_dz2": 0.474,
         "lambda_flex": 0.6259,
         "lambda_a1g": 0.6259,
         "lambda_b1g": 0.1486,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.023,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 121.0,
-        "stoner_capped": false
+        "elapsed_s": 66.1
       }
     ],
     "La1.7Ba1.3Ni2O5F2": [
@@ -706,8 +778,10 @@
         "lambda_flex": 0.4927,
         "lambda_a1g": 0.4284,
         "lambda_b1g": 0.4927,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.744,
         "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 83.0
+        "elapsed_s": 56.3
       },
       {
         "nk": 12,
@@ -725,8 +799,10 @@
         "lambda_flex": 0.7395,
         "lambda_a1g": 0.524,
         "lambda_b1g": 0.7395,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.849,
         "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 121.7
+        "elapsed_s": 61.7
       },
       {
         "nk": 12,
@@ -744,8 +820,10 @@
         "lambda_flex": 0.7769,
         "lambda_a1g": 0.5482,
         "lambda_b1g": 0.7769,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.871,
         "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 110.5
+        "elapsed_s": 75.2
       },
       {
         "nk": 12,
@@ -757,14 +835,16 @@
         "converged": true,
         "n_iter": 53,
         "alpha_stoner": 0.985,
+        "stoner_capped": true,
         "z_dx2": 0.209,
         "z_dz2": 0.503,
         "lambda_flex": 0.7769,
         "lambda_a1g": 0.5482,
         "lambda_b1g": 0.7769,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.871,
         "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 96.5,
-        "stoner_capped": true
+        "elapsed_s": 75.7
       },
       {
         "nk": 12,
@@ -776,14 +856,16 @@
         "converged": true,
         "n_iter": 53,
         "alpha_stoner": 0.985,
+        "stoner_capped": true,
         "z_dx2": 0.209,
         "z_dz2": 0.503,
         "lambda_flex": 0.7769,
         "lambda_a1g": 0.5482,
         "lambda_b1g": 0.7769,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.871,
         "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 184.4,
-        "stoner_capped": true
+        "elapsed_s": 75.7
       },
       {
         "nk": 12,
@@ -795,14 +877,16 @@
         "converged": true,
         "n_iter": 53,
         "alpha_stoner": 0.985,
+        "stoner_capped": true,
         "z_dx2": 0.209,
         "z_dz2": 0.503,
         "lambda_flex": 0.7769,
         "lambda_a1g": 0.5482,
         "lambda_b1g": 0.7769,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.871,
         "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 171.8,
-        "stoner_capped": true
+        "elapsed_s": 77.1
       }
     ]
   },
@@ -818,14 +902,16 @@
         "converged": true,
         "n_iter": 35,
         "alpha_stoner": 0.8924,
+        "stoner_capped": false,
         "z_dx2": 0.422,
         "z_dz2": 0.277,
         "lambda_flex": 0.5521,
         "lambda_a1g": 0.5521,
-        "lambda_b1g": 0.3653,
+        "lambda_b1g": 0.1917,
+        "overlap_spm_a1g": 0.815,
+        "overlap_d_wave_b1g": 0.379,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 107.7,
-        "stoner_capped": false
+        "elapsed_s": 55.9
       },
       {
         "nk": 12,
@@ -837,14 +923,16 @@
         "converged": true,
         "n_iter": 34,
         "alpha_stoner": 0.8924,
+        "stoner_capped": false,
         "z_dx2": 0.397,
         "z_dz2": 0.265,
         "lambda_flex": 0.5185,
         "lambda_a1g": 0.5185,
-        "lambda_b1g": 0.3376,
+        "lambda_b1g": 0.221,
+        "overlap_spm_a1g": 0.788,
+        "overlap_d_wave_b1g": 0.381,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 60.4,
-        "stoner_capped": false
+        "elapsed_s": 54.2
       },
       {
         "nk": 12,
@@ -856,14 +944,16 @@
         "converged": true,
         "n_iter": 32,
         "alpha_stoner": 0.9082,
+        "stoner_capped": false,
         "z_dx2": 0.371,
         "z_dz2": 0.251,
         "lambda_flex": 0.4967,
         "lambda_a1g": 0.4967,
         "lambda_b1g": 0.259,
+        "overlap_spm_a1g": 0.749,
+        "overlap_d_wave_b1g": 0.371,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 77.6,
-        "stoner_capped": false
+        "elapsed_s": 52.1
       }
     ],
     "LaBa2Ni2O5F2_0GPa": [
@@ -877,14 +967,16 @@
         "converged": true,
         "n_iter": 40,
         "alpha_stoner": 0.8901,
+        "stoner_capped": false,
         "z_dx2": 0.295,
         "z_dz2": 0.556,
         "lambda_flex": 0.612,
         "lambda_a1g": 0.612,
-        "lambda_b1g": 0.4577,
+        "lambda_b1g": 0.081,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.097,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 94.4,
-        "stoner_capped": false
+        "elapsed_s": 59.6
       },
       {
         "nk": 12,
@@ -896,14 +988,16 @@
         "converged": true,
         "n_iter": 41,
         "alpha_stoner": 0.9065,
+        "stoner_capped": false,
         "z_dx2": 0.287,
         "z_dz2": 0.527,
         "lambda_flex": 0.5922,
         "lambda_a1g": 0.5922,
-        "lambda_b1g": 0.434,
+        "lambda_b1g": 0.1215,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.038,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 76.6,
-        "stoner_capped": false
+        "elapsed_s": 61.3
       },
       {
         "nk": 12,
@@ -915,14 +1009,16 @@
         "converged": true,
         "n_iter": 44,
         "alpha_stoner": 0.9205,
+        "stoner_capped": false,
         "z_dx2": 0.276,
         "z_dz2": 0.504,
         "lambda_flex": 0.5771,
         "lambda_a1g": 0.5771,
         "lambda_b1g": 0.1602,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.017,
         "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)",
-        "elapsed_s": 62.8,
-        "stoner_capped": false
+        "elapsed_s": 64.1
       }
     ],
     "La1.7Ba1.3Ni2O5F2": [
@@ -936,14 +1032,16 @@
         "converged": true,
         "n_iter": 59,
         "alpha_stoner": 0.985,
+        "stoner_capped": true,
         "z_dx2": 0.186,
         "z_dz2": 0.529,
         "lambda_flex": 0.8407,
         "lambda_a1g": 0.5993,
         "lambda_b1g": 0.8407,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.914,
         "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 100.4,
-        "stoner_capped": true
+        "elapsed_s": 83.1
       },
       {
         "nk": 12,
@@ -955,14 +1053,16 @@
         "converged": true,
         "n_iter": 53,
         "alpha_stoner": 0.985,
+        "stoner_capped": true,
         "z_dx2": 0.209,
         "z_dz2": 0.503,
         "lambda_flex": 0.7769,
         "lambda_a1g": 0.5482,
         "lambda_b1g": 0.7769,
+        "overlap_spm_a1g": 1.0,
+        "overlap_d_wave_b1g": 0.871,
         "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 125.2,
-        "stoner_capped": true
+        "elapsed_s": 77.1
       },
       {
         "nk": 12,
@@ -974,17 +1074,17 @@
         "converged": true,
         "n_iter": 49,
         "alpha_stoner": 0.985,
+        "stoner_capped": true,
         "z_dx2": 0.225,
         "z_dz2": 0.476,
         "lambda_flex": 0.7192,
         "lambda_a1g": 0.5598,
         "lambda_b1g": 0.7192,
+        "overlap_spm_a1g": 0.998,
+        "overlap_d_wave_b1g": 0.822,
         "leading_symmetry": "d_{x2-y2}-wave",
-        "elapsed_s": 70.4,
-        "stoner_capped": true
+        "elapsed_s": 73.3
       }
     ]
-  },
-  "total_elapsed_s": 4709.2,
-  "hull_provenance_note": "Authoritative pure ortho-atomic LP convex hull lives in results/phase10_referee_out/hull_lp_audit.json."
+  }
 }

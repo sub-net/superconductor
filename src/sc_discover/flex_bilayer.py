@@ -362,20 +362,30 @@ def solve_bilayer_flex(
     decay_w = (1.0 / (1.0 + (wn / 0.6) ** 2))[None, None, :]
     g_dag = np.swapaxes(g_kwn.conj(), -1, -2)
 
-    # Solve Linearized Matsubara Eliashberg equation cleanly in BOTH exact C4 irreps:
-    #   A_{1g} (s / s±): R_C4 Delta(ky, kx) R_C4 = +Delta(kx, ky)
-    #   B_{1g} (d_{x2-y2}): R_C4 Delta(ky, kx) R_C4 = -Delta(kx, ky)
-    # where R_C4 = diag(+1, -1, +1, -1) accounts for d_{x2-y2} orbital sign change under C4!
+    # Solve Linearized Matsubara Eliashberg equation in exact pure D4h irreps (zero A2g/B2g mixing!):
+    #   Sigma_x: (kx, ky) -> (-kx, ky), R_sx = I_4       => +1 for both A1g & B1g (kills A2g, B2g)
+    #   Sigma_y: (kx, ky) -> (kx, -ky), R_sy = I_4       => +1 for both A1g & B1g
+    #   Sigma_d: (kx, ky) -> (ky, kx),  R_sd = diag(1,-1,1,-1) => +1 for A1g, -1 for B1g
+    #   Sigma_h: layer 1 <-> layer 2,   P_h  = [[0,I],[I,0]]   => +1 for even-parity bilayer singlets
     from scipy.sparse.linalg import LinearOperator, eigs
 
-    r_c4 = np.diag([1.0, -1.0, 1.0, -1.0])
+    r_sd = np.diag([1.0, -1.0, 1.0, -1.0])
+    p_h = np.array([[0, 0, 1, 0], [0, 0, 0, 1], [1, 0, 0, 0], [0, 1, 0, 0]], dtype=float)
+    neg_k = (-np.arange(nk)) % nk
     n_dim = nk * nk * nw * 16
 
-    def _solve_irrep(c4_sign: float, seed: np.ndarray) -> tuple[float, np.ndarray]:
+    def _solve_irrep(sd_sign: float, seed: np.ndarray) -> tuple[float, np.ndarray]:
         def _proj(arr: np.ndarray) -> np.ndarray:
+            # Even-frequency singlet: Delta(k, iwn) = Delta(k, -iwn)^T
             arr = 0.5 * (arr + np.swapaxes(arr[:, :, ::-1, :, :], -1, -2))
-            rot = np.einsum("ab,ijnbc,cd->ijnad", r_c4, np.swapaxes(arr, 0, 1), r_c4)
-            return 0.5 * (arr + c4_sign * rot)
+            # Horizontal bilayer mirror (layer 1 <-> layer 2)
+            arr = 0.5 * (arr + np.einsum("ab,ijnbc,cd->ijnad", p_h, arr, p_h))
+            # Sigma_x and Sigma_y (kills A2g and B2g completely)
+            arr = 0.5 * (arr + arr[neg_k, :, :, :, :])
+            arr = 0.5 * (arr + arr[:, neg_k, :, :, :])
+            # Diagonal mirror Sigma_d (+1 => pure A1g, -1 => pure B1g)
+            rot = np.einsum("ab,ijnbc,cd->ijnad", r_sd, np.swapaxes(arr, 0, 1), r_sd)
+            return 0.5 * (arr + sd_sign * rot)
 
         def _apply(vec: np.ndarray) -> np.ndarray:
             delta = _proj(vec.reshape(nk, nk, nw, 4, 4))
@@ -389,8 +399,9 @@ def solve_bilayer_flex(
             return _proj(d_new).reshape(-1)
 
         op = LinearOperator((n_dim, n_dim), matvec=_apply, dtype=np.complex128)
-        ev, ec = eigs(op, k=1, which="LR", v0=_proj(seed).reshape(-1), tol=1e-3, maxiter=45)
-        return float(ev[0].real), ec[:, 0].reshape(nk, nk, nw, 4, 4)
+        ev, ec = eigs(op, k=4, which="LR", v0=_proj(seed).reshape(-1), tol=1e-4, maxiter=150)
+        idx = int(np.argmax(ev.real))
+        return float(ev[idx].real), ec[:, idx].reshape(nk, nk, nw, 4, 4)
 
     v0_a1g = np.zeros((nk, nk, nw, 4, 4), dtype=np.complex128)
     v0_a1g[:, :, :, 0, 2] = 1.0 * decay_w
@@ -407,29 +418,32 @@ def solve_bilayer_flex(
     lam_a1g, delta_a1g = _solve_irrep(+1.0, v0_a1g)
     lam_b1g, delta_b1g = _solve_irrep(-1.0, v0_b1g)
 
-    if lam_b1g > lam_a1g:
-        lam_best, delta_best, c4_char = lam_b1g, delta_b1g, -1.0
-    else:
-        lam_best, delta_best, c4_char = lam_a1g, delta_a1g, +1.0
+    def _align_real(d_arr: np.ndarray) -> np.ndarray:
+        d0_c = d_arr[:, :, i_w0, :, :]
+        flat_idx = int(np.argmax(np.abs(d0_c)))
+        phase = d0_c.reshape(-1)[flat_idx]
+        if abs(phase) > 1e-12:
+            d0_c = d0_c * (phase.conj() / abs(phase))
+        return d0_c.real
 
-    # Align global complex phase so largest component of d0 is real
-    d0_c = delta_best[:, :, i_w0, :, :]
-    flat_idx = int(np.argmax(np.abs(d0_c)))
-    phase = d0_c.reshape(-1)[flat_idx]
-    if abs(phase) > 1e-12:
-        d0_c = d0_c * (phase.conj() / abs(phase))
-    d0 = d0_c.real
-
-    t_dw = np.zeros_like(d0)
+    t_dw = np.zeros((nk, nk, 4, 4), dtype=float)
     t_dw[:, :, 1, 1] = cx - cy
     t_dw[:, :, 3, 3] = cx - cy
-    ov_d = abs(float(np.sum(d0 * t_dw))) / max(float(np.linalg.norm(d0) * np.linalg.norm(t_dw)), 1e-12)
 
-    # Interlayer sign-change on d_z2 bonding vs antibonding: Delta_b = D_{00} + D_{02}, Delta_a = D_{00} - D_{02}
-    d_b_z = 0.5 * (d0[:, :, 0, 0] + d0[:, :, 2, 2]) + 0.5 * (d0[:, :, 0, 2] + d0[:, :, 2, 0])
-    d_a_z = 0.5 * (d0[:, :, 0, 0] + d0[:, :, 2, 2]) - 0.5 * (d0[:, :, 0, 2] + d0[:, :, 2, 0])
+    d0_a = _align_real(delta_a1g)
+    d0_b = _align_real(delta_b1g)
+    ov_d_b1g = abs(float(np.sum(d0_b * t_dw))) / max(float(np.linalg.norm(d0_b) * np.linalg.norm(t_dw)), 1e-12)
+    d_b_z = 0.5 * (d0_a[:, :, 0, 0] + d0_a[:, :, 2, 2]) + 0.5 * (d0_a[:, :, 0, 2] + d0_a[:, :, 2, 0])
+    d_a_z = 0.5 * (d0_a[:, :, 0, 0] + d0_a[:, :, 2, 2]) - 0.5 * (d0_a[:, :, 0, 2] + d0_a[:, :, 2, 0])
     inter_sign = float(np.sum(d_b_z * d_a_z) / max(float(np.linalg.norm(d_b_z) * np.linalg.norm(d_a_z)), 1e-12))
-    ov_spm = max(0.0, -inter_sign) if c4_char > 0 else 0.0
+    ov_spm_a1g = max(0.0, -inter_sign)
+
+    if lam_b1g > lam_a1g:
+        lam_best, c4_char = lam_b1g, -1.0
+        ov_d, ov_spm = ov_d_b1g, 0.0
+    else:
+        lam_best, c4_char = lam_a1g, +1.0
+        ov_d, ov_spm = 0.0, ov_spm_a1g
 
     if c4_char < 0:
         sym_lbl = "d_{x2-y2}-wave"
@@ -443,6 +457,8 @@ def solve_bilayer_flex(
         "temp_k": round(temp_k, 1),
         "u_ev": round(u_ev, 3),
         "jh_ratio": jh_ratio,
+        "overlap_d_wave_b1g": round(ov_d_b1g, 3),
+        "overlap_spm_a1g": round(ov_spm_a1g, 3),
         "is_insulator": False,
         "converged": converged,
         "n_iter": n_iter,

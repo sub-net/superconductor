@@ -1,0 +1,90 @@
+{
+  "method": "v4.1: 24-atom 3x3x1 PBE+U (50 Ry, U=4 eV, ortho-atomic) Ccce (No. 68) a0a0c- check, ionic relax, and dE_perp strictly on PBE+U vc-relaxed LaBa2Ni2O5F2 cell",
+  "runs": {
+    "ref_I4mmm_pbeu": {
+      "tag": "ref_I4mmm_pbeu",
+      "nat": 24,
+      "calc": "scf",
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55236.537157,
+      "e_ev_per_atom": -2301.522382,
+      "abs_mag_per_ni": 1.57,
+      "tot_mag_bohr": 0.0,
+      "total_force_ev_a": 0.14419,
+      "converged_bfgs": true,
+      "elapsed_s": 684.5
+    },
+    "Ccce_rot5_pbeu": {
+      "tag": "Ccce_rot5_pbeu",
+      "nat": 24,
+      "calc": "scf",
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55236.555129,
+      "e_ev_per_atom": -2301.52313,
+      "abs_mag_per_ni": 1.573,
+      "tot_mag_bohr": -0.0,
+      "total_force_ev_a": 0.56148,
+      "converged_bfgs": true,
+      "elapsed_s": 492.1
+    },
+    "Ccce_relax_A_AFM": {
+      "tag": "Ccce_relax_A_AFM",
+      "nat": 24,
+      "calc": "relax",
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55236.563349,
+      "e_ev_per_atom": -2301.523473,
+      "abs_mag_per_ni": 1.573,
+      "tot_mag_bohr": -0.0,
+      "total_force_ev_a": 0.02923,
+      "converged_bfgs": true,
+      "elapsed_s": 2081.9
+    },
+    "Ccce_relax_FM": {
+      "tag": "Ccce_relax_FM",
+      "nat": 24,
+      "calc": "scf",
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55234.034367,
+      "e_ev_per_atom": -2301.418099,
+      "abs_mag_per_ni": 0.0,
+      "tot_mag_bohr": 0.0,
+      "total_force_ev_a": 1.14365,
+      "converged_bfgs": true,
+      "elapsed_s": 422.6
+    }
+  },
+  "ccce_rot5_derived": {
+    "space_group": "Ccce (No. 68)",
+    "de_rot5_minus_i4mmm_mev_at": -0.748,
+    "de_rot5_minus_i4mmm_mev_fu": -8.98,
+    "de_rot5_minus_i4mmm_mev_per_ni": -4.49
+  },
+  "ccce_relax_derived": {
+    "space_group": "Ccce (No. 68)",
+    "de_ccce_minus_i4mmm_mev_at": -1.091,
+    "de_ccce_minus_i4mmm_mev_fu": -13.09,
+    "de_ccce_minus_i4mmm_mev_per_ni": -6.55,
+    "theta_rot_deg": 4.97,
+    "d_ni_oeq_rel_a": 1.9661,
+    "d_ni_oap_rel_a": 1.9227,
+    "ni_oap_ni_bridge_angle_deg": 180.0,
+    "dE_perp_ccce_mev_per_bridge": 1264.49
+  }
+}

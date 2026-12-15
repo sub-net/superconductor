@@ -1,17 +1,20 @@
-"""Reproducible LP competing-phase convex hull audit (v4.0, 0.00 CU).
+"""Reproducible LP competing-phase convex hull audit (v4.1, 0.00 CU).
 
 Computes exact stoichiometrically balanced decompositions from committed 55 Ry PAW JSONs:
-  1. Pure HUBBARD (ortho-atomic) 16-phase La-Ba-Ni-O-F competing-phase set (zero projector mixing!):
+  1. Pure HUBBARD (ortho-atomic) 15-phase La-Ba-Ni-O-F competing-phase set (zero projector mixing!):
      - Non-Ni 55 Ry references (O2, F2, BaO, La2O3, BaF2, LaOF_P4nmm, LaF3_tysonite)
-     - 55 Ry ortho-atomic Ni-bearing binaries/ternaries (vc-relaxed NiO Type-II AFM, NiF2,
-       R-3c LaNiO3 AFM, vc-relaxed 2H-BaNiO3, vc-relaxed Cmcm BaNiO2, Cmc21 BaNiF4 AFM,
-       I4/mmm La2NiO4 AFM)
-     - 55 Ry ortho-atomic quaternaries (La2BaNiO5 1D-AFM, La3Ni2O7 0 GPa AFM)
-     - Evaluated on the PBE+U vc-relaxed LaBa2Ni2O5F2 geometry, both WITHOUT and WITH the
-       inner-vacancy LaBa2Ni2O6 (La3Ni2O6-type) oxide precursor.
-  2. Balanced precursor & anion-exchange reaction enthalpies (100% ortho-atomic), plus pure
-     ortho-atomic polymorph/magnetic energy differences (zero cross-projector comparison).
-  3. Legacy mixed-projector diagnostic retained strictly to document the historical +15.0 -> +78.0 meV/atom audit trail.
+     - 55 Ry ortho-atomic Ni-bearing binaries/ternaries (PBE+U vc-relaxed NiO Type-II AFM,
+       NiF2, fixed-cell AFM I4/mmm La2NiO4, fixed-cell FM cubic LaNiO3, PBE+U vc-relaxed
+       diamagnetic 2H-BaNiO3, PBE-U0-cell + PBE+U-ion-relaxed diamagnetic Cmcm BaNiO2)
+     - 55 Ry ortho-atomic quaternaries (fixed-cell 1D-AFM Immm La2BaNiO5, fixed-cell
+       untilted 0 GPa A-AFM La3Ni2O7)
+     - Note: hand-built BaNiF4 (F-F=1.97 A, +222 meV/at) is excluded; BaNiF4, Ba2NiO3,
+       La4Ni3O10, and competing oxyfluorides remain outside this 15-phase set, making
+       E_hull = 78.4 meV/atom (with O6 on hull) a lower bound.
+  2. Balanced precursor & anion-exchange reaction enthalpies (100% ortho-atomic), plus true
+     apples-to-apples pure ortho-atomic benchmarks and full calibration checks (including
+     La2NiO4 +49.2, La2BaNiO5 +48.7, fixed R-3c LaNiO3 +44.3, untilted La3Ni2O7 +19.8).
+  3. Legacy mixed-projector diagnostic retained strictly to document the historical +15.0 -> +78.4 meV/atom audit trail.
 
 Writes: results/phase10_referee_out/hull_lp_audit.json
 """
@@ -97,24 +100,21 @@ def main() -> None:
             if name not in pool_ortho or float(r["e_ev_per_atom"]) < pool_ortho[name][1]:
                 pool_ortho[name] = (cnt, float(r["e_ev_per_atom"]))
 
-    # Use lowest-energy pure 55 Ry ortho-atomic ground states for every Ni-bearing competitor:
+    # Use lowest-energy verified pure 55 Ry ortho-atomic entries for every Ni-bearing competitor:
     e_nio_afm2 = min(
         float(ortho_refs["NiO_AFM2_ortho"]["e_ev_per_atom"]),
         float(v4_rel["NiO_AFM2_rel"]["e_ev_per_atom"]),
     )
-    e_lanio3 = min(
-        float(ortho_refs["LaNiO3_cubic_ortho"]["e_ev_per_atom"]),
-        float(v4_fast["LaNiO3_R3c_AFM_ortho"]["e_ev_per_atom"]),
-    )
+    e_lanio3_cubic = float(ortho_refs["LaNiO3_cubic_ortho"]["e_ev_per_atom"])
+    e_lanio3_r3c = float(v4_fast["LaNiO3_R3c_AFM_ortho"]["e_ev_per_atom"])
     e_banio3_2h = min(
         float(ortho_refs["BaNiO3_2H_ortho"]["e_ev_per_atom"]),
         float(v4_rel["BaNiO3_2H_rel"]["e_ev_per_atom"]),
     )
     pool_ortho["NiO_AFM2_rel_ortho"] = ({"Ni": 1, "O": 1}, e_nio_afm2)
-    pool_ortho["LaNiO3_R3c_ortho"] = ({"La": 1, "Ni": 1, "O": 3}, e_lanio3)
+    pool_ortho["LaNiO3_cubic_ortho"] = ({"La": 1, "Ni": 1, "O": 3}, e_lanio3_cubic)
     pool_ortho["BaNiO3_2H_rel_ortho"] = ({"Ba": 1, "Ni": 1, "O": 3}, e_banio3_2h)
     pool_ortho["BaNiO2_Cmcm_NM_ortho"] = ({"Ba": 1, "Ni": 1, "O": 2}, float(v4_ba["BaNiO2_Cmcm_NM"]["e_ev_per_atom"]))
-    pool_ortho["BaNiF4_Cmc21_AFM_ortho"] = ({"Ba": 1, "Ni": 1, "F": 4}, float(v4_fast["BaNiF4_Cmc21_AFM"]["e_ev_per_atom"]))
     pool_ortho["La2NiO4_AFM_ortho"] = ({"La": 2, "Ni": 1, "O": 4}, float(v4_fast["La2NiO4_AFM_ortho"]["e_ev_per_atom"]))
     pool_ortho["La2BaNiO5_AFM_ortho"] = ({"La": 2, "Ba": 1, "Ni": 1, "O": 5}, float(lbn5_afm["e_ev_per_atom"]))
     pool_ortho["La3Ni2O7_0GPa_AFM_ortho"] = ({"La": 3, "Ni": 2, "O": 7}, float(lno_ortho["La3Ni2O7_0GPa_AFM_ortho"]["e_ev_per_atom"]))
@@ -125,26 +125,23 @@ def main() -> None:
     pool_ortho_with_o6 = dict(pool_ortho)
     pool_ortho_with_o6["LaBa2Ni2O6_inner_vac"] = (prec["counts"], e_prec)
 
-    # Pure ortho-atomic internal benchmarks (zero cross-projector mixing!)
-    e_banio3_cubic_ortho = float(v4_fast["BaNiO3_cubic_NM_ortho"]["e_ev_per_atom"])
+    # Pure ortho-atomic apples-to-apples benchmarks (zero cross-projector or relaxed-vs-unrelaxed mixing!)
     e_nio_fm_rel_ortho = float(v4_rel["NiO_FM_rel"]["e_ev_per_atom"])
     e_ba_o = pool_ortho["BaO_rs"][1]
-    de_banio3_2h_vs_cubic_mev_at = round((e_banio3_2h - e_banio3_cubic_ortho) * 1000.0, 2)
     de_nio_afm2_vs_fm_mev_at = round((e_nio_afm2 - e_nio_fm_rel_ortho) * 1000.0, 2)
     de_banio2_vs_bao_nio_mev_at = round(
         (4.0 * float(v4_ba["BaNiO2_Cmcm_NM"]["e_ev_per_atom"]) - (2.0 * e_ba_o + 2.0 * e_nio_afm2)) / 4.0 * 1000.0,
         2,
     )
-    de_lbno6_outer_vs_inner_mev_at = round((e_prec_outer - e_prec) * 1000.0, 2)
     de_lbnof_pbeu_vs_mace_mev_at = round((e_f2_pbeu - e_f2_mace) * 1000.0, 2)
 
     # Direct balanced reaction energies (100% ortho-atomic):
-    # (a) 2 BaO + NiO(AFM-II) + LaNiO3(R-3c) -> LaBa2Ni2O6(inner-vac)
+    # (a) 2 BaO + NiO(AFM-II) + LaNiO3(cubic) -> LaBa2Ni2O6(inner-vac)
     e_o2 = pool_ortho["O2_mol"][1]
     e_f2_gas = pool_ortho["F2_mol"][1]
     e_cuf2 = float(p10_refs["CuF2_U4"]["e_ev_per_atom"])
     e_cuo = float(p10_refs["CuO_U4"]["e_ev_per_atom"])
-    de_prec_vs_oxides_mev_at = round((11.0 * e_prec - (4.0 * e_ba_o + 2.0 * e_nio_afm2 + 5.0 * e_lanio3)) / 11.0 * 1000.0, 2)
+    de_prec_vs_oxides_mev_at = round((11.0 * e_prec - (4.0 * e_ba_o + 2.0 * e_nio_afm2 + 5.0 * e_lanio3_cubic)) / 11.0 * 1000.0, 2)
     # (b) Inner-vac LaBa2Ni2O6 + CuF2 -> LaBa2Ni2O5F2(PBE+U) + CuO (anion-exchange / reorganization, NOT strict topotactic)
     dh_cuf2_ev_fu = round((12.0 * e_f2_pbeu + 2.0 * e_cuo) - (11.0 * e_prec + 3.0 * e_cuf2), 4)
     dh_cuf2_kj_mol = round(dh_cuf2_ev_fu * 96.4853, 1)
@@ -168,36 +165,35 @@ def main() -> None:
     pool_legacy_o6["LaBa2Ni2O6"] = (prec["counts"], e_prec)
 
     payload = {
-        "projector_policy": "100% consistent 55 Ry PAW PBE+U (U_Ni=4.0 eV, HUBBARD ortho-atomic) for all Ni-bearing phases; zero projector mixing.",
+        "projector_policy": "100% consistent 55 Ry PAW PBE+U (U_Ni=4.0 eV, HUBBARD ortho-atomic) across 15 verified La-Ba-Ni-O-F competitors; zero projector mixing (broken hand-built BaNiF4 excluded).",
         "pure_ortho_ref_names": sorted(pool_ortho.keys()),
         "pure_ortho_atomic_benchmarks_mev_at": {
-            "BaNiO3_2H_rel_minus_cubic_NM_ortho": de_banio3_2h_vs_cubic_mev_at,
             "NiO_AFM2_rel_minus_FM_rel_ortho": de_nio_afm2_vs_fm_mev_at,
             "BaNiO2_Cmcm_minus_BaO_plus_NiO_AFM2": de_banio2_vs_bao_nio_mev_at,
-            "LaBa2Ni2O6_outer_vac_minus_inner_vac": de_lbno6_outer_vs_inner_mev_at,
             "LaBa2Ni2O5F2_pbeu_vcrelax_minus_mace_geom": de_lbnof_pbeu_vs_mace_mev_at,
         },
         "pure_ortho_atomic_hull": {
             "LaBa2Ni2O6_inner_vac_precursor": solve_lp(prec["counts"], e_prec, pool_ortho),
-            "LaBa2Ni2O6_outer_vac_isomer": solve_lp(prec["counts"], e_prec_outer, pool_ortho),
-            "LaBa2Ni2O5F2_pbeu_without_O6": solve_lp({"La": 1, "Ba": 2, "Ni": 2, "O": 5, "F": 2}, e_f2_pbeu, pool_ortho),
             "LaBa2Ni2O5F2_pbeu_with_O6": solve_lp({"La": 1, "Ba": 2, "Ni": 2, "O": 5, "F": 2}, e_f2_pbeu, pool_ortho_with_o6),
+            "LaBa2Ni2O5F2_pbeu_without_O6": solve_lp({"La": 1, "Ba": 2, "Ni": 2, "O": 5, "F": 2}, e_f2_pbeu, pool_ortho),
             "LaBa2Ni2O5F2_mace_geom_without_O6": solve_lp({"La": 1, "Ba": 2, "Ni": 2, "O": 5, "F": 2}, e_f2_mace, pool_ortho),
             "La2Ba2Ni3O8F2_trilayer_without_O6": solve_lp(tri["counts"], float(tri["e_fm_ev_at"]), pool_ortho),
             "La2Ba2Ni3O8F2_trilayer_with_O6": solve_lp(tri["counts"], float(tri["e_fm_ev_at"]), pool_ortho_with_o6),
-            "La2BaNiO5_AFM_check": solve_lp({"La": 2, "Ba": 1, "Ni": 1, "O": 5}, float(lbn5_afm["e_ev_per_atom"]), {k: v for k, v in pool_ortho.items() if k != "La2BaNiO5_AFM_ortho"}),
-            "La3Ni2O7_0GPa_AFM_check": solve_lp({"La": 3, "Ni": 2, "O": 7}, float(lno_ortho["La3Ni2O7_0GPa_AFM_ortho"]["e_ev_per_atom"]), {k: v for k, v in pool_ortho.items() if k != "La3Ni2O7_0GPa_AFM_ortho"}),
+            "calibration_La3Ni2O7_0GPa_untilted_check": solve_lp({"La": 3, "Ni": 2, "O": 7}, float(lno_ortho["La3Ni2O7_0GPa_AFM_ortho"]["e_ev_per_atom"]), {k: v for k, v in pool_ortho.items() if k != "La3Ni2O7_0GPa_AFM_ortho"}),
+            "calibration_LaNiO3_R3c_fixed_check": solve_lp({"La": 1, "Ni": 1, "O": 3}, e_lanio3_r3c, {k: v for k, v in pool_ortho.items() if k != "LaNiO3_cubic_ortho"}),
+            "calibration_La2BaNiO5_AFM_fixed_check": solve_lp({"La": 2, "Ba": 1, "Ni": 1, "O": 5}, float(lbn5_afm["e_ev_per_atom"]), {k: v for k, v in pool_ortho.items() if k != "La2BaNiO5_AFM_ortho"}),
+            "calibration_La2NiO4_AFM_fixed_check": solve_lp({"La": 2, "Ni": 1, "O": 4}, float(v4_fast["La2NiO4_AFM_ortho"]["e_ev_per_atom"]), {k: v for k, v in pool_ortho.items() if k != "La2NiO4_AFM_ortho"}),
         },
         "balanced_reactions_ortho_atomic": {
-            "precursor_vs_2BaO_NiO_LaNiO3_mev_at": de_prec_vs_oxides_mev_at,
+            "precursor_vs_2BaO_NiO_LaNiO3_cubic_mev_at": de_prec_vs_oxides_mev_at,
             "cuf2_anion_exchange_ev_fu": dh_cuf2_ev_fu,
             "cuf2_anion_exchange_kj_mol": dh_cuf2_kj_mol,
             "f2_gas_anion_exchange_ev_fu": dh_f2gas_ev_fu,
             "f2_gas_anion_exchange_kj_mol": dh_f2gas_kj_mol,
-            "mechanism_note": "Inner-vacancy LaBa2Ni2O6 (La3Ni2O6-type, empty inner apical bridge) reacting to LaBa2Ni2O5F2 (occupied inner O_ap bridge + outer F) requires inter-site anion reorganization, not strict site-preserving topotactic insertion.",
+            "mechanism_note": "Inner-vacancy LaBa2Ni2O6 (MACE-relaxed La3Ni2O6-type configuration, empty inner apical bridge) reacting to PBE+U-relaxed LaBa2Ni2O5F2 (occupied inner O_ap bridge + outer F) requires inter-site anion reorganization, not strict site-preserving topotactic insertion; Cu-O/F energies use U_Cu=4 eV without U_Cu sensitivity testing.",
         },
         "legacy_mixed_projector_diagnostic": {
-            "note": "Mixed Phase-8 HUBBARD {atomic} FM NiO (-1545.8628) & cubic BaNiO3 (-2032.2632) vs ortho-atomic targets; retained solely to explain the historical +15.0 -> +78.0 meV/atom audit trail.",
+            "note": "Mixed Phase-8 HUBBARD {atomic} FM NiO (-1545.8628) & cubic BaNiO3 (-2032.2632) vs ortho-atomic targets; retained solely to explain the historical +15.0 -> +78.4 meV/atom audit trail.",
             "LaBa2Ni2O6_precursor": solve_lp(prec["counts"], e_prec, pool_legacy),
             "LaBa2Ni2O5F2_without_O6": solve_lp({"La": 1, "Ba": 2, "Ni": 2, "O": 5, "F": 2}, e_f2_mace, pool_legacy),
             "LaBa2Ni2O5F2_with_O6": solve_lp({"La": 1, "Ba": 2, "Ni": 2, "O": 5, "F": 2}, e_f2_mace, pool_legacy_o6),

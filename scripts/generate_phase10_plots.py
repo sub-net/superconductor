@@ -121,8 +121,8 @@ def plot1_flex_converged() -> Path:
     ax2.legend(loc="lower right", frameon=True, fontsize=7.1)
     ax2.grid(alpha=0.25)
 
-    fig.suptitle(r"Self-Consistent 4-Orbital FLEX Pairing Channels & Negative Controls ($\omega_{\max}=3.45$ eV; †untilted 0 GPa control shows FLEX is non-discriminating)",
-                 fontsize=11.0, fontweight="bold", y=0.98)
+    fig.suptitle(r"Self-Consistent Pure-$D_{4h}$ 4-Orbital FLEX Pairing Channels & Controls ($\omega_{\max}=3.45$ eV; †untilted 0 GPa control shows FLEX is non-discriminating)",
+                 fontsize=10.8, fontweight="bold", y=0.98)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     out = Path("results/phase10_flex_converged_pairing.png")
     fig.savefig(out, bbox_inches="tight")
@@ -140,6 +140,7 @@ def plot2_anion_tilt_topotactic() -> Path:
     mph = json.loads(Path("results/phase10_referee_out/audit_phonons_m_modes_pbeu.json").read_text())
     v4_vc = json.loads(Path("results/phase10_v4_out/v4_lbnof_pbeu_vcrelax_zmodes.json").read_text())
     v4_m = json.loads(Path("results/phase10_v4_out/v4_m_modes_4x4x2_and_dos.json").read_text())
+    v41_c = json.loads(Path("results/phase10_v4_out/v41_ccce_relax_pbeu.json").read_text())
     hull = json.loads(Path("results/phase10_referee_out/hull_lp_audit.json").read_text())
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.8, 5.8))
@@ -158,18 +159,18 @@ def plot2_anion_tilt_topotactic() -> Path:
     po = hull["pure_ortho_atomic_hull"]
     rx = hull["balanced_reactions_ortho_atomic"]
     ax1.text(0.50, 0.85,
-             "Pure 55 Ry PBE+U (ortho-atomic) 16-Phase Hull (incl. BaNiO2, BaNiF4):\n"
-             f"LaBa2Ni2O6 (inner-vac): borderline (ΔE_dec = {po['LaBa2Ni2O6_inner_vac_precursor']['de_dec_mev_at'] - 1e-9:.1f} meV/at; ±20–50 cal.)\n"
+             "Pure 55 Ry PBE+U (ortho-atomic) 15-Phase Hull (incl. BaNiO2, 2H-BaNiO3):\n"
+             f"LaBa2Ni2O6 (inner-vac): borderline (ΔE_dec = {po['LaBa2Ni2O6_inner_vac_precursor']['de_dec_mev_at'] - 1e-9:.1f} meV/at; cal. +20..+49)\n"
              f"LaBa2Ni2O6 + CuF2 → LaBa2Ni2O5F2 + CuO (anion-exch.): ΔH = {rx['cuf2_anion_exchange_ev_fu']:.2f} eV/f.u.\n"
-             f"PBE+U-relaxed LaBa2Ni2O5F2: E_hull = +{po['LaBa2Ni2O5F2_pbeu_without_O6']['e_hull_mev_at'] + 1e-9:.1f} meV/at (+{po['LaBa2Ni2O5F2_pbeu_with_O6']['e_hull_mev_at'] + 1e-9:.1f} w/ O6)",
-             transform=ax1.transAxes, ha="center", va="center", fontsize=7.2,
+             f"PBE+U-relaxed LaBa2Ni2O5F2: E_hull ≥ +{po['LaBa2Ni2O5F2_pbeu_with_O6']['e_hull_mev_at'] + 1e-9:.1f} meV/at (+{po['LaBa2Ni2O5F2_pbeu_without_O6']['e_hull_mev_at'] + 1e-9:.1f} no O6)",
+             transform=ax1.transAxes, ha="center", va="center", fontsize=7.1,
              bbox=dict(boxstyle="round,pad=0.36", fc="#f0faf5", ec="#1b9e77", lw=1.0))
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(lbls, fontsize=8.6, fontweight="bold")
     ax1.set_ylim(0, 1.40)
     ax1.set_ylabel("55 Ry PBE+U Configuration Energy ΔE (eV / f.u.)")
-    ax1.set_title("A. Outer-Apical Fluorine Ordering & 16-Phase Ortho-Atomic Hull")
+    ax1.set_title("A. Outer-Apical Fluorine Ordering & 15-Phase Ortho-Atomic Hull")
     ax1.grid(axis="y", alpha=0.25)
 
     # Panel B: Amam tilt curve (M_tet) + Gamma E_u (MACE 3x3x2 vs PBE+U vc-relaxed 6x6x2!) + M_tet modes
@@ -214,12 +215,13 @@ def plot2_anion_tilt_topotactic() -> Path:
 
     md = mph["delta_e_mev_per_atom"]
     m3 = v4_m["delta_e_mev_per_atom_3x3x1"]
+    cc = v41_c["ccce_relax_derived"]
     ax2.text(0.42, 0.66,
              "Additional PBE+$U$ modes (meV/atom):\n"
              f"PBE+$U$ 6×6×2 $\\Gamma$: $B_{{1g}}$(z) +{b1g_pbeu:.2f} | $A_{{2u}}$(z) +{a2u_pbeu:.2f} | $E_u$ +{eu_pbeu:.2f}\n"
-             f"3×3×1 $M_{{\\rm tet}}$: $\\mathrm{{O_{{in}}/La}}$ +{m3['M_Oin_La_counter_3x3x1']:.2f} | $a^0a^0c^-$ {m3['M_rot_c_outphase_3x3x1']:.2f} ($I4/mcm$, 180°)\n"
-             f"2×2×1 $M_{{\\rm tet}}$: $a^0a^0c^+$ +{md['M_rot_c_inphase']:.2f} | F-AFD +{md['M_F_lateral_AFD']:.2f} | breath. +{md['M_breathing_JT'] + 1e-9:.2f}",
-             transform=ax2.transAxes, ha="center", va="center", fontsize=6.6,
+             f"PBE+$U$ 3×3×1 $Ccce$ (relax): $\\theta$={cc['theta_rot_deg']:.2f}°, {cc['de_ccce_minus_i4mmm_mev_fu']:.1f} meV/f.u. ({cc['de_ccce_minus_i4mmm_mev_at']:.2f}, 180°)\n"
+             f"MACE $M_{{\\rm tet}}$: $\\mathrm{{O_{{in}}/La}}$ +{m3['M_Oin_La_counter_3x3x1']:.2f} | $a^0a^0c^+$ +{md['M_rot_c_inphase']:.2f} | F-AFD +{md['M_F_lateral_AFD']:.2f} | breath. +{md['M_breathing_JT'] + 1e-9:.2f}",
+             transform=ax2.transAxes, ha="center", va="center", fontsize=6.4,
              bbox=dict(boxstyle="round,pad=0.28", fc="#f7f7f7", ec="#636363", lw=0.8))
 
     ax2.set_xlim(-0.8, 19.8)
@@ -230,7 +232,7 @@ def plot2_anion_tilt_topotactic() -> Path:
     ax2.legend(loc="upper left", frameon=True, fontsize=6.9)
     ax2.grid(alpha=0.25)
 
-    fig.suptitle(r"Anion Ordering, 16-Phase Ortho-Atomic Hull, and Ab-Initio PBE+$U$ Lattice Stability of $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$",
+    fig.suptitle(r"Anion Ordering, 15-Phase Ortho-Atomic Hull, and Ab-Initio PBE+$U$ Lattice Stability of $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$",
                  fontsize=11.4, fontweight="bold", y=0.98)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     out = Path("results/phase10_anion_order_tilt_topotactic.png")
@@ -286,14 +288,14 @@ def plot3_family_design_law() -> Path:
     ax1.set_title(r"A. Pure PBE+$U$ ($U=4$ eV, ortho-atomic) Interlayer Exchange")
     ax1.grid(axis="y", alpha=0.25)
 
-    # Panel B: 300 K (10 ps, 2.5 fs, 48-at) MACE-MP-0 MD Mean RMSD + 16-phase pure ortho-atomic E_hull
-    e_h_bi = hull["LaBa2Ni2O5F2_pbeu_without_O6"]["e_hull_mev_at"]
-    e_h_tri = hull["La2Ba2Ni3O8F2_trilayer_without_O6"]["e_hull_mev_at"]
+    # Panel B: 300 K (10 ps, 2.5 fs, 48-at) MACE-MP-0 MD Mean RMSD + 15-phase pure ortho-atomic E_hull (w/ O6 on hull)
+    e_h_bi = hull["LaBa2Ni2O5F2_pbeu_with_O6"]["e_hull_mev_at"]
+    e_h_tri = hull["La2Ba2Ni3O8F2_trilayer_with_O6"]["e_hull_mev_at"]
     md_items = [
-        (f"LaBa2Ni2O5F2\n(E_hull={e_h_bi + 1e-6:.1f})", fam["LaBa2Ni2O5F2"]["md_300k_rmsd_a"], "#1b9e77", True),
+        (f"LaBa2Ni2O5F2\n(E_hull≥{e_h_bi + 1e-6:.1f})", fam["LaBa2Ni2O5F2"]["md_300k_rmsd_a"], "#1b9e77", True),
         ("LaBaSrNi2O5F2\n(Sr-doped)", mace["LaBaSrNi2O5F2"]["mean_rmsd_a"], "#3182bd", True),
         ("LaSr2Ni2O5F2\n(Sr-analog)", mace["LaSr2Ni2O5F2"]["mean_rmsd_a"], "#6baed6", True),
-        (f"La2Ba2Ni3O8F2\n(E_hull={e_h_tri + 1e-6:.1f})", mace["La2Ba2Ni3O8F2"]["mean_rmsd_a"], "#d95f02", False),
+        (f"La2Ba2Ni3O8F2\n(E_hull≥{e_h_tri + 1e-6:.1f})", mace["La2Ba2Ni3O8F2"]["mean_rmsd_a"], "#d95f02", False),
         ("YBa2Ni2O5F2\n(Soft lattice)", mace["YBa2Ni2O5F2"]["mean_rmsd_a"], "#c0392b", False),
     ]
     xm = np.arange(len(md_items))
@@ -314,7 +316,7 @@ def plot3_family_design_law() -> Path:
     ax2.set_xticklabels([lbl for lbl, _, _, _ in md_items], fontsize=7.8, fontweight="bold")
     ax2.set_ylim(0, 0.44)
     ax2.set_ylabel("300 K (10 ps, 48-at) MACE-MP-0 Mean Atomic RMSD (Å)")
-    ax2.set_title(r"B. 300 K MD Survival & 16-Phase Ortho-Atomic $E_{\mathrm{hull}}$ (meV/at)")
+    ax2.set_title(r"B. 300 K MD Survival & 15-Phase Ortho-Atomic $E_{\mathrm{hull}}$ (meV/at)")
     ax2.legend(loc="upper left", frameon=True, fontsize=8.0)
     ax2.grid(axis="y", alpha=0.25)
 
