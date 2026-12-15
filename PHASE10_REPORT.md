@@ -16,11 +16,11 @@ All Phase-10 and referee comparisons use Quantum ESPRESSO 7.2 PBE+U (`PSLibrary 
 |---|---|---:|---|
 | Inner `Ni–F–Ni` swap | vs outer `F2` (`55 / 75 Ry`, `U=4`) | `+0.811 / +0.809 eV/f.u.` | `+0.883 eV/f.u.` at `U=3 eV`; strongest structural result |
 | Equatorial `NiO2` swap | vs outer `F2` (`55 Ry`, `U=4`) | `+0.835 eV/f.u.` | Dilute-limit Boltzmann fraction `~10^-8–10^-7` at `250 °C` ($\Delta G \approx \Delta E$) |
-| Frozen `Amam` tilt (`176.3° / 172.6°`) | 24-atom, `50 Ry` vs `180.0°` | `+1.32 / +4.04 meV/atom` | $k = 0.149\text{ meV/atom/deg}^2$ ($\Delta E = \frac{1}{2}k\Delta\theta^2$); full-BZ phonons still needed |
-| `LaBa2Ni2O6` precursor | $\Delta E_{\rm dec}$ vs `2 BaO + NiO + LaNiO3` | `-86.5 meV/atom` ($E_{\rm hull} = 0$) | Unchanged after adding quaternary `La2BaNiO5` and `La3Ni2O7` |
+| Frozen `Amam` tilt (`176.3° / 172.6°`) | 24-atom, `50 Ry` vs `180.0°` | `+1.32 / +4.04 meV/atom` | Secant curvature `0.191 → 0.146 meV/atom/deg²` (non-parabolic); full-BZ phonons still needed |
+| `LaBa2Ni2O6` precursor | $\Delta E_{\rm dec}$ vs `2 BaO + NiO + LaNiO3` | `-86.5 meV/atom` ($E_{\rm hull} = 0$) | Primary 27-phase set (`hull_lp_audit.json`) |
 | Fluorination $\Delta H$ | `LaBa2Ni2O6 + CuF2 -> LaBa2Ni2O5F2 + CuO` | `-1.83 eV/f.u.` (`-177 kJ/mol`) | Thermodynamically favorable; kinetic selectivity untested |
-| `LaBa2Ni2O5F2` $E_{\rm hull}$ (29-phase set) | vs `BaF2 + BaO + NiO + LaNiO3` | `15.0 meV/atom` | Includes `LaOF, LaF3, NiF2, La2NiO4, La2BaNiO5, La3Ni2O7` |
-| `LaBa2Ni2O5F2` $E_{\rm hull}$ (30-phase set) | incl. `LaBa2Ni2O6` precursor | `54.6 meV/atom` | Metastable topotactic window |
+| `LaBa2Ni2O5F2` $E_{\rm hull}$ (27-phase set) | vs `BaF2 + BaO + NiO + LaNiO3` | `15.0 meV/atom` | Unchanged in FM `La2BaNiO5` (`0 / -25 meV/at`) sensitivity check; relaxed AFM quaternary hull pending |
+| `LaBa2Ni2O5F2` $E_{\rm hull}$ (28-phase set) | incl. `LaBa2Ni2O6` precursor | `54.6 meV/atom` | Metastable topotactic window |
 
 ![Anion site ordering, fluorination enthalpy, and frozen Amam tilt stiffness](results/phase10_anion_order_tilt_topotactic.png)
 
@@ -58,9 +58,10 @@ In `src/sc_discover/flex_bilayer.py`, fractional compositions (`y = 0.5, 0.7`) a
 | `LaBa2Ni2O5F2 (0 GPa)` | $n_k = 12 / 16 / 20 / 24$ | `0.91–0.92` | `0.59 / 0.59 / 0.59 / 0.59` | `0.43 / 0.40 / 0.41 / 0.40` | $s_\pm$ |
 | | $n_\omega = 64 / 128 / 256$ | `0.88 / 0.91 / 0.92` | `0.67 / 0.59 / 0.62` | `0.34 / 0.43 / 0.47` | $s_\pm$ |
 | | $U = 2.2 / 2.6 / 3.0\text{ eV}$ | `0.89 / 0.91 / 0.92` | `0.55 / 0.59 / 0.63` | `0.44 / 0.43 / 0.15` | $s_\pm$ |
-| `La1.7Ba1.3Ni2O5F2` | $n_k = 12 / 16 / 20 / 24^*$ | `0.985*` | `0.55 / 0.55 / 0.50 / 0.51` | `0.78 / 0.74 / 0.65 / 0.68` | $d_{x^2-y^2}$ |
+| `La1.7Ba1.3Ni2O5F2` | $n_k = 12^* / 16^* / 20^* / 24^*$ | `0.985*` | `0.55 / 0.55 / 0.50 / 0.51` | `0.78 / 0.74 / 0.65 / 0.68` | $d_{x^2-y^2}$ |
 | | $U = 1.4 / 1.8\text{ eV}$ (uncapped) | `0.947 / 0.981` | `0.43 / 0.52` | `0.49 / 0.74` | $d_{x^2-y^2}$ |
-| | $J_H/U = 0.10 / 0.15 / 0.20^*$ | `0.985*` | `0.60 / 0.55 / 0.56` | `0.84 / 0.78 / 0.72` | $d_{x^2-y^2}$ |
+| | $U = 2.0^* / 2.2^* / 2.6^* / 3.0^*\text{ eV}$ | `0.985*` | `0.55 / 0.55 / 0.55 / 0.55` | `0.78 / 0.78 / 0.78 / 0.78` | $d_{x^2-y^2}$ |
+| | $J_H/U = 0.10^* / 0.15^* / 0.20^*$ | `0.985*` | `0.60 / 0.55 / 0.56` | `0.84 / 0.78 / 0.72` | $d_{x^2-y^2}$ |
 | `Sr3Ni2O5Cl2` | Band insulator ($n_e = 2.0$) | — | N/A | N/A | Insulator |
 
 **Important FLEX caveats (from referee audit):**

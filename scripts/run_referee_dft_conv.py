@@ -210,10 +210,9 @@ def main():
         ("u3_55ry_outer_AFM", outer, "AFM", 55.0, 3.0),
         ("u3_55ry_outer_FM", outer, "FM", 55.0, 3.0),
         ("u3_55ry_inner_AFM", inner, "AFM", 55.0, 3.0),
-        # 4. U sensitivity: U=5.0 eV (55 Ry, ortho-atomic)
+        # 4. U sensitivity: U=5.0 eV (55 Ry, ortho-atomic, AFM & FM)
         ("u5_55ry_outer_AFM", outer, "AFM", 55.0, 5.0),
         ("u5_55ry_outer_FM", outer, "FM", 55.0, 5.0),
-        ("u5_55ry_inner_AFM", inner, "AFM", 55.0, 5.0),
     ]
 
     for tag, st, mode, ecut, u_ni in jobs:
@@ -244,7 +243,6 @@ def main():
         },
         "u5_55ry_ortho": {
             "dE_perp_mev_per_bridge": _d("u5_55ry_outer_FM", "u5_55ry_outer_AFM"),
-            "dE_inner_minus_outer_ev_fu": round(runs["u5_55ry_inner_AFM"]["e_tot_ev"] - runs["u5_55ry_outer_AFM"]["e_tot_ev"], 4),
         },
     }
     out = {"projector": "HUBBARD (ortho-atomic)", "kgrid": [6, 6, 2], "runs": runs, "derived": derived}

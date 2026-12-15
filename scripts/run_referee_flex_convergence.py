@@ -142,6 +142,7 @@ def main() -> None:
             "u_ev": u_ev, "jh_ratio": jh, "temp_k": tk,
             "converged": r["converged"], "n_iter": r["n_iter"],
             "alpha_stoner": round(r["alpha_stoner_max"], 4),
+            "stoner_capped": bool(r["alpha_stoner_max"] >= 0.9849),
             "z_dx2": round(r["z_dx2"], 3), "z_dz2": round(r["z_dz2"], 3),
             "lambda_flex": round(r["lambda_flex"], 4),
             "lambda_a1g": round(r.get("lambda_a1g_spm", 0.0), 4),
@@ -168,9 +169,10 @@ def main() -> None:
         results["nw_sweep"][nm] = [_run_pt(tb, 12, nw, 2.6, 0.15) for nw in (64, 128, 256)]
         OUT_PATH.write_text(json.dumps(results, indent=2))
 
-    print("\n=== 4. INTERACTION U SENSITIVITY (U = 2.2, 2.6, 3.0 eV; nk=12, nw=128, JH/U=0.15, T=100 K) ===", flush=True)
+    print("\n=== 4. INTERACTION U SENSITIVITY (U = 1.4..3.0 eV; nk=12, nw=128, JH/U=0.15, T=100 K) ===", flush=True)
     for nm, tb in models:
-        results["u_sweep"][nm] = [_run_pt(tb, 12, 128, u, 0.15) for u in (2.2, 2.6, 3.0)]
+        u_grid = (1.4, 1.8, 2.0, 2.2, 2.6, 3.0) if nm == "La1.7Ba1.3Ni2O5F2" else (2.2, 2.6, 3.0)
+        results["u_sweep"][nm] = [_run_pt(tb, 12, 128, u, 0.15) for u in u_grid]
         OUT_PATH.write_text(json.dumps(results, indent=2))
 
     print("\n=== 5. HUND COUPLING J_H/U SENSITIVITY (J_H/U = 0.10, 0.15, 0.20; nk=12, nw=128, U=2.6, T=100 K) ===", flush=True)

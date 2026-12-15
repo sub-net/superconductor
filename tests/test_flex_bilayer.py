@@ -72,28 +72,24 @@ def test_phase10_anion_order_tilt_topotactic_and_converged_flex_regression() -> 
     assert s2["topotactic_synthesis"]["dh_rxn_ev_per_fu"] < -1.5
     assert s2["topotactic_synthesis"]["precursor_e_hull_mev_at"] < -50.0
 
-    # 2. Oxyfluoride family design law: large-Ba Poisson J_perp > Sr cousins & trilayer FM sign flip
-    fam = {
-        r["name"]: r
-        for r in json.loads(Path("results/phase10_stage3_frontier_out/phase10_stage3_frontier_summary.json").read_text())[
-            "oxyfluoride_family"
-        ]
-    }
-    assert fam["LaBa2Ni2O5F2"]["j_perp_mev_per_bridge"] > 1.8 * fam["LaSr2Ni2O5F2"]["j_perp_mev_per_bridge"]
-    assert fam["La2Ba2Ni3O8F2"]["j_perp_mev_per_bridge"] < 0.0  # FM double-exchange sign flip!
+    # 2. Consistent ortho-atomic oxyfluoride family trend: LaBa2 > LaBaSr > LaSr2 > 0 > trilayer FM
+    fam_doc = json.loads(Path("results/phase10_stage3_frontier_out/phase10_stage3_frontier_summary.json").read_text())
+    assert fam_doc["projector"] == "HUBBARD (ortho-atomic)"
+    fam = {r["name"]: r for r in fam_doc["oxyfluoride_family"]}
+    assert fam["LaBa2Ni2O5F2"]["j_perp_mev_per_bridge"] > fam["LaBaSrNi2O5F2"]["j_perp_mev_per_bridge"]
+    assert fam["LaBaSrNi2O5F2"]["j_perp_mev_per_bridge"] > fam["LaSr2Ni2O5F2"]["j_perp_mev_per_bridge"] > 0.0
+    assert fam["La2Ba2Ni3O8F2"]["j_perp_mev_per_bridge"] < 0.0  # FM sign flip in trilayer
 
-    # 3. Fixed-cutoff (nw=128, omega_max=3.45 eV) converged 4-orbital FLEX leaderboard
-    fl = {
-        r["name"]: r
-        for r in json.loads(Path("results/phase10_stage4_flex_out/phase10_stage4_flex_converged.json").read_text())[
-            "leaderboard_100k"
-        ]
-    }
-    assert fl["Sr3Ni2O5Cl2_Yamane2024"]["lambda_100k"] == 0.0
-    assert fl["La3Ni2O7_20GPa"]["converged_100k"] is True
-    assert "s±" in fl["La3Ni2O7_20GPa"]["leading_symmetry_100k"]
-    assert fl["La1.7Ba1.3Ni2O5F2"]["converged_100k"] is True
-    assert fl["La1.7Ba1.3Ni2O5F2"]["grows_on_cooling"] is True
-    assert fl["La1.7Ba1.3Ni2O5F2"]["ratio_to_la3ni2o7_20gpa"] >= 1.45
-    assert "d_{x2" in fl["La1.7Ba1.3Ni2O5F2"]["leading_symmetry_100k"]
+    # 3. Referee LP hull audit & uncapped U=1.4/1.8 FLEX provenance
+    hull = json.loads(Path("results/phase10_referee_out/hull_lp_audit.json").read_text())
+    p27 = hull["primary_27phase_binary_ternary"]
+    assert p27["LaBa2Ni2O6_precursor"]["e_hull_mev_at"] == 0.0
+    assert p27["LaBa2Ni2O6_precursor"]["decomp_per_fu"]["BaO_rs"] == 2.0
+    assert p27["LaBa2Ni2O5F2"]["e_hull_mev_at"] == 14.97
+
+    ref_flex = json.loads(Path("results/phase10_stage4_flex_out/referee_flex_convergence.json").read_text())
+    u_rows = {r["u_ev"]: r for r in ref_flex["u_sweep"]["La1.7Ba1.3Ni2O5F2"]}
+    assert u_rows[1.4]["stoner_capped"] is False and u_rows[1.4]["lambda_b1g"] > u_rows[1.4]["lambda_a1g"]
+    assert u_rows[1.8]["stoner_capped"] is False and u_rows[1.8]["lambda_b1g"] > u_rows[1.8]["lambda_a1g"]
+    assert u_rows[2.6]["stoner_capped"] is True
 

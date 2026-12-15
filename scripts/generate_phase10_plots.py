@@ -148,27 +148,30 @@ def plot2_anion_tilt_topotactic() -> Path:
     ax1.set_title("A. Energetic Preference for Outer-Apical Fluorine Ordering")
     ax1.grid(axis="y", alpha=0.25)
 
-    # Panel B: 3-point 24-atom 50 Ry PBE+U Octahedral Tilt Curve (E = 1/2 k dtheta^2)
+    # Panel B: 3-point 24-atom 50 Ry PBE+U Frozen Amam Octahedral Tilt Curve (no forced parabolic fit)
     angs = np.array([180.0 - p["ni_o_ni_angle_deg"] for p in pes], dtype=float)
     des = np.array([p["de_vs_flat_mev_at"] for p in pes], dtype=float)
-    # Least-squares fit to E = 0.5 * k * dtheta^2
-    k_stiff = 2.0 * float(np.sum(des * angs**2) / np.sum(angs**4))
-    th_grid = np.linspace(0.0, 13.0, 80)
 
     ax2.axhline(0.0, color="#636363", ls="--", lw=1.0)
     ax2.axvline(12.0, color="#c0392b", ls=":", lw=1.4, label=r"Exp. $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ (0 GPa) $Amam$ tilt ($168^\circ$)")
-    ax2.plot(th_grid, 0.5 * k_stiff * th_grid**2, "--", color="#66c2a4", lw=1.8,
-             label=rf"Harmonic fit $\frac{{1}}{{2}}k\Delta\theta^2$ ($k={k_stiff:.3f}$ meV/atom/deg$^2$)")
     ax2.plot(angs, des, "-o", color="#1b9e77", lw=2.6, ms=9.0, zorder=5,
              label=r"$\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ (24-atom, 50 Ry PBE+$U$)")
 
-    offsets = [(10, 10), (0, 12), (-10, 12)]
+    offsets = [(12, 10), (0, 14), (-8, 12)]
     for xv, yv, p, off in zip(angs, des, pes, offsets):
         ax2.annotate(f"{p['ni_o_ni_angle_deg']:.1f}°\n({yv:+.2f} meV/atom)", (xv, yv),
                      xytext=off, textcoords="offset points", ha="center", fontsize=8.0, fontweight="bold", color="#005a32")
 
-    ax2.set_xlim(-1.0, 13.8)
-    ax2.set_ylim(-1.2, 14.5)
+    ax2.text(0.65, 0.24,
+             "Secant curvature $2\\Delta E/\\Delta\\theta^2$:\n"
+             "0.191 (3.7°) → 0.146 meV/atom/deg² (7.4°)\n"
+             "(monotonically rising; mild softening,\n"
+             "full-BZ phonons still required)",
+             transform=ax2.transAxes, ha="center", va="center", fontsize=7.6,
+             bbox=dict(boxstyle="round,pad=0.35", fc="#f7f7f7", ec="#636363", lw=0.8))
+
+    ax2.set_xlim(-1.0, 13.5)
+    ax2.set_ylim(-0.8, 6.2)
     ax2.set_xlabel(r"Octahedral Tilt Deviation $180^\circ - \angle(\mathrm{Ni\text{-}O_{ap}\text{-}Ni})$ (deg)")
     ax2.set_ylabel("24-Atom 50 Ry PBE+U Energy ΔE vs 180° (meV/atom)")
     ax2.set_title(r"B. Frozen $Amam$ Octahedral Tilt Energy Curve at 0 GPa")
@@ -185,20 +188,27 @@ def plot2_anion_tilt_topotactic() -> Path:
 
 
 def plot3_family_design_law() -> Path:
+    fam_json = json.loads(Path("results/phase10_stage3_frontier_out/phase10_stage3_frontier_summary.json").read_text())
+    fam = {r["name"]: r for r in fam_json["oxyfluoride_family"]}
     tri = json.loads(Path("results/phase10_stage3_frontier_out/trilayer.json").read_text())
     mace = json.loads(Path("results/phase10_stage1_mace_out/phase10_stage1_mace_results.json").read_text())["md_300k"]
     conv = json.loads(Path("results/phase10_referee_out/referee_dft_conv_results.json").read_text())["derived"]
     dop = json.loads(Path("results/phase10_referee_out/referee_doped_supercell.json").read_text())
+    hull = json.loads(Path("results/phase10_referee_out/hull_lp_audit.json").read_text())["primary_27phase_binary_ternary"]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 5.5))
 
-    # Panel A: Consistent HUBBARD (ortho-atomic) U_Ni=4.0 eV interlayer magnetic splitting dE_perp = E_FM - E_AFM per bridge
+    # Panel A: All values read from JSON under consistent HUBBARD (ortho-atomic) U_Ni=4.0 eV
     items = [
         ("La1.5Ba1.5Ni2O5F2\n(Ordered 24-at)", dop["dE_perp_mev_per_bridge"], "#006d2c", "50 Ry, doped\nd=1.958 Å"),
-        ("LaBa2Ni2O5F2\n(Bilayer, 55/75 Ry)", conv["u4_55ry_ortho"]["dE_perp_mev_per_bridge"], "#1b9e77", "a=3.913 Å\nd=1.958 Å"),
-        ("LaBaSrNi2O5F2\n(Bilayer, 55 Ry)", 132.9, "#3182bd", "a=3.893 Å\nd=1.971 Å"),
-        ("LaSr2Ni2O5F2\n(Bilayer, 55 Ry)", 123.2, "#6baed6", "a=3.875 Å\nd=1.981 Å"),
-        ("La2Ba2Ni3O8F2\n(Trilayer, 55 Ry)", tri["j_perp_mev_per_bridge"], "#d95f02", "FM interlayer\nd=1.927 Å"),
+        ("LaBa2Ni2O5F2\n(Bilayer, 55/75 Ry)", conv["u4_55ry_ortho"]["dE_perp_mev_per_bridge"], "#1b9e77",
+         f"a={fam['LaBa2Ni2O5F2']['a_a']:.3f} Å\nd={fam['LaBa2Ni2O5F2']['d_ni_oap_a']:.3f} Å"),
+        ("LaBaSrNi2O5F2\n(Bilayer, 55 Ry)", fam["LaBaSrNi2O5F2"]["j_perp_mev_per_bridge"], "#3182bd",
+         f"a={fam['LaBaSrNi2O5F2']['a_a']:.3f} Å\nd={fam['LaBaSrNi2O5F2']['d_ni_oap_a']:.3f} Å"),
+        ("LaSr2Ni2O5F2\n(Bilayer, 55 Ry)", fam["LaSr2Ni2O5F2"]["j_perp_mev_per_bridge"], "#6baed6",
+         f"a={fam['LaSr2Ni2O5F2']['a_a']:.3f} Å\nd={fam['LaSr2Ni2O5F2']['d_ni_oap_a']:.3f} Å"),
+        ("La2Ba2Ni3O8F2\n(Trilayer, 55 Ry)", tri["j_perp_mev_per_bridge"], "#d95f02",
+         f"FM interlayer\nd={tri['d_ni_oap_a']:.3f} Å"),
     ]
     x = np.arange(len(items))
     vals = [v for _, v, _, _ in items]
@@ -220,12 +230,12 @@ def plot3_family_design_law() -> Path:
     ax1.set_title(r"A. Consistent PBE+$U$ ($U=4$ eV, ortho-atomic) Interlayer Exchange")
     ax1.grid(axis="y", alpha=0.25)
 
-    # Panel B: 300 K (10 ps) MACE-MP-0 MD Mean RMSD + 27-phase E_hull
+    # Panel B: 300 K (10 ps) MACE-MP-0 MD Mean RMSD + 27-phase E_hull (all read from JSON)
     md_items = [
-        ("LaBa2Ni2O5F2\n(E_hull=15.0)", 0.2189, "#1b9e77", True),
-        ("LaBaSrNi2O5F2\n(E_hull=36.9)", mace["LaBaSrNi2O5F2"]["mean_rmsd_a"], "#3182bd", True),
-        ("LaSr2Ni2O5F2\n(E_hull=30.5)", mace["LaSr2Ni2O5F2"]["mean_rmsd_a"], "#6baed6", True),
-        ("La2Ba2Ni3O8F2\n(E_hull=19.5)", mace["La2Ba2Ni3O8F2"]["mean_rmsd_a"], "#d95f02", False),
+        (f"LaBa2Ni2O5F2\n(E_hull={hull['LaBa2Ni2O5F2']['e_hull_mev_at']:.1f})", fam["LaBa2Ni2O5F2"]["md_300k_rmsd_a"], "#1b9e77", True),
+        (f"LaBaSrNi2O5F2\n(E_hull={fam['LaBaSrNi2O5F2']['e_hull_bin_tern_mev_at']:.1f})", mace["LaBaSrNi2O5F2"]["mean_rmsd_a"], "#3182bd", True),
+        (f"LaSr2Ni2O5F2\n(E_hull={fam['LaSr2Ni2O5F2']['e_hull_bin_tern_mev_at']:.1f})", mace["LaSr2Ni2O5F2"]["mean_rmsd_a"], "#6baed6", True),
+        (f"La2Ba2Ni3O8F2\n(E_hull={fam['La2Ba2Ni3O8F2']['e_hull_bin_tern_mev_at']:.1f})", mace["La2Ba2Ni3O8F2"]["mean_rmsd_a"], "#d95f02", False),
         ("YBa2Ni2O5F2\n(Soft lattice)", mace["YBa2Ni2O5F2"]["mean_rmsd_a"], "#c0392b", False),
     ]
     xm = np.arange(len(md_items))

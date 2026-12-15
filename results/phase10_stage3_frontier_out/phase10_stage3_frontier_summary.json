@@ -1,15 +1,22 @@
 {
   "ecutwfc_ry": 55.0,
   "u_ni_ev": 4.0,
+  "projector": "HUBBARD (ortho-atomic)",
+  "source_scripts": [
+    "scripts/colab_phase10_stage3_scf_bands.py",
+    "scripts/run_phase10_trilayer.py",
+    "scripts/run_referee_dft_conv.py"
+  ],
   "oxyfluoride_family": [
     {
       "name": "LaBa2Ni2O5F2",
       "type": "bilayer",
       "a_a": 3.913,
       "d_ni_oap_a": 1.9577,
-      "e_gs_ev_at": -2301.52293,
-      "e_hull_bin_tern_mev_at": 14.3,
-      "j_perp_mev_per_bridge": 250.26,
+      "e_gs_ev_at": -2301.52222,
+      "e_hull_bin_tern_mev_at": 15.0,
+      "j_perp_mev_per_bridge": 152.15,
+      "j_perp_phase8_atomic_mev": 250.26,
       "md_300k_rmsd_a": 0.2189,
       "md_300k_pass": true
     },

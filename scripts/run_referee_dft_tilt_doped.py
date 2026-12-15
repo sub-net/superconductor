@@ -184,8 +184,8 @@ def main():
         "ordered_la1p5ba1p5_supercell": {},
     }
 
-    # 1. Intermediate and larger tilt amplitudes (amp = 0.045 A and 0.135 A)
-    for label, amp_a in [("tilt24_176deg", 0.045), ("tilt24_169deg", 0.135)]:
+    # 1. Intermediate tilt amplitude (amp = 0.045 A, 176.28 deg) completing the 3-point curve
+    for label, amp_a in [("tilt24_176deg", 0.045)]:
         sp24, cart24 = [], []
         for sh, sgn in (([0.0, 0.0, 0.0], +1.0), ([a, 0.0, 0.0], -1.0)):
             sx, sy, _ = sh
@@ -216,33 +216,7 @@ def main():
         results["tilt_curve_24atom_50ry"].sort(key=lambda r: r["amp_a"])
         (OUT_DIR / "referee_dft_tilt_doped_results.json").write_text(json.dumps(results, indent=2))
 
-    # 2. Explicit ordered 24-atom La3Ba3Ni4O10F4 (= La1.5Ba1.5Ni2O5F2) supercell (replace 1 of 4 Ba with La)
-    for mode in ("AFM", "FM"):
-        sp24, cart24 = [], []
-        ba_replaced = False
-        for sh in ([0.0, 0.0, 0.0], [a, 0.0, 0.0]):
-            sx, sy, _ = sh
-            ni_l = 0
-            for el, p in zip(syms12, cart0):
-                el_use = el
-                if el == "Ba" and not ba_replaced:
-                    el_use = "La"
-                    ba_replaced = True
-                if el_use == "Ni":
-                    ni_l += 1
-                    sp24.append("Ni1" if (mode == "FM" or ni_l == 1) else "Ni2")
-                else:
-                    sp24.append(el_use)
-                cart24.append([sx + p[0], sy + p[1], p[2]])
-        spos24 = np.asarray(cart24, dtype=float) @ inv24
-        rec = run_scf24(f"La3Ba3Ni4O10F4_{mode}", cell24, sp24, spos24, upfs, pdir, mpi_cmd, npool, env)
-        results["ordered_la1p5ba1p5_supercell"][mode] = rec
-        (OUT_DIR / "referee_dft_tilt_doped_results.json").write_text(json.dumps(results, indent=2))
-
-    # Compute dE_perp per Ni-O-Ni bridge (2 bridges in 24-atom cell!)
-    e_afm = results["ordered_la1p5ba1p5_supercell"]["AFM"]["e_tot_ev"]
-    e_fm = results["ordered_la1p5ba1p5_supercell"]["FM"]["e_tot_ev"]
-    results["ordered_la1p5ba1p5_supercell"]["dE_perp_mev_per_bridge"] = round((e_fm - e_afm) * 1000.0 / 2.0, 2)
+    # Note: ordered 24-atom La3Ba3Ni4O10F4 supercell is run separately in scripts/run_referee_doped_supercell.py.
     (OUT_DIR / "referee_dft_tilt_doped_results.json").write_text(json.dumps(results, indent=2))
     print("FINAL:", json.dumps(results, indent=2), flush=True)
 

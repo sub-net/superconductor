@@ -210,53 +210,11 @@ def main():
     ]
     syms9 = [s for s, _ in cart9]
     p9r = np.array([np.array(p) @ inv9 for _, p in cart9], dtype=float) % 1.0
-    # 55 Ry ortho-atomic FM (9-atom)
+    # 55 Ry ortho-atomic FM (9-atom primitive Immm cell; see scripts/audit_hull_lp.py for LP sensitivity)
     sp9_fm = ["Ni1" if s == "Ni" else s for s in syms9]
     out["runs"]["La2BaNiO5_FM"] = run_pw("La2BaNiO5_55ry_FM", "scf", c9r, sp9_fm, p9r, (6, 4, 3), 55.0, 4.0, upfs, pdir, mpi_cmd, npool, env)
     (OUT_DIR / "referee_la2banio5_results.json").write_text(json.dumps(out, indent=2))
-    # Build 18-atom 2x1x1 AFM chain along a
-    c18 = c9r.copy()
-    c18[0] *= 2.0
-    inv18 = np.linalg.inv(c18)
-    cart9r = p9r @ c9r
-    sp18, p18_cart = [], []
-    for k_sh in (0, 1):
-        sh = k_sh * c9r[0]
-        for s, p in zip(syms9, cart9r):
-            sp18.append(("Ni1" if k_sh == 0 else "Ni2") if s == "Ni" else s)
-            p18_cart.append(p + sh)
-    p18 = np.asarray(p18_cart) @ inv18
-    out["runs"]["La2BaNiO5_AFM"] = run_pw("La2BaNiO5_55ry_AFM", "scf", c18, sp18, p18, (3, 4, 3), 55.0, 4.0, upfs, pdir, mpi_cmd, npool, env)
-    (OUT_DIR / "referee_la2banio5_results.json").write_text(json.dumps(out, indent=2))
-
-    # 2. La3Ni2O7 (0 GPa & 20 GPa I4/mmm, 55 Ry ortho-atomic A-AFM & FM)
-    # 0 GPa: a=3.833 A, c=20.520 A, d_NiOap=2.018 A (z_ni=0.0983), d_NiOout=2.198 A (z_oout=0.2055)
-    # 20 GPa: a=3.715 A, c=19.734 A, d_NiOap=1.952 A (z_ni=0.0989), d_NiOout=2.069 A (z_oout=0.2037)
-    for label, a_l, c_l, z_ni, z_oout in [
-        ("La3Ni2O7_0GPa",  3.833, 20.520, 0.0983, 0.2055),
-        ("La3Ni2O7_20GPa", 3.715, 19.734, 0.0989, 0.2037),
-    ]:
-        cell12, syms12, spos12 = build_la3ni2o7(a_l, c_l, z_la=0.319, z_ni=z_ni, z_oeq=z_ni, z_oout=z_oout)
-        for mode in ("AFM", "FM"):
-            sp = []
-            ni_i = 0
-            for s in syms12:
-                if s == "Ni":
-                    ni_i += 1
-                    sp.append("Ni1" if (mode == "FM" or ni_i == 1) else "Ni2")
-                else:
-                    sp.append(s)
-            out["runs"][f"{label}_{mode}"] = run_pw(f"{label}_{mode}", "scf", cell12, sp, spos12, (6, 6, 2), 55.0, 4.0, upfs, pdir, mpi_cmd, npool, env)
-            (OUT_DIR / "referee_la2banio5_results.json").write_text(json.dumps(out, indent=2))
-
-    out["derived"] = {
-        "La2BaNiO5_AFM_e_ev_per_atom": out["runs"]["La2BaNiO5_AFM"]["e_ev_per_atom"],
-        "La2BaNiO5_FM_e_ev_per_atom": out["runs"]["La2BaNiO5_FM"]["e_ev_per_atom"],
-        "La3Ni2O7_0GPa_dE_perp_mev_per_bridge": round((out["runs"]["La3Ni2O7_0GPa_FM"]["e_tot_ev"] - out["runs"]["La3Ni2O7_0GPa_AFM"]["e_tot_ev"]) * 1000.0, 2),
-        "La3Ni2O7_20GPa_dE_perp_mev_per_bridge": round((out["runs"]["La3Ni2O7_20GPa_FM"]["e_tot_ev"] - out["runs"]["La3Ni2O7_20GPa_AFM"]["e_tot_ev"]) * 1000.0, 2),
-    }
-    (OUT_DIR / "referee_la2banio5_results.json").write_text(json.dumps(out, indent=2))
-    print("FINAL LA2BANIO5 + LA3NI2O7:", json.dumps(out["derived"], indent=2), flush=True)
+    print("FINAL LA2BANIO5 FM:", json.dumps(out["runs"]["La2BaNiO5_FM"], indent=2), flush=True)
 
 if __name__ == "__main__":
     main()
