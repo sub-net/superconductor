@@ -102,6 +102,34 @@
         "flex_uncapped_U1p8_La1p7_d_vs_s": [0.74, 0.524],
         "active_colab_sessions": 0
       }
+    },
+    {
+      "ts_utc": "2026-12-15T06:10:20+00:00",
+      "stage": "Phase10_DeepAudit_PureOrthoHull_La3Ni2O7Ortho_DopedDOS_GammaAndMtetPBEUPhonons",
+      "status": "ok",
+      "balance_cu": 4265.06,
+      "p10_spent_cu": 4.7,
+      "summary": {
+        "pure_ortho_14phase_LaBa2Ni2O6_de_dec_mev_at": -27.45,
+        "pure_ortho_14phase_LaBa2Ni2O5F2_e_hull_mev_at": 69.05,
+        "pure_ortho_15phase_with_O6_e_hull_mev_at": 77.44,
+        "pure_ortho_14phase_trilayer_e_hull_mev_at": 80.42,
+        "La3Ni2O7_ortho_dE_perp_0GPa_20GPa_mev": [19.76, 45.54],
+        "LaBa2Ni2O5F2_vs_La3Ni2O7_20GPa_ortho_ratio": 3.34,
+        "La3Ba3Ni4O10F4_dos_ef_states_ev_fu": 0.514,
+        "La2BaNiO5_AFM_55ry_ortho_e_ev_at": -2641.894558,
+        "M_tet_5modes_all_positive_mev_at": {
+          "M_rot_c_inphase": 1.183,
+          "M_rot_c_outphase": 0.083,
+          "M_F_lateral_AFD": 3.435,
+          "M_Oin_lateral_AFD": 1.034,
+          "M_breathing_JT": 2.235
+        },
+        "Gamma_xy_pbeu_softest_thz": -1.1708,
+        "Gamma_Eu_curve_mev_at": {"0.12A_174deg": -0.117, "0.24A_168deg": 1.4, "0.36A_162deg": 9.604},
+        "Gamma_F_polar_0p15A_mev_at": 2.269,
+        "active_colab_sessions": 0
+      }
     }
   ]
 }

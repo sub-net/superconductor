@@ -1,0 +1,34 @@
+{
+  "La2BaNiO5_AFM_55ry": {
+    "tag": "La2BaNiO5_AFM_55ry",
+    "nat": 18,
+    "ecutwfc_ry": 55.0,
+    "e_tot_ev": -47554.102045,
+    "e_ev_per_atom": -2641.894558,
+    "fermi_ev": 12.3475,
+    "abs_mag_per_ni": 1.98,
+    "tot_mag_bohr": -0.0,
+    "elapsed_s": 521.5
+  },
+  "La3Ba3Ni4O10F4_DOS": {
+    "scf": {
+      "tag": "scf",
+      "nat": 24,
+      "ecutwfc_ry": 50.0,
+      "e_tot_ev": -55537.153718,
+      "e_ev_per_atom": -2314.048072,
+      "fermi_ev": 10.6474,
+      "abs_mag_per_ni": 1.685,
+      "tot_mag_bohr": -0.28,
+      "elapsed_s": 940.1
+    },
+    "fermi_ev": 10.6474,
+    "e_grid_nearest_ev": 10.65,
+    "dos_up_ef_states_ev_cell": 0.487,
+    "dos_dn_ef_states_ev_cell": 0.54,
+    "dos_tot_ef_states_ev_cell": 1.028,
+    "dos_tot_ef_states_ev_fu": 0.514,
+    "min_dos_within_100mev_ef_fu": 0.343,
+    "is_metallic_dos": true
+  }
+}

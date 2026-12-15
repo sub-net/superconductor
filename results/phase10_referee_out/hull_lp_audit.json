@@ -1,36 +1,111 @@
 {
-  "primary_27phase_ref_names": [
-    "BaCl2",
-    "BaCoO3_U4",
+  "projector_policy": "100% consistent 55 Ry PAW PBE+U (U_Ni=4.0 eV, HUBBARD ortho-atomic) for all Ni-bearing phases; zero projector mixing.",
+  "pure_ortho_ref_names": [
     "BaF2",
-    "BaNiO3_U4",
+    "BaNiO3_2H_ortho",
     "BaO_rs",
-    "Cl2_mol",
-    "CoO_U4",
-    "CuF2_U4",
-    "CuO_U4",
     "F2_mol",
+    "La2BaNiO5_AFM_ortho",
     "La2NiO4_U4",
     "La2O3_hex",
-    "LaCoO3_U4",
+    "La3Ni2O7_0GPa_AFM_ortho",
     "LaF3_tysonite",
-    "LaNiO3_U4",
-    "LaOCl",
+    "LaNiO3_cubic_ortho",
     "LaOF",
-    "NaCrN2_3R_U35",
     "NiF2_U4",
-    "NiO_U4",
-    "O2_mol",
-    "SrCl2",
-    "SrF2",
-    "SrNiO3_U4",
-    "SrO_rs",
-    "Y2O3",
-    "YOF"
+    "NiO_AFM2_ortho",
+    "O2_mol"
   ],
-  "primary_27phase_binary_ternary": {
+  "pure_ortho_atomic_hull": {
     "LaBa2Ni2O6_precursor": {
-      "n_refs": 27,
+      "n_refs": 14,
+      "de_dec_mev_at": -27.45,
+      "e_hull_mev_at": 0.0,
+      "decomp_per_fu": {
+        "BaNiO3_2H_ortho": 0.5,
+        "BaO_rs": 1.5,
+        "La2O3_hex": 0.5,
+        "NiO_AFM2_ortho": 1.5
+      }
+    },
+    "LaBa2Ni2O5F2_without_O6": {
+      "n_refs": 14,
+      "de_dec_mev_at": 69.05,
+      "e_hull_mev_at": 69.05,
+      "decomp_per_fu": {
+        "BaF2": 1.0,
+        "BaNiO3_2H_ortho": 0.5,
+        "BaO_rs": 0.5,
+        "La2O3_hex": 0.5,
+        "NiO_AFM2_ortho": 1.5
+      }
+    },
+    "LaBa2Ni2O5F2_with_O6": {
+      "n_refs": 15,
+      "de_dec_mev_at": 77.44,
+      "e_hull_mev_at": 77.44,
+      "decomp_per_fu": {
+        "BaF2": 1.0,
+        "BaNiO3_2H_ortho": 0.3333,
+        "La2O3_hex": 0.3333,
+        "LaBa2Ni2O6": 0.3333,
+        "NiO_AFM2_ortho": 1.0
+      }
+    },
+    "La2Ba2Ni3O8F2_trilayer_without_O6": {
+      "n_refs": 14,
+      "de_dec_mev_at": 80.42,
+      "e_hull_mev_at": 80.42,
+      "decomp_per_fu": {
+        "BaF2": 1.0,
+        "BaNiO3_2H_ortho": 1.0,
+        "La2O3_hex": 1.0,
+        "NiO_AFM2_ortho": 2.0
+      }
+    },
+    "La2Ba2Ni3O8F2_trilayer_with_O6": {
+      "n_refs": 15,
+      "de_dec_mev_at": 80.42,
+      "e_hull_mev_at": 80.42,
+      "decomp_per_fu": {
+        "BaF2": 1.0,
+        "BaNiO3_2H_ortho": 1.0,
+        "La2O3_hex": 1.0,
+        "NiO_AFM2_ortho": 2.0
+      }
+    },
+    "La2BaNiO5_AFM_check": {
+      "n_refs": 13,
+      "de_dec_mev_at": 29.85,
+      "e_hull_mev_at": 29.85,
+      "decomp_per_fu": {
+        "BaO_rs": 1.0,
+        "La2O3_hex": 1.0,
+        "NiO_AFM2_ortho": 1.0
+      }
+    },
+    "La3Ni2O7_0GPa_AFM_check": {
+      "n_refs": 13,
+      "de_dec_mev_at": 18.56,
+      "e_hull_mev_at": 18.56,
+      "decomp_per_fu": {
+        "La2O3_hex": 1.0,
+        "LaNiO3_cubic_ortho": 1.0,
+        "NiO_AFM2_ortho": 1.0
+      }
+    }
+  },
+  "balanced_reactions_ortho_atomic": {
+    "precursor_vs_2BaO_NiO_LaNiO3_mev_at": -66.05,
+    "cuf2_topotactic_fluorination_ev_fu": -1.8247,
+    "cuf2_topotactic_fluorination_kj_mol": -176.1,
+    "f2_gas_fluorination_ev_fu": -5.4954,
+    "f2_gas_fluorination_kj_mol": -530.2
+  },
+  "legacy_mixed_projector_diagnostic": {
+    "note": "Mixed Phase-8 HUBBARD {atomic} FM NiO (-1545.8628) & cubic BaNiO3 (-2032.2632) vs ortho-atomic targets; retained solely to explain the +15.0 -> +69.1 meV/atom correction.",
+    "LaBa2Ni2O6_precursor": {
+      "n_refs": 12,
       "de_dec_mev_at": -86.45,
       "e_hull_mev_at": 0.0,
       "decomp_per_fu": {
@@ -39,8 +114,8 @@
         "NiO_U4": 1.0
       }
     },
-    "LaBa2Ni2O5F2": {
-      "n_refs": 27,
+    "LaBa2Ni2O5F2_without_O6": {
+      "n_refs": 12,
       "de_dec_mev_at": 14.97,
       "e_hull_mev_at": 14.97,
       "decomp_per_fu": {
@@ -50,20 +125,8 @@
         "NiO_U4": 1.0
       }
     },
-    "La2BaNiO5_FM_unrelaxed": {
-      "n_refs": 27,
-      "de_dec_mev_at": 7.85,
-      "e_hull_mev_at": 7.85,
-      "decomp_per_fu": {
-        "BaO_rs": 1.0,
-        "La2O3_hex": 1.0,
-        "NiO_U4": 1.0
-      }
-    }
-  },
-  "primary_28phase_with_O6_precursor": {
-    "LaBa2Ni2O5F2": {
-      "n_refs": 28,
+    "LaBa2Ni2O5F2_with_O6": {
+      "n_refs": 13,
       "de_dec_mev_at": 54.59,
       "e_hull_mev_at": 54.59,
       "decomp_per_fu": {
@@ -71,78 +134,6 @@
         "LaBa2Ni2O6": 0.5,
         "LaNiO3_U4": 0.5,
         "NiO_U4": 0.5
-      }
-    }
-  },
-  "quaternary_sensitivity_checks": {
-    "fm_exact": {
-      "la2banio5_margin_mev_at": 0.0,
-      "LaBa2Ni2O6_precursor": {
-        "n_refs": 29,
-        "de_dec_mev_at": -86.45,
-        "e_hull_mev_at": 0.0,
-        "decomp_per_fu": {
-          "BaO_rs": 2.0,
-          "LaNiO3_U4": 1.0,
-          "NiO_U4": 1.0
-        }
-      },
-      "LaBa2Ni2O5F2_without_O6": {
-        "n_refs": 29,
-        "de_dec_mev_at": 14.97,
-        "e_hull_mev_at": 14.97,
-        "decomp_per_fu": {
-          "BaF2": 1.0,
-          "BaO_rs": 1.0,
-          "LaNiO3_U4": 1.0,
-          "NiO_U4": 1.0
-        }
-      },
-      "LaBa2Ni2O5F2_with_O6": {
-        "n_refs": 30,
-        "de_dec_mev_at": 54.59,
-        "e_hull_mev_at": 54.59,
-        "decomp_per_fu": {
-          "BaF2": 1.0,
-          "LaBa2Ni2O6": 0.5,
-          "LaNiO3_U4": 0.5,
-          "NiO_U4": 0.5
-        }
-      }
-    },
-    "fm_minus_25mev_parametric": {
-      "la2banio5_margin_mev_at": -25.0,
-      "LaBa2Ni2O6_precursor": {
-        "n_refs": 29,
-        "de_dec_mev_at": -86.45,
-        "e_hull_mev_at": 0.0,
-        "decomp_per_fu": {
-          "BaO_rs": 2.0,
-          "LaNiO3_U4": 1.0,
-          "NiO_U4": 1.0
-        }
-      },
-      "LaBa2Ni2O5F2_without_O6": {
-        "n_refs": 29,
-        "de_dec_mev_at": 14.97,
-        "e_hull_mev_at": 14.97,
-        "decomp_per_fu": {
-          "BaF2": 1.0,
-          "BaO_rs": 1.0,
-          "LaNiO3_U4": 1.0,
-          "NiO_U4": 1.0
-        }
-      },
-      "LaBa2Ni2O5F2_with_O6": {
-        "n_refs": 30,
-        "de_dec_mev_at": 54.59,
-        "e_hull_mev_at": 54.59,
-        "decomp_per_fu": {
-          "BaF2": 1.0,
-          "LaBa2Ni2O6": 0.5,
-          "LaNiO3_U4": 0.5,
-          "NiO_U4": 0.5
-        }
       }
     }
   }

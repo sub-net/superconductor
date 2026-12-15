@@ -1,0 +1,71 @@
+{
+  "projector": "HUBBARD (ortho-atomic)",
+  "ecutwfc_ry": 55.0,
+  "u_ni_ev": 4.0,
+  "runs": {
+    "NiO_FM_ortho": {
+      "tag": "NiO_FM_ortho",
+      "nat": 2,
+      "counts": {
+        "Ni": 1,
+        "O": 1
+      },
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -3091.84879,
+      "e_ev_per_atom": -1545.924395,
+      "abs_mag_per_ni": 2.0
+    },
+    "NiO_AFM2_ortho": {
+      "tag": "NiO_AFM2_ortho",
+      "nat": 4,
+      "counts": {
+        "Ni": 2,
+        "O": 2
+      },
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -6183.974972,
+      "e_ev_per_atom": -1545.993743,
+      "abs_mag_per_ni": 1.745
+    },
+    "LaNiO3_cubic_ortho": {
+      "tag": "LaNiO3_cubic_ortho",
+      "nat": 5,
+      "counts": {
+        "La": 1,
+        "Ni": 1,
+        "O": 3
+      },
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -10464.90116,
+      "e_ev_per_atom": -2092.980232,
+      "abs_mag_per_ni": 1.42
+    },
+    "BaNiO3_2H_ortho": {
+      "tag": "BaNiO3_2H_ortho",
+      "nat": 10,
+      "counts": {
+        "Ba": 2,
+        "Ni": 2,
+        "O": 6
+      },
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -20324.509379,
+      "e_ev_per_atom": -2032.450938,
+      "abs_mag_per_ni": 0.0,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 135.2
+    }
+  },
+  "derived": {
+    "NiO_AFM2_minus_FM_mev_at": -69.35,
+    "note": "Distance-verified La3Ni2O7 (0 & 20 GPa, AFM/FM) ortho-atomic runs are in audit_la3ni2o7_ortho.json."
+  }
+}

@@ -81,12 +81,29 @@ def test_phase10_anion_order_tilt_topotactic_and_converged_flex_regression() -> 
     assert fam["LaBaSrNi2O5F2"]["j_perp_mev_per_bridge"] > fam["LaSr2Ni2O5F2"]["j_perp_mev_per_bridge"] > 0.0
     assert fam["La2Ba2Ni3O8F2"]["j_perp_mev_per_bridge"] < 0.0  # FM sign flip in trilayer
 
-    # 3. Referee LP hull audit & uncapped U=1.4/1.8 FLEX provenance
+    # 3. Pure ortho-atomic LP hull audit, La3Ni2O7 ortho benchmark, direct dos.x, PBE+U phonons & uncapped FLEX
     hull = json.loads(Path("results/phase10_referee_out/hull_lp_audit.json").read_text())
-    p27 = hull["primary_27phase_binary_ternary"]
-    assert p27["LaBa2Ni2O6_precursor"]["e_hull_mev_at"] == 0.0
-    assert p27["LaBa2Ni2O6_precursor"]["decomp_per_fu"]["BaO_rs"] == 2.0
-    assert p27["LaBa2Ni2O5F2"]["e_hull_mev_at"] == 14.97
+    po = hull["pure_ortho_atomic_hull"]
+    assert po["LaBa2Ni2O6_precursor"]["e_hull_mev_at"] == 0.0
+    assert po["LaBa2Ni2O6_precursor"]["de_dec_mev_at"] < -20.0
+    assert 65.0 < po["LaBa2Ni2O5F2_without_O6"]["e_hull_mev_at"] < 75.0
+    assert po["LaBa2Ni2O5F2_with_O6"]["e_hull_mev_at"] > po["LaBa2Ni2O5F2_without_O6"]["e_hull_mev_at"]
+    assert hull["balanced_reactions_ortho_atomic"]["cuf2_topotactic_fluorination_ev_fu"] < -1.8
+
+    lno = json.loads(Path("results/phase10_referee_out/audit_la3ni2o7_ortho.json").read_text())["derived"]
+    assert lno["La3Ni2O7_20GPa_dE_perp_ortho_mev"] > lno["La3Ni2O7_0GPa_dE_perp_ortho_mev"] > 0.0
+    assert fam["LaBa2Ni2O5F2"]["j_perp_mev_per_bridge"] > 3.0 * lno["La3Ni2O7_20GPa_dE_perp_ortho_mev"]
+
+    dos_lbn = json.loads(Path("results/phase10_referee_out/audit_dos_and_lbn5.json").read_text())
+    assert dos_lbn["La3Ba3Ni4O10F4_DOS"]["is_metallic_dos"] is True
+    assert dos_lbn["La3Ba3Ni4O10F4_DOS"]["dos_tot_ef_states_ev_fu"] > 0.4
+
+    ph_m = json.loads(Path("results/phase10_referee_out/audit_phonons_m_modes_pbeu.json").read_text())["delta_e_mev_per_atom"]
+    assert all(v > 0.0 for v in ph_m.values())
+    ph_g = json.loads(Path("results/phase10_referee_out/audit_phonons_gamma_pbeu.json").read_text())
+    assert ph_g["F_polar_0p15A_de_mev_at"] > 2.0
+    assert -0.2 < ph_g["soft_mode_curve"]["0.12A"]["de_mev_at"] < 0.0
+    assert ph_g["soft_mode_curve"]["0.24A"]["de_mev_at"] > 1.0
 
     ref_flex = json.loads(Path("results/phase10_stage4_flex_out/referee_flex_convergence.json").read_text())
     u_rows = {r["u_ev"]: r for r in ref_flex["u_sweep"]["La1.7Ba1.3Ni2O5F2"]}

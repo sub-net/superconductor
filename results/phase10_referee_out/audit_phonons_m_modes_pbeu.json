@@ -1,0 +1,79 @@
+{
+  "method": "QE 7.2 PBE+U (50 Ry PAW, U_Ni=4.0 eV, HUBBARD ortho-atomic, A-AFM, 2x2x1 k-mesh on 5.53 A cell) 24-atom sqrt(2)xsqrt(2)x1 M_tet audit",
+  "amplitudes": {
+    "rot_c_deg": 5.0,
+    "rot_c_d_a": 0.1712,
+    "F_lateral_a": 0.15,
+    "Oin_lateral_a": 0.12,
+    "breathing_a": 0.05
+  },
+  "runs": {
+    "ref_I4mmm_24": {
+      "tag": "ref_I4mmm_24",
+      "nat": 24,
+      "min_dist_a": 1.9577,
+      "e_tot_ev": -55236.287239,
+      "e_ev_per_atom": -2301.511968,
+      "abs_mag_per_ni": 1.667,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 372.0
+    },
+    "M_rot_c_inphase": {
+      "tag": "M_rot_c_inphase",
+      "nat": 24,
+      "min_dist_a": 1.9577,
+      "e_tot_ev": -55236.258848,
+      "e_ev_per_atom": -2301.510785,
+      "abs_mag_per_ni": 1.663,
+      "tot_mag_bohr": -0.0,
+      "elapsed_s": 373.2
+    },
+    "M_rot_c_outphase": {
+      "tag": "M_rot_c_outphase",
+      "nat": 24,
+      "min_dist_a": 1.9577,
+      "e_tot_ev": -55236.28525,
+      "e_ev_per_atom": -2301.511885,
+      "abs_mag_per_ni": 1.663,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 417.6
+    },
+    "M_F_lateral_AFD": {
+      "tag": "M_F_lateral_AFD",
+      "nat": 24,
+      "min_dist_a": 1.9577,
+      "e_tot_ev": -55236.204788,
+      "e_ev_per_atom": -2301.508533,
+      "abs_mag_per_ni": 1.667,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 347.4
+    },
+    "M_Oin_lateral_AFD": {
+      "tag": "M_Oin_lateral_AFD",
+      "nat": 24,
+      "min_dist_a": 1.9583,
+      "e_tot_ev": -55236.262419,
+      "e_ev_per_atom": -2301.510934,
+      "abs_mag_per_ni": 1.667,
+      "tot_mag_bohr": -0.0,
+      "elapsed_s": 366.2
+    },
+    "M_breathing_JT": {
+      "tag": "M_breathing_JT",
+      "nat": 24,
+      "min_dist_a": 1.9083,
+      "e_tot_ev": -55236.233596,
+      "e_ev_per_atom": -2301.509733,
+      "abs_mag_per_ni": 1.627,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 364.7
+    }
+  },
+  "delta_e_mev_per_atom": {
+    "M_rot_c_inphase": 1.183,
+    "M_rot_c_outphase": 0.083,
+    "M_F_lateral_AFD": 3.435,
+    "M_Oin_lateral_AFD": 1.034,
+    "M_breathing_JT": 2.235
+  }
+}

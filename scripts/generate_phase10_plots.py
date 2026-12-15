@@ -119,8 +119,10 @@ def plot2_anion_tilt_topotactic() -> Path:
     an = d["anion_site_preference"]
     t3 = json.loads(Path("results/phase10_referee_out/referee_dft_tilt_doped_results.json").read_text())
     pes = t3["tilt_curve_24atom_50ry"]
+    gph = json.loads(Path("results/phase10_referee_out/audit_phonons_gamma_pbeu.json").read_text())
+    mph = json.loads(Path("results/phase10_referee_out/audit_phonons_m_modes_pbeu.json").read_text())
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.2, 5.5))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 5.6))
 
     # Panel A: Anion Site-Preference Energy
     lbls = ["Outer Apical F2\n(I4/mmm)", "Inner Bridge F\n(Ni–F–Ni Swap)", "Equatorial Plane F\n(NiO2 Swap)"]
@@ -133,53 +135,67 @@ def plot2_anion_tilt_topotactic() -> Path:
         ax1.text(b.get_x() + b.get_width() / 2, v + 0.025, txt, ha="center", va="bottom",
                  fontsize=8.3, fontweight="bold", color=cols[i])
 
-    ax1.text(0.50, 0.87,
-             "Fluorination Reaction (55 Ry PBE+U, ortho-atomic):\n"
-             "LaBa2Ni2O6 (ΔE_dec = -86.5 meV/atom vs 2BaO+NiO+LaNiO3) + CuF2\n"
-             "→ LaBa2Ni2O5F2 + CuO:  ΔH = -1.82 eV/f.u. (-176 kJ/mol)\n"
-             "75 Ry check (inner-F swap): +0.809 eV/f.u. (Δ = 0.002 eV)",
-             transform=ax1.transAxes, ha="center", va="center", fontsize=7.6,
+    ax1.text(0.50, 0.86,
+             "Pure 55 Ry PBE+U (ortho-atomic) Thermodynamics:\n"
+             "LaBa2Ni2O6 precursor: on hull (ΔE_dec = -27.5 meV/atom)\n"
+             "LaBa2Ni2O6 + CuF2 → LaBa2Ni2O5F2 + CuO: ΔH = -1.82 eV/f.u.\n"
+             "Product E_hull = +69.1 meV/atom (+77.4 w/ O6) → low-T trap",
+             transform=ax1.transAxes, ha="center", va="center", fontsize=7.5,
              bbox=dict(boxstyle="round,pad=0.38", fc="#f0faf5", ec="#1b9e77", lw=1.0))
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(lbls, fontsize=8.6, fontweight="bold")
-    ax1.set_ylim(0, 1.35)
+    ax1.set_ylim(0, 1.38)
     ax1.set_ylabel("55 Ry PBE+U Configuration Energy ΔE (eV / f.u.)")
-    ax1.set_title("A. Energetic Preference for Outer-Apical Fluorine Ordering")
+    ax1.set_title("A. Outer-Apical Fluorine Preference & Topotactic Route")
     ax1.grid(axis="y", alpha=0.25)
 
-    # Panel B: 3-point 24-atom 50 Ry PBE+U Frozen Amam Octahedral Tilt Curve (no forced parabolic fit)
-    angs = np.array([180.0 - p["ni_o_ni_angle_deg"] for p in pes], dtype=float)
-    des = np.array([p["de_vs_flat_mev_at"] for p in pes], dtype=float)
+    # Panel B: Amam tilt curve (M_tet) + Gamma E_u soft-mode double well (both exact PBE+U A-AFM!)
+    angs_amam = np.array([180.0 - p["ni_o_ni_angle_deg"] for p in pes], dtype=float)
+    des_amam = np.array([p["de_vs_flat_mev_at"] for p in pes], dtype=float)
+
+    sc = gph["soft_mode_curve"]
+    angs_g = np.array([0.0] + [180.0 - sc[k]["ni_o_ni_angle_deg"] for k in ("0.12A", "0.24A", "0.36A")], dtype=float)
+    des_g = np.array([0.0] + [sc[k]["de_mev_at"] for k in ("0.12A", "0.24A", "0.36A")], dtype=float)
 
     ax2.axhline(0.0, color="#636363", ls="--", lw=1.0)
     ax2.axvline(12.0, color="#c0392b", ls=":", lw=1.4, label=r"Exp. $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ (0 GPa) $Amam$ tilt ($168^\circ$)")
-    ax2.plot(angs, des, "-o", color="#1b9e77", lw=2.6, ms=9.0, zorder=5,
-             label=r"$\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ (24-atom, 50 Ry PBE+$U$)")
+    ax2.plot(angs_amam, des_amam, "-o", color="#1b9e77", lw=2.5, ms=8.2, zorder=5,
+             label=r"$M_{\rm tet}$ $Amam$ tilt (24-at, 50 Ry PBE+$U$)")
+    ax2.plot(angs_g, des_g, "--s", color="#3182bd", lw=2.3, ms=7.8, zorder=6,
+             label=r"$\Gamma$ $E_u$ $\mathrm{O_{ap}/La}$ mode ($1.17i$ THz, 50 Ry PBE+$U$)")
 
-    offsets = [(12, 10), (0, 14), (-8, 12)]
-    for xv, yv, p, off in zip(angs, des, pes, offsets):
-        ax2.annotate(f"{p['ni_o_ni_angle_deg']:.1f}°\n({yv:+.2f} meV/atom)", (xv, yv),
-                     xytext=off, textcoords="offset points", ha="center", fontsize=8.0, fontweight="bold", color="#005a32")
+    ax2.annotate(f"176.3°\n(+1.32)", (angs_amam[1], des_amam[1]), xytext=(0, 12), textcoords="offset points",
+                 ha="center", fontsize=7.8, fontweight="bold", color="#005a32")
+    ax2.annotate(f"172.6°\n(+4.04)", (angs_amam[2], des_amam[2]), xytext=(-4, 10), textcoords="offset points",
+                 ha="center", fontsize=7.8, fontweight="bold", color="#005a32")
+    ax2.annotate("174.0° (-0.12 meV/at,\n-1.4 meV/f.u. < ZPE)", (angs_g[1], des_g[1]), xytext=(42, -26),
+                 textcoords="offset points", ha="center", fontsize=7.5, fontweight="bold", color="#08519c",
+                 arrowprops=dict(arrowstyle="->", color="#08519c", lw=1.0))
+    ax2.annotate("168.0°\n(+1.40)", (angs_g[2], des_g[2]), xytext=(-12, 10), textcoords="offset points",
+                 ha="center", fontsize=7.8, fontweight="bold", color="#08519c")
+    ax2.annotate("162.1°\n(+9.60)", (angs_g[3], des_g[3]), xytext=(-22, -4), textcoords="offset points",
+                 ha="center", fontsize=7.8, fontweight="bold", color="#08519c")
 
-    ax2.text(0.65, 0.24,
-             "Secant curvature $2\\Delta E/\\Delta\\theta^2$:\n"
-             "0.191 (3.7°) → 0.146 meV/atom/deg² (7.4°)\n"
-             "(monotonically rising; mild softening,\n"
-             "full-BZ phonons still required)",
-             transform=ax2.transAxes, ha="center", va="center", fontsize=7.6,
-             bbox=dict(boxstyle="round,pad=0.35", fc="#f7f7f7", ec="#636363", lw=0.8))
+    md = mph["delta_e_mev_per_atom"]
+    ax2.text(0.64, 0.72,
+             "Other 24-at $M_{\\rm tet}$ PBE+$U$ modes (all > 0):\n"
+             f"$a^0a^0c^+$ (5°): +{md['M_rot_c_inphase']:.2f} | $a^0a^0c^-$ (5°): +{md['M_rot_c_outphase']:.2f}\n"
+             f"F-AFD: +{md['M_F_lateral_AFD']:.2f} | O_in-AFD: +{md['M_Oin_lateral_AFD']:.2f}\n"
+             f"NiO$_4$ breathing (±0.05 Å): +{md['M_breathing_JT']:.2f} meV/at",
+             transform=ax2.transAxes, ha="center", va="center", fontsize=7.1,
+             bbox=dict(boxstyle="round,pad=0.32", fc="#f7f7f7", ec="#636363", lw=0.8))
 
-    ax2.set_xlim(-1.0, 13.5)
-    ax2.set_ylim(-0.8, 6.2)
-    ax2.set_xlabel(r"Octahedral Tilt Deviation $180^\circ - \angle(\mathrm{Ni\text{-}O_{ap}\text{-}Ni})$ (deg)")
-    ax2.set_ylabel("24-Atom 50 Ry PBE+U Energy ΔE vs 180° (meV/atom)")
-    ax2.set_title(r"B. Frozen $Amam$ Octahedral Tilt Energy Curve at 0 GPa")
-    ax2.legend(loc="upper left", frameon=True, fontsize=7.8)
+    ax2.set_xlim(-0.8, 19.5)
+    ax2.set_ylim(-1.6, 11.0)
+    ax2.set_xlabel(r"Bridge Angle Deviation $180^\circ - \angle(\mathrm{Ni\text{-}O_{ap}\text{-}Ni})$ (deg)")
+    ax2.set_ylabel("50 Ry PBE+U Energy ΔE vs 180° I4/mmm (meV/atom)")
+    ax2.set_title(r"B. Ab-Initio PBE+$U$ Structural Stability ($M_{\rm tet}$ & $\Gamma$ $E_u$)")
+    ax2.legend(loc="upper left", frameon=True, fontsize=7.4)
     ax2.grid(alpha=0.25)
 
-    fig.suptitle(r"Anion Site Ordering, Fluorination Enthalpy, and $Amam$ Tilt Stiffness of $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$",
-                 fontsize=12.0, fontweight="bold", y=0.98)
+    fig.suptitle(r"Anion Ordering, Topotactic Route, and Ab-Initio PBE+$U$ Lattice Stability of $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$",
+                 fontsize=11.8, fontweight="bold", y=0.98)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     out = Path("results/phase10_anion_order_tilt_topotactic.png")
     fig.savefig(out, bbox_inches="tight")
@@ -194,48 +210,51 @@ def plot3_family_design_law() -> Path:
     mace = json.loads(Path("results/phase10_stage1_mace_out/phase10_stage1_mace_results.json").read_text())["md_300k"]
     conv = json.loads(Path("results/phase10_referee_out/referee_dft_conv_results.json").read_text())["derived"]
     dop = json.loads(Path("results/phase10_referee_out/referee_doped_supercell.json").read_text())
-    hull = json.loads(Path("results/phase10_referee_out/hull_lp_audit.json").read_text())["primary_27phase_binary_ternary"]
+    lno = json.loads(Path("results/phase10_referee_out/audit_la3ni2o7_ortho.json").read_text())["derived"]
+    hull = json.loads(Path("results/phase10_referee_out/hull_lp_audit.json").read_text())["pure_ortho_atomic_hull"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 5.5))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.8, 5.6))
 
-    # Panel A: All values read from JSON under consistent HUBBARD (ortho-atomic) U_Ni=4.0 eV
+    # Panel A: ALL values strictly 55/50 Ry HUBBARD (ortho-atomic), U_Ni=4.0 eV — including La3Ni2O7!
     items = [
-        ("La1.5Ba1.5Ni2O5F2\n(Ordered 24-at)", dop["dE_perp_mev_per_bridge"], "#006d2c", "50 Ry, doped\nd=1.958 Å"),
-        ("LaBa2Ni2O5F2\n(Bilayer, 55/75 Ry)", conv["u4_55ry_ortho"]["dE_perp_mev_per_bridge"], "#1b9e77",
-         f"a={fam['LaBa2Ni2O5F2']['a_a']:.3f} Å\nd={fam['LaBa2Ni2O5F2']['d_ni_oap_a']:.3f} Å"),
-        ("LaBaSrNi2O5F2\n(Bilayer, 55 Ry)", fam["LaBaSrNi2O5F2"]["j_perp_mev_per_bridge"], "#3182bd",
-         f"a={fam['LaBaSrNi2O5F2']['a_a']:.3f} Å\nd={fam['LaBaSrNi2O5F2']['d_ni_oap_a']:.3f} Å"),
-        ("LaSr2Ni2O5F2\n(Bilayer, 55 Ry)", fam["LaSr2Ni2O5F2"]["j_perp_mev_per_bridge"], "#6baed6",
-         f"a={fam['LaSr2Ni2O5F2']['a_a']:.3f} Å\nd={fam['LaSr2Ni2O5F2']['d_ni_oap_a']:.3f} Å"),
-        ("La2Ba2Ni3O8F2\n(Trilayer, 55 Ry)", tri["j_perp_mev_per_bridge"], "#d95f02",
-         f"FM interlayer\nd={tri['d_ni_oap_a']:.3f} Å"),
+        ("La1.5Ba1.5\nNi2O5F2\n(24-at)", dop["dE_perp_mev_per_bridge"], "#006d2c", "4.38× LNO\nmetallic"),
+        ("LaBa2Ni2\nO5F2\n(0 GPa)", conv["u4_55ry_ortho"]["dE_perp_mev_per_bridge"], "#1b9e77", "3.34× LNO\nd=1.958 Å"),
+        ("LaBaSrNi2\nO5F2\n(0 GPa)", fam["LaBaSrNi2O5F2"]["j_perp_mev_per_bridge"], "#3182bd", "2.92× LNO\nd=1.971 Å"),
+        ("LaSr2Ni2\nO5F2\n(0 GPa)", fam["LaSr2Ni2O5F2"]["j_perp_mev_per_bridge"], "#6baed6", "2.71× LNO\nd=1.981 Å"),
+        ("La3Ni2O7\n(20 GPa\northo)", lno["La3Ni2O7_20GPa_dE_perp_ortho_mev"], "#756bb1", "1.00× ref.\n(80 K exp)"),
+        ("La3Ni2O7\n(0 GPa\northo)", lno["La3Ni2O7_0GPa_dE_perp_ortho_mev"], "#6a51a3", "0.43× ref.\n(ambient)"),
+        ("La2Ba2Ni3\nO8F2\n(Trilayer)", tri["j_perp_mev_per_bridge"], "#d95f02", "FM flip\nd=1.927 Å"),
     ]
     x = np.arange(len(items))
     vals = [v for _, v, _, _ in items]
     cols = [c for _, _, c, _ in items]
     ax1.axhline(0.0, color="#1a1a1a", lw=1.0)
-    bars = ax1.bar(x, vals, color=cols, edgecolor="#1a1a1a", lw=0.8, width=0.58)
+    ax1.axhline(lno["La3Ni2O7_20GPa_dE_perp_ortho_mev"], color="#756bb1", ls="--", lw=1.0, alpha=0.65, zorder=1)
+    bars = ax1.bar(x, vals, color=cols, edgecolor="#1a1a1a", lw=0.8, width=0.62, zorder=2)
     for b, (_, v, c, note) in zip(bars, items):
         if v >= 0:
-            ax1.text(b.get_x() + b.get_width() / 2, v + 5, f"+{v:.1f} meV\n({note})",
-                     ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=c)
+            ax1.text(b.get_x() + b.get_width() / 2, v + 5, f"+{v:.1f}\n({note})",
+                     ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=c,
+                     bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none", alpha=0.85), zorder=3)
         else:
-            ax1.text(b.get_x() + b.get_width() / 2, v - 5, f"{v:.1f} meV\n({note})",
-                     ha="center", va="top", fontsize=7.5, fontweight="bold", color=c)
+            ax1.text(b.get_x() + b.get_width() / 2, v - 5, f"{v:.1f}\n({note})",
+                     ha="center", va="top", fontsize=7.0, fontweight="bold", color=c, zorder=3)
 
     ax1.set_xticks(x)
-    ax1.set_xticklabels([lbl for lbl, _, _, _ in items], fontsize=7.8, fontweight="bold")
+    ax1.set_xticklabels([lbl for lbl, _, _, _ in items], fontsize=7.2, fontweight="bold")
     ax1.set_ylim(-95, 255)
     ax1.set_ylabel(r"Interlayer Magnetic Splitting $\Delta E_\perp = E_{\mathrm{FM}} - E_{\mathrm{AFM}}$ (meV / bridge)")
-    ax1.set_title(r"A. Consistent PBE+$U$ ($U=4$ eV, ortho-atomic) Interlayer Exchange")
+    ax1.set_title(r"A. Pure PBE+$U$ ($U=4$ eV, ortho-atomic) Interlayer Exchange")
     ax1.grid(axis="y", alpha=0.25)
 
-    # Panel B: 300 K (10 ps) MACE-MP-0 MD Mean RMSD + 27-phase E_hull (all read from JSON)
+    # Panel B: 300 K (10 ps) MACE-MP-0 MD Mean RMSD + pure ortho-atomic E_hull where strictly computed
+    e_h_bi = hull["LaBa2Ni2O5F2_without_O6"]["e_hull_mev_at"]
+    e_h_tri = hull["La2Ba2Ni3O8F2_trilayer_without_O6"]["e_hull_mev_at"]
     md_items = [
-        (f"LaBa2Ni2O5F2\n(E_hull={hull['LaBa2Ni2O5F2']['e_hull_mev_at']:.1f})", fam["LaBa2Ni2O5F2"]["md_300k_rmsd_a"], "#1b9e77", True),
-        (f"LaBaSrNi2O5F2\n(E_hull={fam['LaBaSrNi2O5F2']['e_hull_bin_tern_mev_at']:.1f})", mace["LaBaSrNi2O5F2"]["mean_rmsd_a"], "#3182bd", True),
-        (f"LaSr2Ni2O5F2\n(E_hull={fam['LaSr2Ni2O5F2']['e_hull_bin_tern_mev_at']:.1f})", mace["LaSr2Ni2O5F2"]["mean_rmsd_a"], "#6baed6", True),
-        (f"La2Ba2Ni3O8F2\n(E_hull={fam['La2Ba2Ni3O8F2']['e_hull_bin_tern_mev_at']:.1f})", mace["La2Ba2Ni3O8F2"]["mean_rmsd_a"], "#d95f02", False),
+        (f"LaBa2Ni2O5F2\n(E_hull={e_h_bi + 1e-6:.1f})", fam["LaBa2Ni2O5F2"]["md_300k_rmsd_a"], "#1b9e77", True),
+        ("LaBaSrNi2O5F2\n(Sr-doped)", mace["LaBaSrNi2O5F2"]["mean_rmsd_a"], "#3182bd", True),
+        ("LaSr2Ni2O5F2\n(Sr-analog)", mace["LaSr2Ni2O5F2"]["mean_rmsd_a"], "#6baed6", True),
+        (f"La2Ba2Ni3O8F2\n(E_hull={e_h_tri + 1e-6:.1f})", mace["La2Ba2Ni3O8F2"]["mean_rmsd_a"], "#d95f02", False),
         ("YBa2Ni2O5F2\n(Soft lattice)", mace["YBa2Ni2O5F2"]["mean_rmsd_a"], "#c0392b", False),
     ]
     xm = np.arange(len(md_items))
@@ -244,7 +263,7 @@ def plot3_family_design_law() -> Path:
     mbars = ax2.bar(xm, rm, color=mc, edgecolor="#1a1a1a", lw=0.8, width=0.58)
     ax2.axhline(0.25, color="#c0392b", ls="--", lw=1.3, label="Screening RMSD threshold (0.25 Å)")
     for b, (_, v, c, ok) in zip(mbars, md_items):
-        tag = "< 0.25 Å" if ok else ("> 0.25 Å")
+        tag = "< 0.25 Å" if ok else "> 0.25 Å"
         if ok:
             ax2.text(b.get_x() + b.get_width() / 2, v - 0.012, f"{v:.3f} Å\n({tag})",
                      ha="center", va="top", fontsize=7.9, fontweight="bold", color="white")
@@ -256,7 +275,7 @@ def plot3_family_design_law() -> Path:
     ax2.set_xticklabels([lbl for lbl, _, _, _ in md_items], fontsize=7.8, fontweight="bold")
     ax2.set_ylim(0, 0.44)
     ax2.set_ylabel("300 K (10 ps) MACE-MP-0 Mean Atomic RMSD (Å)")
-    ax2.set_title(r"B. Short-Time 300 K MD Survival & $E_{\mathrm{hull}}$ (meV/atom)")
+    ax2.set_title(r"B. 300 K MD Survival & Pure Ortho-Atomic $E_{\mathrm{hull}}$ (meV/at)")
     ax2.legend(loc="upper left", frameon=True, fontsize=8.0)
     ax2.grid(axis="y", alpha=0.25)
 

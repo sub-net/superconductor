@@ -1,0 +1,79 @@
+{
+  "projector": "HUBBARD (ortho-atomic)",
+  "ecutwfc_ry": 55.0,
+  "u_ni_ev": 4.0,
+  "runs": {
+    "La3Ni2O7_0GPa_AFM_ortho": {
+      "tag": "La3Ni2O7_0GPa_AFM_ortho",
+      "nat": 12,
+      "counts": {
+        "La": 3,
+        "Ni": 2,
+        "O": 7
+      },
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -27737.536715,
+      "e_ev_per_atom": -2311.461393,
+      "abs_mag_per_ni": 1.545,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 477.9
+    },
+    "La3Ni2O7_0GPa_FM_ortho": {
+      "tag": "La3Ni2O7_0GPa_FM_ortho",
+      "nat": 12,
+      "counts": {
+        "La": 3,
+        "Ni": 2,
+        "O": 7
+      },
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -27737.516955,
+      "e_ev_per_atom": -2311.459746,
+      "abs_mag_per_ni": 1.58,
+      "tot_mag_bohr": 3.0,
+      "elapsed_s": 322.2
+    },
+    "La3Ni2O7_20GPa_AFM_ortho": {
+      "tag": "La3Ni2O7_20GPa_AFM_ortho",
+      "nat": 12,
+      "counts": {
+        "La": 3,
+        "Ni": 2,
+        "O": 7
+      },
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -27736.323091,
+      "e_ev_per_atom": -2311.360258,
+      "abs_mag_per_ni": 1.47,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 323.7
+    },
+    "La3Ni2O7_20GPa_FM_ortho": {
+      "tag": "La3Ni2O7_20GPa_FM_ortho",
+      "nat": 12,
+      "counts": {
+        "La": 3,
+        "Ni": 2,
+        "O": 7
+      },
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "projector": "HUBBARD (ortho-atomic)",
+      "e_tot_ev": -27736.277549,
+      "e_ev_per_atom": -2311.356462,
+      "abs_mag_per_ni": 1.535,
+      "tot_mag_bohr": 3.0,
+      "elapsed_s": 326.4
+    }
+  },
+  "derived": {
+    "La3Ni2O7_0GPa_dE_perp_ortho_mev": 19.76,
+    "La3Ni2O7_20GPa_dE_perp_ortho_mev": 45.54
+  }
+}

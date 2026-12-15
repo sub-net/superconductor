@@ -14,7 +14,8 @@
       "a_a": 3.913,
       "d_ni_oap_a": 1.9577,
       "e_gs_ev_at": -2301.52222,
-      "e_hull_bin_tern_mev_at": 15.0,
+      "e_hull_pure_ortho_mev_at": 69.05,
+      "e_hull_pure_ortho_with_O6_mev_at": 77.44,
       "j_perp_mev_per_bridge": 152.15,
       "j_perp_phase8_atomic_mev": 250.26,
       "md_300k_rmsd_a": 0.2189,
@@ -48,7 +49,7 @@
       "a_a": 3.899,
       "d_ni_oap_a": 1.927,
       "e_gs_ev_at": -2240.179645,
-      "e_hull_bin_tern_mev_at": 19.5,
+      "e_hull_pure_ortho_mev_at": 80.42,
       "j_perp_mev_per_bridge": -47.6,
       "md_300k_rmsd_a": 0.2583,
       "md_300k_pass": false

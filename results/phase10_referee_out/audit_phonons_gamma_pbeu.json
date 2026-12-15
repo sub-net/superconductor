@@ -1,0 +1,425 @@
+{
+  "method": "QE 7.2 PBE+U (50 Ry PAW, U_Ni=4.0 eV, HUBBARD ortho-atomic, A-AFM, 3x3x2 k-mesh) exact Gamma in-plane (E_u + E_g, 24 modes)",
+  "a_a": 3.91304,
+  "c_a": 22.92924,
+  "dx_a": 0.02,
+  "force_constant_max_asym_ev_a2": 0.0716,
+  "disp_audit": [
+    {
+      "atom_idx": 0,
+      "symbol": "La",
+      "abs_m": 1.64,
+      "tot_m": -0.0,
+      "elapsed_s": 131.9
+    },
+    {
+      "atom_idx": 1,
+      "symbol": "Ba",
+      "abs_m": 1.64,
+      "tot_m": -0.0,
+      "elapsed_s": 246.7
+    },
+    {
+      "atom_idx": 3,
+      "symbol": "Ni",
+      "abs_m": 1.64,
+      "tot_m": -0.0,
+      "elapsed_s": 205.6
+    },
+    {
+      "atom_idx": 5,
+      "symbol": "O",
+      "abs_m": 1.64,
+      "tot_m": 0.0,
+      "elapsed_s": 188.5
+    },
+    {
+      "atom_idx": 6,
+      "symbol": "F",
+      "abs_m": 1.64,
+      "tot_m": 0.0,
+      "elapsed_s": 166.6
+    },
+    {
+      "atom_idx": 8,
+      "symbol": "O",
+      "abs_m": 1.64,
+      "tot_m": -0.0,
+      "elapsed_s": 175.5
+    },
+    {
+      "atom_idx": 9,
+      "symbol": "O",
+      "abs_m": 1.64,
+      "tot_m": -0.0,
+      "elapsed_s": 167.1
+    }
+  ],
+  "gamma_xy_12_doubly_degenerate_thz": [
+    -1.1708,
+    0.0,
+    1.6804,
+    2.9393,
+    4.1132,
+    4.5252,
+    4.8663,
+    5.2918,
+    8.3931,
+    8.4939,
+    16.4843,
+    16.5892
+  ],
+  "n_imag_optical_lt_m0p3": 1,
+  "softest_optical_mode_idx": 1,
+  "softest_optical_freq_thz": -1.1708,
+  "modes": [
+    {
+      "mode": 1,
+      "freq_thz": -1.1708,
+      "degeneracy": 2,
+      "top_atoms": [
+        {
+          "atom": "O6",
+          "dx": 0.7623
+        },
+        {
+          "atom": "La1",
+          "dx": -0.5065
+        },
+        {
+          "atom": "O12",
+          "dx": 0.165
+        },
+        {
+          "atom": "O10",
+          "dx": 0.1644
+        },
+        {
+          "atom": "O11",
+          "dx": 0.1384
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "freq_thz": 0.0,
+      "degeneracy": 2,
+      "top_atoms": [
+        {
+          "atom": "La1",
+          "dx": 0.2887
+        },
+        {
+          "atom": "Ba2",
+          "dx": 0.2887
+        },
+        {
+          "atom": "Ba3",
+          "dx": 0.2887
+        },
+        {
+          "atom": "Ni4",
+          "dx": 0.2887
+        },
+        {
+          "atom": "Ni5",
+          "dx": 0.2887
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "freq_thz": 1.6804,
+      "degeneracy": 2,
+      "top_atoms": [
+        {
+          "atom": "Ba3",
+          "dx": 0.4329
+        },
+        {
+          "atom": "Ba2",
+          "dx": -0.4324
+        },
+        {
+          "atom": "O10",
+          "dx": 0.3677
+        },
+        {
+          "atom": "O12",
+          "dx": -0.3673
+        },
+        {
+          "atom": "Ni5",
+          "dx": -0.2495
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "freq_thz": 2.9393,
+      "degeneracy": 2,
+      "top_atoms": [
+        {
+          "atom": "O6",
+          "dx": 0.8485
+        },
+        {
+          "atom": "O9",
+          "dx": 0.1953
+        },
+        {
+          "atom": "O11",
+          "dx": 0.1953
+        },
+        {
+          "atom": "Ni4",
+          "dx": 0.1844
+        },
+        {
+          "atom": "Ni5",
+          "dx": 0.1843
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "freq_thz": 4.1132,
+      "degeneracy": 2,
+      "top_atoms": [
+        {
+          "atom": "F8",
+          "dx": -0.6997
+        },
+        {
+          "atom": "F7",
+          "dx": -0.6993
+        },
+        {
+          "atom": "Ba2",
+          "dx": 0.0878
+        },
+        {
+          "atom": "Ba3",
+          "dx": 0.0877
+        },
+        {
+          "atom": "O10",
+          "dx": 0.0509
+        }
+      ]
+    },
+    {
+      "mode": 6,
+      "freq_thz": 4.5252,
+      "degeneracy": 2,
+      "top_atoms": [
+        {
+          "atom": "F7",
+          "dx": -0.5035
+        },
+        {
+          "atom": "F8",
+          "dx": 0.5031
+        },
+        {
+          "atom": "Ni4",
+          "dx": -0.2874
+        },
+        {
+          "atom": "Ni5",
+          "dx": 0.2874
+        },
+        {
+          "atom": "O10",
+          "dx": -0.2695
+        }
+      ]
+    },
+    {
+      "mode": 7,
+      "freq_thz": 4.8663,
+      "degeneracy": 2,
+      "top_atoms": [
+        {
+          "atom": "F7",
+          "dx": -0.6179
+        },
+        {
+          "atom": "F8",
+          "dx": 0.6175
+        },
+        {
+          "atom": "Ni4",
+          "dx": 0.2087
+        },
+        {
+          "atom": "Ni5",
+          "dx": -0.2084
+        },
+        {
+          "atom": "O10",
+          "dx": 0.2018
+        }
+      ]
+    },
+    {
+      "mode": 8,
+      "freq_thz": 5.2918,
+      "degeneracy": 2,
+      "top_atoms": [
+        {
+          "atom": "O6",
+          "dx": 0.7038
+        },
+        {
+          "atom": "O12",
+          "dx": -0.3929
+        },
+        {
+          "atom": "O10",
+          "dx": -0.3924
+        },
+        {
+          "atom": "Ni5",
+          "dx": -0.2281
+        },
+        {
+          "atom": "Ni4",
+          "dx": -0.228
+        }
+      ]
+    },
+    {
+      "mode": 9,
+      "freq_thz": 8.3931,
+      "degeneracy": 2,
+      "top_atoms": [
+        {
+          "atom": "O12",
+          "dx": 0.6575
+        },
+        {
+          "atom": "O10",
+          "dx": 0.656
+        },
+        {
+          "atom": "O6",
+          "dx": 0.212
+        },
+        {
+          "atom": "Ni5",
+          "dx": -0.2091
+        },
+        {
+          "atom": "Ni4",
+          "dx": -0.2086
+        }
+      ]
+    },
+    {
+      "mode": 10,
+      "freq_thz": 8.4939,
+      "degeneracy": 2,
+      "top_atoms": [
+        {
+          "atom": "O10",
+          "dx": -0.6817
+        },
+        {
+          "atom": "O12",
+          "dx": 0.6802
+        },
+        {
+          "atom": "Ni4",
+          "dx": 0.188
+        },
+        {
+          "atom": "Ni5",
+          "dx": -0.1876
+        },
+        {
+          "atom": "O9",
+          "dx": 0.0245
+        }
+      ]
+    },
+    {
+      "mode": 11,
+      "freq_thz": 16.4843,
+      "degeneracy": 2,
+      "top_atoms": [
+        {
+          "atom": "O11",
+          "dx": -0.6847
+        },
+        {
+          "atom": "O9",
+          "dx": 0.6839
+        },
+        {
+          "atom": "Ni5",
+          "dx": 0.1369
+        },
+        {
+          "atom": "Ni4",
+          "dx": -0.1367
+        },
+        {
+          "atom": "O12",
+          "dx": 0.1138
+        }
+      ]
+    },
+    {
+      "mode": 12,
+      "freq_thz": 16.5892,
+      "degeneracy": 2,
+      "top_atoms": [
+        {
+          "atom": "O9",
+          "dx": -0.6825
+        },
+        {
+          "atom": "O11",
+          "dx": -0.6817
+        },
+        {
+          "atom": "Ni4",
+          "dx": 0.1387
+        },
+        {
+          "atom": "Ni5",
+          "dx": 0.1385
+        },
+        {
+          "atom": "O10",
+          "dx": 0.1101
+        }
+      ]
+    }
+  ],
+  "soft_mode_curve": {
+    "0.12A": {
+      "de_mev_at": -0.117,
+      "de_mev_fu": -1.4,
+      "ni_o_ni_angle_deg": 173.97,
+      "abs_m": 1.64,
+      "tot_m": -0.0
+    },
+    "0.24A": {
+      "de_mev_at": 1.4,
+      "de_mev_fu": 16.8,
+      "ni_o_ni_angle_deg": 167.98,
+      "abs_m": 1.65,
+      "tot_m": 0.0
+    },
+    "0.36A": {
+      "de_mev_at": 9.604,
+      "de_mev_fu": 115.25,
+      "ni_o_ni_angle_deg": 162.05,
+      "abs_m": 1.66,
+      "tot_m": 0.0
+    }
+  },
+  "F_polar_0p15A_de_mev_at": 2.269
+}
