@@ -1,7 +1,7 @@
 # Experimental Synthesis Brief: Ambient-Pressure Bilayer Nickelate Oxyfluorides La_{1+y}Ba_{2-y}Ni2O5F2
 
 **Target Audience:** Oxide MBE/PLD thin-film growth groups & solid-state oxyfluoride chemistry groups  
-**Preprint PDF & Open-Source Data:** `https://git.exil.es/Sub-Net-Public/superconductor` (`paper/manuscript.pdf`)
+**Preprint PDF & Code:** `https://github.com/sub-net/superconductor` (mirror of `https://git.exil.es/Sub-Net-Public/superconductor`) · `paper/manuscript.pdf`
 
 ---
 
@@ -38,24 +38,3 @@ Superconductivity near 80 K in La3Ni2O7 requires 14–20 GPa to suppress *Amam* 
 - **Calculated Cu-Kα₁ (1.54056 Å) Aristotype Reflection Positions (2θ):** `(002)` 7.80°, `(004)` 15.64°, `(101)` 23.04°, `(006)` 23.55°, `(103)` 25.61°, **`(105)` 30.15°**, `(008)` 31.57°, **`(110)` 32.32°**, `(112)` 33.30°, **`(107)` 35.98°**, `(114)` 36.09°, `(200)` 46.36°. *(Watch for `BaF2` at 24.9°/41.2°, `BaNiO2`, and `2H-BaNiO3` impurity lines.)*
 - **Superlattice & Anion-Ordering Checks:** Look for weak **√2×√2 superlattice reflections** (e.g., half-integer *(h+½, k+½, l)* in *I4/mmm* indexing) diagnostic of an equatorial-rotation distortion (such as *Ccce*, No. 68, or a coupled *A2_1am* rotation–tilt), together with ¹⁹F NMR or neutron/electron diffraction testing outer-apical F⁻ ordering and the inner Ni–O_ap–Ni bridge angle.
 - **Composition Priority:** Test *y* = 0.0, 0.5, and 0.7 via four-probe resistivity and SQUID magnetometry (300 K → 2 K). Avoid trilayer La2Ba2Ni3O8F2 (predicted interlayer FM, −47.6 meV/bridge, *E*_hull = 86.3 meV/atom, MD RMSD 0.258 Å).
-
----
-
-## 4. Outreach Email Template
-
-> **Subject:** Computational proposal: ambient-pressure bilayer nickelate oxyfluorides La_{1+y}Ba_{2-y}Ni2O5F2
->
-> Dear Prof. [Name],
->
-> Following your group's work on [epitaxial nickelate thin films / layered transition-metal oxyfluorides], I am sharing an open-source computational preprint proposing the centrosymmetric bilayer oxyfluoride family **La_{1+y}Ba_{2-y}Ni2O5F2 (*y* = 0 to 0.7)** as a candidate ambient-pressure analog of pressurized La3Ni2O7.
->
-> Our PBE+U (55–75 Ry, strictly consistent `ortho-atomic` projectors) and pure-*D*₄ₕ four-orbital FLEX study (`paper/manuscript.pdf` and full datasets at `https://git.exil.es/Sub-Net-Public/superconductor`) predicts:
-> - full PBE+U variable-cell relaxation (*a* = 3.914 Å, *c* = 22.652 Å; −0.24% mismatch to SrTiO3(001)) confirming a compressed 1.919 Å inner Ni–O_ap–Ni bridge, elongated 2.727 Å outer Ni–F bonds, and a +0.81 eV/f.u. preference for outer-apical F⁻ ordering;
-> - strong interlayer AFM exchange in the *I4/mmm* aristotype (+153.5 meV/bridge, 2.5–3.4× fixed-geometry 20 GPa La3Ni2O7 depending on the Hubbard projector, rising to +199.4 meV/bridge in an ordered *y* = 0.5 supercell) and resistance to tested *Amam* bridge-buckling modes, with symmetry-preserving PBE+U relaxation lowering energy into orthorhombic *Ccce* (No. 68, −9 to −13 meV/f.u. near θ_rot ≈ 5°, where 180° bridge linearity is symmetry-enforced and coupled *A2_1am* tilts remain to be tested);
-> - metastability on a 15-phase pure `ortho-atomic` hull (*E*_hull = 78.4 meV/atom against BaF2 + BaNiO2 + 2H-BaNiO3 + NiO + La2O3; fixed-cell calibration controls +20 to +49 meV/atom), indicating that layer-by-layer epitaxial MBE/PLD growth on SrTiO3(001) or LSAT(001) is preferred over high-temperature solid-state synthesis.
->
-> All structures, DFT/FLEX scripts, and convergence datasets are openly available in the repository. I would welcome any perspective on epitaxial growth feasibility or competing-phase chemistry.
->
-> Best regards,  
-> Florian Andrew George Berthold  
-> Sub-Net e.U.

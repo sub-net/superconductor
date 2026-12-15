@@ -1,7 +1,7 @@
 # Phase 10 v4.2 Audit Report — Ambient-Pressure Bilayer Nickelate Oxyfluorides `La_{1+y}Ba_{2-y}Ni2O5F2`
 
 **Cumulative Phase 10 Spend:** `7.50 CU` (`4,269.76 → 4,262.26 CU`, `0` active Colab VMs)  
-**Preprint & Code:** [paper/manuscript.pdf](paper/manuscript.pdf) · [PAPER_DRAFT.md](PAPER_DRAFT.md) · [LAB_BRIEF.md](LAB_BRIEF.md) · [results/phase10_ledger.json](results/phase10_ledger.json)
+**Preprint & Code:** [paper/manuscript.pdf](paper/manuscript.pdf) · [PAPER_DRAFT.md](PAPER_DRAFT.md) · [docs/synthesis_notes.md](docs/synthesis_notes.md) · [results/phase10_ledger.json](results/phase10_ledger.json)
 
 ---
 
