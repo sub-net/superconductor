@@ -1,61 +1,58 @@
-# Experimental Collaboration Brief: Benchtop Synthesis of Ambient-Pressure Bilayer Nickelate Oxyfluorides $\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$
+# Experimental Synthesis Brief: Ambient-Pressure Bilayer Nickelate Oxyfluorides La_{1+y}Ba_{2-y}Ni2O5F2
 
-**Target Audience:** Solid-state topotactic chemistry groups (fluorination of Ruddlesden–Popper oxides) & oxide MBE/PLD thin-film superconductivity groups  
-**Full Open-Source DFT/FLEX Data & Code:** `https://git.exil.es/Sub-Net-Public/superconductor`
-
----
-
-## 1. Why This Target Is Worth One Week in the Lab
-
-High-pressure `80 K` superconductivity in $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ fails at `1 atm` because of `12°` $Amam$ octahedral tilting and inner-apical oxygen vacancies, while the recently synthesized ambient oxychloride $\mathrm{Sr}_3\mathrm{Ni}_2\mathrm{O}_5\mathrm{Cl}_2$ (*Yamane et al., Acta Cryst. C 2025*) failed down to `2 K` because $\mathrm{Ni}^{3+}$ ($d^7$) is an orbital-ordered insulator (`0.5 e-/Ni` away from metallic $\mathrm{Ni}^{2.5+}$).
-
-We have identified a **100% unexplored centrosymmetric bilayer oxyfluoride family** — **$I4/mmm$ $\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ ($y = 0 \to 0.7$)** — that solves all three bottlenecks simultaneously at **`1 atm`**:
-
-1. **Self-Assembling Outer-Apical $\mathrm{F}_2$ Architecture (`55 Ry` `PBE+U`):** Swapping $\mathrm{F}^-$ onto the inner $\mathrm{Ni\text{–}O\text{–}Ni}$ bridge costs **`+0.811 eV/f.u.`** and into the equatorial $\mathrm{NiO}_2$ plane costs **`+0.835 eV/f.u.`** — guaranteeing `< 10^{-7}` anion disorder at `250 °C`.
-2. **Strictly Flat `180°` $\mathrm{Ni\text{–}O\text{–}Ni}$ Bridge at `0 GPa` (`24-atom` `PBE+U`):** Tilting to `172.6°` is penalized by **`+4.04 meV/atom`** (`+48.4 meV/f.u.`), eliminating $Amam$ buckling without a diamond-anvil cell.
-3. **Giant Pairing Glue & Converged FLEX Pairing:** Large outer $\mathrm{Ba}^{2+}$ ions Poisson-compress the inner $\mathrm{Ni\text{–}O}_{\mathrm{ap}}$ bond to `1.958 Å`, producing $J_\perp = +250.3\text{ meV/dimer}$ (`2.54×` `20 GPa` $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$, `3.95×` in-plane $|J_\parallel|$, strictly metallic). In constant-cutoff self-consistent 4-orbital FLEX ($n_\omega = 128$, `100 K`, reproducing both `20 GPa` $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ and Yamane's `0.000` insulator $\mathrm{Sr}_3\mathrm{Ni}_2\mathrm{O}_5\mathrm{Cl}_2$), electron-doped **$\mathrm{La}_{1.7}\mathrm{Ba}_{1.3}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$** hits **`1.50×` `20 GPa` $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ in pure cuprate-like $d_{x^2-y^2}$-wave symmetry at `1 atm`**.
+**Target Audience:** Solid-state topotactic chemistry groups (fluorination of Ruddlesden–Popper oxides) & oxide MBE/PLD thin-film groups  
+**Preprint PDF & Open-Source Data:** `https://git.exil.es/Sub-Net-Public/superconductor` (`paper/manuscript.pdf`)
 
 ---
 
-## 2. Two Concrete Ambient-Pressure Synthesis Routes
+## 1. Computational Motivation
 
-### Route A — Benchtop Topotactic Fluorination of Powder (Zero High-Pressure Press Needed)
-- **Step 1 (Precursor):** Prepare oxygen-deficient bilayer oxide **$\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_6$** ($y = 0, 0.3, 0.5, 0.7$) via standard solid-state firing of pre-dried $\mathrm{La}_2\mathrm{O}_3$, $\mathrm{BaCO}_3$, and $\mathrm{NiO}$ (`950–1100 °C`), followed by mild reduction under `5% H2/Ar` (`350–400 °C`). Our `55 Ry` `PBE+U` hull shows $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ is **deeply stable (`-86.5 meV/atom` below `BaO + NiO + LaNiO3`)**.
-- **Step 2 (Low-T Fluorination):** Mix $\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_6$ with `1.0–1.1 eq.` anhydrous **$\mathrm{CuF}_2$** (or `PVDF` / `XeF2` for byproduct-free fluorination) in an Ar glovebox; seal and anneal at **`220–320 °C` for `12–24 h`**.
-  $$\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6 + \mathrm{CuF}_2 \;\longrightarrow\; \mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2 + \mathrm{CuO} \qquad (\Delta H_{\mathrm{rxn}} = \mathbf{-1.833\text{ eV/f.u.}} = \mathbf{-176.9\text{ kJ/mol}})$$
+Superconductivity near 80 K in La3Ni2O7 requires 14–20 GPa to suppress *Amam* octahedral buckling (168° → 180°), while the ambient-pressure oxychloride Sr3Ni2O5Cl2 (Ni³⁺, d⁷) is a band insulator. Our open-source PBE+U, MACE-MP-0 MD, and four-orbital FLEX study predicts a candidate centrosymmetric bilayer oxyfluoride family—**I4/mmm La_{1+y}Ba_{2-y}Ni2O5F2 (y = 0 to 0.7)**—with four testable features at 1 atm:
 
-### Route B — Epitaxial Thin Films on Commercial Oxide Wafers (`0.2%` Match)
-- **Substrates:**
-  - **`SrTiO3(001)` (`a = 3.905 Å`):** `-0.20%` near-exact lattice match to unstrained $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ (`a = 3.913 Å`).
-  - **`LSAT(001)` (`a = 3.868 Å`):** `-1.15%` compressive strain, widening $W_{x^2-y^2}$ by `+4.1%` and nudging FLEX pairing up (`0.592 → 0.603`).
-- **Growth:** Deposit $c$-axis $\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_6$ films via PLD/MBE (`650–700 °C`), followed by *ex-situ* topotactic fluorination with `PVDF` or `XeF2` at `220–260 °C`.
+1. **Strong Outer-Apical F⁻ Site Preference (55 & 75 Ry PBE+U, ortho-atomic):** Swapping F⁻ onto the inner Ni–O–Ni bridge costs **+0.811 eV/f.u.** (+0.809 eV/f.u. at 75 Ry; +0.883 eV/f.u. at U = 3 eV) and into the equatorial NiO2 plane costs **+0.835 eV/f.u.**, favoring an intact inner Ni–O_ap–Ni bridge.
+2. **Positive Frozen *Amam* Tilt Stiffness at 0 GPa (24-atom, 50 Ry PBE+U):** Tilting from 180.0° to 176.3° and 172.6° monotonically raises total energy by **+1.32** and **+4.04 meV/atom** (*k* = 0.149 meV/atom/deg²).
+3. **Strong Interlayer AFM Exchange:** Under consistent ortho-atomic PBE+U (U_Ni = 4.0 eV), ΔE_⊥ = E_FM − E_{A-AFM} = **+152.2 meV/bridge** in LaBa2Ni2O5F2 (converged to 0.01 meV/bridge at 75 Ry; +216.9 to +97.8 meV/bridge for U = 3–5 eV) and **+199.4 meV/bridge** in an ordered 24-atom La_{1.5}Ba_{1.5}Ni2O5F2 supercell.
+4. **FLEX Pairing Comparable to Pressurized La3Ni2O7:** Outer F⁻ ligands push the Ni 3d_{z^2} bonding band down to −0.89 eV, leaving ~89% of the projected e_g DOS at E_F with d_{x^2-y^2} character. Four-orbital FLEX predicts s± pairing in stoichiometric LaBa2Ni2O5F2 (λ = 0.59, comparable to 0.61 for 20 GPa La3Ni2O7 at n_k = 24) and a crossover toward d_{x^2-y^2}-wave under electron doping (with possible competition from antiferromagnetic/Mott order near y = 0.7).
 
 ---
 
-## 3. Day-1 Characterization Checklist (`LaBa2Ni2O5F2`, $I4/mmm$)
+## 2. Candidate Ambient-Pressure Synthesis Pathways
 
-- **Unit Cell (`0 GPa`):** Tetragonal $I4/mmm$, **$a = 3.913\text{ Å}$**, **$c = 22.93\text{ Å}$** ($c$-axis expansion diagnostic of outer $\mathrm{F}_2$ insertion vs. precursor).
-- **Primary Cu-Kα Powder XRD Peaks (`2θ`):** **`30.00°` (`100%`)**, **`32.33°` (`95%`)**, **`35.72°` (`76%`)**; thin-film `(00l)` superlattice reflections spaced by $c \approx 22.93\text{ Å}$.
-- **Anion Order Verification:** $^{19}\mathrm{F}$ solid-state NMR (single sharp outer-apical resonance) or neutron powder diffraction confirming `O` on `2a` (`1.958 Å` inner bridge) and `F` on `4e` (`2.747 Å` outer apical).
-- **Priority Compositions for Transport / SQUID (`300 K → 2 K`):** Sweep $y = 0.0$ ($\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$, $\mathrm{Ni}^{2.5+}$), $y = 0.5$ ($\mathrm{La}_{1.5}\mathrm{Ba}_{1.5}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$), and **$y = 0.7$ ($\mathrm{La}_{1.7}\mathrm{Ba}_{1.3}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$, peak $d_{x^2-y^2}$ FLEX pairing)**.
-- *(Note: avoid $\mathrm{Sr}$-rich $\mathrm{LaSr}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$, which halves $J_\perp$, and trilayer $\mathrm{La}_2\mathrm{Ba}_2\mathrm{Ni}_3\mathrm{O}_8\mathrm{F}_2$, which turns interlayer ferromagnetic.)*
+### Route A — Topotactic Fluorination of Powder Precursor
+- **Precursor:** Synthesize oxygen-deficient bilayer **La_{1+y}Ba_{2-y}Ni2O6** (y = 0, 0.3, 0.5, 0.7) from La2O3, BaCO3, and NiO, followed by mild reduction (5% H2/Ar). In our 29-phase 55 Ry PBE+U competing set (including quaternary La2BaNiO5 and La3Ni2O7), LaBa2Ni2O6 lies on the hull (ΔE_dec = **−86.5 meV/atom** relative to 2 BaO + NiO + LaNiO3).
+- **Low-Temperature Fluorination:** React La_{1+y}Ba_{2-y}Ni2O6 with 1.0–1.1 eq. anhydrous **CuF2** (or PVDF / XeF2 to avoid CuO byproduct) at 220–320 °C under inert atmosphere:
+  $$\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6 + \mathrm{CuF}_2 \longrightarrow \mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2 + \mathrm{CuO} \qquad (\Delta H = -1.83\text{ eV/f.u.} = -177\text{ kJ/mol})$$
+  *(Note: LaBa2Ni2O5F2 sits at E_hull = 15.0 meV/atom against the 29-phase binary/ternary/La2BaNiO5 pool and 54.6 meV/atom when LaBa2Ni2O6 is included, so low-temperature kinetic control against BaF2 segregation is essential.)*
+
+### Route B — Epitaxial Thin Films
+- **Substrates:** **SrTiO3(001)** (*a* = 3.905 Å, −0.20% mismatch to *a* = 3.913 Å) and **LSAT(001)** (*a* = 3.868 Å, −1.15% compressive strain).
+- **Growth:** Deposit *c*-axis La_{1+y}Ba_{2-y}Ni2O6 via PLD/MBE, followed by *ex-situ* topotactic fluorination (PVDF or XeF2).
 
 ---
 
-## 4. Short Outreach Email Template (Ready to Send)
+## 3. Initial Characterization Checklist (LaBa2Ni2O5F2, *I4/mmm*)
 
-> **Subject:** Ambient-pressure flat bilayer nickelate oxyfluoride $\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ — exothermic $\mathrm{CuF}_2$ topotactic route & `1.5×` FLEX pairing
+- **Predicted Unit Cell (0 GPa):** Tetragonal *I4/mmm*, *a* = 3.913 Å, *c* = 22.93 Å.
+- **Primary Cu-Kα Powder XRD Peaks (2θ):** 30.00° (100%), 32.33° (95%), 35.72° (76%); *(00l)* film reflections spaced by *c* ≈ 22.93 Å.
+- **Anion Ordering Check:** ¹⁹F solid-state NMR or neutron powder diffraction to test outer-apical 4e F⁻ (d(Ni–F) ≈ 2.75 Å) vs inner 2a O²⁻ (d(Ni–O_ap) ≈ 1.96 Å).
+- **Composition Priority:** Test *y* = 0.0 (LaBa2Ni2O5F2), *y* = 0.5 (La_{1.5}Ba_{1.5}Ni2O5F2), and *y* = 0.7 (La_{1.7}Ba_{1.3}Ni2O5F2) via four-probe resistivity and SQUID magnetometry (300 K → 2 K). Avoid trilayer La2Ba2Ni3O8F2 (predicted interlayer FM, −47.6 meV/bridge).
+
+---
+
+## 4. Outreach Email Template
+
+> **Subject:** Computational prediction of ambient-pressure bilayer oxyfluorides La_{1+y}Ba_{2-y}Ni2O5F2
 >
 > Dear Prof. [Name],
 >
-> Following your group's work on [topotactic fluorination of Ruddlesden–Popper nickelates / epitaxial nickelate superconductors], I wanted to share a compact first-principles prediction and synthesis blueprint for a previously unreported centrosymmetric bilayer oxyfluoride family: **$I4/mmm$ $\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ ($y = 0 \to 0.7$)**.
+> Following your group's work on [topotactic fluorination of Ruddlesden–Popper oxides / epitaxial nickelate films], I am sharing a short computational preprint proposing the centrosymmetric bilayer nickelate oxyfluoride family **I4/mmm La_{1+y}Ba_{2-y}Ni2O5F2 (y = 0 to 0.7)** as a candidate ambient-pressure analog of pressurized La3Ni2O7.
 >
-> Our open-source `55 Ry` `PBE+U` + self-consistent 4-orbital FLEX study (`https://git.exil.es/Sub-Net-Public/superconductor`, calibrated on both `20 GPa` $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ and Yamane's non-superconducting $\mathrm{Sr}_3\mathrm{Ni}_2\mathrm{O}_5\mathrm{Cl}_2$) shows that:
-> - $\mathrm{F}^-$ thermodynamically self-assembles onto the outer apical tips by `+0.81–0.83 eV/f.u.`, keeping the inner $\mathrm{Ni\text{–}O\text{–}Ni}$ bridge pure oxygen and strictly flat (`180°` beats `172.6°` tilt by `+4.04 meV/atom` at `1 atm`);
-> - Large outer $\mathrm{Ba}^{2+}$ ions compress the inner bridge to `1.958 Å`, boosting $J_\perp$ to `+250 meV/dimer` (`2.5×` `20 GPa` $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$) and pushing electron-doped $\mathrm{La}_{1.7}\mathrm{Ba}_{1.3}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ to `1.50×` `20 GPa` $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ FLEX pairing in pure $d_{x^2-y^2}$-wave symmetry;
-> - Benchtop topotactic fluorination of the on-hull precursor $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ (`-86.5 meV/atom`) with $\mathrm{CuF}_2$ (`220–320 °C`) is exothermic by `-1.83 eV/f.u.`, and unstrained $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ matches $\mathrm{SrTiO}_3(001)$ to `-0.20%`.
+> Our open-source PBE+U (55–75 Ry) and four-orbital FLEX study (preprint PDF and datasets at `https://git.exil.es/Sub-Net-Public/superconductor`) predicts:
+> - a +0.81 eV/f.u. energetic preference for outer-apical F⁻ ordering (leaving an intact inner Ni–O–Ni bridge with positive frozen *Amam* tilt stiffness at 0 GPa);
+> - strong interlayer AFM exchange (+152 meV/bridge at y = 0, rising to +199 meV/bridge in an ordered y = 0.5 supercell) and FLEX pairing strengths comparable to 20 GPa La3Ni2O7, with a predicted s± to d_{x^2-y^2} crossover under electron doping;
+> - an exothermic candidate fluorination reaction (ΔH = −1.83 eV/f.u.) from the on-hull bilayer oxide precursor LaBa2Ni2O6 with CuF2, and a −0.20% in-plane lattice match to SrTiO3(001).
 >
-> All QE inputs, relaxed CIFs, Cu-Kα XRD patterns, and FLEX code are public in the repository above (preprint draft attached / in `PAPER_DRAFT.md`). If this fits your current fluorination or thin-film queue, I would be delighted to share any additional structural or spectroscopic predictions needed to test it.
+> The preprint (`paper/manuscript.pdf`), relaxed structures, and code are openly available in the repository. I would welcome any feedback on the synthesis feasibility or competing-phase chemistry.
 >
 > Best regards,  
 > Florian Berthold  

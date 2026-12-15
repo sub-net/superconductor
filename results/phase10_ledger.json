@@ -81,6 +81,27 @@
         "trilayer_j_perp_mev": -47.6,
         "active_colab_sessions": 0
       }
+    },
+    {
+      "ts_utc": "2026-12-15T00:43:03+00:00",
+      "stage": "Phase10_RefereeAudit_75Ry_Usens_3ptTilt_OrderedSupercell_La2BaNiO5_FLEXconv",
+      "status": "ok",
+      "balance_cu": 4267.51,
+      "p10_spent_cu": 2.25,
+      "summary": {
+        "dE_perp_ortho_55ry_mev": 152.15,
+        "dE_perp_ortho_75ry_mev": 152.16,
+        "dE_perp_ortho_u3_u5_mev": [216.9, 97.76],
+        "dE_inner_F_75ry_ev_fu": 0.8086,
+        "tilt_3pt_mev_at": [0.0, 1.32, 4.04],
+        "ordered_La3Ba3Ni4O10F4_dE_perp_mev": 199.39,
+        "La2BaNiO5_FM_e_ev_at": -2641.887447,
+        "hull_29phase_LaBa2Ni2O5F2_mev_at": 14.97,
+        "hull_30phase_with_O6_mev_at": 54.59,
+        "flex_nk24_La3Ni2O7_LaBa2_La1p7": [0.606, 0.592, 0.682],
+        "flex_uncapped_U1p8_La1p7_d_vs_s": [0.74, 0.524],
+        "active_colab_sessions": 0
+      }
     }
   ]
 }

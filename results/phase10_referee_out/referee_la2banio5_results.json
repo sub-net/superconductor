@@ -1,0 +1,18 @@
+{
+  "projector": "HUBBARD (ortho-atomic)",
+  "ecutwfc_ry": 55.0,
+  "u_ni_ev": 4.0,
+  "runs": {
+    "La2BaNiO5_FM": {
+      "tag": "La2BaNiO5_55ry_FM",
+      "nat": 9,
+      "ecutwfc_ry": 55.0,
+      "u_ni_ev": 4.0,
+      "e_tot_ev": -23776.987027,
+      "e_ev_per_atom": -2641.887447,
+      "abs_mag_per_ni": 2.06,
+      "tot_mag_bohr": 2.0,
+      "elapsed_s": 246.4
+    }
+  }
+}

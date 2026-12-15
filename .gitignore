@@ -7,8 +7,31 @@ build/
 .venv/
 .colab_watchdog/
 
-# Skip raw tarballs and huge per-orbital PDOS text dumps (summaries & total .dos are tracked)
+# Skip raw tarballs, huge PDOS dumps, and raw QE intermediate outputs (JSON/PNG summaries are tracked)
 *.tar.gz
 *.pdos*
 tmp/
 _ph0/
+elph_dir/
+CRASH
+results/*/*/*.dyn*
+results/*/*/*.fc
+results/*/*/*.freq*
+results/*/*/*.phdos
+results/*/*/*.in
+results/*/*/*.out
+results/*/*/*.err
+results/*/*/*.axsf
+results/*/*/*.mold
+results/*/*/matdyn.modes
+results/*/*/a2F.dos*
+results/*/*/dyna2F
+results/phase2_batch_a/*.cif
+results/phase2_batch_a_gpu_out/relaxed_cifs/
+results/phase2_pbb3c7_fullbz_out/mg2coh6_stress/
+results/phase7_stage4_*_out/
+results/phase4_stage5_layered_out/phase4_stage5_bebc_saved.json
+results/phase8_stage3_hull_out/phase8_stage3_55ry_refs.json
+results/phase8_stage3_hull_out/phase8_stage3b_refs.json
+results/phase10_stage4_flex_out/phase10_stage4_flex_results.json
+results/phase10_referee_out/_run_*.py

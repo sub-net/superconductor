@@ -85,8 +85,8 @@ def plot1_flex_converged() -> Path:
     ax2.axvspan(0.72, 0.88, color="#e8f8f5", alpha=0.65, label=r"Cuprate-like $n_{x^2-y^2}$ window (0.72–0.88)")
     ax2.plot(nxs, d100, "-o", color="#006d2c", lw=2.6, ms=8.5, label=r"$B_{1g}$ ($d_{x^2-y^2}$) at 100 K ($n_\omega=128$)")
     ax2.plot(nxs, s100, "-s", color="#2b8cbe", lw=2.1, ms=7.2, label=r"$A_{1g}$ ($s_\pm$) at 100 K ($n_\omega=128$)")
-    ax2.plot(nxs, d200, ":^", color="#66c2a4", lw=1.8, ms=6.8, label=r"$B_{1g}$ ($d_{x^2-y^2}$) at 200 K ($n_\omega=64$)")
-    ax2.axhline(0.5185, color="#c0392b", ls="--", lw=1.1, label=r"$\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ (20 GPa, 100 K)")
+    ax2.plot(nxs[:2], d200[:2], ":^", color="#66c2a4", lw=1.8, ms=6.8, label=r"$B_{1g}$ ($d_{x^2-y^2}$) at 200 K ($n_\omega=64$, conv.)")
+    ax2.axhline(0.5185, color="#c0392b", ls="--", lw=1.1, label=r"$\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ (20 GPa, 100 K, $n_k=12$)")
 
     for xv, dv, sv in zip(nxs, d100, s100):
         dy_d = 10 if dv >= sv else -16
