@@ -21,7 +21,7 @@ Superconductivity near 80 K in La3Ni2O7 requires 14–20 GPa to suppress *Amam* 
 ### Route A — Topotactic Fluorination of Powder Precursor
 - **Precursor:** Synthesize oxygen-deficient bilayer **La_{1+y}Ba_{2-y}Ni2O6** (y = 0, 0.3, 0.5, 0.7) from La2O3, BaCO3, and NiO, followed by mild reduction (5% H2/Ar). In our primary 27-phase 55 Ry PBE+U binary/ternary set (`hull_lp_audit.json`), LaBa2Ni2O6 lies on the hull (ΔE_dec = **−86.5 meV/atom** relative to 2 BaO + NiO + LaNiO3).
 - **Low-Temperature Fluorination:** React La_{1+y}Ba_{2-y}Ni2O6 with 1.0–1.1 eq. anhydrous **CuF2** (or PVDF / XeF2 to avoid CuO byproduct) at 220–320 °C under inert atmosphere:
-  $$\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6 + \mathrm{CuF}_2 \longrightarrow \mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2 + \mathrm{CuO} \qquad (\Delta H = -1.83\text{ eV/f.u.} = -177\text{ kJ/mol})$$
+  $$\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6 + \mathrm{CuF}_2 \longrightarrow \mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2 + \mathrm{CuO} \qquad (\Delta H = -1.82\text{ eV/f.u.} = -176\text{ kJ/mol})$$
   *(Note: LaBa2Ni2O5F2 sits at E_hull = 15.0 meV/atom against the 27-phase binary/ternary pool and 54.6 meV/atom when LaBa2Ni2O6 is included, unchanged in an initial FM La2BaNiO5 sensitivity check; full quaternary/quinary hull verification remains pending, and low-temperature kinetic control against BaF2 segregation is essential.)*
 
 ### Route B — Epitaxial Thin Films
@@ -50,7 +50,7 @@ Superconductivity near 80 K in La3Ni2O7 requires 14–20 GPa to suppress *Amam* 
 > Our open-source PBE+U (55–75 Ry) and four-orbital FLEX study (preprint PDF and datasets at `https://git.exil.es/Sub-Net-Public/superconductor`) predicts:
 > - a +0.81 eV/f.u. energetic preference for outer-apical F⁻ ordering (leaving an intact inner Ni–O–Ni bridge with positive frozen *Amam* tilt stiffness at 0 GPa);
 > - strong interlayer AFM exchange (+152 meV/bridge at y = 0, rising to +199 meV/bridge in an ordered y = 0.5 supercell) and FLEX pairing strengths comparable to 20 GPa La3Ni2O7, with a predicted s± to d_{x^2-y^2} crossover under electron doping;
-> - an exothermic candidate fluorination reaction (ΔH = −1.83 eV/f.u.) from the on-hull bilayer oxide precursor LaBa2Ni2O6 with CuF2, and a −0.20% in-plane lattice match to SrTiO3(001).
+> - an exothermic candidate fluorination reaction (ΔH = −1.82 eV/f.u.) from the on-hull bilayer oxide precursor LaBa2Ni2O6 with CuF2, and a −0.20% in-plane lattice match to SrTiO3(001).
 >
 > The preprint (`paper/manuscript.pdf`), relaxed structures, and code are openly available in the repository. I would welcome any feedback on the synthesis feasibility or competing-phase chemistry.
 >

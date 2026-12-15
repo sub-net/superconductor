@@ -136,7 +136,7 @@ def plot2_anion_tilt_topotactic() -> Path:
     ax1.text(0.50, 0.87,
              "Fluorination Reaction (55 Ry PBE+U, ortho-atomic):\n"
              "LaBa2Ni2O6 (ΔE_dec = -86.5 meV/atom vs 2BaO+NiO+LaNiO3) + CuF2\n"
-             "→ LaBa2Ni2O5F2 + CuO:  ΔH = -1.83 eV/f.u. (-177 kJ/mol)\n"
+             "→ LaBa2Ni2O5F2 + CuO:  ΔH = -1.82 eV/f.u. (-176 kJ/mol)\n"
              "75 Ry check (inner-F swap): +0.809 eV/f.u. (Δ = 0.002 eV)",
              transform=ax1.transAxes, ha="center", va="center", fontsize=7.6,
              bbox=dict(boxstyle="round,pad=0.38", fc="#f0faf5", ec="#1b9e77", lw=1.0))

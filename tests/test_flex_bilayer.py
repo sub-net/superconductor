@@ -70,7 +70,8 @@ def test_phase10_anion_order_tilt_topotactic_and_converged_flex_regression() -> 
     assert an["de_eq_minus_outer_ev_per_fu"] > 0.75
     assert s2["tilt_pes_24atom_50ry"][1]["de_vs_flat_mev_at"] > 3.0
     assert s2["topotactic_synthesis"]["dh_rxn_ev_per_fu"] < -1.5
-    assert s2["topotactic_synthesis"]["precursor_e_hull_mev_at"] < -50.0
+    assert s2["topotactic_synthesis"]["precursor_e_hull_mev_at"] == 0.0
+    assert s2["topotactic_synthesis"]["precursor_de_dec_mev_at"] < -50.0
 
     # 2. Consistent ortho-atomic oxyfluoride family trend: LaBa2 > LaBaSr > LaSr2 > 0 > trilayer FM
     fam_doc = json.loads(Path("results/phase10_stage3_frontier_out/phase10_stage3_frontier_summary.json").read_text())

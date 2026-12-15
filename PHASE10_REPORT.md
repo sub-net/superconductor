@@ -18,7 +18,7 @@ All Phase-10 and referee comparisons use Quantum ESPRESSO 7.2 PBE+U (`PSLibrary 
 | Equatorial `NiO2` swap | vs outer `F2` (`55 Ry`, `U=4`) | `+0.835 eV/f.u.` | Dilute-limit Boltzmann fraction `~10^-8–10^-7` at `250 °C` ($\Delta G \approx \Delta E$) |
 | Frozen `Amam` tilt (`176.3° / 172.6°`) | 24-atom, `50 Ry` vs `180.0°` | `+1.32 / +4.04 meV/atom` | Secant curvature `0.191 → 0.146 meV/atom/deg²` (non-parabolic); full-BZ phonons still needed |
 | `LaBa2Ni2O6` precursor | $\Delta E_{\rm dec}$ vs `2 BaO + NiO + LaNiO3` | `-86.5 meV/atom` ($E_{\rm hull} = 0$) | Primary 27-phase set (`hull_lp_audit.json`) |
-| Fluorination $\Delta H$ | `LaBa2Ni2O6 + CuF2 -> LaBa2Ni2O5F2 + CuO` | `-1.83 eV/f.u.` (`-177 kJ/mol`) | Thermodynamically favorable; kinetic selectivity untested |
+| Fluorination $\Delta H$ | `LaBa2Ni2O6 + CuF2 -> LaBa2Ni2O5F2 + CuO` | `-1.82 eV/f.u.` (`-176 kJ/mol`) | Thermodynamically favorable (`55 Ry` `ortho-atomic`); kinetic selectivity untested |
 | `LaBa2Ni2O5F2` $E_{\rm hull}$ (27-phase set) | vs `BaF2 + BaO + NiO + LaNiO3` | `15.0 meV/atom` | Unchanged in FM `La2BaNiO5` (`0 / -25 meV/at`) sensitivity check; relaxed AFM quaternary hull pending |
 | `LaBa2Ni2O5F2` $E_{\rm hull}$ (28-phase set) | incl. `LaBa2Ni2O6` precursor | `54.6 meV/atom` | Metastable topotactic window |
 
@@ -35,7 +35,7 @@ To eliminate projector-mismatch artifacts between Phase 8 (`atomic` projectors) 
 
 | Compound (`0 GPa`, `ortho-atomic`, `U = 4 eV`) | Type | $a$ (Å) | Inner $d(\mathrm{Ni\text{-}O_{ap}})$ (Å) | $E_{\rm hull}$ (meV/atom) | $\Delta E_\perp$ (meV/bridge) | 300 K MD RMSD (10 ps, Å) |
 |---|---|---:|---:|---:|---:|---:|
-| `La3Ba3Ni4O10F4` (ordered `y=0.50`, 24-at, `50 Ry`) | Bilayer (doped) | 3.913 | 1.958 | — | `+199.4` (AFM, metallic) | — |
+| `La3Ba3Ni4O10F4` (ordered `y=0.50`, 24-at, `50 Ry`) | Bilayer (doped) | 3.913 | 1.958 | — | `+199.4` (AFM; net `-0.28 μ_B`, DOS unverified) | — |
 | `LaBa2Ni2O5F2` (`55 / 75 Ry`) | Bilayer | 3.913 | 1.958 | `15.0` | `+152.2` (AFM) | `0.219` |
 | `LaBaSrNi2O5F2` (`55 Ry`) | Bilayer | 3.893 | 1.971 | `36.9` | `+132.9` (AFM) | `0.228` |
 | `LaSr2Ni2O5F2` (`55 Ry`) | Bilayer | 3.875 | 1.981 | `30.5` | `+123.2` (AFM) | `0.235` |

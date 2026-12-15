@@ -56,11 +56,12 @@
   ],
   "topotactic_synthesis": {
     "reaction": "LaBa2Ni2O6 + CuF2 -> LaBa2Ni2O5F2 + CuO",
-    "precursor_e_hull_mev_at": -86.5,
-    "dh_rxn_ev_per_fu": -1.8332,
-    "dh_rxn_kj_per_mol": -176.9,
+    "precursor_de_dec_mev_at": -86.45,
+    "precursor_e_hull_mev_at": 0.0,
+    "dh_rxn_ev_per_fu": -1.8247,
+    "dh_rxn_kj_per_mol": -176.0,
     "spontaneous_exothermic": true,
-    "strict_28_bin_tern_hull_mev_at": 14.3,
-    "strict_29_with_o6_precursor_hull_mev_at": 53.9
+    "primary_27_bin_tern_hull_mev_at": 14.97,
+    "primary_28_with_o6_precursor_hull_mev_at": 54.59
   }
 }

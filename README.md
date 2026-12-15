@@ -50,7 +50,7 @@ Open-source computational discovery, auditing, and verification pipeline for amb
 
 ## Repository Layout
 
-- **`paper/manuscript.pdf`** & **`paper/manuscript.tex`** — Compiled 5-page A4 two-column preprint PDF (LaTeX source + embedded Phase-10 figures) ready for arXiv / external review
+- **`paper/manuscript.pdf`** & **`paper/manuscript.tex`** — Compiled 6-page A4 two-column preprint PDF (LaTeX source + embedded Phase-10 figures) ready for external review
 - **`PAPER_DRAFT.md`** — Markdown preprint draft (*PRL*/arXiv style) synthesizing the `La_{1+y}Ba_{2-y}Ni2O5F2` discovery, exact `55 Ry` `PBE+U` self-assembly/tilt/synthesis proofs, oxyfluoride design laws, and constant-cutoff 4-orbital FLEX results (with full references 1–16)
 - **`LAB_BRIEF.md`** — 1-page experimental synthesis brief & outreach email template for solid-state topotactic chemistry and oxide MBE/PLD thin-film groups (`CuF2`/`PVDF`/`XeF2` recipe, `SrTiO3`/`LSAT` wafer match, Day-1 Cu-Kα XRD peaks)
 - **`PHASE10_REPORT.md`** — Phase 10 & Referee Audit Report (`2.25 CU` total): Consistent `ortho-atomic` `55/75 Ry` `PBE+U` anion ordering, 3-point frozen `Amam` tilt curve, ordered `La3Ba3Ni4O10F4` supercell, 27-phase binary/ternary LP hull + quaternary sensitivity check (`hull_lp_audit.json`), and full 4-orbital FLEX convergence/Stoner-cap audit (`referee_flex_convergence.json`)
