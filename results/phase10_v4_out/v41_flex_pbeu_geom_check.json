@@ -46,6 +46,28 @@
       "overlap_spm_a1g": 0.992,
       "overlap_d_wave_b1g": 0.71,
       "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)"
+    },
+    "y0p5_U1p8": {
+      "converged": true,
+      "n_iter": 25,
+      "alpha_stoner": 0.866,
+      "stoner_capped": false,
+      "lambda_a1g": 0.4166,
+      "lambda_b1g": 0.191,
+      "overlap_spm_a1g": 1.0,
+      "overlap_d_wave_b1g": 0.617,
+      "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)"
+    },
+    "y0p5_U2p6": {
+      "converged": true,
+      "n_iter": 34,
+      "alpha_stoner": 0.9535,
+      "stoner_capped": false,
+      "lambda_a1g": 0.5819,
+      "lambda_b1g": 0.4073,
+      "overlap_spm_a1g": 1.0,
+      "overlap_d_wave_b1g": 0.636,
+      "leading_symmetry": "s\u00b1-wave (interlayer sign-changing)"
     }
   }
 }

@@ -3,159 +3,256 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[a4paper,margin=1.65cm,columnsep=0.60cm]{geometry}
-\usepackage{amsmath,amssymb}
+\usepackage{mathpazo}
+\usepackage[scaled=0.90]{helvet}
+\usepackage[a4paper,margin=1.62cm,top=1.85cm,bottom=1.80cm,headheight=16pt,columnsep=0.60cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{dblfloatfix}
-\renewcommand{\topfraction}{0.9}
-\renewcommand{\bottomfraction}{0.6}
-\renewcommand{\dbltopfraction}{0.9}
-\renewcommand{\textfraction}{0.07}
 \usepackage{xcolor}
 \usepackage{hyperref}
-\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[font={small,sf},labelfont={bf,sf}]{caption}
 \usepackage[expansion=false]{microtype}
 \usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\definecolor{natureblue}{RGB}{18,78,120}
+\definecolor{rulegray}{RGB}{180,180,180}
+\definecolor{abstractbg}{RGB}{246,248,250}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.65}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
 
 \hypersetup{
   colorlinks=true,
-  linkcolor=blue!60!black,
-  citecolor=blue!60!black,
-  urlcolor=blue!60!black,
-  pdftitle={First-Principles Design of Bilayer Nickelate Oxyfluorides La1+yBa2-yNi2O5F2},
+  linkcolor=natureblue,
+  citecolor=natureblue,
+  urlcolor=natureblue,
+  pdftitle={First-Principles Design of Ambient-Pressure Bilayer Nickelate Oxyfluorides La1+yBa2-yNi2O5F2},
   pdfauthor={Florian Andrew George Berthold}
 }
 
-\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
-\titlespacing*{\section}{0pt}{10pt}{4pt}
-\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.5em}{}
-\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\titleformat{\section}{\sffamily\bfseries\normalsize\color{natureblue}}{}{0em}{}
+\titlespacing*{\section}{0pt}{8.5pt}{2.8pt}
+\titleformat{\subsection}{\sffamily\bfseries\small\color{black}}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\renewcommand{\refname}{\sffamily\bfseries\normalsize\color{natureblue}References}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\scriptsize\color{black!65} Preprint (v2.0) --- Ambient-Pressure Bilayer Nickelate Oxyfluorides}
+\fancyhead[R]{\sffamily\scriptsize\color{black!65} Berthold (2026)}
+\fancyfoot[R]{\sffamily\scriptsize\color{black!65}\thepage}
 
 \newcommand{\lbnof}{\ensuremath{\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2}}
 \newcommand{\lbnofd}{\ensuremath{\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2}}
 \newcommand{\lno}{\ensuremath{\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7}}
 \newcommand{\snocl}{\ensuremath{\mathrm{Sr}_3\mathrm{Ni}_2\mathrm{O}_5\mathrm{Cl}_2}}
 
-\title{\vspace{-1.0cm}\Large\bfseries First-Principles Design of Bilayer Nickelate Oxyfluorides $\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$: Anion Ordering, Interlayer Exchange, and Competing $s_\pm$/$d_{x^2-y^2}$ Pairing Channels}
-
-\author{\normalsize Florian Andrew George Berthold\\
-\small\textit{Sub-Net e.U., 8224 Hartl, Austria}}
-\date{\small December 15, 2026}
-
 \begin{document}
-\maketitle
 
-\begin{abstract}
-\noindent Bilayer La$_3$Ni$_2$O$_7$ requires 14--20 GPa to straighten its Ni--O$_{\rm ap}$--Ni bridge and superconduct near 80 K. We study ambient-pressure bilayer oxyfluorides La$_{1+y}$Ba$_{2-y}$Ni$_2$O$_5$F$_2$ ($I4/mmm$ aristotype and $Ccce$ subgroup) using PBE+$U$ ($U_{\rm Ni}=4.0$ eV, ortho-atomic), MACE-MP-0 MD, and pure-$D_{4h}$ four-orbital Matsubara FLEX. Variable-cell PBE+$U$ relaxation of $I4/mmm$ LaBa$_2$Ni$_2$O$_5$F$_2$ gives $a=3.914$ \AA, $c=22.652$ \AA, $d_{\rm Ni-O_{ap}}=1.919$ \AA, and $d_{\rm Ni-F}=2.727$ \AA. Outer-apical F$^-$ ordering wins by $+0.81$ eV/f.u. (55--75 Ry) and yields $I4/mmm$ AFM splitting $\Delta E_\perp=+153.5$ meV/bridge ($2.5$--$3.4\times$ fixed-geometry 20 GPa La$_3$Ni$_2$O$_7$ across projectors), favoring A-AFM over G-AFM and reaching $+199.4$ meV/bridge at $y=0.50$. Tested $\Gamma$ modes and MACE-cell $Amam$ tilts are positive, while 24-atom PBE+$U$ relaxation reveals an instability into orthorhombic $Ccce$ (No. 68, $a^0a^0c^-$, $-9$ to $-13$ meV/f.u. near $5^\circ$), where $Ccce$ symmetry enforces a $180^\circ$ bridge and coupled $A2_1am$ tilts remain untested. On a 15-reference ortho-atomic base hull (plus LaBa$_2$Ni$_2$O$_6$), LaBa$_2$Ni$_2$O$_5$F$_2$ is metastable ($E_{\rm hull}=78.4$ meV/atom; lower bound w.r.t. omitted phases), favoring epitaxial growth. Outer F$^-$ lowers $E_{z^2}^{\rm b}(M)$ to $-0.78$ eV ($77\%$ $d_{x^2-y^2}$ $e_g$ DOS at $E_F$). FLEX does not separate untilted 0 GPa La$_3$Ni$_2$O$_7$ ($\lambda=0.62$) from the literature 29.5 GPa model ($0.61$), and at $y=0.7$ is band-fit sensitive: $B_{1g}$ leads on the MACE 4-observable fit ($0.74>0.52$ uncapped, $U=1.8$ eV) but stays subleading on the imperfect PBE+$U$ fit ($0.34$ vs. $0.44$ at $1.8$ eV; $0.62$ vs. $0.66$ capped at $2.6$ eV).
-\end{abstract}
+% =============================================================================
+% NATURE-STYLE FULL-WIDTH TITLE + CRISP ~160-WORD SUMMARY
+% =============================================================================
+\twocolumn[{
+\vspace*{-0.55cm}
+{\sffamily\scriptsize\bfseries\color{natureblue} COMPUTATIONAL MATERIALS PHYSICS \hfill PREPRINT v2.0 $\cdot$ DECEMBER 2026}\\[-2pt]
+{\color{natureblue}\rule{\textwidth}{1.0pt}}\\[8pt]
 
+{\sffamily\bfseries\Large\raggedright First-principles design of ambient-pressure bilayer nickelate oxyfluorides $\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$: crystal chemistry, interlayer exchange, and pairing competition\par}
+\vspace{6pt}
+
+{\sffamily\normalsize Florian Andrew George Berthold$^{1}$}\\[2pt]
+{\sffamily\footnotesize\color{black!70} $^{1}$Sub-Net e.U., 8224 Hartl, Austria $\cdot$ Code \& data: \url{https://git.exil.es/Sub-Net-Public/superconductor}\par}
+\vspace{8pt}
+
+\noindent\colorbox{abstractbg}{%
+\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+\vspace{3pt}
+\sffamily\footnotesize\textbf{Superconductivity near $80\text{ K}$ in bilayer $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ requires $14\text{--}20\text{ GPa}$ of pressure to straighten and compress its inner $\mathrm{Ni\text{--}O}_{\mathrm{ap}}\text{--}\mathrm{Ni}$ bridge. Here we evaluate whether symmetric outer-apical fluorination in centrosymmetric $\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ reproduces a straight, compressed bridge at $0\text{ GPa}$ using $\mathrm{PBE}+U$ density functional theory, bond-valence diagnostics, and four-orbital fluctuation-exchange (FLEX) calculations. Outer-apical $\mathrm{F}^-$ ordering is strongly favored ($+0.81\text{ eV/f.u.}$), compressing the inner $\mathrm{Ni\text{--}O}_{\mathrm{ap}}$ bond to $1.919\text{ \AA}$ and raising interlayer antiferromagnetic exchange to $\Delta E_\perp = +153.5\text{ meV/bridge}$ ($3.37$ times $20\text{ GPa}$ $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ in \texttt{ortho-atomic} projectors). However, the large $\mathrm{Ba}^{2+}$ spacer stretches $a$ to $3.914\text{ \AA}$, leaving $\mathrm{La}^{3+}$ severely underbonded ($2.26\text{ v.u.}$, global instability index $0.234\text{ v.u.}$), driving an orthorhombic $Ccce$ rotation ($\bm{\theta} \approx 5^\circ$), and placing bulk $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ $78.0\text{ meV/atom}$ above our 15-reference convex hull ($78.4\text{ meV/atom}$ with $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$). Electronically, outer $\mathrm{F}^-$ pushes the $\mathrm{Ni}$ $3d_{z^2}$ bonding band $0.78\text{ eV}$ below $E_F$, leaving a Fermi surface with $77\%$ $d_{x^2-y^2}$ character. Because single-site FLEX neither separates $0\text{ GPa}$ from $29.5\text{ GPa}$ $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ nor converges in Matsubara cutoff, we frame $\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ as a metastable epitaxial testbed rather than a predicted bulk superconductor.}
+\vspace{3pt}
+}}
+\vspace{9pt}
+}]
+\thispagestyle{empty}
+
+% =============================================================================
+% MAIN TEXT
+% =============================================================================
 \section{Introduction}
-The discovery of superconductivity with $T_c \approx 80\text{ K}$ in the bilayer Ruddlesden--Popper (RP) nickelate \lno\ above $14\text{ GPa}$~\cite{Sun2023} established a second transition-metal oxide family with $T_c$ above liquid-nitrogen temperature. Under pressure, \lno\ transitions from an orthorhombic $Amam$ phase with buckled $\mathrm{Ni\text{--}O}_{\mathrm{ap}}\text{--}\mathrm{Ni}$ bridges ($\approx 168^\circ$) into a high-symmetry $Fmmm/I4/mmm$ phase with straight $180^\circ$ bridges, shortening the inner apical $\mathrm{Ni\text{--}O}_{\mathrm{ap}}$ bond from $2.02\text{ \AA}$ to $1.92\text{--}1.95\text{ \AA}$ and bringing the $\mathrm{Ni}$ $3d_{z^2}$ bonding band to the Fermi level~\cite{Sun2023,Luo2023,Sakakibara2024,Zhang2024}. While epitaxial compressive strain on $\mathrm{SrLaAlO}_4$ substrates has stabilized ambient-pressure superconductivity in ultrathin \lno\ films near $40\text{--}45\text{ K}$~\cite{Ko2025}, bulk ambient-pressure superconductivity remains unrealized because $0\text{ GPa}$ \lno\ suffers both $Amam$ octahedral tilting and apical oxygen vacancies~\cite{Wang2024,Wang2024rev}.
+Superconductivity near $80\text{ K}$ in the bilayer Ruddlesden--Popper (RP) nickelate \lno\ above $14\text{ GPa}$~\cite{Sun2023} established a second transition-metal oxide family above liquid-nitrogen temperature. Under pressure, \lno\ transforms from an ambient-pressure orthorhombic $Amam$ phase with buckled $\mathrm{Ni\text{--}O}_{\mathrm{ap}}\text{--}\mathrm{Ni}$ bridges ($\approx 168^\circ$) into a high-symmetry $Fmmm/I4/mmm$ phase with straight $180^\circ$ bridges, shortening $d_{\mathrm{Ni\text{--}O}_{\mathrm{ap}}}$ from $2.02\text{ \AA}$ to $1.92\text{--}1.95\text{ \AA}$ and metallizing the $\mathrm{Ni}$ $3d_{z^2}$ bonding band~\cite{Sun2023,Luo2023,Sakakibara2024,Zhang2024}. Ultrathin epitaxial \lno\ films under compressive strain on $\mathrm{SrLaAlO}_4$ recently reached ambient-pressure superconductivity near $40\text{--}45\text{ K}$~\cite{Ko2025}, whereas bulk $0\text{ GPa}$ stabilization remains blocked by octahedral tilting and oxygen vacancies~\cite{Wang2024,Wang2024rev}.
 
-Chemical-pressure routes aimed at mimicking $20\text{ GPa}$ in bulk have encountered three main obstacles. First, $\mathrm{Sr}^{2+}$ substitution in $\mathrm{La}_2\mathrm{SrNi}_2\mathrm{O}_7$ induces oxygen-vacancy ordering and destabilizes the stoichiometric bilayer~\cite{Wang2024rev}. Second, asymmetric single-fluorination candidates such as $\mathrm{La}_2\mathrm{BaNi}_2\mathrm{O}_6\mathrm{F}$~\cite{Wu2024} break mirror symmetry across the bilayer, which can permit inner-bridge fluorine occupancy ($\mathrm{Ni\text{--}F\text{--}Ni}$) and weaken interlayer superexchange. Third, the bilayer oxychloride \snocl\ (nominal $\mathrm{Ni}^{3+}$, $d^7$, two $e_g$ electrons per dimer) was recently synthesized at $10\text{ GPa}$ in the tetragonal $I4/mmm$ structure and showed no superconductivity down to $2\text{ K}$~\cite{Yamane2025}; recent theory by Ochi \textit{et al.}~\cite{Ochi2025} showed that electron doping ($\mathrm{La}_{0.3}\mathrm{Sr}_{2.7}\mathrm{Ni}_2\mathrm{O}_5\mathrm{Cl}_2$) yields a quasi-2D $d_{x^2-y^2}$ metal.
+Chemical-pressure alternatives encounter three known barriers. Substituting $\mathrm{Sr}^{2+}$ in $\mathrm{La}_2\mathrm{SrNi}_2\mathrm{O}_7$ induces oxygen-vacancy ordering~\cite{Wang2024rev}. Asymmetric single-fluorination candidates such as $\mathrm{La}_2\mathrm{BaNi}_2\mathrm{O}_6\mathrm{F}$~\cite{Wu2024} break horizontal mirror symmetry across the bilayer, permitting inner-bridge $\mathrm{O}/\mathrm{F}$ disorder. Meanwhile, the tetragonal bilayer oxychloride \snocl\ (formal $\mathrm{Ni}^{3+}$, $d^7$) was synthesized at $10\text{ GPa}$ with no superconductivity down to $2\text{ K}$~\cite{Yamane2025}; recent photoemission and density functional theory (DFT) studies~\cite{Ochi2025,Goban2026} establish that \snocl\ is intrinsically metallic---with disorder likely causing the insulating transport in Ref.~\cite{Yamane2025}---and that electron doping tunes it toward a quasi-two-dimensional $d_{x^2-y^2}$ regime.
 
-In this work we design and investigate centrosymmetric di-apical bilayer oxyfluorides \lbnofd\ ($I4/mmm$ aristotype and its rotated $Ccce$ subgroup, formal $\mathrm{Ni}^{2.5+}$ at $y = 0$, three $e_g$ electrons per dimer). Symmetric occupation of both outer apical sites by $\mathrm{F}^-$ preserves the horizontal mirror plane and leaves an intact inner $\mathrm{Ni\text{--}O}_{\mathrm{ap}}\text{--}\mathrm{Ni}$ bridge compressed by the larger $\mathrm{Ba}^{2+}$ rock-salt spacer. We evaluate full $\mathrm{PBE}+U$ variable-cell relaxation, cutoff and Hubbard-$U$ sensitivity, anion site-ordering energetics, $\Gamma$- and $M_{\mathrm{tet}}$-point $\mathrm{PBE}+U$ lattice stability including $Ccce$ ionic relaxation, a 15-reference pure \texttt{ortho-atomic} competing-phase base hull, family chemical trends, and self-consistent pure-$D_{4h}$ four-orbital FLEX pairing including explicit negative controls.
-
-\section{Computational Methods}
-\subsection{Density Functional Theory ($\mathrm{DFT}+U$)}
-All spin-polarized $\mathrm{DFT}+U$ calculations were performed with \textsc{Quantum ESPRESSO} 7.2~\cite{Giannozzi2017} using PBE~\cite{Perdew1996} and PSLibrary projector-augmented-wave (PAW) datasets: {\footnotesize\nolinkurl{La.pbe-spfn-kjpaw_psl.1.0.0}} (11 valence $e^-$), {\footnotesize\nolinkurl{Ba.pbe-spn-kjpaw_psl.1.0.0}} (10), {\footnotesize\nolinkurl{Ni.pbe-n-kjpaw_psl.0.1}} (10), {\footnotesize\nolinkurl{O.pbe-n-kjpaw_psl.1.0.0}} (6), {\footnotesize\nolinkurl{F.pbe-n-kjpaw_psl.1.0.0}} (7), {\footnotesize\nolinkurl{Cu.pbe-dn-kjpaw_psl.1.0.0}} (11), {\footnotesize\nolinkurl{Sr.pbe-spn-kjpaw_psl.1.0.0}} (10), and {\footnotesize\nolinkurl{Y.pbe-spn-kjpaw_psl.1.0.0}} (11). Standard production runs used a $55\text{ Ry}$ wavefunction cutoff ($440\text{ Ry}$ charge-density cutoff), Methfessel--Paxton smearing (\texttt{'mp'}) of $0.015\text{ Ry}$, and an SCF threshold of $10^{-7}\text{ Ry}$. Because different supercell checks required different $\Gamma$-centered $k$-meshes, we report every mesh explicitly: $6\times 6\times 2$ for 12-atom primitive SCFs and $\mathrm{PBE}+U$-relaxed $\Gamma$-mode checks; $3\times 3\times 1$ ($50\text{ Ry}$) for the 12-atom $\mathrm{PBE}+U$ variable-cell relaxation of \lbnof\ (verified at $55\text{ Ry}$, $6\times 6\times 2$); $3\times 3\times 2$ ($50\text{ Ry}$) for the MACE-geometry 12-atom in-plane $\Gamma$ dynamical matrix; $4\times 4\times 2$ ($50\text{ Ry}$) for the 24-atom $\sqrt{2}\times\sqrt{2}\times 1$ $Amam$ tilt curve and doped supercell exchange; $3\times 3\times 1$ ($50\text{ Ry}$) for the 24-atom $Ccce$ ionic relaxation on the $\mathrm{PBE}+U$ cell as well as MACE-cell \texttt{ortho-atomic} G-AFM, $a^0a^0c^-$, and $M_{\mathrm{tet}}$ $\mathrm{O}_{\mathrm{in}}/\mathrm{La}$ checks; and $2\times 2\times 1$ ($50\text{ Ry}$) for the earlier MACE-geometry $M_{\mathrm{tet}}$ survey. Structural pre-relaxations and $10\text{ ps}$ $300\text{ K}$ NVT molecular dynamics ($2.5\text{ fs}$ time step, $4000$ steps, Langevin thermostat, 48-atom $2\times 2\times 1$ supercells) were performed with MACE-MP-0~\cite{Batatia2024}, followed by full $\mathrm{PBE}+U$ variable-cell relaxation for \lbnof, $\mathrm{NiO}$, and $2H\text{-}\mathrm{BaNiO}_3$ (while $Cmcm$ $\mathrm{BaNiO}_2$ used a non-spin $50\text{ Ry}$ PBE $U=0$ variable-cell relaxation followed by $\mathrm{PBE}+U$ ionic relaxation). Cutoff convergence was tested at $75\text{ Ry}$ ($600\text{ Ry}$ charge density).
-
-Hubbard corrections on $\mathrm{Ni}$ $3d$ (and $\mathrm{Cu}$ $3d$ in $\mathrm{CuO}/\mathrm{CuF}_2$) used the Dudarev formulation~\cite{Dudarev1998} at $U_{\mathrm{Ni}} = 4.0\text{ eV}$ with \texttt{HUBBARD (ortho-atomic)} projectors across all main comparisons. Sensitivity to $U_{\mathrm{Ni}} \in \{3.0, 4.0, 5.0\}\text{ eV}$ and projector choice (\texttt{ortho-atomic} vs.\ \texttt{atomic}) is quantified explicitly below.
-
-To avoid spin-normalization ambiguity, we report the direct interlayer magnetic energy splitting per $\mathrm{Ni\text{--}O}_{\mathrm{ap}}\text{--}\mathrm{Ni}$ bridge:
-\begin{equation}
-  \Delta E_\perp = \frac{E_{\mathrm{FM}} - E_{\mathrm{A\text{-}AFM}}}{N_{\mathrm{bridge}}},
-\end{equation}
-where $\Delta E_\perp > 0$ indicates an antiferromagnetic (AFM) interlayer ground state ($\Delta E_\perp = 2 J_\perp^{\mathrm{H}} S^2$ in a classical Heisenberg mapping $H = \sum_{\langle ij\rangle} J_{ij}^{\mathrm{H}} \mathbf{S}_i\cdot\mathbf{S}_j$). Similarly, in-plane magnetic coupling in 24-atom cells is reported as $\Delta E_\parallel = (E_{\mathrm{A\text{-}AFM}} - E_{\mathrm{G\text{-}AFM}})/8$ per in-plane $\mathrm{Ni\text{--}Ni}$ bond.
-
-Phase stability is evaluated via linear programming (\texttt{scripts/audit\_hull\_lp.py}) over a strictly projector-consistent 15-reference $\mathrm{La\text{--}Ba\text{--}Ni\text{--}O\text{--}F}$ base competing set (with $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ added as a 16th reference where noted) recalculated at $55\text{ Ry}$ PAW with \texttt{HUBBARD (ortho-atomic)} ($U_{\mathrm{Ni}} = 4.0\text{ eV}$) applied uniformly to every Ni-bearing phase: non-Ni references ($\mathrm{BaO}$, $\mathrm{La}_2\mathrm{O}_3$, $\mathrm{BaF}_2$, $\mathrm{LaOF}$, $\mathrm{LaF}_3$, isolated-box $\mathrm{O}_2$, $\mathrm{F}_2$), Ni-bearing binaries and ternaries ($\mathrm{PBE}+U$ variable-cell relaxed Type-II $[111]$ AFM $\mathrm{NiO}$, MACE-cell $\mathrm{NiF}_2$, fixed-cell AFM $I4/mmm$ $\mathrm{La}_2\mathrm{NiO}_4$, fixed-cell FM cubic $\mathrm{LaNiO}_3$, $\mathrm{PBE}+U$ variable-cell relaxed diamagnetic $2H\text{-}\mathrm{BaNiO}_3$, PBE-cell/$\mathrm{PBE}+U$-ion-relaxed diamagnetic $Cmcm$ $\mathrm{BaNiO}_2$, and fixed-cell fictitious untilted $0\text{ GPa}$ A-AFM $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$), and one fixed-cell quaternary ($1\text{D}$-AFM $Immm$ $\mathrm{La}_2\mathrm{BaNiO}_5$). We distinguish the nonnegative energy above the convex hull, $E_{\mathrm{hull}} = \max(0, \Delta E_{\mathrm{dec}})$, from the signed decomposition energy $\Delta E_{\mathrm{dec}} = E(\text{phase}) - E_{\mathrm{hull}}^{\mathrm{comp}}$ excluding the phase itself. Because omitted oxides, fluorides, and oxyfluorides ($\mathrm{BaNiF}_4$---whose hand-built trial structure failed validation and was excluded---$\mathrm{Ba}_2\mathrm{NiO}_3$, $\mathrm{La}_4\mathrm{Ni}_3\mathrm{O}_{10}$, $\mathrm{La}_2\mathrm{NiO}_3\mathrm{F}_2$, $\mathrm{Ba}_2\mathrm{NiO}_2\mathrm{F}_2$) can only lower the competing-phase hyperplane, the resulting $E_{\mathrm{hull}}$ of \lbnof\ is a \emph{lower bound}.
-
-\subsection{Tight-Binding Models and Pure-$D_{4h}$ Four-Orbital FLEX}
-Non-magnetic $55\text{ Ry}$ PAW band structures and projected densities of states (PDOS) were computed on $12\times 12\times 4$ $k$-meshes on MACE-relaxed $I4/mmm$ structures for uniform cross-compound tight-binding parametrization (and additionally verified on the $\mathrm{PBE}+U$-relaxed \lbnof\ cell on a $10\times 10\times 2$ NSCF mesh plus high-symmetry $k$-points, \texttt{v41\_ccce\_and\_pbeu\_bands.json}). For the oxyhalides and untilted $0\text{ GPa}$ \lno, each DFT band structure is mapped onto the four-orbital bilayer Hamiltonian $\{d_{z^2}^{(1)}, d_{x^2-y^2}^{(1)}, d_{z^2}^{(2)}, d_{x^2-y^2}^{(2)}\}$~\cite{Luo2023,Sakakibara2024} via four observables: $E_{z^2}^{\mathrm{b}}(M)$, $2|t_\perp^z|$, $W_{x^2-y^2}$, and $N_{z^2}(E_F)/N_{e_g}(E_F)$ (noting that the MACE \lbnof\ fit hits optimiser bounds at $t_{1z} = -0.02\text{ eV}$ and $t_{xz} = 0.03\text{ eV}$, and the LSAT fit misses $E_{z^2}^{\mathrm{b}}(M)$ by $0.13\text{ eV}$ while reusing the unstrained $N_{z^2}/N_{e_g} = 0.112$ target). For the high-pressure \lno\ FLEX benchmark, we adopt the literature $29.5\text{ GPa}$ tight-binding parameter set of Luo \textit{et al.}~\cite{Luo2023} ($t_\perp^z = -0.635\text{ eV}$, \texttt{LA3NI2O7\_20GPA\_TB}) rather than refitting our own $20\text{ GPa}$ DFT bands; thus the $0\text{ GPa}$ untilted control compares a 4-observable fit against a literature benchmark. As a cross-check, our $55\text{ Ry}$ PAW calculation for \snocl\ yields $|t_\perp^z| = 0.743\text{ eV}$, matching Ochi \textit{et al.}~\cite{Ochi2025} ($0.744\text{ eV}$).
-
-Self-consistent Matsubara FLEX calculations~\cite{Bickers1989,Takimoto2004,Ikeda2010,Sakakibara2024} were solved with the local Kanamori interaction ($U' = U - 2J_H$, $J' = J_H$) on $n_k\times n_k$ momentum grids and $n_\omega$ fermionic Matsubara frequencies using analytic $G_0(\mathbf{k},\tau)$ tail subtraction. To suppress double-counting shifts of $\Delta_{e_g}$, we subtract the orbital-diagonal average $\Sigma_{\mathrm{DC}} = \mathrm{diag}\!\left[\frac{1}{2}\mathrm{Re}\langle \Sigma(\mathbf{k}, -i\omega_{\max}) + \Sigma(\mathbf{k}, +i\omega_{\max})\rangle_{\mathbf{k}}\right]$ at the highest Matsubara endpoints at every iteration while adjusting $\mu$ to maintain electron count $n_e$. Fractional compositions ($y = 0.50, 0.70$) in FLEX are modeled via rigid-band filling of the $I4/mmm$ \lbnof\ tight-binding Hamiltonian. To prevent numerical divergence near a 2D magnetic instability, $\alpha_S = \max_{\mathbf{q}}\mathrm{eig}[\chi_0(\mathbf{q},0)U_s]$ is capped at $0.985$ by uniformly rescaling $U_s, U_c$ whenever $\alpha_S^{\mathrm{raw}} \ge 0.985$; every capped run is flagged with its effective coupling $U_{\mathrm{eff}}$ alongside uncapped lower-$U$ controls. Linearized Matsubara Eliashberg eigenvalues are extracted using exact full-$D_{4h}$ irrep projectors ($\sigma_x$, $\sigma_y$, $\sigma_d$, and horizontal bilayer mirror $\sigma_h$, eliminating $A_{2g}/B_{2g}$ and $\sigma_h$-odd mixing) solved with multi-eigenpair ARPACK ($k = 4$, tolerance $10^{-4}$, 150 max iterations), reporting explicit eigenvector overlaps with interlayer $s_\pm$ and $\cos k_x - \cos k_y$ ($d_{x^2-y^2}$) form factors (\texttt{scripts/run\_v41\_flex\_referee\_repro.py}).
-
-\section{Results}
-\subsection{Crystal Structure, Anion Ordering, and Lattice Stability}
-Full variable-cell $\mathrm{PBE}+U$ ($U_{\mathrm{Ni}} = 4.0\text{ eV}$, \texttt{ortho-atomic}, A-AFM) relaxation of $I4/mmm$ \lbnof\ (\texttt{v4\_lbnof\_pbeu\_vcrelax\_zmodes.json}, BFGS-converged at $50\text{ Ry}$, $3\times 3\times 1$ and verified at $55\text{ Ry}$, $6\times 6\times 2$ with residual hydrostatic pressure $P = +0.32\text{ kbar}$ and total force $0.0457\text{ eV/\AA}$) yields $a = 3.9142\text{ \AA}$ and $c = 22.6520\text{ \AA}$ (Table~\ref{tab:wyckoff}, standard $I4/mmm$ origin with $\mathrm{Ba}$ at $4e$ $z/c = 0.32939$, giving $d_{\mathrm{Ba\text{--}F}} = 2.815\text{ \AA}$ [$1\times$, along $c$] and $2.876\text{ \AA}$ [$4\times$, in-plane], and $d_{\mathrm{Ba\text{--}O}_{\mathrm{eq}}} = 2.699\text{ \AA}$ [$4\times$]), lowering the $55\text{ Ry}$ total energy by $2.27\text{ meV/atom}$ relative to the MACE-MP-0 cell ($a = 3.9130\text{ \AA}$, $c = 22.9292\text{ \AA}$). $\mathrm{PBE}+U$ relaxation confirms both structural motifs: a short inner apical bridge $d_{\mathrm{Ni\text{--}O}_{\mathrm{ap}}} = 1.9191\text{ \AA}$ ($0.039\text{ \AA}$ shorter than MACE's $1.958\text{ \AA}$) and an elongated outer apical fluorine distance $d_{\mathrm{Ni\text{--}F}} = 2.7273\text{ \AA}$ (vs.\ $2.747\text{ \AA}$ in MACE), with equatorial $d_{\mathrm{Ni\text{--}O}_{\mathrm{eq}}} = 1.9590\text{ \AA}$. The in-plane lattice constant matches commercial $\mathrm{SrTiO}_3(001)$ ($a = 3.905\text{ \AA}$) to $-0.24\%$ and $(\mathrm{LaAlO}_3)_{0.3}(\mathrm{Sr}_2\mathrm{AlTaO}_6)_{0.7}$ (LSAT, $a = 3.868\text{ \AA}$) to $-1.18\%$.
-
-\begin{table}[t]
-\centering
-\caption{Full $\mathrm{PBE}+U$ (\texttt{ortho-atomic}, $U_{\mathrm{Ni}}=4.0\text{ eV}$, A-AFM) variable-cell relaxed $I4/mmm$ (No.~139) aristotype parameters of \lbnof\ at $0\text{ GPa}$ ($a = 3.9142\text{ \AA}$, $c = 22.6520\text{ \AA}$; $55\text{ Ry}$ $6\times 6\times 2$ residual $P = +0.32\text{ kbar}$, $F_{\mathrm{tot}} = 0.0457\text{ eV/\AA}$; $d_{\mathrm{Ni\text{--}O}_{\mathrm{ap}}} = 1.9191\text{ \AA}$, $d_{\mathrm{Ni\text{--}F}} = 2.7273\text{ \AA}$, $d_{\mathrm{Ni\text{--}O}_{\mathrm{eq}}} = 1.9590\text{ \AA}$, $d_{\mathrm{Ba\text{--}F}} = 2.815\text{ \AA}$ [$1\times$] and $2.876\text{ \AA}$ [$4\times$]).}
-\label{tab:wyckoff}
-\scriptsize
-\begin{tabular}{llccc}
-\toprule
-Site & Wyckoff & $x$ & $y$ & $z/c$ \\
-\midrule
-$\mathrm{La}$ & $2b$ & $0$ & $0$ & $0.50000$ \\
-$\mathrm{Ba}$ & $4e$ & $0$ & $0$ & $0.32939$ \\
-$\mathrm{Ni}$ & $4e$ & $0$ & $0$ & $0.08472$ \\
-$\mathrm{O}_{\mathrm{ap}}$ & $2a$ & $0$ & $0$ & $0.00000$ \\
-$\mathrm{F}_{\mathrm{out}}$ & $4e$ & $0$ & $0$ & $0.20512$ \\
-$\mathrm{O}_{\mathrm{eq}}$ & $8g$ & $0$ & $0.5$ & $0.08854$ \\
-\bottomrule
-\end{tabular}
-\end{table}
+Here we evaluate whether centrosymmetric di-apical fluorination in \lbnofd\ ($I4/mmm$ aristotype and its rotated $Ccce$ subgroup, formal $\mathrm{Ni}^{2.5+}$ at $y = 0$) reproduces a straight, compressed $\mathrm{Ni\text{--}O}_{\mathrm{ap}}\text{--}\mathrm{Ni}$ bridge at $0\text{ GPa}$. We examine full $\mathrm{PBE}+U$ crystal geometry, bond-valence chemistry, anion site ordering, lattice distortions, convex-hull stability, interlayer magnetic exchange, and four-orbital fluctuation-exchange (FLEX) pairing competition alongside explicit negative controls.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{../results/phase10_anion_order_tilt_topotactic.png}
-\caption{\textbf{A.}~$\mathrm{PBE}+U$ ($55\text{ Ry}$, $U_{\mathrm{Ni}} = 4.0\text{ eV}$, \texttt{ortho-atomic}) configuration energies of three ordered anion arrangements in \lbnof\ (MACE-relaxed geometries), together with the 15-phase pure \texttt{ortho-atomic} hull summary. \textbf{B.}~Ab-initio $\mathrm{PBE}+U$ A-AFM energy curves at $0\text{ GPa}$ plotted against the inner bridge deviation $180^\circ - \angle(\mathrm{Ni\text{--}O}_{\mathrm{ap}}\text{--}\mathrm{Ni})$: 24-atom $M_{\mathrm{tet}}$ $Amam$ tilt ($4\times 4\times 2$, MACE cell), 12-atom $\Gamma$ $E_u$ on the MACE cell ($3\times 3\times 2$), and the converged $6\times 6\times 2$ $\Gamma$ $E_u$ point on the $\mathrm{PBE}+U$-relaxed cell ($+0.47\text{ meV/atom}$, gold diamond). Inset lists $\Gamma$ $z$-modes ($6\times 6\times 2$), the symmetry-constrained $Ccce$ (No.~68) relaxation on the $\mathrm{PBE}+U$ cell ($-9\text{ to }{-}13\text{ meV/f.u.}$ near $\theta \approx 5^\circ$, $180^\circ$ bridge enforced by $Ccce$ symmetry), and MACE-cell $M_{\mathrm{tet}}$ distortions.}
-\label{fig:anion_tilt}
+\includegraphics[width=\textwidth]{fig1_structure_bvs.pdf}
+\caption{\textbf{Crystal structure, rotational distortion, and bond-valence chemistry of $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ at $0\text{ GPa}$.} \textbf{a}, Single-bilayer slab ($0.68c$) from the full $\mathrm{PBE}+U$ variable-cell relaxed $I4/mmm$ cell ($a = 3.9142\text{ \AA}$, $c = 22.6520\text{ \AA}$, $Z = 2$), showing mirror-symmetric $\mathrm{NiO}_5$ square pyramids bridged by a compressed $180^\circ$ inner $\mathrm{Ni\text{--}O}_{\mathrm{ap}}$ bond ($1.919\text{ \AA}$) and non-bonding outer $\mathrm{Ni\cdots F}$ contacts ($2.727\text{ \AA}$, dashed). \textbf{b}, Top-down $ab$-plane projection of the lowest-energy tested distortion, orthorhombic $Ccce$ (No.~68, $a^0a^0c^-$, $\theta_{\mathrm{rot}} = 4.97^\circ$, $\Delta E = -9$ to $-13\text{ meV/f.u.}$), where out-of-phase equatorial rotations (exaggerated to $11^\circ$ for visibility) preserve the $180^\circ$ bridge by symmetry. \textbf{c}, Per-valence averaged bond-valence sums (BVS) on the $I4/mmm$ cell ($\mathrm{GII} = 0.234\text{ v.u.}$), highlighting severe $\mathrm{La}^{3+}$ underbonding ($2.26$ vs.\ $3.00\text{ v.u.}$, $-25\%$) and underbonded $\mathrm{F}^-$ ($0.85\text{ v.u.}$).}
+\label{fig:structure}
 \end{figure*}
 
-To test whether fluorine remains on the outer apical sites rather than entering the inner bridge or equatorial plane, we compared three ordered 12-atom MACE-relaxed configurations at $55\text{ Ry}$ $\mathrm{PBE}+U$ ($U_{\mathrm{Ni}} = 4.0\text{ eV}$, \texttt{ortho-atomic}, $6\times 6\times 2$; Fig.~\ref{fig:anion_tilt}A and Table~\ref{tab:stab}). Placing $\mathrm{F}^-$ on the inner apical bridge ($\mathrm{O}_{\mathrm{ap}} \leftrightarrow \mathrm{F}_{\mathrm{out}}$) costs $+0.811\text{ eV/f.u.}$ ($+67.5\text{ meV/atom}$), and placing $\mathrm{F}^-$ in the equatorial $\mathrm{NiO}_2$ plane costs $+0.835\text{ eV/f.u.}$ ($+69.6\text{ meV/atom}$). Raising the cutoff to $75\text{ Ry}$ shifts the inner-swap penalty by only $0.002\text{ eV/f.u.}$ (to $+0.809\text{ eV/f.u.}$), and reducing $U_{\mathrm{Ni}}$ to $3.0\text{ eV}$ raises it to $+0.883\text{ eV/f.u.}$ (Table~\ref{tab:conv}). In a dilute-limit Boltzmann estimate assuming $\Delta G \approx \Delta E$ (neglecting vibrational entropy and site-multiplicity factors $g \sim 2\text{--}4$), a $0.81\text{ eV}$ penalty corresponds to an equilibrium inner-site fluorine fraction of order $10^{-8}\text{--}10^{-7}$ at $523\text{ K}$, though real anion-ordering kinetics depend on the synthesis pathway.
+\section{Crystal structure, chemistry, and lattice stability}
+Full spin-polarized $\mathrm{PBE}+U$ ($U_{\mathrm{Ni}} = 4.0\text{ eV}$, A-AFM: ferromagnetic in-plane, antiferromagnetic interlayer) variable-cell relaxation of $I4/mmm$ \lbnof\ yields $a = 3.9142\text{ \AA}$ and $c = 22.6520\text{ \AA}$ (Fig.~\ref{fig:structure}a and Extended Data Table~1). The inner apical bridge compresses to $d_{\mathrm{Ni\text{--}O}_{\mathrm{ap}}} = 1.9191\text{ \AA}$---matching pressurized $20\text{ GPa}$ \lno---with equatorial $d_{\mathrm{Ni\text{--}O}_{\mathrm{eq}}} = 1.9590\text{ \AA}$. In contrast, outer apical fluorine recedes to $d_{\mathrm{Ni\text{--}F}} = 2.7273\text{ \AA}$, leaving $\mathrm{Ni}$ essentially five-coordinate ($\mathrm{NiO}_5$ square pyramids). Meanwhile, $\mathrm{Ba}^{2+}$ forms four short $\mathrm{Ba\text{--}O}_{\mathrm{eq}}$ bonds ($2.699\text{ \AA}$, shorter than $\mathrm{Ba\text{--}F}$ at $2.815$--$2.876\text{ \AA}$), pulling $\mathrm{O}_{\mathrm{eq}}$ outward by $0.087\text{ \AA}$ and buckling the $\mathrm{NiO}_2$ plane to $\angle(\mathrm{Ni\text{--}O}_{\mathrm{eq}}\text{--}\mathrm{Ni}) = 174.9^\circ$. The relaxed in-plane lattice matches $\mathrm{SrTiO}_3(001)$ ($a = 3.905\text{ \AA}$) to $-0.24\%$ and LSAT(001) ($a = 3.868\text{ \AA}$) to $-1.18\%$.
 
-\begin{table*}[t]
+Per-valence averaged bond-valence sums (BVS)~\cite{Brown2009} quantify the internal chemical strain (Fig.~\ref{fig:structure}c and Extended Data Table~1). The global instability index reaches $\mathrm{GII} = 0.234\text{ v.u.}$, exceeding Brown's $0.20\text{ v.u.}$ threshold for bulk instability. While $\mathrm{Ba}^{2+}$ ($2.11\text{ v.u.}$, $+5.5\%$, receiving $62\%$ of its valence from $\mathrm{O}_{\mathrm{eq}}$), $\mathrm{Ni}^{2.5+}$ ($2.62\text{ v.u.}$, $+4.8\%$, midpoint of $\mathrm{Ni}^{2+} = 2.29$ and $\mathrm{Ni}^{3+} = 2.95$), $\mathrm{O}_{\mathrm{ap}}$ ($1.92\text{ v.u.}$), and $\mathrm{O}_{\mathrm{eq}}$ ($2.02\text{ v.u.}$) lie within $6\%$ of formal valences, $\mathrm{La}^{3+}$ in the stretched 12-coordinate $2b$ cavity is severely underbonded at $2.26\text{ v.u.}$ ($-25\%$). Outer $\mathrm{F}^-$ is also underbonded at $0.85\text{ v.u.}$ ($-15\%$) because the $2.727\text{ \AA}$ $\mathrm{Ni\cdots F}$ contact contributes only $0.046\text{ v.u.}$ This severe $\mathrm{La}^{3+}$ underbonding drives rotational lattice instability, while bulk metastability is quantified directly by convex-hull thermodynamics below.
+
+Anion site ordering is strongly selective (Fig.~\ref{fig:stability}a). On MACE-relaxed ionic geometries at $55\text{ Ry}$ $\mathrm{PBE}+U$, moving $\mathrm{F}^-$ onto the inner $\mathrm{Ni\text{--}O}_{\mathrm{ap}}\text{--}\mathrm{Ni}$ bridge costs $+0.811\text{ eV/f.u.}$ ($+0.809\text{ eV/f.u.}$ at $75\text{ Ry}$; $+0.883\text{ eV/f.u.}$ at $U = 3\text{ eV}$), and swapping $\mathrm{F}^-$ into the equatorial $\mathrm{NiO}_2$ plane costs $+0.835\text{ eV/f.u.}$ Thus, $\mathrm{F}^-$ remains cleanly outside the bilayer if the phase forms. We have not yet tested $\mathrm{La}^{3+}/\mathrm{Ba}^{2+}$ cation inversion between $2b$ and $4e$ sites, which could partially relieve the $\mathrm{La}^{3+}$ underbonding and must be checked next.
+
+\begin{figure*}[t]
 \centering
-\caption{Calculated $55/50\text{ Ry}$ $\mathrm{PBE}+U$ (\texttt{ortho-atomic}, $U_{\mathrm{Ni}}=4.0\text{ eV}$) anion-ordering, lattice-distortion, and 15-reference base \texttt{ortho-atomic} $\mathrm{La\text{--}Ba\text{--}Ni\text{--}O\text{--}F}$ hull energetics of \lbnof\ (provenance: \texttt{v4\_lbnof\_pbeu\_vcrelax\_zmodes.json}, \texttt{v41\_ccce\_relax\_pbeu.json}, \texttt{v4\_m\_modes\_4x4x2\_and\_dos.json}, \texttt{hull\_lp\_audit.json}).}
-\label{tab:stab}
+\includegraphics[width=\textwidth]{fig2_stability_exchange.pdf}
+\caption{\textbf{Anion site preference, bridge-tilt stability, and interlayer magnetic exchange.} \textbf{a}, $\mathrm{PBE}+U$ configuration energies ($55\text{ Ry}$, $U_{\mathrm{Ni}} = 4.0\text{ eV}$, MACE-relaxed ionic coordinates) showing a $+0.811\text{ eV/f.u.}$ preference for outer-apical $\mathrm{F}^-$ over inner-bridge or equatorial occupancy. \textbf{b}, Energy cost of bridge-bending modes versus deviation from $180^\circ$: frozen $M_{\mathrm{tet}}$ $Amam$ tilting (green) and converged $\Gamma$ $E_u$ on the $\mathrm{PBE}+U$ cell (gold diamond, $+0.47\text{ meV/atom}$) are positive, contrasting with $Amam$-buckled ambient \lno\ ($168^\circ$, red dashed line). The blue band marks the orthorhombic $Ccce$ rotation range ($-0.75$ to $-1.09\text{ meV/atom}$). \textbf{c}, Interlayer AFM splitting $\Delta E_\perp$ across ambient oxyfluorides (MACE cells except labeled $\mathrm{PBE}+U$ \lbnof) and fixed-geometry \lno\ benchmarks (\texttt{ortho-atomic}, $U_{\mathrm{Ni}} = 4.0\text{ eV}$). Bilayer oxyfluorides reach $2.71$--$4.38\times$ $20\text{ GPa}$ \lno\ (purple dashed line), whereas trilayer $\mathrm{La}_2\mathrm{Ba}_2\mathrm{Ni}_3\mathrm{O}_8\mathrm{F}_2$ flips ferromagnetic.}
+\label{fig:stability}
+\end{figure*}
+
+Direct $\mathrm{PBE}+U$ distortion checks separate bridge bending from in-plane rotations (Fig.~\ref{fig:stability}b and Extended Data Table~3). On the $\mathrm{PBE}+U$-relaxed cell, tested $\Gamma$-point displacements are strictly positive ($E_u$: $+0.47$, $B_{1g}$: $+2.40$, $A_{2u}$: $+7.00\text{ meV/atom}$). At the zone boundary $M_{\mathrm{tet}}$, frozen $Amam$ tilts ($+1.32$ and $+4.04\text{ meV/atom}$ at $176.3^\circ$ and $172.6^\circ$) and $\mathrm{O}_{\mathrm{in}}/\mathrm{La}$ counter-displacements ($+2.88\text{ meV/atom}$) are also positive on the MACE cell. However, out-of-phase $c$-axis rotation ($a^0a^0c^-$ in Glazer notation) is unstable: symmetry-preserving 24-atom $\mathrm{PBE}+U$ ionic relaxation on the $\sqrt{2}\times\sqrt{2}\times 1$ primitive cell ($Z_{\mathrm{prim}} = 2$, corresponding to the 48-atom $Z_{\mathrm{conv}} = 4$ C-centered orthorhombic cell in the $Bbeb$ setting of space group $Ccce$, No.~68, point group $mmm$) lowers the energy by $-9$ to $-13\text{ meV/f.u.}$ ($-0.75$ to $-1.09\text{ meV/atom}$) near $\theta_{\mathrm{rot}} = 4.97^\circ$ (Fig.~\ref{fig:structure}b). This rotation raises $\mathrm{BVS}(\mathrm{La})$ only slightly from $2.26$ to $2.32\text{ v.u.}$ Because $\mathrm{O}_{\mathrm{ap}}$ sits on a $222$ Wyckoff site in $Ccce$, the $180^\circ$ bridge ($d_{\mathrm{Ni\text{--}O}_{\mathrm{ap}}} = 1.9227\text{ \AA}$) is enforced by symmetry; coupled rotation--tilt instabilities ($A2_1am$) and full-zone $\mathrm{PBE}+U$ phonons remain untested.
+
+Thermodynamically, bulk \lbnof\ is clearly metastable. On a projector-consistent 15-reference \texttt{ortho-atomic} $\mathrm{La\text{--}Ba\text{--}Ni\text{--}O\text{--}F}$ base hull (Extended Data Table~3), $\mathrm{PBE}+U$-relaxed \lbnof\ sits at $E_{\mathrm{hull}} = 78.0\text{ meV/atom}$, decomposing to $\mathrm{BaF}_2 + \frac{1}{2}\mathrm{BaNiO}_2 + \frac{1}{2}(2H\text{-}\mathrm{BaNiO}_3) + \frac{1}{2}\mathrm{La}_2\mathrm{O}_3 + \mathrm{NiO}$. Adding MACE-relaxed inner-vacancy $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ as a 16th reference raises $E_{\mathrm{hull}}$ to $78.4\text{ meV/atom}$ (decomposing to $\mathrm{BaF}_2 + \frac{1}{3}(2H\text{-}\mathrm{BaNiO}_3) + \frac{1}{3}\mathrm{La}_2\mathrm{O}_3 + \frac{1}{3}\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6 + \mathrm{NiO}$). Because known competing phases such as $\mathrm{La}_2\mathrm{NiO}_3\mathrm{F}_2$~\cite{Wissel2018} and $\mathrm{BaNiF}_4$ are omitted, $78.0$--$78.4\text{ meV/atom}$ is a lower bound, while fixed-cell calibration diagnostics on known oxides ($\mathrm{La}_2\mathrm{NiO}_4$, $\mathrm{La}_2\mathrm{BaNiO}_5$, $R\bar{3}c$ $\mathrm{LaNiO}_3$) show $+44$ to $+49\text{ meV/atom}$ offset from unrelaxed geometries. Moreover, although $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6 + \mathrm{CuF}_2 \to \lbnof + \mathrm{CuO}$ is exothermic ($\Delta H = -1.85\text{ eV/f.u.}$), inner-vacancy $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ requires inter-site anion reorganization rather than site-preserving topotactic fluorination (which in RP nickelates typically inserts interstitial $\mathrm{F}^-$ rather than performing apical substitution~\cite{Wissel2018}). Equilibrium bulk synthesis will likely segregate $\mathrm{BaF}_2$, favoring layer-by-layer epitaxy (MBE or PLD) on $\mathrm{SrTiO}_3(001)$ or LSAT(001).
+
+\section{Interlayer magnetic exchange across the family}
+To compare interlayer coupling without spin-normalization ambiguity, we report the direct splitting $\Delta E_\perp = (E_{\mathrm{FM}} - E_{\mathrm{A\text{-}AFM}})/N_{\mathrm{bridge}}$ under identical \texttt{ortho-atomic} $\mathrm{PBE}+U$ settings (Fig.~\ref{fig:stability}c and Extended Data Table~2). In $I4/mmm$ \lbnof, $\Delta E_\perp = +153.5\text{ meV/bridge}$ ($|m_{\mathrm{Ni}}| = 1.59\ \mu_B$), which is $3.37$ times fixed-geometry $20\text{ GPa}$ \lno\ ($+45.5\text{ meV/bridge}$) in \texttt{ortho-atomic} projectors (and $2.54$ times, $+250.3$ vs.\ $+98.4\text{ meV/bridge}$, in \texttt{atomic} projectors). Cutoff refinement to $75\text{ Ry}$ changes $\Delta E_\perp$ by $0.01\text{ meV/bridge}$, while $U_{\mathrm{Ni}} = 3 \to 5\text{ eV}$ scales $\Delta E_\perp$ from $+216.9$ to $+97.8\text{ meV/bridge}$, consistent with $t_\perp^2/U$ superexchange. In a 24-atom cell, A-AFM beats checkerboard G-AFM (antiferromagnetic in-plane and interlayer) by $+24.3\text{ meV/atom}$ ($\Delta E_\parallel = (E_{\mathrm{A\text{-}AFM}} - E_{\mathrm{G\text{-}AFM}})/8 = -72.9\text{ meV/bond}$, favoring in-plane FM), though double-stripe $(\pi/2,\pi/2)$ spin-density-wave order remains untested.
+
+Three chemical trends emerge across the \texttt{ortho-atomic} oxyfluoride series (Fig.~\ref{fig:stability}c, spanning $2.71$--$4.38\times$ $20\text{ GPa}$ \lno):
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\item \textit{Spacer-size compression:} On consistent MACE-relaxed cells, replacing $\mathrm{Sr}^{2+}$ with larger $\mathrm{Ba}^{2+}$ expands $a$ ($3.875 \to 3.893 \to 3.913\text{ \AA}$) while compressing the inner bridge ($1.981 \to 1.971 \to 1.958\text{ \AA}$), raising $\Delta E_\perp$ monotonically from $+123.2$ ($\mathrm{LaSr}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$) to $+132.9$ ($\mathrm{LaBaSrNi}_2\mathrm{O}_5\mathrm{F}_2$) to $+152.2\text{ meV/bridge}$ (\lbnof; $+153.5$ upon full $\mathrm{PBE}+U$ relaxation). Smaller $\mathrm{Y}^{3+}$ destabilizes the lattice in $300\text{ K}$ MACE MD ($0.378\text{ \AA}$ RMSD vs.\ $0.219\text{ \AA}$ for \lbnof).
+\item \textit{Electron doping:} Substituting one of four $\mathrm{Ba}$ sites with $\mathrm{La}$ in an unrelaxed 24-atom supercell ($y = 0.50$, $\mathrm{La}_{1.5}\mathrm{Ba}_{1.5}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$) increases $\Delta E_\perp$ to $+199.4\text{ meV/bridge}$ ($4.38\times$ $20\text{ GPa}$ \lno) with finite DOS at $E_F$ ($0.514\text{ states/eV/f.u.}$ at $0.136\text{ eV}$ Gaussian broadening) and a non-integer net cell magnetization ($-0.28\ \mu_B$ per 24-atom supercell), indicating metallicity.
+\item \textit{Bilayer specificity:} Extending outer fluorination to the trilayer $\mathrm{La}_2\mathrm{Ba}_2\mathrm{Ni}_3\mathrm{O}_8\mathrm{F}_2$ ($E_{\mathrm{hull}} = 86.3\text{ meV/atom}$) flips interlayer exchange ferromagnetic ($\Delta E_\perp = -47.6\text{ meV/bridge}$).
+\end{enumerate}
+Interlayer exchange inside the rotated $Ccce$ cell has not yet been evaluated (see Methods).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_bands_fermi.pdf}
+\caption{\textbf{Electronic band structure and Fermi-surface evolution of $I4/mmm$ $\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$.} \textbf{a}, Exact four-orbital tight-binding bands used in $\mathrm{PBE}+U$-geometry FLEX ($E_{z^2}^{\mathrm{b}}(M) = -0.666\text{ eV}$), colored by orbital weight (blue, $d_{x^2-y^2}$; orange, $d_{z^2}$), overlaid with $55\text{ Ry}$ PAW DFT eigenvalues at $\Gamma$, $X$, $M$, and $M/2$ (diamonds) and canonical $29.5\text{ GPa}$ \lno\ bands~\cite{Luo2023} (gray dashed lines). Outer apical $\mathrm{F}^-$ pushes the DFT $d_{z^2}$ bonding edge at $M$ to $-0.784\text{ eV}$, removing the $\gamma$ hole pocket; residual TB--DFT mismatch is visible at $X$ ($0.42\text{ eV}$) and $M$ ($0.12\text{ eV}$). \textbf{b}, Two-dimensional Fermi surfaces at $y = 0$: \lbnof\ (solid blue) retains only $\alpha$ and $\beta$ sheets, whereas $29.5\text{ GPa}$ \lno\ (dashed) hosts a $\gamma$ pocket around $M$. \textbf{c}, Rigid-band electron doping from $y = 0$ ($n_{x^2-y^2} = 0.45$, $n_{z^2} = 1.05$/Ni) to $y = 0.7$ ($n_{x^2-y^2} = 0.68$, $n_{z^2} = 1.17$/Ni) expands the $\alpha$ pocket.}
+\label{fig:bands}
+\end{figure*}
+
+\section{Electronic structure and FLEX pairing competition}
+Replacing outer $\mathrm{O}^{2-}$ with non-bonding $\mathrm{F}^-$ at $2.727\text{ \AA}$ reshapes the $\mathrm{Ni}$ $e_g$ crystal field (Fig.~\ref{fig:bands}). Non-magnetic $55\text{ Ry}$ PAW calculations on the $\mathrm{PBE}+U$-relaxed $I4/mmm$ cell place the $d_{z^2}$ bonding band edge at $E_{z^2}^{\mathrm{b}}(M) = -0.784\text{ eV}$, with $|t_\perp^z(M)| = 0.612\text{ eV}$ and $W_{x^2-y^2} = 3.541\text{ eV}$. The $\gamma$ hole pocket around $M$ disappears completely (Fig.~\ref{fig:bands}b), leaving a Fermi surface with $77.2\%$ $\mathrm{Ni}$ $3d_{x^2-y^2}$ character ($88.8\%$ on the MACE cell, $E_{z^2}^{\mathrm{b}}(M) = -0.885\text{ eV}$). In exact diagonalization of our $\mathrm{PBE}+U$ tight-binding model, rigid-band doping from $y = 0$ to $y = 0.7$ increases $n_{x^2-y^2}$ from $0.45$ to $0.68\ e^-/\mathrm{Ni}$ while $n_{z^2}$ rises from $1.05$ to $1.17\ e^-/\mathrm{Ni}$ (Fig.~\ref{fig:bands}c); in the MACE model at $y = 0.7$, $\mu$ reaches the bottom of the flat $d_{z^2}$ antibonding band, dropping the Fermi-level $d_{x^2-y^2}$ fraction sharply and driving a near-Stoner magnetic instability.
+
+To probe spin-fluctuation pairing channels on the $I4/mmm$ aristotype (note that band folding from $Ccce$ rotation is omitted), we solved self-consistent four-orbital Matsubara FLEX with full-$D_{4h}$ projectors separating $A_{1g}$ ($s_\pm$) from $B_{1g}$ ($d_{x^2-y^2}$) channels (Fig.~\ref{fig:flex} and Extended Data Table~4). Three severe limitations qualify every FLEX number:
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\item \textit{Non-discriminating \lno\ control:} The fictitious untilted $0\text{ GPa}$ $I4/mmm$ \lno\ control yields $\lambda_{s_\pm} = 0.615 \to 0.621$ ($n_k = 12 \to 24$), matching or exceeding the canonical $29.5\text{ GPa}$ \lno\ model ($0.52 \to 0.61$; Fig.~\ref{fig:flex}a, hatched). Single-site FLEX therefore cannot predict absolute $T_c$.
+\item \textit{Matsubara cutoff drift:} At $T = 100\text{ K}$, uniform imaginary-time grids remain unconverged in $n_\omega$: for $29.5\text{ GPa}$ \lno, $\lambda_{s_\pm}$ rises from $0.26 \to 0.52 \to 0.78$ across $n_\omega = 64 \to 128 \to 256^\dagger$ (failing to converge at $256$), and undoped \lbnof\ shows flat eigenvalues from $200\text{ K}$ to $100\text{ K}$ ($0.592 \to 0.592$).
+\item \textit{Correction on \snocl:} While our $55\text{ Ry}$ PAW calculation matches Ochi \textit{et al.}'s~\cite{Ochi2025} $|t_\perp^z|$ ($0.743$ vs.\ $0.744\text{ eV}$), v1.0 hardcoded $\varepsilon_z = -1.50\text{ eV}$ to mimic the insulating resistivity of Ref.~\cite{Yamane2025}. Because photoemission and full DFT~\cite{Goban2026} establish intrinsic metallicity in \snocl, we remove it as an insulating control in v2.0.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_flex_pairing.pdf}
+\caption{\textbf{Pure-$D_{4h}$ four-orbital FLEX pairing competition and band-fit sensitivity at $T = 100\text{ K}$.} \textbf{a}, Linearized Eliashberg eigenvalues $\lambda$ decomposed into $A_{1g}$ ($s_\pm$, blue) and $B_{1g}$ ($d_{x^2-y^2}$, green) channels ($U = 2.6\text{ eV}$, $J_H/U = 0.15$, $n_k = 12$, $n_\omega = 128$, MACE 4-observable TB fits). Hatched bars show the untilted $0\text{ GPa}$ \lno\ negative control ($\lambda_{s_\pm} = 0.615$ at $n_k = 12$, dotted line; $0.621$ at $n_k = 24$). Asterisk ($^*$) marks the Stoner-capped run ($\alpha_S = 0.985$, $U_{\mathrm{eff}} \approx 1.83\text{ eV}$). \textbf{b}, Three-point doping evolution ($y = 0, 0.5, 0.7$) comparing MACE fits (filled symbols, solid lines) against $\mathrm{PBE}+U$ fits (open symbols, dashed lines). While $B_{1g}$ overtakes $s_\pm$ at $y = 0.7$ on the MACE fit ($0.78 > 0.55$ capped; $0.74 > 0.52$ uncapped at $U = 1.8\text{ eV}$, filled triangles), $s_\pm$ remains leading at every doping on the $\mathrm{PBE}+U$ fit ($y = 0.5$: $0.58$ vs.\ $0.41$; $y = 0.7$: $0.66$ vs.\ $0.62$ capped and $0.44$ vs.\ $0.34$ uncapped, open triangles).}
+\label{fig:flex}
+\end{figure*}
+
+Within these limits, FLEX shows a band-model-sensitive channel competition (Fig.~\ref{fig:flex}b). At $y = 0$, stoichiometric \lbnof\ is cleanly $s_\pm$-leading ($\lambda_{s_\pm} = 0.59$ vs.\ $\lambda_{B_{1g}} = 0.12$), closely tracking both the chloride analog $\mathrm{LaSr}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{Cl}_2$ ($0.56$ vs.\ $0.13$) and compressively strained \lbnof\ on LSAT ($0.60$ vs.\ $0.12$). Under rigid-band electron doping to $y = 0.7$, $\lambda_{B_{1g}}$ overtakes $s_\pm$ on the MACE 4-observable fit ($0.78 > 0.55$ capped at $U = 2.6\text{ eV}$, $d$-overlap $0.87$; $0.74 > 0.52$ uncapped at $U = 1.8\text{ eV}$), aided by the antibonding $d_{z^2}$ band edge noted above. On the $\mathrm{PBE}+U$ 4-observable fit, however, $s_\pm$ stays ahead at all tested fillings ($y = 0.5$: $0.58 > 0.41$; $y = 0.7$: $0.66 > 0.62$ capped and $0.44 > 0.34$ uncapped). Because the 4-observable $\mathrm{PBE}+U$ fit itself carries a $0.42\text{ eV}$ error at $X$ and $+37\%$ error in $N_{z^2}/N_{e_g}$ (Fig.~\ref{fig:bands}a), resolving the leading symmetry requires Wannier90 downfolding.
+
+\section{Discussion and open questions}
+Centrosymmetric outer-apical fluorination achieves three clear structural and magnetic targets at $0\text{ GPa}$: strong outer $\mathrm{F}^-$ ordering ($+0.81\text{ eV/f.u.}$), a compressed $1.919\text{ \AA}$ inner $\mathrm{Ni\text{--}O}_{\mathrm{ap}}$ bridge, and $3.37\times$ enhanced interlayer AFM exchange relative to $20\text{ GPa}$ \lno. Four concrete gaps prevent any claim of a realized ambient superconductor and define the next steps:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\item \textit{Crystal chemistry and hull calibration:} The $-25\%$ underbonding of $\mathrm{La}^{3+}$ ($\mathrm{GII} = 0.234\text{ v.u.}$) and $E_{\mathrm{hull}} \ge 78.0\text{ meV/atom}$ motivate testing $\mathrm{La}/\mathrm{Ba}$ cation site-swapping, relaxing the unrelaxed hull diagnostics ($\mathrm{La}_2\mathrm{NiO}_4$, $\mathrm{La}_2\mathrm{BaNiO}_5$, $R\bar{3}c$ $\mathrm{LaNiO}_3$), adding $\mathrm{La}_2\mathrm{NiO}_3\mathrm{F}_2$ and $\mathrm{BaNiF}_4$, and screening smaller spacers ($\mathrm{Sr}^{2+}$, $\mathrm{Ca}^{2+}$).
+\item \textit{Lattice and magnetic stability in $Ccce$:} Testing coupled rotation--tilt modes ($A2_1am$) on the $\mathrm{PBE}+U$ cell, evaluating $\Delta E_\perp$ inside $Ccce$, and running full-BZ $\mathrm{PBE}+U$ phonons are required to verify dynamical stability.
+\item \textit{Wannier downfolding and strong correlations:} Replacing 4-observable fits with Wannier90 models on the folded $Ccce$ cell and using converged Matsubara grids (e.g., sparse-IR) or cluster-DMFT/$t\text{--}J\text{--}J_\perp$ solvers is needed to settle pairing symmetry and $T_c$.
+\item \textit{Kinetic epitaxial synthesis:} Because bulk equilibrium favors $\mathrm{BaF}_2$ segregation, layer-by-layer MBE/PLD growth on $\mathrm{SrTiO}_3(001)$ ($-0.24\%$) or LSAT(001) ($-1.18\%$) is the primary experimental test.
+\end{enumerate}
+
+\begin{thebibliography}{20}
+\footnotesize
+\setlength{\itemsep}{1.1pt}
+\setlength{\parskip}{0pt}
+\bibitem{Sun2023} H.~Sun \textit{et al.}, Nature \textbf{621}, 493--498 (2023).
+\bibitem{Luo2023} Z.~Luo \textit{et al.}, Phys.\ Rev.\ Lett.\ \textbf{131}, 126001 (2023).
+\bibitem{Sakakibara2024} H.~Sakakibara \textit{et al.}, Phys.\ Rev.\ Lett.\ \textbf{132}, 106002 (2024).
+\bibitem{Zhang2024} Y.~Zhang \textit{et al.}, Nat.\ Commun.\ \textbf{15}, 2470 (2024).
+\bibitem{Ko2025} E.~K.~Ko \textit{et al.}, Nature \textbf{638}, 935--940 (2025).
+\bibitem{Wang2024} G.~Wang \textit{et al.}, Phys.\ Rev.\ X \textbf{14}, 011040 (2024).
+\bibitem{Wang2024rev} M.~Wang \textit{et al.}, Chin.\ Phys.\ Lett.\ \textbf{41}, 077402 (2024).
+\bibitem{Wu2024} S.-Q.~Wu \textit{et al.}, arXiv:2403.11713 (2024).
+\bibitem{Yamane2025} K.~Yamane \textit{et al.}, Acta Crystallogr.\ C \textbf{81}, 259--265 (2025).
+\bibitem{Ochi2025} M.~Ochi, H.~Sakakibara, H.~Usui, and K.~Kuroki, Phys.\ Rev.\ B \textbf{111}, 064511 (2025).
+\bibitem{Goban2026} R.~Goban \textit{et al.}, J.\ Phys.\ Soc.\ Jpn.\ \textbf{95}, 124711 (2026), arXiv:2611.30088.
+\bibitem{Brown2009} I.~D.~Brown, Chem.\ Rev.\ \textbf{109}, 6858--6919 (2009); N.~E.~Brese and M.~O'Keeffe, Acta Crystallogr.\ B \textbf{47}, 192--197 (1991).
+\bibitem{Wissel2018} K.~Wissel \textit{et al.}, Inorg.\ Chem.\ \textbf{57}, 6549--6560 (2018).
+\bibitem{Giannozzi2017} P.~Giannozzi \textit{et al.}, J.\ Phys.: Condens.\ Matter \textbf{29}, 465901 (2017).
+\bibitem{Perdew1996} J.~P.~Perdew, K.~Burke, and M.~Ernzerhof, Phys.\ Rev.\ Lett.\ \textbf{77}, 3865 (1996).
+\bibitem{Batatia2024} I.~Batatia \textit{et al.}, arXiv:2401.00096 (2024).
+\bibitem{Dudarev1998} S.~L.~Dudarev \textit{et al.}, Phys.\ Rev.\ B \textbf{57}, 1505 (1998).
+\bibitem{Bickers1989} N.~E.~Bickers, D.~J.~Scalapino, and S.~R.~White, Phys.\ Rev.\ Lett.\ \textbf{62}, 961 (1989).
+\bibitem{Takimoto2004} T.~Takimoto, T.~Hotta, and K.~Ueda, Phys.\ Rev.\ B \textbf{69}, 104504 (2004).
+\bibitem{Ikeda2010} H.~Ikeda, R.~Arita, and J.~Kune\v{s}, Phys.\ Rev.\ B \textbf{81}, 054502 (2010).
+\end{thebibliography}
+
+% =============================================================================
+% METHODS (PAGE 6)
+% =============================================================================
+\clearpage
+\section*{Methods}
+
+\subsection{Density functional theory (\texorpdfstring{$\mathrm{DFT}+U$}{DFT+U}) and MACE MD}
+{\sloppy
+Spin-polarized $\mathrm{DFT}+U$ calculations used \textsc{Quantum ESPRESSO} 7.2~\cite{Giannozzi2017} with PBE~\cite{Perdew1996} and PSLibrary PAW datasets ({\footnotesize\nolinkurl{La.pbe-spfn-kjpaw_psl.1.0.0}}, {\footnotesize\nolinkurl{Ba.pbe-spn-kjpaw_psl.1.0.0}}, {\footnotesize\nolinkurl{Ni.pbe-n-kjpaw_psl.0.1}}, {\footnotesize\nolinkurl{O.pbe-n-kjpaw_psl.1.0.0}}, {\footnotesize\nolinkurl{F.pbe-n-kjpaw_psl.1.0.0}}, {\footnotesize\nolinkurl{Cu.pbe-dn-kjpaw_psl.1.0.0}}, {\footnotesize\nolinkurl{Sr.pbe-spn-kjpaw_psl.1.0.0}}, and {\footnotesize\nolinkurl{Y.pbe-spn-kjpaw_psl.1.0.0}}). Production runs used $55\text{ Ry}$ wavefunction and $440\text{ Ry}$ charge-density cutoffs ($75/600\text{ Ry}$ convergence check), Methfessel--Paxton smearing of $0.015\text{ Ry}$, and SCF threshold $10^{-7}\text{ Ry}$. Dudarev's $\mathrm{DFT}+U$~\cite{Dudarev1998} used $U_{\mathrm{Ni}} = 4.0\text{ eV}$ ($U_{\mathrm{Cu}} = 4.0\text{ eV}$ in $\mathrm{CuO}/\mathrm{CuF}_2$) with \texttt{HUBBARD (ortho-atomic)} projectors across main comparisons, supplemented by $U \in \{3, 4, 5\}\text{ eV}$ and \texttt{atomic} cross-checks.\par}
+
+$\Gamma$-centered $k$-meshes were: $6\times 6\times 2$ for 12-atom SCFs and $\mathrm{PBE}+U$ $\Gamma$-mode checks; $3\times 3\times 1$ ($50\text{ Ry}$) for 12-atom variable-cell relaxation (verified at $55\text{ Ry}$, $6\times 6\times 2$: $P = +0.32\text{ kbar}$, $F_{\mathrm{tot}} = 0.0457\text{ eV/\AA}$); $3\times 3\times 2$ ($50\text{ Ry}$) for the MACE-cell 12-atom $\Gamma$ dynamical matrix; $4\times 4\times 2$ ($50\text{ Ry}$) for 24-atom $Amam$ tilts and the $y = 0.50$ supercell; and $3\times 3\times 1$ ($50\text{ Ry}$) for 24-atom $Ccce$ ionic relaxation ($F_{\mathrm{tot}} = 0.029\text{ eV/\AA}$; $I4/mmm$ reference force $0.144\text{ eV/\AA}$, giving the $-9$ to $-13\text{ meV/f.u.}$ range near $\theta = 4.97^\circ$), G-AFM, and $M_{\mathrm{tet}}$ $\mathrm{O}_{\mathrm{in}}/\mathrm{La}$ checks. An initial FM SCF inside $Ccce$ seeded from the A-AFM charge density collapsed to a non-magnetic state ($|m| = 0$) and is flagged invalid in the provenance JSON. Four coarse-mesh ($2\times 2\times 1$) $M_{\mathrm{tet}}$ modes are flagged unverified in Extended Data Table~3 because $a^0a^0c^-$ shifted by $-1.29\text{ meV/atom}$ at $3\times 3\times 1$. Pre-relaxations and $10\text{ ps}$ $300\text{ K}$ NVT MD ($2.5\text{ fs}$ step, 48-atom $2\times 2\times 1$ cells) used MACE-MP-0~\cite{Batatia2024}, which serves only as a coarse filter because MACE-MP-0 oversoftens harmonic phonons of both \lbnof\ and $20\text{ GPa}$ \lno.
+
+\subsection{Convex hull and bond-valence sums}
+Phase stability was computed via linear programming (\texttt{scripts/audit\_hull\_lp.py}) over a projector-consistent 15-reference $55\text{ Ry}$ \texttt{ortho-atomic} ($U_{\mathrm{Ni}} = 4.0\text{ eV}$) base set ($\mathrm{BaO}$, $\mathrm{La}_2\mathrm{O}_3$, $\mathrm{BaF}_2$, $\mathrm{LaOF}$, $\mathrm{LaF}_3$, $\mathrm{O}_2$, $\mathrm{F}_2$, $\mathrm{PBE}+U$ vc-relaxed AFM-II $\mathrm{NiO}$, MACE-cell $\mathrm{NiF}_2$, fixed-cell AFM $\mathrm{La}_2\mathrm{NiO}_4$, fixed-cell FM cubic $\mathrm{LaNiO}_3$, $\mathrm{PBE}+U$ vc-relaxed $2H\text{-}\mathrm{BaNiO}_3$, PBE-cell/$\mathrm{PBE}+U$-ion-relaxed $Cmcm$ $\mathrm{BaNiO}_2$, fixed-cell untilted $0\text{ GPa}$ \lno, and fixed-cell $Immm$ $\mathrm{La}_2\mathrm{BaNiO}_5$), plus $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ as a 16th reference where noted. A hand-built $\mathrm{BaNiF}_4$ trial failed geometric validation and was excluded. Bond-valence sums used $s_{ij} = \exp[(R_0 - d_{ij})/b]$ with $b = 0.37\text{ \AA}$ and tabulated parameters~\cite{Brown2009}: $R_0(\mathrm{La}^{3+}\text{--}\mathrm{O}) = 2.172$, $R_0(\mathrm{Ba}^{2+}\text{--}\mathrm{O}) = 2.285$, $R_0(\mathrm{Ba}^{2+}\text{--}\mathrm{F}) = 2.188$, and per-valence averaged $\mathrm{Ni}^{2+}/\mathrm{Ni}^{3+}$ bond valences using $R_0(\mathrm{Ni}^{2+}\text{--}\mathrm{O}) = 1.654$, $R_0(\mathrm{Ni}^{3+}\text{--}\mathrm{O}) = 1.750$, $R_0(\mathrm{Ni}^{2+}\text{--}\mathrm{F}) = 1.596$, and $R_0(\mathrm{Ni}^{3+}\text{--}\mathrm{F}) = 1.580\text{ \AA}$. The global instability index is $\mathrm{GII} = [\frac{1}{N}\sum_{i=1}^{N}(V_i^{\mathrm{BVS}} - V_i^{\mathrm{formal}})^2]^{1/2}$ over the $N = 12$ atoms per formula unit.
+
+\subsection{Tight-binding fits and pure-\texorpdfstring{$D_{4h}$}{D4h} FLEX}
+Non-magnetic $55\text{ Ry}$ PAW bands and PDOS were computed on $12\times 12\times 4$ $k$-meshes on MACE-relaxed cells and verified on the $\mathrm{PBE}+U$-relaxed \lbnof\ cell ($10\times 10\times 2$ NSCF). Each band structure was mapped onto the four-orbital bilayer Hamiltonian $\{d_{z^2}^{(1)}, d_{x^2-y^2}^{(1)}, d_{z^2}^{(2)}, d_{x^2-y^2}^{(2)}\}$~\cite{Luo2023,Sakakibara2024} via four observables ($E_{z^2}^{\mathrm{b}}(M)$, $2|t_\perp^z|$, $W_{x^2-y^2}$, $N_{z^2}/N_{e_g}$); high-pressure \lno\ used the $29.5\text{ GPa}$ parameters of Luo \textit{et al.}~\cite{Luo2023}. Self-consistent Matsubara FLEX~\cite{Bickers1989,Takimoto2004,Ikeda2010} used the local Kanamori interaction ($U' = U - 2J_H$, $J' = J_H$), analytic $G_0(\mathbf{k},\tau)$ tail subtraction, orbital-diagonal endpoint double-counting subtraction, and Stoner rescaling capped at $\alpha_S = 0.985$ (flagged with $^*$ and paired with uncapped $U = 1.4, 1.8\text{ eV}$ runs). Linearized Eliashberg eigenvalues were extracted via full-$D_{4h}$ projectors ($\sigma_x, \sigma_y, \sigma_d, \sigma_h$) and $k = 4$ ARPACK (\texttt{scripts/run\_v41\_flex\_referee\_repro.py}).
+
+\subsection{Data, code, and acknowledgements}
+{\raggedright
+All Quantum ESPRESSO inputs, relaxed structures, JSON provenance datasets, FLEX solvers, and figure scripts (\texttt{scripts/generate\_v2\_figures.py}) are openly archived at \url{https://git.exil.es/Sub-Net-Public/superconductor} (mirror: \url{https://github.com/sub-net/superconductor}) and Zenodo (\url{https://zenodo.org/records/25251194}). Key dataset files: \texttt{v4\_lbnof\_pbeu\_vcrelax\_zmodes.json}, \texttt{v41\_ccce\_relax\_pbeu.json}, \texttt{v41\_ccce\_and\_pbeu\_bands.json}, \texttt{v41\_flex\_pbeu\_geom\_check.json}, \texttt{hull\_lp\_audit.json}, and \texttt{referee\_flex\_convergence.json}.\par}
+
+\vspace{4pt}
+\noindent\textbf{Methodology \& Acknowledgements.} Code generation, literature cross-checking, and iterative numerical audits were assisted by large language models under human supervision; all DFT, MD, hull, and FLEX calculations were executed directly via Quantum ESPRESSO, MACE, and Python solvers. We thank Prof.\ Masayuki Ochi (Osaka University) for pointing out Ref.~\cite{Goban2026} regarding the metallic nature of \snocl\ in v1.0.
+
+% =============================================================================
+% EXTENDED DATA TABLES (PAGE 7)
+% =============================================================================
+\clearpage
+\onecolumn
+\noindent{\sffamily\bfseries\normalsize\color{natureblue}Extended Data Tables}\\[6pt]
+
+\noindent
+\begin{minipage}[t]{0.50\textwidth}
+\vspace{0pt}
+{\sffamily\scriptsize\textbf{Extended Data Table 1} $\vert$ Full $\mathrm{PBE}+U$ ($U_{\mathrm{Ni}} = 4.0\text{ eV}$, A-AFM) relaxed $I4/mmm$ (No.~139) Wyckoff parameters and per-valence averaged BVS of \lbnof\ ($a = 3.9142\text{ \AA}$, $c = 22.6520\text{ \AA}$; $\mathrm{GII} = 0.234\text{ v.u.}$).\par}
+\vspace{5pt}
+\centering
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{llc}
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{llcccc}
 \toprule
-Quantity & Geometry / Mesh / Reference & Value \\
+Site & Wyckoff & $x$ & $y$ & $z/c$ & BVS (formal) \\
 \midrule
-Inner $\mathrm{Ni\text{--}F\text{--}Ni}$ swap & MACE, $6\times 6\times 2$ ($55 / 75\text{ Ry}$) & $+0.811/{+}0.809\text{ eV/f.u.}$ \\
-Equatorial $\mathrm{NiO}_2$ swap & MACE, $6\times 6\times 2$ ($55\text{ Ry}$) & $+0.835\text{ eV/f.u.}$ \\
-$\Gamma$ $B_{1g}$ ($\mathrm{O}_{\mathrm{eq}}$ $z$) / $A_{2u}$ ($\mathrm{O}_{\mathrm{in}}/\mathrm{La}$ $z$) & $\mathrm{PBE}+U$ rel., $6\times 6\times 2$, $0.08\text{ \AA}$ & $+2.40/{+}7.00\text{ meV/atom}$ \\
-$\Gamma$ $E_u$ ($\mathrm{O}_{\mathrm{in}}/\mathrm{La}$ $xy$, $0.12\text{ \AA}$) & $\mathrm{PBE}+U$ $6\times 6\times 2$ (MACE $3\times 3\times 2$) & $+0.47\text{ meV/atom}$ ($-0.12$) \\
-$Ccce$ (No.~68) $a^0a^0c^-$ (sym.\ relax) & $\mathrm{PBE}+U$, 24-at, $3\times 3\times 1$, $\theta\approx 5^\circ$ & $-9\text{ to }{-}13\text{ meV/f.u.}$ ($180^\circ$ sym.) \\
-$M_{\mathrm{tet}}$ $Amam$ tilt ($176.3^\circ / 172.6^\circ$) & MACE, 24-at, $4\times 4\times 2$, $50\text{ Ry}$ & $+1.32/{+}4.04\text{ meV/atom}$ \\
-$M_{\mathrm{tet}}$ $\mathrm{O}_{\mathrm{in}}/\mathrm{La}$ / $a^0a^0c^-$ ($5^\circ$) & MACE, 24-at, $3\times 3\times 1$, $50\text{ Ry}$ & $+2.88/{-}1.21\text{ meV/atom}$ \\
-$M_{\mathrm{tet}}$ $a^0a^0c^+$ / $\mathrm{F}$ / $\mathrm{O}_{\mathrm{in}}$ / breath. & MACE, $2\times 2\times 1$ only (sign unverified) & $+1.18/{+}3.44/{+}1.03/{+}2.24$ \\
-$\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ (inner-vac.) & $\Delta E_{\mathrm{dec}}$ vs.\ $\frac{3}{2}\mathrm{BaNiO}_2+\frac{1}{2}2H\text{-}\mathrm{BaNiO}_3+\frac{1}{2}\mathrm{La}_2\mathrm{O}_3$ & $-1.1\text{ meV/atom}$ (borderline) \\
-Anion-exchange $\Delta H$ ($\mathrm{CuF}_2$) & $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6+\mathrm{CuF}_2 \to \lbnof + \mathrm{CuO}$ & $-1.85\text{ eV/f.u.}$ ($-178.7\text{ kJ/mol}$) \\
-\lbnof\ $E_{\mathrm{hull}}$ (15-ref.\ base / +$\mathrm{O}_6$) & $\mathrm{PBE}+U$ w/ $\mathrm{O}_6$ as 16th ref.\ (15-ref.\ base) & $78.4\text{ meV/atom}$ ($78.0$) \\
-Diag.\ (unt.\ \lno / $R\bar{3}c^*$ / $\mathrm{La}_2\mathrm{BaNiO}_5$ / $\mathrm{La}_2\mathrm{NiO}_4$) & Fixed-cell diagnostics ($^*$AFM, cubic excl.) & $+19.8/{+}44.3/{+}48.7/{+}49.2$ \\
+$\mathrm{La}$ & $2b$ & $0$ & $0$ & $0.50000$ & $2.26$ ($3.00$) \\
+$\mathrm{Ba}$ & $4e$ & $0$ & $0$ & $0.32939$ & $2.11$ ($2.00$) \\
+$\mathrm{Ni}$ & $4e$ & $0$ & $0$ & $0.08472$ & $2.62$ ($2.50$) \\
+$\mathrm{O}_{\mathrm{ap}}$ & $2a$ & $0$ & $0$ & $0.00000$ & $1.92$ ($2.00$) \\
+$\mathrm{F}_{\mathrm{out}}$ & $4e$ & $0$ & $0$ & $0.20512$ & $0.85$ ($1.00$) \\
+$\mathrm{O}_{\mathrm{eq}}$ & $8g$ & $0$ & $0.5$ & $0.08854$ & $2.02$ ($2.00$) \\
 \bottomrule
 \end{tabular}
-\end{table*}
-
-We probed lattice stability directly in A-AFM $\mathrm{PBE}+U$ (\texttt{ortho-atomic}, $U_{\mathrm{Ni}} = 4.0\text{ eV}$) across $\Gamma$ and zone-boundary $M_{\mathrm{tet}}$ distortions (Fig.~\ref{fig:anion_tilt}B and Table~\ref{tab:stab}). At $\Gamma$, our earlier inversion-reduced $12\times 12$ in-plane ($E_u + E_g$, 24 modes; acoustic sum rule applied, force-constant asymmetry $0.072\text{ eV/\AA}^2$) dynamical matrix on the MACE cell at $3\times 3\times 2$ ($50\text{ Ry}$) showed stiff outer-$\mathrm{F}^-$ branches ($4.11\text{--}4.87\text{ THz}$; polar $0.15\text{ \AA}$ $\mathrm{F}^-$ shift $+2.27\text{ meV/atom}$) and one weak $E_u$ inner-$\mathrm{O}_{\mathrm{ap}}/\mathrm{La}$ mode ($1.17i\text{ THz}$, zero-point scale $\hbar\omega/2 \approx 2.4\text{ meV/branch}$) with a $-0.117\text{ meV/atom}$ ($-1.40\text{ meV/f.u.}$) dip at $0.12\text{ \AA}$ ($174.0^\circ$) and steep quartic wall ($+1.40 / +9.60\text{ meV/atom}$ at $0.24 / 0.36\text{ \AA}$). On the $\mathrm{PBE}+U$-relaxed cell ($c = 22.652\text{ \AA}$) at a converged $55\text{ Ry}$, $6\times 6\times 2$ mesh, the $0.12\text{ \AA}$ $\Gamma$ $E_u$ displacement is strictly positive ($+0.474\text{ meV/atom} = +5.69\text{ meV/f.u.}$), and both tested $z$-polarized RP modes are stiff at $0.08\text{ \AA}$ ($B_{1g}$ equatorial-$\mathrm{O}_{\mathrm{eq}}$ buckling $+2.403\text{ meV/atom}$; $A_{2u}$ inner-$\mathrm{O}_{\mathrm{ap}}/\mathrm{La}$ polar shift $+6.995\text{ meV/atom}$), although a full harmonic dynamical matrix on the $\mathrm{PBE}+U$ cell has not yet been constructed.
-
-At the tetragonal zone boundary $\mathbf{q} = (\pi/a, -\pi/a, 0)$ (in the star of the BCT $X$ point, denoted $M_{\mathrm{tet}}$, in the 24-atom $\sqrt{2}\times\sqrt{2}\times 1$ supercell), bridge-bending distortions remain strongly disfavored on the MACE cell: frozen $Amam$ tilting ($4\times 4\times 2$, $176.3^\circ / 172.6^\circ$) costs $+1.32 / +4.04\text{ meV/atom}$ (secant curvature $2E/\Delta\theta^2 = 0.191 \to 0.146\text{ meV/atom/deg}^2$), and the $M_{\mathrm{tet}}$ $\mathrm{O}_{\mathrm{in}}/\mathrm{La}$ counter-displacement ($3\times 3\times 1$, $0.12\text{ \AA}$ $\mathrm{O}_{\mathrm{in}}$ vs.\ $-0.08\text{ \AA}$ $\mathrm{La}$) costs $+2.880\text{ meV/atom}$. Four additional MACE-cell modes were surveyed only on a coarse $2\times 2\times 1$ mesh ($a^0a^0c^+$ $5^\circ$ rigid rotation, $+1.18$; $\mathrm{F}$-AFD $0.15\text{ \AA}$, $+3.44$; $\mathrm{O}_{\mathrm{in}}$-AFD $0.12\text{ \AA}$, $+1.03$; $\mathrm{NiO}_4$ breathing $\pm 0.05\text{ \AA}$, $+2.24\text{ meV/atom}$); because refining $a^0a^0c^-$ from $2\times 2\times 1$ ($+0.083\text{ meV/atom}$, coarse-mesh artifact) to $3\times 3\times 1$ shifts the energy by $-1.29\text{ meV/atom}$ (with the $2\times 2\times 1$ reference offset by $7.7\text{ meV/atom}$), these four coarse-mesh signs are not established without $3\times 3\times 1$ verification. At $3\times 3\times 1$, the out-of-phase $c$-axis rotation ($a^0a^0c^-$) reveals an \emph{instability} of $I4/mmm$ into the orthorhombic \textbf{$Ccce$ (No.~68)} subgroup ($\mathrm{Sr}_3\mathrm{Ru}_2\mathrm{O}_7$-type stacking; $-1.207\text{ meV/atom} = -14.5\text{ meV/f.u.}$ rigid at $5^\circ$ on the MACE cell, where the $3\times 3\times 1$ reference matches $4\times 4\times 2$ to $0.02\text{ meV/atom}$). Performing symmetry-preserving BFGS ionic relaxation of this $Ccce$ distortion directly on the $\mathrm{PBE}+U$-relaxed cell ($3\times 3\times 1$, $50\text{ Ry}$, \texttt{v41\_ccce\_relax\_pbeu.json}) reaches $F_{\mathrm{tot}} = 0.029\text{ eV/\AA}$ ($|m_{\mathrm{Ni}}| = 1.573\ \mu_B$, $\theta_{\mathrm{rot}} = 4.97^\circ$, $d_{\mathrm{Ni\text{--}O}_{\mathrm{eq}}} = 1.9661\text{ \AA}$, $d_{\mathrm{Ni\text{--}O}_{\mathrm{ap}}} = 1.9227\text{ \AA}$) at $\Delta E = -13.09\text{ meV/f.u.}$ ($-6.55\text{ meV/NiO}_4$, $-1.091\text{ meV/atom}$) relative to $I4/mmm$ (rigid $5^\circ$ seed: $-8.98\text{ meV/f.u.}$). Because the 24-atom $I4/mmm$ reference at $50\text{ Ry} / 3\times 3\times 1$ carried a residual force of $0.144\text{ eV/\AA}$ and the relaxed angle remains within $0.03^\circ$ of the $5^\circ$ seed under a $1.5\times 10^{-3}\text{ Ry/bohr}$ force threshold, we quote the rotational stabilization as $-9\text{ to }{-}13\text{ meV/f.u.}$ near $\theta \approx 5^\circ$ (a multi-angle $E(\theta)$ scan is needed to establish the exact equilibrium angle). Note that the $180^\circ$ inner $\mathrm{Ni\text{--}O}_{\mathrm{ap}}\text{--}\mathrm{Ni}$ bridge in this run is \emph{enforced by $Ccce$ symmetry} rather than independently verified against bridge-bending modes: $Ccce$ is the lowest-energy structure among our tested distortions, while coupled rotation--tilt instabilities (such as hybrid-improper $A2_1am$ / $\mathrm{Ca}_3\mathrm{Ti}_2\mathrm{O}_7$-type $X_2^+\otimes X_3^-\otimes\Gamma_5^-$ modes in the same 24-atom cell), alternative multi-arm rotational stackings, and full-BZ $\mathrm{PBE}+U$ phonons (covering $X, Z, N, P$) remain untested. (MACE-MP-0 finite-displacement phonons oversoften both \lbnof\ and experimentally stable $20\text{ GPa}$ \lno, \texttt{audit\_mace\_phonons.json}.)
-
-On the 15-reference pure $55\text{ Ry}$ \texttt{ortho-atomic} $\mathrm{La\text{--}Ba\text{--}Ni\text{--}O\text{--}F}$ base hull (\texttt{hull\_lp\_audit.json}), consistent \texttt{ortho-atomic} benchmarks confirm that variable-cell relaxed Type-II AFM $\mathrm{NiO}$ lies $-61.4\text{ meV/atom}$ below FM $\mathrm{NiO}$, and square-planar diamagnetic $Cmcm$ $\mathrm{BaNiO}_2$ lies $-38.9\text{ meV/atom}$ below $\mathrm{BaO} + \mathrm{NiO}(\text{AFM-II})$. Against this 15-reference base set, the MACE-relaxed inner-vacancy bilayer oxide $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ sits on the edge of the hull ($\Delta E_{\mathrm{dec}} = -1.1\text{ meV/atom}$ against $\frac{3}{2}\mathrm{BaNiO}_2 + \frac{1}{2}(2H\text{-}\mathrm{BaNiO}_3) + \frac{1}{2}\mathrm{La}_2\mathrm{O}_3$, vs.\ $-64.8\text{ meV/atom}$ below $2\mathrm{BaO} + \mathrm{NiO} + \mathrm{LaNiO}_3(\text{cubic})$), and $\mathrm{PBE}+U$-relaxed \lbnof\ sits at $E_{\mathrm{hull}} = 78.4\text{ meV/atom}$ when $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ is included as a 16th reference ($78.0\text{ meV/atom}$ against the 15-reference base pool, decomposing to $\mathrm{BaF}_2 + \frac{1}{2}\mathrm{BaNiO}_2 + \frac{1}{2}(2H\text{-}\mathrm{BaNiO}_3) + \frac{1}{2}\mathrm{La}_2\mathrm{O}_3 + \mathrm{NiO}$). As fixed-cell sensitivity diagnostics, untilted $0\text{ GPa}$ \lno\ ($+19.8$), $\mathrm{La}_2\mathrm{BaNiO}_5$ ($+48.7$), and $\mathrm{La}_2\mathrm{NiO}_4$ ($+49.2\text{ meV/atom}$) lie above the hull in the same pool, and a fixed-cell AFM-imposed ($|m| = 0.81\ \mu_B$) $R\bar{3}c$ $\mathrm{LaNiO}_3$ check (with cubic FM $\mathrm{LaNiO}_3$ excluded) sits at $+44.3\text{ meV/atom}$ ($+47.4\text{ meV/atom}$ above cubic FM $\mathrm{LaNiO}_3$). These diagnostics illustrate sensitivity to fixed-cell geometry and imposed magnetic states (rendering $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$'s $-1.1\text{ meV/atom}$ margin inconclusive), though they do not establish an error bar for relaxed \lbnof; conversely, with respect to omitted competing oxides, fluorides, and oxyfluorides (e.g., $\mathrm{BaNiF}_4$, $\mathrm{La}_2\mathrm{NiO}_3\mathrm{F}_2$), $78.4\text{ meV/atom}$ is a lower bound.
-
-In addition, the computed $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ configuration has an \emph{empty inner apical bridge} ($\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_6$-type). Therefore, although the balanced reaction
-\begin{equation}
-  \mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6 + \mathrm{CuF}_2 \longrightarrow \mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2 + \mathrm{CuO}
-\end{equation}
-is exothermic at $\Delta H = -1.85\text{ eV/f.u.}$ ($-178.7\text{ kJ/mol}$; $-5.52\text{ eV/f.u.}$ with $\mathrm{F}_2$ gas; evaluated at $U_{\mathrm{Cu}} = 4.0\text{ eV}$ without $U_{\mathrm{Cu}}$ sensitivity testing and combining a $\mathrm{PBE}+U$-relaxed product with a MACE-relaxed precursor), converting inner-vacancy $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ into inner-bridged \lbnof\ requires \emph{inter-site anion reorganization} (migrating one outer $\mathrm{O}^{2-}$ into the inner bridge while fluorinating outer sites) rather than strict site-preserving topotactic fluorination~\cite{Wissel2018} (and differs from direct high-pressure oxyhalide synthesis~\cite{Tsujimoto2013,Yamane2025}). Because $E_{\mathrm{hull}} \approx 78.4\text{ meV/atom}$ indicates metastability where high-temperature solid-state reaction may favor competing binaries and ternaries, kinetically controlled layer-by-layer molecular-beam epitaxy (MBE) or pulsed-laser deposition (PLD) on lattice-matched $\mathrm{SrTiO}_3(001)$ or LSAT(001) is the primary experimental route to test this phase.
-
-\subsection{Cutoff Convergence, $U$ Sensitivity, and Family Trends}
-Table~\ref{tab:conv} summarizes our plane-wave cutoff and Hubbard-$U$ sensitivity checks on the $I4/mmm$ aristotype of \lbnof\ under consistent \texttt{HUBBARD (ortho-atomic)} projectors ($\Delta E_\perp$ inside the rotated $Ccce$ cell has not yet been evaluated because our A-AFM-seeded FM check collapsed to a non-magnetic state). Raising the cutoff from $55\text{ Ry}$ to $75\text{ Ry}$ leaves $\Delta E_\perp$ unchanged to $0.01\text{ meV/bridge}$ ($152.15$ vs.\ $152.16\text{ meV/bridge}$ on the MACE geometry) and shifts $\Delta E_{\mathrm{inner\text{-}outer}}$ by $0.002\text{ eV/f.u.}$; full $\mathrm{PBE}+U$ variable-cell relaxation slightly raises $\Delta E_\perp$ to $+153.52\text{ meV/bridge}$ ($|m_{\mathrm{Ni}}| = 1.59\ \mu_B$) as $d_{\mathrm{Ni\text{--}O}_{\mathrm{ap}}}$ shortens to $1.9191\text{ \AA}$. Varying $U_{\mathrm{Ni}}$ from $3.0$ to $5.0\text{ eV}$ scales $\Delta E_\perp$ monotonically from $+216.9$ to $+152.2$ to $+97.8\text{ meV/bridge}$, consistent with $t_\perp^2/U$ superexchange. Under the same $55\text{ Ry}$ \texttt{ortho-atomic} ($U_{\mathrm{Ni}} = 4.0\text{ eV}$) settings (\texttt{audit\_la3ni2o7\_ortho.json}), fixed literature $I4/mmm$ \lno\ yields $\Delta E_\perp = +19.8\text{ meV/bridge}$ at $0\text{ GPa}$ (fictitious untilted cell, $|m_{\mathrm{Ni}}| = 1.55\ \mu_B$) and $+45.5\text{ meV/bridge}$ at $20\text{ GPa}$ ($|m_{\mathrm{Ni}}| = 1.47\ \mu_B$), placing ambient-pressure \lbnof\ at $3.34\text{--}3.37$ times $20\text{ GPa}$ \lno\ in \texttt{ortho-atomic}. Using \texttt{atomic} projectors at $U_{\mathrm{Ni}} = 4.0\text{ eV}$ shifts absolute splittings non-uniformly ($+250.3\text{ meV/bridge}$ for \lbnof\ vs.\ $+52.3$ and $+98.4\text{ meV/bridge}$ for $0$ and $20\text{ GPa}$ \lno, i.e., $2.54$ times), showing that the enhancement ratio is projector-dependent ($2.5\text{--}3.4$ times) while remaining strongly enhanced in both conventions. Directly comparing in-plane magnetic orders in the 24-atom MACE cell under \texttt{ortho-atomic} projectors ($3\times 3\times 1$, $50\text{ Ry}$, \texttt{v4\_m\_modes\_4x4x2\_and\_dos.json}) confirms that A-AFM beats checkerboard G-AFM by $+24.29\text{ meV/atom}$ ($\Delta E_\parallel = -72.87\text{ meV/bond}$, $|\Delta E_\perp/\Delta E_\parallel| = 2.09$ on the MACE cell [$2.11$ using the $\mathrm{PBE}+U$-relaxed $\Delta E_\perp$], vs.\ $-63.4\text{ meV/bond}$ and $3.95$ with \texttt{atomic} projectors).
-
-\begin{table}[t]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\vspace{0pt}
+{\sffamily\scriptsize\textbf{Extended Data Table 2} $\vert$ Plane-wave cutoff ($55$ vs.\ $75\text{ Ry}$), Hubbard-$U$ ($3$--$5\text{ eV}$), and geometry convergence of \lbnof\ (\texttt{ortho-atomic}, $6\times 6\times 2$; $\Delta E_{\mathrm{in\text{-}out}}$ on MACE-relaxed ionic coordinates).\par}
+\vspace{5pt}
 \centering
-\caption{Cutoff ($55$ vs.\ $75\text{ Ry}$), Hubbard-$U$ ($3, 4, 5\text{ eV}$), and geometry convergence of \lbnof\ using \texttt{HUBBARD (ortho-atomic)} projectors ($6\times 6\times 2$ $k$-mesh).}
-\label{tab:conv}
 \scriptsize
-\setlength{\tabcolsep}{1.2pt}
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lccc}
 \toprule
 Setting & $|m_{\mathrm{Ni}}|$ ($\mu_B$) & $\Delta E_\perp$ (meV/br.) & $\Delta E_{\mathrm{in\text{-}out}}$ (eV) \\
@@ -167,111 +264,70 @@ $55\text{ Ry}, U=5$ (MACE) & $1.71$ & $+97.76$  & --- \\
 $55\text{ Ry}, U=4$ ($\mathrm{PBE}+U$) & $1.59$ & $+153.52$ & --- \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{minipage}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{../results/phase10_oxyfluoride_family_design_law.png}
-\caption{\textbf{A.}~Interlayer magnetic splitting $\Delta E_\perp = (E_{\mathrm{FM}} - E_{\mathrm{A\text{-}AFM}})/N_{\mathrm{bridge}}$ across ambient-pressure bilayer/trilayer oxyfluorides and \lno\ benchmarks ($0$ and $20\text{ GPa}$, fixed $I4/mmm$ literature geometries), all evaluated under \texttt{HUBBARD (ortho-atomic)} projectors ($U_{\mathrm{Ni}} = 4.0\text{ eV}$); \lbnof\ shows the $\mathrm{PBE}+U$ variable-cell relaxed value ($+153.5\text{ meV/bridge}$, $d = 1.919\text{ \AA}$). \textbf{B.}~Short-time ($10\text{ ps}$, $2.5\text{ fs}$, 48-atom) $300\text{ K}$ MACE-MP-0 MD mean atomic RMSD and pure \texttt{ortho-atomic} $E_{\mathrm{hull}}$ (in meV/atom, 15-reference base pool plus $\mathrm{O}_6$; lower bounds w.r.t.\ omitted phases) for $\mathrm{La\text{--}Ba\text{--}Ni\text{--}O\text{--}F}$ phases.}
-\label{fig:family}
-\end{figure*}
-
-Comparing all ambient-pressure oxyfluoride variants and \lno\ benchmarks evaluated strictly under \texttt{HUBBARD (ortho-atomic)} projectors ($U_{\mathrm{Ni}} = 4.0\text{ eV}$, Fig.~\ref{fig:family}) reveals three systematic trends:
-\begin{enumerate}
-\item \textit{Spacer-cation Poisson compression:} On MACE-relaxed cells, replacing $\mathrm{Sr}^{2+}$ with larger $\mathrm{Ba}^{2+}$ expands the in-plane lattice ($a = 3.875 \to 3.893 \to 3.913\text{ \AA}$) while compressing the inner apical bridge ($d_{\mathrm{Ni\text{--}O}_{\mathrm{ap}}} = 1.981 \to 1.971 \to 1.958\text{ \AA}$, tightening to $1.919\text{ \AA}$ upon $\mathrm{PBE}+U$ relaxation of \lbnof), monotonically increasing $\Delta E_\perp$ from $+123.2$ ($\mathrm{LaSr}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$, $2.71$ times $20\text{ GPa}$ \lno) to $+132.9$ ($\mathrm{LaBaSrNi}_2\mathrm{O}_5\mathrm{F}_2$, $2.92$ times) to $+152.2 / +153.5\text{ meV/bridge}$ (\lbnof, $3.34\text{--}3.37$ times). Substituting smaller $\mathrm{Y}^{3+}$ ($\mathrm{YBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$) destabilizes the lattice in $10\text{ ps}$ $300\text{ K}$ MACE-MP-0 MD (mean atomic RMSD $0.378\text{ \AA}$, vs.\ $0.219\text{ \AA}$ for \lbnof; Fig.~\ref{fig:family}B). Because MACE-MP-0 yields imaginary harmonic phonons for \lbnof, $10\text{ ps}$ MACE MD survival is only a coarse high-amplitude filter rather than a proof of lattice stability or synthesizability.
-\item \textit{Explicit electron-doped supercell:} Replacing one of four outer $\mathrm{Ba}$ sites with $\mathrm{La}$ in an unrelaxed 24-atom $\sqrt{2}\times\sqrt{2}\times 1$ supercell ($\mathrm{La}_3\mathrm{Ba}_3\mathrm{Ni}_4\mathrm{O}_{10}\mathrm{F}_4$, $y = 0.50$, odd 31 $d$-electrons) at $50\text{ Ry}$ $\mathrm{PBE}+U$ ($4\times 4\times 2$, \texttt{ortho-atomic}) yields $\Delta E_\perp = +199.4\text{ meV/bridge}$ ($4.38$ times $20\text{ GPa}$ \lno) and a non-integer net moment ($-0.28\ \mu_B$, $|m_{\mathrm{Ni}}| = 1.69\ \mu_B$). Direct \texttt{dos.x} integration on a $6\times 6\times 2$ non-self-consistent mesh (\texttt{degauss} $= 0.010\text{ Ry} = 0.136\text{ eV}$, evaluated at the SCF Fermi level, \texttt{audit\_dos\_and\_lbn5.json}) gives $N(E_F) = 0.514\text{ states/eV/f.u.}$ ($\min N(E) = 0.343\text{ states/eV/f.u.}$ within $\pm 100\text{ meV}$), which together with the non-integer moment indicates a metallic ground state, although $0.136\text{ eV}$ Gaussian broadening cannot exclude a small pseudogap below $\sim 0.3\text{ eV}$ and structural relaxation plus alternative cation orderings remain to be tested.
-\item \textit{Bilayer versus trilayer magnetism:} Extending outer-apical fluorination to the MACE-geometry trilayer $\mathrm{La}_2\mathrm{Ba}_2\mathrm{Ni}_3\mathrm{O}_8\mathrm{F}_2$ ($E_{\mathrm{hull}} = 86.3\text{ meV/atom}$, lower bound w.r.t.\ omitted phases with the same calibration caveat; $d_{\mathrm{Ni\text{--}O}_{\mathrm{ap}}} = 1.927\text{ \AA}$; also exceeding our $0.25\text{ \AA}$ MD threshold at $0.258\text{ \AA}$) flips the interlayer coupling to \emph{ferromagnetic} ($\Delta E_\perp = -47.6\text{ meV/bridge}$), indicating that mirror-symmetric bilayer geometry is essential for strong AFM interlayer exchange.
-\end{enumerate}
-
-\subsection{Electronic Structure and Pure-$D_{4h}$ FLEX Pairing}
-Replacing both outer apical $\mathrm{O}^{2-}$ ions with weaker-field $\mathrm{F}^-$ ions elongates $d_{\mathrm{Ni\text{--}F}}$ to $2.727\text{ \AA}$ and strongly depresses the $\mathrm{Ni}$ $3d_{z^2}$ bonding band edge below $E_F$. Direct $55\text{ Ry}$ non-magnetic PAW bands and PDOS on the $\mathrm{PBE}+U$-relaxed $I4/mmm$ cell (\texttt{v41\_ccce\_and\_pbeu\_bands.json}) give $E_{z^2}^{\mathrm{b}}(M) = -0.784\text{ eV}$, interlayer hopping $|t_\perp^z(M)| = 0.612\text{ eV}$, $W_{x^2-y^2} = 3.541\text{ eV}$, and $N_{z^2}(E_F)/N_{e_g}(E_F) = 0.229$ ($77.2\%$ $d_{x^2-y^2}$ projected $e_g$ DOS at $E_F$), closely tracking the MACE-geometry values used across our multi-compound tight-binding suite ($E_{z^2}^{\mathrm{b}}(M) = -0.885\text{ eV}$, $|t_\perp^z| = 0.586\text{ eV}$, $W_{x^2-y^2} = 3.550\text{ eV}$, $N_{z^2}/N_{e_g} = 0.112$ or $88.8\%$ $d_{x^2-y^2}$, vs.\ $0.44$ in \lno; the $0.10\text{ eV}$ upward shift of $E_{z^2}^{\mathrm{b}}$ reflects the $0.039\text{ \AA}$ shorter $\mathrm{PBE}+U$ inner bridge).
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{../results/phase10_flex_converged_pairing.png}
-\caption{\textbf{A.}~Self-consistent pure-$D_{4h}$ four-orbital FLEX linearized Eliashberg eigenvalues $\lambda_{\mathrm{FLEX}}$ at $T = 100\text{ K}$ ($U = 2.6\text{ eV}$, $J_H/U = 0.15$, $n_k = 12$, $n_\omega = 128$, $\omega_{\max} \approx 3.4\text{ eV}$; \texttt{phase10\_stage4\_flex\_converged.json} and \texttt{referee\_flex\_convergence.json}) decomposed into pure $A_{1g}$ ($s_\pm$) and pure $B_{1g}$ ($d_{x^2-y^2}$) channels, including the literature $29.5\text{ GPa}$ \lno\ model~\cite{Luo2023}, the untilted $0\text{ GPa}$ \lno\ negative control (hatched, $\lambda_{s_\pm} = 0.615$), $\mathrm{LaSr}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{Cl}_2$ ($0.565$), and insulating \snocl\ (N/A). \textbf{B.}~$B_{1g}$ ($d_{x^2-y^2}$) enhancement under rigid-band electron doping of $I4/mmm$ \lbnofd\ at $0\text{ GPa}$ on the MACE 4-observable band fit ($T = 100\text{ K}$ vs.\ $200\text{ K}$ at $\omega_{\max} \approx 3.4\text{ eV}$; the $200\text{ K}$, $y = 0.70$ run did not converge within 70 iterations and is omitted; $s_\pm$ remains leading on the $\mathrm{PBE}+U$ 4-observable fit, see text).}
-\label{fig:flex}
-\end{figure*}
-
-\begin{table*}[t]
-\centering
-\caption{Pure-$D_{4h}$ ($k=4$ ARPACK) FLEX convergence, reference controls, and parameter sensitivity at $T = 100\text{ K}$ using the literature $29.5\text{ GPa}$ \lno\ model~\cite{Luo2023} and MACE-geometry 4-observable TB fits (default: $n_k = 12$, $n_\omega = 128$, $U = 2.6\text{ eV}$, $J_H/U = 0.15$; \texttt{referee\_flex\_convergence.json}). Asterisks ($^*$) mark runs capped at $\alpha_S = 0.985$ ($U_{\mathrm{eff}} \approx 1.83\text{ eV}$; at $y = 0.7$, only $U = 1.4, 1.8\text{ eV}$ are cap-free); daggers ($^\dagger$) mark non-converged runs. See text for the $\mathrm{PBE}+U$-fit sensitivity check where $s_\pm$ remains leading.}
-\label{tab:flex}
+\vspace{12pt}
+\noindent{\sffamily\scriptsize\textbf{Extended Data Table 3} $\vert$ Calculated $55/50\text{ Ry}$ $\mathrm{PBE}+U$ (\texttt{ortho-atomic}, $U_{\mathrm{Ni}} = 4.0\text{ eV}$) anion-ordering, lattice-distortion, and 15-/16-reference convex-hull energetics of \lbnof.\par}
+\vspace{3pt}
+\begin{center}
 \scriptsize
-\setlength{\tabcolsep}{2.8pt}
-\begin{tabular}{llcccc}
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{llc}
 \toprule
-System & Parameter Sweep & $\alpha_S$ & $\lambda(A_{1g})$ & $\lambda(B_{1g})$ & Leading \\
+Quantity & Geometry / Mesh / Reference & Value \\
 \midrule
-\lno\ (lit.\ 29.5 GPa) & $n_k = 12 / 16 / 20 / 24$ & $0.89\text{--}0.90$ & $0.52 / 0.57 / 0.62 / 0.61$ & $0.22 / 0.22 / 0.22 / 0.24$ & $s_\pm$ \\
-               & $n_\omega = 64 / 128 / 256^\dagger$ & $0.83 / 0.89 / 0.92$ & $0.26 / 0.52 / 0.78$ & $0.11 / 0.22 / 0.27$ & $s_\pm$ \\
-               & $U = 2.2 / 2.6 / 3.0\text{ eV}$ & $0.85 / 0.89 / 0.92$ & $0.44 / 0.52 / 0.57$ & $0.17 / 0.22 / 0.27$ & $s_\pm$ \\
-               & $J_H/U = 0.10 / 0.15 / 0.20$ & $0.89 / 0.89 / 0.91$ & $0.55 / 0.52 / 0.50$ & $0.19 / 0.22 / 0.26$ & $s_\pm$ \\
-\midrule
-\lno\ (0 GPa, unt.) & $n_k = 12 / 16 / 20 / 24$ (ctrl.) & $0.88\text{--}0.91$ & $0.61 / 0.62 / 0.62 / 0.62$ & $0.12 / 0.20 / 0.18 / 0.18$ & $s_\pm$ \\
-$\mathrm{LaSr}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{Cl}_2$ & $n_k = 12 / 16 / 20 / 24$ & $0.90\text{--}0.91$ & $0.56 / 0.56 / 0.56 / 0.56$ & $0.13 / 0.13 / 0.13 / 0.13$ & $s_\pm$ \\
-\midrule
-\lbnof\ (0 GPa) & $n_k = 12 / 16 / 20 / 24$ & $0.91\text{--}0.92$ & $0.59 / 0.59 / 0.59 / 0.59$ & $0.12 / 0.12 / 0.12 / 0.12$ & $s_\pm$ \\
-                & $n_\omega = 64 / 128 / 256$ & $0.88 / 0.91 / 0.92$ & $0.53 / 0.59 / 0.62$ & $0.09 / 0.12 / 0.14$ & $s_\pm$ \\
-                & $U = 2.2 / 2.6 / 3.0\text{ eV}$ & $0.88 / 0.91 / 0.92$ & $0.55 / 0.59 / 0.63$ & $0.09 / 0.12 / 0.15$ & $s_\pm$ \\
-                & $J_H/U = 0.10 / 0.15 / 0.20$ & $0.89 / 0.91 / 0.92$ & $0.61 / 0.59 / 0.58$ & $0.08 / 0.12 / 0.16$ & $s_\pm$ \\
-\midrule
-$\mathrm{La}_{1.7}\mathrm{Ba}_{1.3}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ & $n_k = 12^* / 16^* / 20^* / 24^*$ & $0.985^*$ & $0.55 / 0.55 / 0.50 / 0.51$ & $0.78 / 0.74 / 0.64 / 0.68$ & $d_{x^2-y^2}$ \\
-                & $n_\omega = 64^\dagger / 128^* / 256^*$ & $0.94 / 0.985^* / 0.985^*$ & $0.42 / 0.55 / 0.53$ & $0.23 / 0.78 / 0.86$ & $s_\pm^\dagger$/$d$/$d$ \\
-                & $U = 1.4 / 1.8\text{ eV}$ (uncapped) & $0.947 / 0.981$ & $0.43 / 0.52$ & $0.49 / 0.74$ & $d_{x^2-y^2}$ \\
-                & $U = 2.0^*\text{--}3.0^*$ ($U_{\mathrm{eff}}\approx 1.83$) & $0.985^*$ & $0.55$ (identical) & $0.78$ (identical) & $d_{x^2-y^2}$ \\
-                & $J_H/U = 0.10^* / 0.15^* / 0.20^*$ & $0.985^*$ & $0.60 / 0.55 / 0.56$ & $0.84 / 0.78 / 0.72$ & $d_{x^2-y^2}$ \\
-\midrule
-\snocl\ & Band insulator ($n_e = 2.0$, gap) & --- & N/A & N/A & Insulator \\
+Inner $\mathrm{Ni\text{--}F\text{--}Ni}$ swap & MACE ionic coords, $6\times 6\times 2$ ($55 / 75\text{ Ry}$) & $+0.811 / +0.809\text{ eV/f.u.}$ \\
+Equatorial $\mathrm{NiO}_2$ swap & MACE ionic coords, $6\times 6\times 2$ ($55\text{ Ry}$) & $+0.835\text{ eV/f.u.}$ \\
+$\Gamma$ $B_{1g}$ ($\mathrm{O}_{\mathrm{eq}}$ $z$) / $A_{2u}$ ($\mathrm{O}_{\mathrm{in}}/\mathrm{La}$ $z$) & $\mathrm{PBE}+U$ rel., $6\times 6\times 2$, $0.08\text{ \AA}$ & $+2.40 / +7.00\text{ meV/atom}$ \\
+$\Gamma$ $E_u$ ($\mathrm{O}_{\mathrm{in}}/\mathrm{La}$ $xy$, $0.12\text{ \AA}$) & $\mathrm{PBE}+U$ $6\times 6\times 2$ (MACE $3\times 3\times 2$ diag.) & $+0.47\text{ meV/atom}$ ($-0.12$) \\
+$Ccce$ (No.~68) $a^0a^0c^-$ (sym.\ relax) & $\mathrm{PBE}+U$, 24-at ($Z_{\mathrm{prim}}=2$), $3\times 3\times 1$, $\theta = 4.97^\circ$ & $-9\text{ to }{-}13\text{ meV/f.u.}$ ($180^\circ$ sym.) \\
+$M_{\mathrm{tet}}$ $Amam$ tilt ($176.3^\circ / 172.6^\circ$) & MACE, 24-at, $4\times 4\times 2$, $50\text{ Ry}$ & $+1.32 / +4.04\text{ meV/atom}$ \\
+$M_{\mathrm{tet}}$ $\mathrm{O}_{\mathrm{in}}/\mathrm{La}$ / $a^0a^0c^-$ ($5^\circ$) & MACE, 24-at, $3\times 3\times 1$, $50\text{ Ry}$ & $+2.88 / -1.21\text{ meV/atom}$ \\
+$M_{\mathrm{tet}}$ $a^0a^0c^+$ / $\mathrm{F}$ / $\mathrm{O}_{\mathrm{in}}$ / breath. & MACE, $2\times 2\times 1$ only (sign unverified) & $+1.18 / +3.44 / +1.03 / +2.24\text{ meV/atom}$ \\
+$\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ (inner-vac.) & $\Delta E_{\mathrm{dec}}$ vs.\ $\frac{3}{2}\mathrm{BaNiO}_2 + \frac{1}{2}2H\text{-}\mathrm{BaNiO}_3 + \frac{1}{2}\mathrm{La}_2\mathrm{O}_3$ & $-1.1\text{ meV/atom}$ (borderline) \\
+Anion-exchange $\Delta H$ ($\mathrm{CuF}_2$) & $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6 + \mathrm{CuF}_2 \to \lbnof + \mathrm{CuO}$ & $-1.85\text{ eV/f.u.}$ ($-178.7\text{ kJ/mol}$) \\
+\lbnof\ $E_{\mathrm{hull}}$ (15-ref.\ base / 16-ref.\ $+\mathrm{O}_6$) & $\mathrm{PBE}+U$-relaxed (lower bound w.r.t.\ omitted phases) & $78.0 / 78.4\text{ meV/atom}$ \\
+Diag.\ (unt.\ \lno / $R\bar{3}c\ \mathrm{LaNiO}_3^*$ / $\mathrm{La}_2\mathrm{BaNiO}_5$ / $\mathrm{La}_2\mathrm{NiO}_4$) & Fixed-cell diagnostics ($^*$AFM, cubic excl.) & $+19.8 / +44.3 / +48.7 / +49.2\text{ meV/atom}$ \\
 \bottomrule
-\multicolumn{6}{l}{\scriptsize $^\dagger$Non-converged within 70 iterations (\lno\ $n_\omega=256$; $y=0.7$ $n_\omega=64$). Leading $d$ overlaps at $y=0.7$: $0.74\text{--}0.91$; $s_\pm$: $0.75\text{--}1.00$.}
 \end{tabular}
-\end{table*}
+\end{center}
 
-Figure~\ref{fig:flex} and Table~\ref{tab:flex} summarize our pure-$D_{4h}$ four-orbital FLEX results at matched Matsubara cutoff $\omega_{\max} \approx 3.4\text{ eV}$ ($n_\omega = 64$ at $200\text{ K}$, $3.41\text{ eV}$; $n_\omega = 128$ at $100\text{ K}$, $3.44\text{ eV}$; \texttt{phase10\_stage4\_flex\_converged.json} and \texttt{referee\_flex\_convergence.json}). Enforcing the full $D_{4h}$ point-group projection ($\sigma_x, \sigma_y, \sigma_d, \sigma_h$) with $k = 4$ ARPACK eliminates $A_{2g}/B_{2g}$ and $\sigma_h$-odd eigenvalue hopping: $U$ and $J_H$ sweeps vary smoothly, while $n_k$ sweeps retain non-monotonic scatter of up to $\sim 0.1$ at $y = 0.70$ ($0.78 \to 0.64 \to 0.68$, indicating incomplete $k$-grid convergence).
-
-Two reference controls qualify the interpretation of FLEX magnitudes. First, our DFT-derived tight-binding model for stoichiometric \snocl\ ($n_e = 2.0$/dimer) is gapped by construction (N/A; experimentally non-superconducting down to $2\text{ K}$~\cite{Yamane2025}). Second, the fictitious \emph{untilted} $0\text{ GPa}$ $I4/mmm$ \lno\ control yields a converged, uncapped $s_\pm$ eigenvalue of $\lambda = 0.615$ at $n_k = 12$ and $0.621$ at $n_k = 24$ ($\alpha_S = 0.88\text{--}0.91$)---slightly exceeding the literature $29.5\text{ GPa}$ \lno\ benchmark ($\lambda = 0.52 \to 0.61$ at $n_k = 12 \to 24$; note that the true non-superconducting ambient-pressure $Amam$ phase was not modeled). Single-site four-orbital FLEX on an untilted bilayer therefore \emph{does not discriminate} the pressure-induced transition in \lno, and serves strictly to probe relative $A_{1g}$ ($s_\pm$) versus $B_{1g}$ ($d_{x^2-y^2}$) channel competition.
-
-At $y = 0$, stoichiometric $I4/mmm$ \lbnof\ ($n_{x^2-y^2} \approx 0.50$/Ni) is cleanly $s_\pm$-leading across all $n_k = 12\text{--}24$ and $n_\omega = 64\text{--}256$ ($\lambda_{s_\pm} = 0.59$, interlayer $s_\pm$ overlap $1.00$, $Z_{x^2-y^2} = 0.25\text{--}0.29$, $Z_{z^2} = 0.53$), while the subleading $B_{1g}$ eigenvalue remains weak ($\lambda(B_{1g}) = 0.12$ at $U = 2.6\text{ eV}$, $\cos k_x - \cos k_y$ overlap $0.04$, scaling smoothly $0.09 \to 0.12 \to 0.15$ for $U = 2.2 \to 3.0\text{ eV}$ and $0.08 \to 0.12 \to 0.16$ for $J_H/U = 0.10 \to 0.20$), matching the hypothetical oxychloride $\mathrm{LaSr}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{Cl}_2$ ($\lambda_{s_\pm} = 0.56$, $\lambda(B_{1g}) = 0.13$, overlap $0.14$ across $n_k = 12\text{--}24$). Compressive LSAT strain ($-1.15\%$ relative to the MACE cell) shifts $\lambda_{s_\pm}$ to $0.60$ ($\lambda(B_{1g}) = 0.12$, subject to the $0.13\text{ eV}$ LSAT fit residual noted in Sec.~2.2).
-
-Under rigid-band electron doping on the MACE-geometry 4-observable band fit ($y = 0 \to 0.50 \to 0.70$, tuning $n_{x^2-y^2}$ into the $0.75\text{--}0.85$/Ni regime), $\lambda(B_{1g})$ rises sharply from $0.12$ ($y = 0$) to $0.58$ ($y = 0.50$, just below $\lambda_{s_\pm} = 0.61$ at $n_k = 12$, $\alpha_S = 0.974$) to $0.78$ at $y = 0.70$ (Fig.~\ref{fig:flex}B), overtaking $s_\pm$ with strong $d_{x^2-y^2}$ ($\cos k_x - \cos k_y$) character (overlap $0.82\text{--}0.91$). On this MACE fit at $y = 0.70$, $B_{1g}$ leads across all converged grids ($n_k = 12\text{--}24$), cutoffs ($n_\omega = 128, 256$), and Hund ratios ($J_H/U = 0.10\text{--}0.20$; Table~\ref{tab:flex}), whereas the unconverged coarse $n_\omega = 64$ run remains $s_\pm$-leading ($0.42$ vs.\ $0.23$). For nominal $U \ge 2.0\text{ eV}$ at $100\text{ K}$, $y = 0.70$ hits the Stoner cap ($\alpha_S = 0.985$, $U_{\mathrm{eff}} \approx 1.83\text{ eV}$, making $U = 2.0\text{--}3.0\text{ eV}$ bit-identical and leaving only the uncapped $U = 1.4, 1.8\text{ eV}$ runs cap-free). On the MACE fit, those uncapped controls still favor $B_{1g}$: at $U = 1.4\text{ eV}$ ($\alpha_S = 0.947$) $\lambda(B_{1g}) = 0.49$ (overlap $0.74$) $> \lambda_{s_\pm} = 0.43$, and at $U = 1.8\text{ eV}$ ($\alpha_S = 0.981$) $\lambda(B_{1g}) = 0.74$ (overlap $0.85$) $> \lambda_{s_\pm} = 0.52$.
-
-However, this $s_\pm \to d_{x^2-y^2}$ crossover is \emph{not robust} to our $\mathrm{PBE}+U$-relaxed band parametrization (\texttt{v41\_flex\_pbeu\_geom\_check.json}). On the 4-observable fit to the $\mathrm{PBE}+U$-relaxed bands (which has a $0.039\text{ \AA}$ shorter inner bridge and higher $N_{z^2}/N_{e_g} = 0.229$), $s_\pm$ remains leading in \emph{every} tested run ($y = 0$ and $0.70$): at $y = 0$, $\lambda_{s_\pm} = 0.58$ vs.\ $\lambda(B_{1g}) = 0.12$; at $y = 0.70$ uncapped $U = 1.8\text{ eV}$ ($\alpha_S = 0.945$), $\lambda_{s_\pm} = 0.44$ clearly beats $\lambda(B_{1g}) = 0.34$ (overlap $0.63$); and at capped $U = 2.6\text{ eV}$ ($\alpha_S = 0.985$), $\lambda_{s_\pm} = 0.66$ still leads $\lambda(B_{1g}) = 0.62$ (overlap $0.71$). Moreover, our 4-observable tight-binding model fails to fit the $\mathrm{PBE}+U$ bands accurately ($E_{z^2}^{\mathrm{b}}(M) = -0.666$ vs.\ $-0.784\text{ eV}$ DFT; $N_{z^2}/N_{e_g} = 0.312$ vs.\ $0.229$ DFT, $+37\%$, whereas the MACE fit matches its targets to $< 0.01$). Thus, FLEX finds a strong doping-driven $B_{1g}$ enhancement that overtakes $s_\pm$ on the MACE band parametrization only; resolving whether $d_{x^2-y^2}$ actually overtakes $s_\pm$ on the $\mathrm{PBE}+U$ geometry requires a Wannier/MLWF tight-binding Hamiltonian rather than a 4-observable fit.
-
-\section{Discussion and Limitations}
-Four substantial limitations qualify these predictions. First, two-dimensional single-site FLEX neglects vertex corrections, Mott/pseudogap correlations, and 3D coherence; all $\lambda_{\mathrm{FLEX}}$ values remain below unity at $100\text{ K}$, \lno\ shows substantial $n_\omega$ drift ($0.26 \to 0.78$), $\lambda$ shows negligible cooling growth from $200\text{ K}$ to $100\text{ K}$ at $y = 0$ ($0.592 \to 0.592$, LSAT $0.603 \to 0.603$, $y = 0.50$ $0.611 \to 0.611$), and the untilted $0\text{ GPa}$ \lno\ control scores $0.62$ (above the literature $29.5\text{ GPa}$ \lno\ model at $0.61$). Furthermore, the $s_\pm \to d_{x^2-y^2}$ crossover at $y = 0.70$ appears only on the MACE 4-observable band fit, whereas on the $\mathrm{PBE}+U$-geometry 4-observable fit (which itself misses $N_{z^2}/N_{e_g}$ by $+37\%$ and $E_{z^2}^{\mathrm{b}}(M)$ by $0.12\text{ eV}$), $s_\pm$ leads at both $U = 1.8$ ($0.44$ vs.\ $0.34$) and $U = 2.6\text{ eV}$ ($0.66$ vs.\ $0.62$). Wannier/MLWF tight-binding models and cluster-DMFT are needed to resolve the pairing symmetry quantitatively. Second, while the unrelaxed ordered 24-atom supercell $\mathrm{La}_3\mathrm{Ba}_3\mathrm{Ni}_4\mathrm{O}_{10}\mathrm{F}_4$ ($y = 0.50$) exhibits $\Delta E_\perp = +199.4\text{ meV/bridge}$ and a non-integer moment with $N(E_F) = 0.514\text{ states/eV/f.u.}$ ($0.136\text{ eV}$ broadening), our FLEX doping scan uses rigid-band filling and ignores cation disorder and local relaxation; at $y = 0.70$ ($\mathrm{Ni}^{2.15+}$, $d^{7.85}$), Hund's coupling $J_H$ competes against the $d_{z^2}$ dimer singlet and could stabilize a high-spin $S = 1$ Mott or spin-density-wave insulator, consistent with $\alpha_S \to 0.985$ for $U \ge 2.0\text{ eV}$. Third, on the 15-reference pure \texttt{ortho-atomic} base hull including $\mathrm{BaNiO}_2$ (plus $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ as a 16th reference), \lbnof\ sits at $E_{\mathrm{hull}} = 78.4\text{ meV/atom}$ (lower bound with respect to omitted competing oxides, fluorides, and oxyfluorides), and inner-vacancy $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ sits near the hull edge ($\Delta E_{\mathrm{dec}} = -1.1\text{ meV/atom}$, inconclusive given $+20\text{ to }{+}49\text{ meV/atom}$ fixed-cell diagnostics) while requiring anion reorganization upon fluorination; kinetic epitaxial growth (MBE/PLD) is therefore favored over equilibrium solid-state routes. Fourth, our $\mathrm{PBE}+U$ calculations confirm that $I4/mmm$ \lbnof\ is unstable toward orthorhombic $Ccce$ ($a^0a^0c^-$, $-9\text{ to }{-}13\text{ meV/f.u.}$ near $\theta \approx 5^\circ$), where the $180^\circ$ bridge is symmetry-enforced; coupled rotation--tilt ($A2_1am$) instabilities, multi-angle $E(\theta)$ relaxation, $\Delta E_\perp$ inside $Ccce$, alternative multi-arm rotational stackings, full-BZ $\mathrm{PBE}+U$ phonons, and folded-zone $Ccce$ electronic-structure calculations remain essential next steps.
-
-\section{Conclusion}
-We have investigated the centrosymmetric bilayer nickelate oxyfluoride family \lbnofd\ at ambient pressure. The main $\mathrm{PBE}+U$ ($55\text{--}75\text{ Ry}$, $U_{\mathrm{Ni}} = 3\text{--}5\text{ eV}$, \texttt{ortho-atomic}) results are: (i) full $\mathrm{PBE}+U$ variable-cell relaxation of the $I4/mmm$ aristotype confirming a compressed inner apical bridge ($d_{\mathrm{Ni\text{--}O}_{\mathrm{ap}}} = 1.919\text{ \AA}$) and elongated outer apical $\mathrm{Ni\text{--}F}$ bond ($2.727\text{ \AA}$); (ii) a $+0.81\text{ eV/f.u.}$ energetic preference for outer-apical fluorine ordering; (iii) strong $I4/mmm$ interlayer AFM exchange ($\Delta E_\perp = +153.5\text{ meV/bridge}$, $2.5\text{--}3.4$ times fixed-geometry $20\text{ GPa}$ \lno\ across projector conventions, favoring A-AFM over G-AFM by $+24.3\text{ meV/atom}$ and rising to $+199.4\text{ meV/bridge}$ at $y = 0.50$); and (iv) positive frozen $Amam$ bridge-tilt barriers on the MACE cell paired with a $\mathrm{PBE}+U$ instability of $I4/mmm$ into orthorhombic $Ccce$ (No.~68, $-9\text{ to }{-}13\text{ meV/f.u.}$ near $\theta \approx 5^\circ$, the lowest-energy structure among tested distortions, with a symmetry-enforced $180^\circ$ bridge and untested coupled rotation--tilt $A2_1am$ modes). Outer $\mathrm{F}^-$ depresses $E_{z^2}^{\mathrm{b}}(M)$ to $-0.78\text{ eV}$ ($77\%$ $d_{x^2-y^2}$ projected $e_g$ DOS at $E_F$ on the $\mathrm{PBE}+U$ cell; $-0.89\text{ eV}$, $89\%$ on MACE). Pure-$D_{4h}$ FLEX finds a strong doping-driven $B_{1g}$ enhancement that overtakes $s_\pm$ on the MACE 4-observable fit ($\lambda_d = 0.74 > 0.52$ uncapped at $U = 1.8\text{ eV}$) while remaining subleading on the imperfect $\mathrm{PBE}+U$ 4-observable fit ($0.34$ vs.\ $0.44$ at $U = 1.8\text{ eV}$; $0.62$ vs.\ $0.66$ at $U = 2.6\text{ eV}$). Because \lbnof\ is metastable ($E_{\mathrm{hull}} \approx 78.4\text{ meV/atom}$), symmetry-broken $A2_1am$/full-BZ $\mathrm{PBE}+U$ phonon checks, Wannier-based cluster-DMFT, and layer-by-layer epitaxial MBE/PLD synthesis on $\mathrm{SrTiO}_3(001)$ or LSAT(001) are the next steps needed to test this candidate family.
-
-\section*{Data and Code Availability}
-All DFT input generators, relaxed crystal structures, FLEX solvers, convergence datasets, and figure scripts are openly available:
-{\par\noindent\footnotesize Main: \url{https://git.exil.es/Sub-Net-Public/superconductor}\\
-Mirror: \url{https://github.com/sub-net/superconductor}\par}
-
-\begin{thebibliography}{19}
-\footnotesize
-\setlength{\itemsep}{1pt}
-\setlength{\parskip}{0pt}
-\bibitem{Sun2023} H.~Sun \textit{et al.}, Nature \textbf{621}, 493 (2023).
-\bibitem{Luo2023} Z.~Luo \textit{et al.}, Phys.\ Rev.\ Lett.\ \textbf{131}, 126001 (2023).
-\bibitem{Sakakibara2024} H.~Sakakibara \textit{et al.}, Phys.\ Rev.\ Lett.\ \textbf{132}, 106002 (2024).
-\bibitem{Zhang2024} Y.~Zhang \textit{et al.}, Nat.\ Commun.\ \textbf{15}, 2470 (2024).
-\bibitem{Ko2025} E.~K.~Ko \textit{et al.}, Nature \textbf{638}, 935 (2025).
-\bibitem{Wang2024} G.~Wang \textit{et al.}, Phys.\ Rev.\ X \textbf{14}, 011040 (2024).
-\bibitem{Wang2024rev} M.~Wang \textit{et al.}, Chin.\ Phys.\ Lett.\ \textbf{41}, 077402 (2024), arXiv:2406.04837.
-\bibitem{Wu2024} S.-Q.~Wu \textit{et al.}, arXiv:2403.11713 (2024).
-\bibitem{Yamane2025} K.~Yamane \textit{et al.}, Acta Crystallogr.\ Sect.\ C \textbf{81}, 259 (2025), arXiv:2412.09093.
-\bibitem{Ochi2025} M.~Ochi, H.~Sakakibara, H.~Usui, and K.~Kuroki, Phys.\ Rev.\ B \textbf{111}, 064511 (2025).
-\bibitem{Giannozzi2017} P.~Giannozzi \textit{et al.}, J.\ Phys.: Condens.\ Matter \textbf{29}, 465901 (2017).
-\bibitem{Perdew1996} J.~P.~Perdew, K.~Burke, and M.~Ernzerhof, Phys.\ Rev.\ Lett.\ \textbf{77}, 3865 (1996).
-\bibitem{Batatia2024} I.~Batatia \textit{et al.}, arXiv:2401.00096 (2024).
-\bibitem{Dudarev1998} S.~L.~Dudarev \textit{et al.}, Phys.\ Rev.\ B \textbf{57}, 1505 (1998).
-\bibitem{Bickers1989} N.~E.~Bickers, D.~J.~Scalapino, and S.~R.~White, Phys.\ Rev.\ Lett.\ \textbf{62}, 961 (1989).
-\bibitem{Takimoto2004} T.~Takimoto, T.~Hotta, and K.~Ueda, Phys.\ Rev.\ B \textbf{69}, 104504 (2004).
-\bibitem{Ikeda2010} H.~Ikeda, R.~Arita, and J.~Kune\v{s}, Phys.\ Rev.\ B \textbf{81}, 054502 (2010).
-\bibitem{Wissel2018} K.~Wissel \textit{et al.}, Inorg.\ Chem.\ \textbf{57}, 6549 (2018).
-\bibitem{Tsujimoto2013} Y.~Tsujimoto, K.~Yamaura, and T.~Uchikoshi, Inorg.\ Chem.\ \textbf{52}, 10211 (2013).
-\end{thebibliography}
+\vspace{10pt}
+\noindent{\sffamily\scriptsize\textbf{Extended Data Table 4} $\vert$ Pure-$D_{4h}$ ($k = 4$ ARPACK) FLEX convergence, negative controls, and parameter sensitivity at $T = 100\text{ K}$ (default: $n_k = 12$, $n_\omega = 128$, $U = 2.6\text{ eV}$, $J_H/U = 0.15$). Asterisks ($^*$) mark Stoner-capped runs ($\alpha_S = 0.985$, $U_{\mathrm{eff}} \approx 1.83\text{ eV}$); daggers ($^\dagger$) mark non-converged runs within 70 iterations. $d$-wave overlaps are $\langle \Delta_{B_{1g}} | \cos k_x - \cos k_y\rangle$.\par}
+\vspace{3pt}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{llccccc}
+\toprule
+System & Parameter Sweep & $\alpha_S$ & $\lambda(A_{1g})$ & $\lambda(B_{1g})$ & $d$-ov. & Leading \\
+\midrule
+\lno\ (lit.\ 29.5 GPa) & $n_k = 12 / 16 / 20 / 24$ & $0.89\text{--}0.90$ & $0.52 / 0.57 / 0.62 / 0.61$ & $0.22 / 0.22 / 0.22 / 0.24$ & $0.38$ & $s_\pm$ \\
+ & $n_\omega = 64 / 128 / 256^\dagger$ & $0.83 / 0.89 / 0.92$ & $0.26 / 0.52 / 0.78$ & $0.11 / 0.22 / 0.27$ & --- & $s_\pm$ \\
+ & $U = 2.2 / 2.6 / 3.0\text{ eV}$ & $0.85 / 0.89 / 0.92$ & $0.44 / 0.52 / 0.57$ & $0.17 / 0.22 / 0.27$ & --- & $s_\pm$ \\
+ & $J_H/U = 0.10 / 0.15 / 0.20$ & $0.89 / 0.89 / 0.91$ & $0.55 / 0.52 / 0.50$ & $0.19 / 0.22 / 0.26$ & --- & $s_\pm$ \\
+\midrule
+\lno\ (0 GPa, unt.\ ctrl.) & $n_k = 12 / 16 / 20 / 24$ & $0.88\text{--}0.91$ & $0.61 / 0.62 / 0.62 / 0.62$ & $0.12 / 0.20 / 0.18 / 0.18$ & $0.11$ & $s_\pm$ \\
+$\mathrm{LaSr}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{Cl}_2$ & $n_k = 12 / 16 / 20 / 24$ & $0.90\text{--}0.91$ & $0.56 / 0.56 / 0.56 / 0.56$ & $0.13 / 0.13 / 0.13 / 0.13$ & $0.14$ & $s_\pm$ \\
+\midrule
+\lbnof\ (0 GPa, MACE) & $n_k = 12 / 16 / 20 / 24$ & $0.91\text{--}0.92$ & $0.59 / 0.59 / 0.59 / 0.59$ & $0.12 / 0.12 / 0.12 / 0.12$ & $0.04$ & $s_\pm$ \\
+ & $n_\omega = 64 / 128 / 256$ & $0.88 / 0.91 / 0.92$ & $0.53 / 0.59 / 0.62$ & $0.09 / 0.12 / 0.14$ & --- & $s_\pm$ \\
+ & $U = 2.2 / 2.6 / 3.0\text{ eV}$ & $0.88 / 0.91 / 0.92$ & $0.55 / 0.59 / 0.63$ & $0.09 / 0.12 / 0.15$ & --- & $s_\pm$ \\
+ & $J_H/U = 0.10 / 0.15 / 0.20$ & $0.89 / 0.91 / 0.92$ & $0.61 / 0.59 / 0.58$ & $0.08 / 0.12 / 0.16$ & --- & $s_\pm$ \\
+\lbnof\ (LSAT, MACE) & $n_k = 12, U = 2.6\text{ eV}$ & $0.904$ & $0.60$ & $0.12$ & $0.04$ & $s_\pm$ \\
+$\mathrm{La}_{1.5}\mathrm{Ba}_{1.5}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ (MACE) & $n_k = 12, U = 2.6\text{ eV}$ & $0.974$ & $0.61$ & $0.58$ & $0.93$ & $s_\pm$ \\
+\midrule
+$\mathrm{La}_{1.7}\mathrm{Ba}_{1.3}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ (MACE) & $n_k = 12^* / 16^* / 20^* / 24^*$ & $0.985^*$ & $0.55 / 0.55 / 0.50 / 0.51$ & $0.78 / 0.74 / 0.64 / 0.68$ & $0.87$ & $d_{x^2-y^2}$ \\
+ & $n_\omega = 64^\dagger / 128^* / 256^*$ & $0.94 / 0.985^* / 0.985^*$ & $0.42 / 0.55 / 0.53$ & $0.23 / 0.78 / 0.86$ & --- & $s_\pm^\dagger / d / d$ \\
+ & $U = 1.4 / 1.8\text{ eV}$ (uncapped) & $0.947 / 0.981$ & $0.43 / 0.52$ & $0.49 / 0.74$ & $0.74 / 0.85$ & $d_{x^2-y^2}$ \\
+ & $U = 2.0^*\text{--}3.0^*$ ($U_{\mathrm{eff}} \approx 1.83$) & $0.985^*$ & $0.55$ (identical) & $0.78$ (identical) & $0.87$ & $d_{x^2-y^2}$ \\
+ & $J_H/U = 0.10^* / 0.15^* / 0.20^*$ & $0.985^*$ & $0.60 / 0.55 / 0.56$ & $0.84 / 0.78 / 0.72$ & --- & $d_{x^2-y^2}$ \\
+\midrule
+\lbnof\ ($\mathrm{PBE}+U$ fit) & $y = 0$, $U = 2.6\text{ eV}$ & $0.896$ & $0.58$ & $0.12$ & $0.07$ & $s_\pm$ \\
+$\mathrm{La}_{1.5}\mathrm{Ba}_{1.5}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ ($\mathrm{PBE}+U$) & $U = 1.8$ / $2.6\text{ eV}$ (unc.) & $0.866 / 0.954$ & $0.42 / 0.58$ & $0.19 / 0.41$ & $0.62 / 0.64$ & $s_\pm$ \\
+$\mathrm{La}_{1.7}\mathrm{Ba}_{1.3}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ ($\mathrm{PBE}+U$) & $U = 1.8$ (unc.) / $2.6^*\text{ eV}$ & $0.945 / 0.985^*$ & $0.44 / 0.66$ & $0.34 / 0.62$ & $0.63 / 0.71$ & $s_\pm$ \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \end{document}
