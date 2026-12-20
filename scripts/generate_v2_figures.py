@@ -1,4 +1,4 @@
-"""Generate publication-grade Nature-style figures for v2.0 manuscript (referee-audited).
+"""Generate publication-grade Nature-style figures for v2.1 manuscript (Wannier90 + Ccce/A2_1am + La/Ba swap).
 
 Outputs (vector PDF for LaTeX + 300 DPI PNG for visual inspection):
   - paper/fig1_structure_bvs.{pdf,png}
@@ -19,16 +19,18 @@ import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 from matplotlib.patches import Circle, FancyArrowPatch, Polygon
 import numpy as np
+from scipy.optimize import brentq
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from sc_discover.rpa_bilayer import (
-    BilayerTBParams,
     LA3NI2O7_20GPA_TB,
     build_h4_grid,
     solve_chemical_potential,
 )
+from run_v21_w90_flex import build_w90_h2d_grid, load_w90_hr
 
 mpl.rcParams.update({
     "font.family": "sans-serif",
@@ -146,7 +148,6 @@ def generate_fig1() -> None:
                         for iz in (-1, 0, 1):
                             add_unique(el, bx + sx + ix, by + sy + iy, bz + sz + iz)
 
-    # Azimuth 26 deg, elevation 12 deg so a, b, c triad arrows are all clearly visible
     phi = math.radians(26.0)
     elev = math.radians(12.0)
     u_vec = np.array([math.cos(phi), -math.sin(phi), 0.0])
@@ -157,15 +158,12 @@ def generate_fig1() -> None:
         return float(p @ u_vec), float(p @ v_vec), float(p @ w_vec)
 
     renderables: list[tuple[float, str, object]] = []
-
-    # Draw open vertical dashed guides for the 0.68c single-bilayer slab (avoiding a fake closed Z=1 cell)
     z_lo, z_hi = -0.34 * c, 0.34 * c
     for ix in (0, 1):
         for iy in (0, 1):
             u1, v1, w1 = proj(np.array([ix * a, iy * a, z_lo]))
             u2, v2, w2 = proj(np.array([ix * a, iy * a, z_hi]))
             renderables.append(((w1 + w2) / 2.0 - 15.0, "guide", (u1, v1, u2, v2)))
-    # In-plane 1x1 square outline at z = 0 (LaO_ap mirror plane)
     sq_pts = [np.array([0, 0, 0]), np.array([a, 0, 0]), np.array([a, a, 0]), np.array([0, a, 0])]
     for k in range(4):
         u1, v1, w1 = proj(sq_pts[k])
@@ -224,7 +222,6 @@ def generate_fig1() -> None:
         renderables.append((w, "atom", (el, u, v)))
 
     renderables.sort(key=lambda item: item[0])
-
     for z_idx, (_, kind, payload) in enumerate(renderables):
         zorder = 2.0 + z_idx * 0.01
         if kind == "guide":
@@ -274,18 +271,12 @@ def generate_fig1() -> None:
     bracket_label(y_oap, y_ni_top, "Ni–O$_{ap}$\n1.92 Å", "#1d4e73", x_pos=4.35)
 
     x_left = -2.55
-    ax_crys.text(x_left, y_ba_top + 1.50, "BaF\nlayer", ha="right", va="center",
-                 fontsize=7.0, color="#2b6e78", fontweight="bold")
-    ax_crys.text(x_left, y_ni_top, "NiO$_2$", ha="right", va="center",
-                 fontsize=7.0, color="#1d4e73", fontweight="bold")
-    ax_crys.text(x_left, y_oap, "LaO$_{ap}$\n(180°)", ha="right", va="center",
-                 fontsize=7.0, color="#1b7837", fontweight="bold")
-    ax_crys.text(x_left, y_ni_bot, "NiO$_2$", ha="right", va="center",
-                 fontsize=7.0, color="#1d4e73", fontweight="bold")
-    ax_crys.text(x_left, y_f_bot + 0.45, "BaF\nlayer", ha="right", va="center",
-                 fontsize=7.0, color="#2b6e78", fontweight="bold")
+    ax_crys.text(x_left, y_ba_top + 1.50, "BaF\nlayer", ha="right", va="center", fontsize=7.0, color="#2b6e78", fontweight="bold")
+    ax_crys.text(x_left, y_ni_top, "NiO$_2$", ha="right", va="center", fontsize=7.0, color="#1d4e73", fontweight="bold")
+    ax_crys.text(x_left, y_oap, "LaO$_{ap}$\n(180°)", ha="right", va="center", fontsize=7.0, color="#1b7837", fontweight="bold")
+    ax_crys.text(x_left, y_ni_bot, "NiO$_2$", ha="right", va="center", fontsize=7.0, color="#1d4e73", fontweight="bold")
+    ax_crys.text(x_left, y_f_bot + 0.45, "BaF\nlayer", ha="right", va="center", fontsize=7.0, color="#2b6e78", fontweight="bold")
 
-    # Crisp 3-axis triad with clearly visible a, b, c arrows
     ax0_u, ax0_v = -3.35, -7.25
     for basis, lbl, scale in [
         (np.array([1.0, 0.0, 0.0]), "a", 1.25),
@@ -319,9 +310,7 @@ def generate_fig1() -> None:
                       fontsize=8.3, pad=6, loc="center")
     fig.text(0.015, 0.945, "a", fontsize=11.5, fontweight="bold", color="#111111")
 
-    # -------------------------------------------------------------------------
     # Panel b: Top-down (ab) view of Ccce (No. 68, a0a0c-) equatorial rotation
-    # -------------------------------------------------------------------------
     th_vis = math.radians(11.0)
     grid_ni = [(0, 0), (1, 0), (0, 1), (1, 1)]
     r_bond = 0.5 / math.cos(th_vis)
@@ -342,24 +331,20 @@ def generate_fig1() -> None:
 
     draw_rotated_layer(-1.0, "#bdd7e7", "#3182bd", "--", 0.35, 3.0)
     draw_rotated_layer(+1.0, "#6baed6", "#08519c", "-", 0.48, 5.0)
-
     for ix, iy in grid_ni:
         _draw_shaded_sphere(ax_rot, ix, iy, 0.09, "#386cb0", lw=0.55, zorder=9.0)
         ax_rot.add_patch(Circle((ix, iy), 0.032, facecolor="#d7301f", edgecolor="white", lw=0.4, zorder=10.0))
 
     ax_rot.plot([0, 1, 1, 0, 0], [0, 0, 1, 1, 0], color="#666666", ls=":", lw=0.8, zorder=2.0)
-
-    arc1 = FancyArrowPatch((-0.26, -0.34), (-0.42, -0.06), connectionstyle="arc3,rad=-0.28",
-                           arrowstyle="-|>", mutation_scale=8.5, lw=1.15, color="#08519c", zorder=12)
-    arc2 = FancyArrowPatch((1.42, -0.06), (1.26, -0.34), connectionstyle="arc3,rad=-0.28",
-                           arrowstyle="-|>", mutation_scale=8.5, lw=1.15, color="#08519c", zorder=12)
-    ax_rot.add_patch(arc1)
-    ax_rot.add_patch(arc2)
+    ax_rot.add_patch(FancyArrowPatch((-0.26, -0.34), (-0.42, -0.06), connectionstyle="arc3,rad=-0.28",
+                                     arrowstyle="-|>", mutation_scale=8.5, lw=1.15, color="#08519c", zorder=12))
+    ax_rot.add_patch(FancyArrowPatch((1.42, -0.06), (1.26, -0.34), connectionstyle="arc3,rad=-0.28",
+                                     arrowstyle="-|>", mutation_scale=8.5, lw=1.15, color="#08519c", zorder=12))
 
     ax_rot.text(0.5, 1.56, r"$Ccce$ (No. 68, $a^0a^0c^-$): $\theta_{\mathrm{rot}} = 4.97^\circ$",
                 ha="center", va="bottom", fontsize=7.4, fontweight="bold", color="#08519c")
-    ax_rot.text(0.5, -0.58, r"$\Delta E = -9$ to $-13$ meV/f.u.  |  $\angle(\mathrm{Ni\text{-}O_{ap}\text{-}Ni}) = 180^\circ$",
-                ha="center", va="top", fontsize=6.8, color="#333333")
+    ax_rot.text(0.5, -0.58, r"$\Delta E = -9$ to $-13$ meV/f.u.  |  $A2_1am$ tilt: $+8.99$ meV/at",
+                ha="center", va="top", fontsize=6.7, color="#333333")
 
     ax_rot.plot([1.56, 1.76], [1.08, 1.08], color="#08519c", lw=1.3)
     ax_rot.text(1.81, 1.08, "Upper\nNiO$_2$", va="center", ha="left", fontsize=6.8, color="#08519c")
@@ -375,9 +360,7 @@ def generate_fig1() -> None:
     ax_rot.set_title("Equatorial rotation (top view, $ab$ plane)", fontsize=8.5, pad=4)
     fig.text(0.545, 0.945, "b", fontsize=11.5, fontweight="bold", color="#111111")
 
-    # -------------------------------------------------------------------------
-    # Panel c: Per-valence averaged literature Bond Valence Sums (Brown / B-O)
-    # -------------------------------------------------------------------------
+    # Panel c: Per-valence averaged BVS
     def bv(r: float, r0: float, b: float = 0.37) -> float:
         return math.exp((r0 - r) / b)
 
@@ -412,19 +395,16 @@ def generate_fig1() -> None:
     w = 0.36
     ax_bvs.bar(x - w / 2, ideal, w, facecolor="#e5e5e5", edgecolor="#555555", lw=0.65, label="Formal valence")
     bars = ax_bvs.bar(x + w / 2, calc, w, color=bar_cols, edgecolor="#1a1a1a", lw=0.65, label="Calculated BVS")
-    # Proxy legend for highlighted underbonded La
     ax_bvs.bar([], [], color="#d95f02", edgecolor="#1a1a1a", lw=0.65, label="Severe mismatch")
 
     for i, (b, val, idv) in enumerate(zip(bars, calc, ideal)):
         col = "#b30000" if i == 0 else "#222222"
-        # Place label cleanly above the taller of the bar top or slight clearance from neighbor
         y_txt = val + 0.09
         x_txt = b.get_x() + b.get_width() / 2
         if val < idv and i > 0:
-            x_txt += 0.08  # nudge right so 1.92 and 0.85 never touch adjacent gray bar
+            x_txt += 0.08
             y_txt = max(val + 0.08, idv + 0.06 if i == 3 else val + 0.08)
-        ax_bvs.text(x_txt, y_txt, f"{val:.2f}",
-                    ha="center", va="bottom", fontsize=6.8, fontweight="bold", color=col)
+        ax_bvs.text(x_txt, y_txt, f"{val:.2f}", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color=col)
 
     ax_bvs.annotate(
         "Underbonded\n(−25%)",
@@ -433,7 +413,6 @@ def generate_fig1() -> None:
         fontsize=6.7, fontweight="bold", color="#b30000", ha="center",
         arrowprops=dict(arrowstyle="->", color="#b30000", lw=0.85, connectionstyle="arc3,rad=0.18"),
     )
-
     ax_bvs.set_xticks(x)
     ax_bvs.set_xticklabels(sites, fontsize=7.2)
     ax_bvs.set_ylim(0, 3.85)
@@ -450,7 +429,7 @@ def generate_fig1() -> None:
 
 
 # =============================================================================
-# FIGURE 2: Anion Ordering, Lattice Stability, and Family Interlayer Exchange
+# FIGURE 2: Anion+Cation Site Ordering, PBE+U Tilts/A2_1am, and Ccce Exchange
 # =============================================================================
 def generate_fig2() -> None:
     an = json.loads((ROOT / "results/phase10_stage2_anion_tilt_out/phase10_stage2a_anion_tilt_results.json").read_text())["anion_site_preference"]
@@ -458,36 +437,44 @@ def generate_fig2() -> None:
     gph = json.loads((ROOT / "results/phase10_referee_out/audit_phonons_gamma_pbeu.json").read_text())
     v4_vc = json.loads((ROOT / "results/phase10_v4_out/v4_lbnof_pbeu_vcrelax_zmodes.json").read_text())
     v41_c = json.loads((ROOT / "results/phase10_v4_out/v41_ccce_relax_pbeu.json").read_text())
+    pA = json.loads((ROOT / "results/phase10_v4_out/v21_partA_w90_and_swap.json").read_text())
+    pB = json.loads((ROOT / "results/phase10_v4_out/v21_partB_ccce_a21am.json").read_text())
     fam = {r["name"]: r for r in json.loads((ROOT / "results/phase10_stage3_frontier_out/phase10_stage3_frontier_summary.json").read_text())["oxyfluoride_family"]}
     tri = json.loads((ROOT / "results/phase10_stage3_frontier_out/trilayer.json").read_text())
     dop = json.loads((ROOT / "results/phase10_referee_out/referee_doped_supercell.json").read_text())
     lno = json.loads((ROOT / "results/phase10_referee_out/audit_la3ni2o7_ortho.json").read_text())["derived"]
 
-    fig = plt.figure(figsize=(7.2, 2.78))
-    gs = fig.add_gridspec(1, 3, width_ratios=[0.74, 1.06, 1.18], wspace=0.70)
+    fig = plt.figure(figsize=(7.2, 2.86))
+    gs = fig.add_gridspec(1, 3, width_ratios=[0.84, 1.06, 1.18], wspace=0.70)
     ax1 = fig.add_subplot(gs[0, 0])
     ax2 = fig.add_subplot(gs[0, 1])
     ax3 = fig.add_subplot(gs[0, 2])
 
-    # Panel a: Anion site ordering (MACE-relaxed ionic coords, 55 Ry PBE+U)
-    lbls = ["Outer\napical", "Inner\nbridge", "Equat.\nNiO$_2$"]
-    vals = [0.0, an["de_inner_minus_outer_ev_per_fu"], an["de_eq_minus_outer_ev_per_fu"]]
-    cols = ["#1b9e77", "#d95f02", "#c0392b"]
-    x = np.arange(3)
-    bars = ax1.bar(x, vals, width=0.54, color=cols, edgecolor="#1a1a1a", lw=0.65)
+    # Panel a: Anion AND La/Ba cation site-ordering penalties
+    lbls = ["Std.\nI4/mmm", "Inner\nF", "Equat.\nF", "La/Ba\nswap"]
+    vals = [
+        0.0,
+        an["runs"]["LaBa2Ni2O5F2_inner_F_swap"]["e_tot_ev"] - an["runs"]["LaBa2Ni2O5F2_outer_F2"]["e_tot_ev"],
+        an["runs"]["LaBa2Ni2O5F2_eq_F_swap"]["e_tot_ev"] - an["runs"]["LaBa2Ni2O5F2_outer_F2"]["e_tot_ev"],
+        pA["la_ba_swap"]["de_swap_relaxed_ev_per_fu"],
+    ]
+    cols = ["#1b9e77", "#d95f02", "#c0392b", "#756bb1"]
+    x = np.arange(4)
+    bars = ax1.bar(x, vals, width=0.58, color=cols, edgecolor="#1a1a1a", lw=0.65)
     for i, (b, v) in enumerate(zip(bars, vals)):
-        txt = "0.000" if i == 0 else f"+{v + 1e-9:.3f}"
-        ax1.text(b.get_x() + b.get_width() / 2, v + 0.03, txt, ha="center", va="bottom",
-                 fontsize=6.9, fontweight="bold", color=cols[i])
+        txt = "0.00" if i == 0 else (f"+{v:.3f}" if v < 1.0 else f"+{v:.2f}")
+        dx = -0.07 if i == 1 else (0.07 if i == 2 else 0.0)
+        ax1.text(b.get_x() + b.get_width() / 2 + dx, v + 0.04, txt, ha="center", va="bottom",
+                 fontsize=5.7, fontweight="bold", color=cols[i])
     ax1.set_xticks(x)
-    ax1.set_xticklabels(lbls, fontsize=7.0)
-    ax1.set_ylim(0, 1.06)
+    ax1.set_xticklabels(lbls, fontsize=6.4)
+    ax1.set_ylim(0, 1.98)
     ax1.set_ylabel(r"$\Delta E$ (eV / f.u.)")
-    ax1.set_title("Anion site preference", fontsize=8.3, pad=5)
+    ax1.set_title("Anion & cation ordering", fontsize=8.3, pad=5)
     ax1.grid(axis="y", alpha=0.22, lw=0.5)
-    _panel_label(ax1, "a", x=-0.28, y=1.06)
+    _panel_label(ax1, "a", x=-0.26, y=1.06)
 
-    # Panel b: Bridge tilt stability vs Ccce rotation range (-0.75 to -1.09 meV/at)
+    # Panel b: Bridge tilt stability (MACE curves + NEW direct PBE+U Amam & coupled A2_1am!)
     angs_amam = np.array([180.0 - p["ni_o_ni_angle_deg"] for p in pes], dtype=float)
     des_amam = np.array([p["de_vs_flat_mev_at"] for p in pes], dtype=float)
     sc = gph["soft_mode_curve"]
@@ -497,33 +484,42 @@ def generate_fig2() -> None:
     ang_eu_pbeu = 2.0 * np.degrees(np.arctan(0.12 / v4_vc["vcrelax"]["bonds_a"]["d_Ni_Oap"]))
     de_ccce_lo = v41_c["ccce_relax_derived"]["de_ccce_minus_i4mmm_mev_at"]
     de_ccce_hi = v41_c["ccce_rot5_derived"]["de_rot5_minus_i4mmm_mev_at"]
+    ang_pbeu_tilt = 180.0 - pB["pbeu_tilts"]["bridge_angle_deg"]
+    de_amam_pbeu = pB["pbeu_tilts"]["de_amam_vs_i4mmm_mev_at"]
+    de_a21_vs_ccce = pB["pbeu_tilts"]["de_a21am_vs_ccce_mev_at"]
 
     ax2.axhline(0.0, color="#666666", ls="-", lw=0.7)
     ax2.axhspan(de_ccce_lo, de_ccce_hi, color="#9ecae1", alpha=0.45, label=r"$Ccce$ ($-0.75$ to $-1.09$)")
     ax2.axhline(de_ccce_lo, color="#08519c", ls=":", lw=0.95)
     ax2.axvline(12.0, color="#c0392b", ls="--", lw=0.9, alpha=0.75, zorder=1)
-    ax2.text(11.4, 5.1, "Exp. LNO\n(168°)", fontsize=6.3, color="#c0392b", va="top", ha="right")
+    ax2.text(12.4, 5.2, "Exp. LNO\n(168°)", fontsize=6.1, color="#c0392b", va="top", ha="left")
 
-    ax2.plot(angs_amam, des_amam, "-o", color="#1b9e77", lw=1.8, ms=4.8, label=r"$M_{\mathrm{tet}}$ $Amam$ (MACE)")
-    ax2.plot(angs_g, des_g, "--s", color="#4292c6", lw=1.4, ms=4.2, label=r"$\Gamma$ $E_u$ (MACE)")
-    ax2.scatter([ang_eu_pbeu], [eu_pbeu], marker="D", s=38, color="#fe9929", edgecolor="#1a1a1a", lw=0.7, zorder=8,
+    ax2.plot(angs_amam, des_amam, "-o", color="#1b9e77", lw=1.6, ms=4.4, label=r"$M_{\mathrm{tet}}$ $Amam$ (MACE)")
+    ax2.plot(angs_g, des_g, "--s", color="#4292c6", lw=1.3, ms=3.9, label=r"$\Gamma$ $E_u$ (MACE)")
+    ax2.scatter([ang_eu_pbeu], [eu_pbeu], marker="D", s=34, color="#fe9929", edgecolor="#1a1a1a", lw=0.7, zorder=8,
                 label=r"$\Gamma$ $E_u$ (PBE+$U$: $+0.47$)")
+    ax2.scatter([ang_pbeu_tilt], [de_amam_pbeu], marker="^", s=44, color="#006d2c", edgecolor="#1a1a1a", lw=0.7, zorder=9,
+                label=r"$Amam$ (PBE+$U$: $+8.22$)")
+    ax2.scatter([ang_pbeu_tilt], [de_a21_vs_ccce], marker="*", s=62, color="#b30000", edgecolor="#1a1a1a", lw=0.55, zorder=10,
+                label=r"$A2_1am$ vs $Ccce$: $+8.99$")
 
     ax2.set_xlim(-0.8, 19.2)
-    ax2.set_ylim(-1.8, 10.9)
+    ax2.set_ylim(-1.8, 16.5)
     ax2.set_xlabel(r"$180^\circ - \angle(\mathrm{Ni\text{-}O_{ap}\text{-}Ni})$ (deg)")
-    ax2.set_ylabel(r"$\Delta E$ vs $I4/mmm$ (meV/at)")
+    ax2.set_ylabel(r"$\Delta E$ (meV / atom)")
     ax2.set_title("Bridge-tilt stability", fontsize=8.3, pad=5)
     ax2.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92,
-               edgecolor="none", fontsize=6.1, handlelength=1.4, borderpad=0.2)
+               edgecolor="none", fontsize=5.7, handlelength=1.4, labelspacing=0.18, borderpad=0.2)
     ax2.grid(alpha=0.2, lw=0.5)
     _panel_label(ax2, "b", x=-0.22, y=1.06)
 
-    # Panel c: Horizontal bar chart of ortho-atomic interlayer exchange dE_perp
+    # Panel c: Interlayer AFM exchange INCLUDING fresh Ccce (+166.2 meV/bridge)!
     dE_lbnof = v4_vc["scf_6x6x2_on_pbeu_geom"]["dE_perp_mev_per_bridge"]
+    dE_ccce = pB["ccce_exchange"]["dE_perp_ccce_5deg_mev_per_bridge"]
     items = [
-        (r"$\mathrm{La}_{1.5}\mathrm{Ba}_{1.5}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$", dop["dE_perp_mev_per_bridge"], "#006d2c"),
-        (r"$\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ (PBE+$U$)", dE_lbnof, "#1b9e77"),
+        (r"$\mathrm{La}_{1.5}\mathrm{Ba}_{1.5}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$", dop["dE_perp_mev_per_bridge"], "#005a32"),
+        (r"$\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ ($Ccce$)", dE_ccce, "#006d2c"),
+        (r"$\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ ($I4/mmm$)", dE_lbnof, "#1b9e77"),
         (r"$\mathrm{LaBaSrNi}_2\mathrm{O}_5\mathrm{F}_2$", fam["LaBaSrNi2O5F2"]["j_perp_mev_per_bridge"], "#3182bd"),
         (r"$\mathrm{LaSr}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$", fam["LaSr2Ni2O5F2"]["j_perp_mev_per_bridge"], "#6baed6"),
         (r"$\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ (20 GPa)", lno["La3Ni2O7_20GPa_dE_perp_ortho_mev"], "#756bb1"),
@@ -540,19 +536,19 @@ def generate_fig2() -> None:
     for b, (_, v, col) in zip(bars3, items):
         if v >= 0:
             ax3.text(v + 7, b.get_y() + b.get_height() / 2, f"+{v:.1f}",
-                     va="center", ha="left", fontsize=6.7, fontweight="bold", color=col,
-                     bbox=dict(boxstyle="square,pad=0.06", fc="white", ec="none", alpha=0.92), zorder=5)
+                     va="center", ha="left", fontsize=6.5, fontweight="bold", color=col,
+                     bbox=dict(boxstyle="square,pad=0.05", fc="white", ec="none", alpha=0.92), zorder=5)
         else:
             ax3.text(v - 7, b.get_y() + b.get_height() / 2, f"{v:.1f}",
-                     va="center", ha="right", fontsize=6.7, fontweight="bold", color=col, zorder=5)
+                     va="center", ha="right", fontsize=6.5, fontweight="bold", color=col, zorder=5)
 
     ax3.set_yticks(y)
-    ax3.set_yticklabels([lbl for lbl, _, _ in items], fontsize=6.4)
+    ax3.set_yticklabels([lbl for lbl, _, _ in items], fontsize=6.2)
     ax3.set_xlim(-128, 285)
     ax3.set_xlabel(r"$\Delta E_\perp$ (meV / bridge)")
     ax3.set_title("Interlayer AFM exchange", fontsize=8.3, pad=5)
     ax3.grid(axis="x", alpha=0.2, lw=0.5)
-    _panel_label(ax3, "c", x=-0.52, y=1.06)
+    _panel_label(ax3, "c", x=-0.54, y=1.06)
 
     fig.subplots_adjust(left=0.075, right=0.985, top=0.86, bottom=0.18)
     for ext in ("pdf", "png"):
@@ -561,43 +557,47 @@ def generate_fig2() -> None:
 
 
 # =============================================================================
-# FIGURE 3: Electronic Bands (EXACT FLEX TB!) & 2D Fermi Surface Evolution
+# FIGURE 3: EXACT Ab-Initio Wannier90 MLWF Bands (5.7 meV RMSE!) & Fermi Surfaces
 # =============================================================================
 def generate_fig3() -> None:
     pbeu_bands = json.loads((ROOT / "results/phase10_v4_out/v41_ccce_and_pbeu_bands.json").read_text())["pbeu_geom_nm_bands_pdos"]
-    pbeu_tb_meta = json.loads((ROOT / "results/phase10_v4_out/v41_flex_pbeu_geom_check.json").read_text())["tb_fit_meta"]
+    hr, dmap = load_w90_hr(ROOT / "results/phase10_v4_out/lbnof_eg_hr.dat")
+    ef_scf = 10.3878
+    ef_shift = pbeu_bands["ef_nscf_12x12x4_ev"] - ef_scf  # -0.0621 eV aligning PAW NSCF -> SCF E_F!
 
-    # EXACT PBE+U FLEX TB parameters (t2_z = -0.015, t_perp_xz = -0.025 -> E_z2^b(M) = -0.6660 eV!)
     p_lno = LA3NI2O7_20GPA_TB
-    p_f2_y0 = BilayerTBParams(
-        name="LaBa2Ni2O5F2_pbeu_y0",
-        eps_x=pbeu_tb_meta["eps_x"],
-        eps_z=pbeu_tb_meta["eps_z"],
-        t1_x=pbeu_tb_meta["t1_x"],
-        t2_x=LA3NI2O7_20GPA_TB.t2_x * (pbeu_tb_meta["t1_x"] / LA3NI2O7_20GPA_TB.t1_x),
-        t1_z=pbeu_tb_meta["t1_z"],
-        t2_z=-0.015,
-        t_xz=pbeu_tb_meta["t_xz"],
-        t_perp_z=pbeu_tb_meta["t_perp_z"],
-        t_perp_x=LA3NI2O7_20GPA_TB.t_perp_x,
-        t_perp_xz=-0.025,
-        n_electrons_per_dimer=3.0,
-    )
-    p_f2_y07 = BilayerTBParams(
-        **{**p_f2_y0.__dict__, "name": "LaBa2Ni2O5F2_pbeu_y07", "n_electrons_per_dimer": 3.7}
-    )
-
     mu_lno, _, _ = solve_chemical_potential(p_lno, nk=60)
-    mu_y0, _, _ = solve_chemical_potential(p_f2_y0, nk=60)
-    mu_y07, _, _ = solve_chemical_potential(p_f2_y07, nk=60)
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(7.2, 2.95), gridspec_kw={"width_ratios": [1.38, 1.0, 1.0]})
+    # Helper: exact D4h-symmetrized Wannier90 H(kx, ky)
+    S = np.diag([1.0, -1.0, 1.0, -1.0])
+    def eval_w90_sym(kx_arr: np.ndarray, ky_arr: np.ndarray) -> np.ndarray:
+        acc = np.zeros(np.broadcast_shapes(kx_arr.shape, ky_arr.shape) + (4, 4), dtype=float)
+        for sx in (1.0, -1.0):
+            for sy in (1.0, -1.0):
+                h1, _ = build_w90_h2d_grid(hr, dmap, sx * kx_arr, sy * ky_arr, ef_scf)
+                h2, _ = build_w90_h2d_grid(hr, dmap, sx * ky_arr, sy * kx_arr, ef_scf)
+                acc += h1 + (S @ h2 @ S)
+        return acc / 8.0
 
+    # Solve exact Wannier90 chemical potentials for y = 0.0 and y = 0.7 on 60x60 grid
+    ks60 = np.linspace(-math.pi, math.pi, 60, endpoint=False)
+    KX60, KY60 = np.meshgrid(ks60, ks60, indexing="ij")
+    H60 = eval_w90_sym(KX60, KY60)
+    ev60, _ = np.linalg.eigh(H60)
+    def mu_w90(ne: float) -> float:
+        def n_of_m(m: float) -> float:
+            f = 1.0 / (np.exp(np.clip((ev60 - m) / 0.0086, -40, 40)) + 1.0)
+            return float(2.0 * np.mean(np.sum(f, axis=-1)))
+        return float(brentq(lambda m: n_of_m(m) - ne, ev60.min() - 1.0, ev60.max() + 1.0))
+
+    mu_y0 = mu_w90(3.0)
+    mu_y07 = mu_w90(3.7)
+
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(7.2, 3.00), gridspec_kw={"width_ratios": [1.38, 1.0, 1.0]})
+
+    # Panel a: Exact Wannier90 MLWF bands vs 55 Ry PAW DFT diamonds (5.7 meV RMSE!)
     nseg = 80
-    k_g = np.array([0.0, 0.0])
-    k_x = np.array([math.pi, 0.0])
-    k_m = np.array([math.pi, math.pi])
-
+    k_g, k_x, k_m = np.array([0.0, 0.0]), np.array([math.pi, 0.0]), np.array([math.pi, math.pi])
     segs = [(k_g, k_x, 1.0), (k_x, k_m, 1.0), (k_m, k_g, math.sqrt(2.0))]
     kpts, s_dist = [], []
     s_acc = 0.0
@@ -614,14 +614,13 @@ def generate_fig3() -> None:
     s_arr = np.array(s_dist)
     s_halfm = 0.5 * (tick_pos[2] + tick_pos[3])
 
-    H_lno = build_h4_grid(p_lno, kpts_arr[:, 0], kpts_arr[:, 1])
-    e_lno, _ = np.linalg.eigh(H_lno)
+    e_lno, _ = np.linalg.eigh(build_h4_grid(p_lno, kpts_arr[:, 0], kpts_arr[:, 1]))
     e_lno -= mu_lno
 
-    H_f2 = build_h4_grid(p_f2_y0, kpts_arr[:, 0], kpts_arr[:, 1])
-    e_f2, v_f2 = np.linalg.eigh(H_f2)
-    e_f2 -= mu_y0
-    w_x2 = np.abs(v_f2[:, 1, :]) ** 2 + np.abs(v_f2[:, 3, :]) ** 2
+    H_w90_path = eval_w90_sym(kpts_arr[:, 0], kpts_arr[:, 1])
+    e_w90, v_w90 = np.linalg.eigh(H_w90_path)
+    # Shift both Wannier90 & PAW DFT to the exact same SCF Fermi level (0.0 = E_F(SCF))!
+    w_x2 = np.abs(v_w90[:, 1, :]) ** 2 + np.abs(v_w90[:, 3, :]) ** 2
 
     ax1.axhline(0.0, color="#222222", ls="--", lw=0.75, zorder=1)
     for tp in [tick_pos[1], tick_pos[2], s_halfm]:
@@ -629,26 +628,22 @@ def generate_fig3() -> None:
 
     for b in range(4):
         lbl = r"$\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ (29.5 GPa)" if b == 0 else None
-        ax1.plot(s_arr, e_lno[:, b], color="#888888", ls="--", lw=0.95, alpha=0.65, label=lbl, zorder=2)
+        ax1.plot(s_arr, e_lno[:, b], color="#888888", ls="--", lw=0.95, alpha=0.62, label=lbl, zorder=2)
 
     cmap = mpl.colors.LinearSegmentedColormap.from_list("z2_x2", ["#d95f02", "#2b8cbe"])
     for b in range(4):
-        pts = np.array([s_arr, e_f2[:, b]]).T.reshape(-1, 1, 2)
+        pts = np.array([s_arr, e_w90[:, b]]).T.reshape(-1, 1, 2)
         segments = np.concatenate([pts[:-1], pts[1:]], axis=1)
-        lc = LineCollection(segments, cmap=cmap, norm=plt.Normalize(0.0, 1.0), linewidth=1.8, zorder=4)
+        lc = LineCollection(segments, cmap=cmap, norm=plt.Normalize(0.0, 1.0), linewidth=1.9, zorder=4)
         lc.set_array(0.5 * (w_x2[:-1, b] + w_x2[1:, b]))
         ax1.add_collection(lc)
 
-    dft_pos = {
-        "Gamma": [tick_pos[0], tick_pos[3]],
-        "X": [tick_pos[1]],
-        "M": [tick_pos[2]],
-        "HalfM": [s_halfm],
-    }
+    # Exact 55 Ry PAW DFT eigenvalues aligned to E_F(SCF)
+    dft_pos = {"Gamma": [tick_pos[0], tick_pos[3]], "X": [tick_pos[1]], "M": [tick_pos[2]], "HalfM": [s_halfm]}
     first_dft = True
     for kname, s_list in dft_pos.items():
         for rec in pbeu_bands["sym_bands"][kname]:
-            er = rec["e_rel_ev"]
+            er = rec["e_rel_ev"] + ef_shift
             if -1.35 <= er <= 2.65:
                 is_x2 = rec["w_dx2"] >= rec["w_dz2"]
                 col = "#08519c" if is_x2 else "#a63603"
@@ -658,78 +653,77 @@ def generate_fig3() -> None:
                     first_dft = False
 
     ax1.annotate(
-        r"$E_{z^2}^{\mathrm{b}}(M) = -0.78$ eV" + "\n(no $\\gamma$ pocket)",
-        xy=(tick_pos[2], -0.82),
-        xytext=(tick_pos[2] - 0.12, -1.46),
-        fontsize=6.2, fontweight="bold", color="#a63603", ha="center",
+        r"$E_{z^2}^{\mathrm{b}}(M) = -0.84$ eV" + "\n(RMSE 5.7 meV)",
+        xy=(tick_pos[2], -0.86),
+        xytext=(tick_pos[2] - 0.10, -1.48),
+        fontsize=6.1, fontweight="bold", color="#a63603", ha="center",
         arrowprops=dict(arrowstyle="->", color="#a63603", lw=0.8),
     )
 
-    ax1.plot([], [], color="#2b8cbe", lw=1.8, label=r"TB $d_{x^2-y^2}$")
-    ax1.plot([], [], color="#d95f02", lw=1.8, label=r"TB $d_{z^2}$")
+    ax1.plot([], [], color="#2b8cbe", lw=1.9, label=r"W90 $d_{x^2-y^2}$")
+    ax1.plot([], [], color="#d95f02", lw=1.9, label=r"W90 $d_{z^2}$")
 
     ax1.set_xticks([tick_pos[0], tick_pos[1], tick_pos[2], s_halfm, tick_pos[3]])
     ax1.set_xticklabels([r"$\Gamma$", "X", "M", "M/2", r"$\Gamma$"], fontsize=7.4)
     ax1.set_xlim(0.0, tick_pos[-1])
-    ax1.set_ylim(-1.60, 2.65)
+    ax1.set_ylim(-1.62, 2.75)
     ax1.set_ylabel(r"$E - E_F$ (eV)")
-    ax1.set_title("Electronic bands ($I4/mmm$)", fontsize=8.3, pad=28)
+    ax1.set_title("Wannier90 bands ($I4/mmm$)", fontsize=8.3, pad=28)
     ax1.legend(loc="lower center", bbox_to_anchor=(0.50, 1.01), ncol=2, frameon=False,
                fontsize=5.9, handlelength=1.3, columnspacing=0.8, labelspacing=0.18)
     _panel_label(ax1, "a", x=-0.18, y=1.24)
 
-    nk_fs = 121
+    # 2D Fermi surfaces on 101x101 exact Wannier90 grid
+    nk_fs = 101
     k1d = np.linspace(-math.pi, math.pi, nk_fs)
     KX, KY = np.meshgrid(k1d, k1d, indexing="ij")
+    H_lno_fs = build_h4_grid(p_lno, KX, KY)
+    ev_lno_fs, _ = np.linalg.eigh(H_lno_fs)
+    ev_lno_fs -= mu_lno
 
-    def plot_fs(ax: plt.Axes, params: BilayerTBParams, mu: float, col_x2: str, col_z2: str,
-                ls: str = "-", lw: float = 1.4, alpha: float = 1.0) -> None:
-        H = build_h4_grid(params, KX, KY)
-        evals, evecs = np.linalg.eigh(H)
-        evals -= mu
-        for b in range(4):
-            eb = evals[:, :, b]
-            if eb.min() < 0.0 < eb.max():
-                near = np.abs(eb) < 0.06
-                wx = float(np.mean(np.abs(evecs[:, :, 1, b][near]) ** 2 + np.abs(evecs[:, :, 3, b][near]) ** 2))
-                c_band = col_x2 if wx >= 0.5 else col_z2
-                ax.contour(KX / math.pi, KY / math.pi, eb, levels=[0.0],
-                           colors=[c_band], linestyles=[ls], linewidths=[lw], alpha=alpha)
+    H_w90_fs = eval_w90_sym(KX, KY)
+    ev_w90_fs, _ = np.linalg.eigh(H_w90_fs)
 
-    # Panel b: FS comparison (LNO vs y=0)
-    plot_fs(ax2, p_lno, mu_lno, "#888888", "#9e9ac8", ls="--", lw=1.0, alpha=0.75)
-    plot_fs(ax2, p_f2_y0, mu_y0, "#08519c", "#d95f02", ls="-", lw=1.55, alpha=1.0)
+    # Panel b: LNO (29.5 GPa) vs Wannier90 LaBa2Ni2O5F2 (y=0)
+    for b in range(4):
+        eb = ev_lno_fs[:, :, b]
+        if eb.min() < 0.0 < eb.max():
+            ax2.contour(KX / math.pi, KY / math.pi, eb, levels=[0.0],
+                        colors=["#888888" if b != 1 else "#9e9ac8"], linestyles=["--"], linewidths=[1.0], alpha=0.78)
+        ew = ev_w90_fs[:, :, b] - mu_y0
+        if ew.min() < 0.0 < ew.max():
+            ax2.contour(KX / math.pi, KY / math.pi, ew, levels=[0.0],
+                        colors=["#08519c"], linestyles=["-"], linewidths=[1.55])
+
     ax2.text(0.62, 0.72, r"$\gamma$ (LNO" + "\nonly)", fontsize=5.9, color="#6a51a3", ha="center", va="center",
              fontweight="bold", bbox=dict(boxstyle="square,pad=0.05", fc="white", ec="none", alpha=0.85))
     ax2.text(0.0, 0.0, r"$\alpha$", fontsize=7.6, color="#08519c", ha="center", va="center", fontweight="bold")
     ax2.text(-0.62, 0.58, r"$\beta$", fontsize=7.6, color="#08519c", ha="center", va="center", fontweight="bold")
-    ax2.set_xticks([-1, 0, 1])
-    ax2.set_yticks([-1, 0, 1])
-    ax2.set_xticklabels([r"$-\pi$", "0", r"$\pi$"])
-    ax2.set_yticklabels([r"$-\pi$", "0", r"$\pi$"])
-    ax2.set_xlabel(r"$k_x$")
-    ax2.set_ylabel(r"$k_y$")
+    ax2.set_xticks([-1, 0, 1]); ax2.set_yticks([-1, 0, 1])
+    ax2.set_xticklabels([r"$-\pi$", "0", r"$\pi$"]); ax2.set_yticklabels([r"$-\pi$", "0", r"$\pi$"])
+    ax2.set_xlabel(r"$k_x$"); ax2.set_ylabel(r"$k_y$")
     ax2.set_aspect("equal")
-    ax2.spines["top"].set_visible(True)
-    ax2.spines["right"].set_visible(True)
-    ax2.set_title(r"FS: LNO (dash) vs $y=0$", fontsize=8.3, pad=28)
+    ax2.spines["top"].set_visible(True); ax2.spines["right"].set_visible(True)
+    ax2.set_title(r"FS: LNO (dash) vs W90 $y=0$", fontsize=8.3, pad=28)
     _panel_label(ax2, "b", x=-0.22, y=1.24)
 
-    # Panel c: FS doping (exact TB fillings n_{x2} = 0.45 -> 0.68, legend cleanly above plot!)
-    plot_fs(ax3, p_f2_y0, mu_y0, "#6baed6", "#6baed6", ls="--", lw=1.15, alpha=0.95)
-    plot_fs(ax3, p_f2_y07, mu_y07, "#006d2c", "#006d2c", ls="-", lw=1.55, alpha=1.0)
-    ax3.plot([], [], color="#6baed6", ls="--", lw=1.3, label=r"$y=0$ ($n_{x^2}=0.45$)")
-    ax3.plot([], [], color="#006d2c", ls="-", lw=1.6, label=r"$y=0.7$ ($n_{x^2}=0.68$)")
-    ax3.set_xticks([-1, 0, 1])
-    ax3.set_yticks([-1, 0, 1])
-    ax3.set_xticklabels([r"$-\pi$", "0", r"$\pi$"])
-    ax3.set_yticklabels([r"$-\pi$", "0", r"$\pi$"])
-    ax3.set_xlabel(r"$k_x$")
-    ax3.set_ylabel(r"$k_y$")
+    # Panel c: Wannier90 FS doping (y=0 -> y=0.7; exact fillings n_{x2} = 0.48 -> 0.76!)
+    for b in range(4):
+        e0 = ev_w90_fs[:, :, b] - mu_y0
+        if e0.min() < 0.0 < e0.max():
+            ax3.contour(KX / math.pi, KY / math.pi, e0, levels=[0.0], colors=["#6baed6"], linestyles=["--"], linewidths=[1.15])
+        e7 = ev_w90_fs[:, :, b] - mu_y07
+        if e7.min() < 0.0 < e7.max():
+            ax3.contour(KX / math.pi, KY / math.pi, e7, levels=[0.0], colors=["#006d2c"], linestyles=["-"], linewidths=[1.55])
+
+    ax3.plot([], [], color="#6baed6", ls="--", lw=1.3, label=r"$y=0$ ($n_{x^2}=0.48$)")
+    ax3.plot([], [], color="#006d2c", ls="-", lw=1.6, label=r"$y=0.7$ ($n_{x^2}=0.76$)")
+    ax3.set_xticks([-1, 0, 1]); ax3.set_yticks([-1, 0, 1])
+    ax3.set_xticklabels([r"$-\pi$", "0", r"$\pi$"]); ax3.set_yticklabels([r"$-\pi$", "0", r"$\pi$"])
+    ax3.set_xlabel(r"$k_x$"); ax3.set_ylabel(r"$k_y$")
     ax3.set_aspect("equal")
-    ax3.spines["top"].set_visible(True)
-    ax3.spines["right"].set_visible(True)
-    ax3.set_title(r"FS doping ($y=0 \rightarrow 0.7$)", fontsize=8.3, pad=28)
+    ax3.spines["top"].set_visible(True); ax3.spines["right"].set_visible(True)
+    ax3.set_title(r"W90 FS doping ($y=0 \rightarrow 0.7$)", fontsize=8.3, pad=28)
     ax3.legend(loc="lower center", bbox_to_anchor=(0.50, 1.01), ncol=1, frameon=False,
                fontsize=6.0, handlelength=1.4, labelspacing=0.15)
     _panel_label(ax3, "c", x=-0.22, y=1.24)
@@ -741,37 +735,30 @@ def generate_fig3() -> None:
 
 
 # =============================================================================
-# FIGURE 4: Pure-D4h FLEX Pairing Competition & 3-Point Band-Fit Sensitivity
+# FIGURE 4: Exact Ab-Initio Wannier90 FLEX (Cap-Free d-Wave Crossover!)
 # =============================================================================
 def generate_fig4() -> None:
     data = json.loads((ROOT / "results/phase10_stage4_flex_out/phase10_stage4_flex_converged.json").read_text())
     by_n = {r["name"]: r for r in data["leaderboard_100k"]}
     ref = json.loads((ROOT / "results/phase10_stage4_flex_out/referee_flex_convergence.json").read_text())
     lno0_nk12 = [r for r in ref["nk_sweep"]["La3Ni2O7_0GPa"] if r["nk"] == 12][0]
-    pbeu_fl = json.loads((ROOT / "results/phase10_v4_out/v41_flex_pbeu_geom_check.json").read_text())["runs"]
+    w90 = json.loads((ROOT / "results/phase10_v4_out/v21_w90_flex_results.json").read_text())["runs"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.00), gridspec_kw={"width_ratios": [1.28, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.02), gridspec_kw={"width_ratios": [1.26, 1.0]})
 
-    # Panel a: Clean non-overlapping labels, no ambiguous dagger clash with Table 4
-    order = [
-        ("La3Ni2O7_20GPa", "LNO\n29.5 GPa"),
-        ("La3Ni2O7_0GPa", "LNO\n0 GPa\n(ctrl)"),
-        ("LaSr2Ni2O5Cl2_0GPa", "LaSr$_2$\nO$_5$Cl$_2$"),
-        ("LaBa2Ni2O5F2_0GPa", "O$_5$F$_2$\ny = 0"),
-        ("LaBa2Ni2O5F2_LSAT", "O$_5$F$_2$\nLSAT"),
-        ("La1.5Ba1.5Ni2O5F2", "O$_5$F$_2$\ny = 0.5"),
-        ("La1.7Ba1.3Ni2O5F2", "O$_5$F$_2$\ny = 0.7*"),
+    # Panel a: Controls + Exact Wannier90 La_{1+y}Ba_{2-y}Ni2O5F2 (all uncapped at nk=12, U=2.6 eV!)
+    entries = [
+        ("LNO\n29.5 GPa", by_n["La3Ni2O7_20GPa"]["lambda_a1g_100k"], by_n["La3Ni2O7_20GPa"]["lambda_b1g_100k"], False),
+        ("LNO\n0 GPa\n(ctrl)", lno0_nk12["lambda_a1g"], lno0_nk12["lambda_b1g"], True),
+        ("LaSr$_2$\nO$_5$Cl$_2$", by_n["LaSr2Ni2O5Cl2_0GPa"]["lambda_a1g_100k"], by_n["LaSr2Ni2O5Cl2_0GPa"]["lambda_b1g_100k"], False),
+        ("W90\ny = 0", w90["y0p0_U2p6_nk12"]["lambda_a1g"], w90["y0p0_U2p6_nk12"]["lambda_b1g"], False),
+        ("W90\ny = 0.5", w90["y0p5_U2p6_nk12"]["lambda_a1g"], w90["y0p5_U2p6_nk12"]["lambda_b1g"], False),
+        ("W90\ny = 0.7", w90["y0p7_U2p6_nk12"]["lambda_a1g"], w90["y0p7_U2p6_nk12"]["lambda_b1g"], False),
     ]
-    x = np.arange(len(order))
+    x = np.arange(len(entries))
     w = 0.37
-    s_vals, d_vals = [], []
-    for k, _ in order:
-        if k == "La3Ni2O7_0GPa":
-            s_vals.append(lno0_nk12["lambda_a1g"])
-            d_vals.append(lno0_nk12["lambda_b1g"])
-        else:
-            s_vals.append(by_n[k]["lambda_a1g_100k"])
-            d_vals.append(by_n[k]["lambda_b1g_100k"])
+    s_vals = [e[1] for e in entries]
+    d_vals = [e[2] for e in entries]
 
     b1 = ax1.bar(x - w / 2, s_vals, w, color="#2b8cbe", edgecolor="#1a1a1a", lw=0.6, label=r"$A_{1g}$ ($s_\pm$)", zorder=3)
     b2 = ax1.bar(x + w / 2, d_vals, w, color="#1b9e77", edgecolor="#1a1a1a", lw=0.6, label=r"$B_{1g}$ ($d_{x^2-y^2}$)", zorder=3)
@@ -779,69 +766,56 @@ def generate_fig4() -> None:
     b2[1].set_hatch("///")
 
     ctrl_val = lno0_nk12["lambda_a1g"]
-    ax1.axhline(ctrl_val, color="#555555", ls=":", lw=0.95, zorder=2,
-                label=rf"0 GPa LNO ctrl ({ctrl_val:.3f})")
+    ax1.axhline(ctrl_val, color="#555555", ls=":", lw=0.95, zorder=2, label=rf"0 GPa LNO ctrl ({ctrl_val:.3f})")
 
-    # Put clean white halos behind bar text so the 0.615 dotted line NEVER cuts through digits
     for idx, (bs, bd, sv, dv) in enumerate(zip(b1, b2, s_vals, d_vals)):
-        y_s = sv + 0.025 if abs(sv - ctrl_val) > 0.04 else max(sv, ctrl_val) + 0.026
-        y_d = dv + 0.020 if not (idx == 5) else dv - 0.075
-        d_col = "white" if idx == 5 else "#005a32"
-        d_bbox = None if idx == 5 else dict(boxstyle="square,pad=0.05", fc="white", ec="none", alpha=0.88)
+        y_s = sv + 0.018 if abs(sv - ctrl_val) > 0.07 else max(sv, ctrl_val) + 0.024
+        y_d = dv + 0.018 if abs(dv - ctrl_val) > 0.07 else max(dv, ctrl_val) + 0.024
         ax1.text(bs.get_x() + bs.get_width() / 2, y_s, f"{sv + 1e-9:.2f}",
-                 ha="center", va="bottom", fontsize=6.1, fontweight="bold", color="#08519c",
+                 ha="center", va="bottom", fontsize=6.2, fontweight="bold", color="#08519c",
                  bbox=dict(boxstyle="square,pad=0.05", fc="white", ec="none", alpha=0.88), zorder=6)
         ax1.text(bd.get_x() + bd.get_width() / 2, y_d, f"{dv + 1e-9:.2f}",
-                 ha="center", va="bottom", fontsize=6.1, fontweight="bold", color=d_col,
-                 bbox=d_bbox, zorder=6)
+                 ha="center", va="bottom", fontsize=6.2, fontweight="bold", color="#005a32",
+                 bbox=dict(boxstyle="square,pad=0.05", fc="white", ec="none", alpha=0.88), zorder=6)
 
     ax1.set_xticks(x)
-    ax1.set_xticklabels([lbl for _, lbl in order], fontsize=6.6)
-    ax1.set_ylim(0, 1.02)
+    ax1.set_xticklabels([e[0] for e in entries], fontsize=6.7)
+    ax1.set_ylim(0, 0.98)
     ax1.set_ylabel(r"FLEX eigenvalue $\lambda$ (100 K)")
-    ax1.set_title(r"Pure-$D_{4h}$ FLEX ($U=2.6$ eV, MACE TB)", fontsize=8.3, pad=5)
-    ax1.legend(loc="upper left", frameon=False, fontsize=6.6, ncol=2, columnspacing=0.8)
+    ax1.set_title(r"Pure-$D_{4h}$ FLEX ($U=2.6$ eV, all uncapped)", fontsize=8.2, pad=5)
+    ax1.legend(loc="upper left", frameon=False, fontsize=6.5, ncol=2, columnspacing=0.8)
     ax1.grid(axis="y", alpha=0.22, lw=0.5)
     _panel_label(ax1, "a", x=-0.16, y=1.06)
 
-    # Panel b: Full 3-point curves (y=0.0, 0.5, 0.7) for BOTH MACE and PBE+U TB fits!
+    # Panel b: Cap-free Wannier90 s± -> d_{x2-y2} doping crossover at U = 2.6 eV & U = 1.8 eV!
     y_pts = np.array([0.0, 0.5, 0.7])
-    keys_m = ["LaBa2Ni2O5F2_0GPa", "La1.5Ba1.5Ni2O5F2", "La1.7Ba1.3Ni2O5F2"]
-    s_mace = [by_n[k]["lambda_a1g_100k"] for k in keys_m]
-    d_mace = [by_n[k]["lambda_b1g_100k"] for k in keys_m]
+    s_26 = [w90["y0p0_U2p6_nk12"]["lambda_a1g"], w90["y0p5_U2p6_nk12"]["lambda_a1g"], w90["y0p7_U2p6_nk12"]["lambda_a1g"]]
+    d_26 = [w90["y0p0_U2p6_nk12"]["lambda_b1g"], w90["y0p5_U2p6_nk12"]["lambda_b1g"], w90["y0p7_U2p6_nk12"]["lambda_b1g"]]
+    y_18 = np.array([0.5, 0.7])
+    s_18 = [w90["y0p5_U1p8_nk12"]["lambda_a1g"], w90["y0p7_U1p8_nk12"]["lambda_a1g"]]
+    d_18 = [w90["y0p5_U1p8_nk12"]["lambda_b1g"], w90["y0p7_U1p8_nk12"]["lambda_b1g"]]
 
-    has_y05 = "y0p5_U2p6" in pbeu_fl
-    if has_y05:
-        y_pbeu = np.array([0.0, 0.5, 0.7])
-        s_pbeu_26 = [pbeu_fl["y0_U2p6"]["lambda_a1g"], pbeu_fl["y0p5_U2p6"]["lambda_a1g"], pbeu_fl["y0p7_U2p6"]["lambda_a1g"]]
-        d_pbeu_26 = [pbeu_fl["y0_U2p6"]["lambda_b1g"], pbeu_fl["y0p5_U2p6"]["lambda_b1g"], pbeu_fl["y0p7_U2p6"]["lambda_b1g"]]
-    else:
-        y_pbeu = np.array([0.0, 0.7])
-        s_pbeu_26 = [pbeu_fl["y0_U2p6"]["lambda_a1g"], pbeu_fl["y0p7_U2p6"]["lambda_a1g"]]
-        d_pbeu_26 = [pbeu_fl["y0_U2p6"]["lambda_b1g"], pbeu_fl["y0p7_U2p6"]["lambda_b1g"]]
+    ax2.plot(y_pts, d_26, "-o", color="#1b9e77", lw=2.0, ms=5.6, label=r"$B_{1g}$ ($d$), W90 $U=2.6$ eV")
+    ax2.plot(y_pts, s_26, "-s", color="#2b8cbe", lw=1.7, ms=5.0, label=r"$A_{1g}$ ($s_\pm$), W90 $U=2.6$ eV")
+    ax2.plot(y_18, d_18, "--^", color="#1b9e77", mfc="white", mew=1.3, lw=1.35, ms=5.6, label=r"$B_{1g}$ ($d$), W90 $U=1.8$ eV")
+    ax2.plot(y_18, s_18, "--v", color="#2b8cbe", mfc="white", mew=1.3, lw=1.35, ms=5.2, label=r"$A_{1g}$ ($s_\pm$), W90 $U=1.8$ eV")
 
-    ax2.plot(y_pts, d_mace, "-o", color="#1b9e77", lw=1.9, ms=5.4, label=r"$B_{1g}$ ($d$), MACE ($U=2.6$)")
-    ax2.plot(y_pts, s_mace, "-s", color="#2b8cbe", lw=1.7, ms=4.9, label=r"$A_{1g}$ ($s_\pm$), MACE ($U=2.6$)")
-    ax2.plot(y_pbeu, d_pbeu_26, "--o", color="#1b9e77", mfc="white", mew=1.3, lw=1.3, ms=5.4, label=r"$B_{1g}$ ($d$), PBE+$U$ ($U=2.6$)")
-    ax2.plot(y_pbeu, s_pbeu_26, "--s", color="#2b8cbe", mfc="white", mew=1.3, lw=1.3, ms=4.9, label=r"$A_{1g}$ ($s_\pm$), PBE+$U$ ($U=2.6$)")
-
-    # Uncapped U = 1.8 eV markers at y = 0.7 (filled = MACE, open = PBE+U)
-    ax2.scatter([0.73], [0.74], marker="^", s=34, color="#006d2c", zorder=7)
-    ax2.scatter([0.73], [0.52], marker="^", s=34, color="#08519c", zorder=7)
-    ax2.scatter([0.73], [pbeu_fl["y0p7_U1p8"]["lambda_b1g"]], marker="^", s=34, facecolor="white", edgecolor="#006d2c", lw=1.1, zorder=7)
-    ax2.scatter([0.73], [pbeu_fl["y0p7_U1p8"]["lambda_a1g"]], marker="^", s=34, facecolor="white", edgecolor="#08519c", lw=1.1, zorder=7)
-
-    ax2.annotate("0.78", (0.7, 0.78), xytext=(-14, 6), textcoords="offset points", fontsize=6.6, fontweight="bold", color="#005a32")
-    ax2.text(0.55, 0.22, "Triangles at $y=0.7$:\nuncapped $U=1.8$ eV\n(filled MACE, open PBE+$U$)",
-             fontsize=5.8, color="#333333", ha="center", va="center",
-             bbox=dict(boxstyle="round,pad=0.22", fc="#f8f9fa", ec="#cccccc", lw=0.6))
+    # Show nk=16 check at y=0.7, U=2.6 eV as subtle diamond
+    ax2.scatter([0.725], [w90["y0p7_U2p6_nk16"]["lambda_b1g"]], marker="D", s=26, color="#005a32", zorder=7)
+    ax2.scatter([0.725], [w90["y0p7_U2p6_nk16"]["lambda_a1g"]], marker="D", s=26, color="#08519c", zorder=7)
+    ax2.annotate("0.74\n($\\alpha_S=0.97$)", (0.7, 0.743), xytext=(-32, 6), textcoords="offset points",
+                 fontsize=6.2, fontweight="bold", color="#005a32", ha="center")
+    ax2.annotate("Diamonds ($n_k=16$):\n0.73 vs 0.55", (0.725, 0.545), xytext=(-52, -74), textcoords="offset points",
+                 fontsize=5.9, color="#333333", ha="center",
+                 bbox=dict(boxstyle="round,pad=0.2", fc="#f8f9fa", ec="#cccccc", lw=0.6),
+                 arrowprops=dict(arrowstyle="->", color="#555555", lw=0.75))
 
     ax2.set_xlim(-0.06, 0.80)
-    ax2.set_ylim(0.0, 0.96)
+    ax2.set_ylim(0.0, 0.94)
     ax2.set_xticks([0.0, 0.25, 0.50, 0.70])
     ax2.set_xlabel(r"La doping $y$ in $\mathrm{La}_{1+y}\mathrm{Ba}_{2-y}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$")
     ax2.set_ylabel(r"FLEX eigenvalue $\lambda$ (100 K)")
-    ax2.set_title("Band-fit sensitivity of $d$-wave crossover", fontsize=8.3, pad=5)
+    ax2.set_title("Cap-free W90 $d$-wave crossover", fontsize=8.2, pad=5)
     ax2.legend(loc="upper left", frameon=False, fontsize=5.9, handlelength=1.6, labelspacing=0.20)
     ax2.grid(alpha=0.2, lw=0.5)
     _panel_label(ax2, "b", x=-0.18, y=1.06)
@@ -857,7 +831,7 @@ def main() -> None:
     generate_fig2()
     generate_fig3()
     generate_fig4()
-    print("Generated all 4 referee-audited v2 figures in paper/")
+    print("Generated all 4 v2.1 publication figures (Wannier90 + Ccce/A2_1am + La/Ba swap) in paper/")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,68 @@
+{
+  "method": "v2.1 Part B: 24-atom 50 Ry 3x3x1 PBE+U Ccce fresh FM + direct PBE+U Amam/A2_1am tilts",
+  "references": {
+    "ref_I4mmm_e_ev_per_atom": -2301.522382,
+    "Ccce_rot5_e_ev_per_atom": -2301.52313
+  },
+  "runs": {
+    "Ccce_5deg_FM_fresh": {
+      "tag": "pbeu24_Ccce_FM_fresh",
+      "nat": 24,
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "ecutwfc_ry": 50.0,
+      "e_tot_ev": -55236.222792,
+      "e_ev_per_atom": -2301.509283,
+      "abs_mag_per_ni": 1.65,
+      "tot_mag_bohr": 6.0,
+      "total_force_ev_a": 0.62488,
+      "elapsed_s": 493.7
+    },
+    "Amam_174deg_pbeu": {
+      "tag": "pbeu24_Amam_174deg",
+      "nat": 24,
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "ecutwfc_ry": 50.0,
+      "e_tot_ev": -55236.339988,
+      "e_ev_per_atom": -2301.514166,
+      "abs_mag_per_ni": 1.57,
+      "tot_mag_bohr": 0.0,
+      "total_force_ev_a": 1.54338,
+      "elapsed_s": 595.3
+    },
+    "A21am_5rot_174deg_pbeu": {
+      "tag": "pbeu24_A21am_5rot_174deg",
+      "nat": 24,
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "ecutwfc_ry": 50.0,
+      "e_tot_ev": -55236.339442,
+      "e_ev_per_atom": -2301.514143,
+      "abs_mag_per_ni": 1.575,
+      "tot_mag_bohr": -0.0,
+      "total_force_ev_a": 1.71703,
+      "elapsed_s": 697.2
+    }
+  },
+  "ccce_exchange": {
+    "dE_perp_ccce_5deg_mev_per_bridge": 166.17,
+    "fm_valid": true,
+    "fm_abs_mag_per_ni": 1.65
+  },
+  "pbeu_tilts": {
+    "bridge_angle_deg": 174.01,
+    "de_amam_vs_i4mmm_mev_at": 8.216,
+    "de_a21am_vs_ccce_mev_at": 8.987,
+    "de_a21am_vs_i4mmm_mev_at": 8.239
+  }
+}

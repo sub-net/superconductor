@@ -230,6 +230,7 @@ def solve_bilayer_flex(
     mix: float = 0.35,
     tol: float = 1e-4,
     stoner_cap: float = 0.985,
+    h0_override: np.ndarray | None = None,
 ) -> dict:
     """Solve self-consistent 4-orbital Matsubara FLEX + linearized Eliashberg pairing at temp_k.
 
@@ -243,7 +244,7 @@ def solve_bilayer_flex(
     temp_ev = max(temp_k * KB_EV_PER_K, 0.0025)
     ks = np.linspace(0.0, 2.0 * math.pi, nk, endpoint=False)
     kx, ky = np.meshgrid(ks, ks, indexing="ij")
-    h_k = build_h4_grid(p, kx, ky)  # (nk, nk, 4, 4)
+    h_k = build_h4_grid(p, kx, ky) if h0_override is None else np.asarray(h0_override, dtype=float)  # (nk, nk, 4, 4)
 
     # Check if band insulator before FLEX (0 states near E_F, e.g. Sr3Ni2O5Cl2 at n_e = 2.0!)
     evals0, evecs0 = np.linalg.eigh(h_k)
