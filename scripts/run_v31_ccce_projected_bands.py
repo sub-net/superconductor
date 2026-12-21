@@ -302,7 +302,7 @@ def main():
     dt_nscf = run_hb(mpi_cmd + [str(QE_BIN / "pw.x"), "-nk", "2"], inp_nscf, out_nscf, env, "ccce_nm_nscf", timeout_s=1200)
     ef_nscf = float(re.findall(r"the Fermi energy is\s+([-0-9.]+)\s+ev", out_nscf.read_text(errors="ignore"))[-1])
 
-    # Run projwfc.x with degauss=0.015 Ry (EXACTLY matched to I4/mmm PDOS!)
+    # Run projwfc.x with degauss=0.015 Ry (vs 0.010 Ry for I4/mmm 10x10x2 PDOS)
     inp_pdos = OUT_DIR / "ccce_pdos.in"; out_pdos = OUT_DIR / "ccce_pdos.out"
     inp_pdos.write_text("\n".join([
         "&PROJWFC", "  prefix = 'cccenm'", f"  outdir = '{tmp_nm}'",

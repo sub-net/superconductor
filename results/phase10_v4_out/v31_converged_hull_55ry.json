@@ -80,7 +80,7 @@
         "pressure_kbar": -0.63,
         "vol_a3": 43.676,
         "min_dist_a": 2.7951,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             0.0,
@@ -192,7 +192,7 @@
         "pressure_kbar": 0.08,
         "vol_a3": 34.997,
         "min_dist_a": 2.5962,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             -0.0,
@@ -309,7 +309,7 @@
         "pressure_kbar": -0.27,
         "vol_a3": 61.132,
         "min_dist_a": 2.7078,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             -0.0,
@@ -431,7 +431,7 @@
         "pressure_kbar": -0.17,
         "vol_a3": 49.973,
         "min_dist_a": 2.5318,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             0.0,
@@ -563,7 +563,7 @@
         "pressure_kbar": -0.28,
         "vol_a3": 82.999,
         "min_dist_a": 2.3684,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             3.9384994,
@@ -712,7 +712,7 @@
         "pressure_kbar": -0.58,
         "vol_a3": 98.31,
         "min_dist_a": 2.3658,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             4.0482044,
@@ -874,7 +874,7 @@
         "pressure_kbar": -0.4,
         "vol_a3": 112.15,
         "min_dist_a": 2.4191,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             4.1899605,
@@ -1038,7 +1038,7 @@
         "pressure_kbar": -0.26,
         "vol_a3": 98.057,
         "min_dist_a": 2.4001,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             4.0923757,
@@ -1228,7 +1228,7 @@
         "pressure_kbar": 0.24,
         "vol_a3": 159.756,
         "min_dist_a": 1.9391,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             3.8739296,
@@ -1336,7 +1336,7 @@
         "pressure_kbar": 6.93,
         "vol_a3": 159.756,
         "min_dist_a": 1.9391,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             3.8739296,
@@ -1541,7 +1541,7 @@
         "pressure_kbar": -2.63,
         "vol_a3": 117.471,
         "min_dist_a": 1.9743,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             2.7792093,
@@ -1767,7 +1767,7 @@
         "pressure_kbar": -4.92,
         "vol_a3": 215.221,
         "min_dist_a": 2.055,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             6.4616152,
@@ -2001,7 +2001,7 @@
         "pressure_kbar": 0.57,
         "vol_a3": 182.63,
         "min_dist_a": 1.9859,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             2.1088221,
@@ -2215,7 +2215,7 @@
         "pressure_kbar": 0.38,
         "vol_a3": 167.686,
         "min_dist_a": 1.9897,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             2.0356043,
@@ -2439,7 +2439,7 @@
         "pressure_kbar": 2.64,
         "vol_a3": 192.397,
         "min_dist_a": 1.9643,
-        "bfgs_converged": true,
+        "bfgs_converged": null,
         "cell_ang": [
           [
             3.9253426,

@@ -206,7 +206,7 @@ def run_pw(tag, calc, cell, species, spos, kgrid, upfs, pdir, mpi_cmd, env, mag_
         "pressure_kbar": round(float(mp[-1]), 2) if mp else None,
         "vol_a3": round(abs(float(np.linalg.det(cell_f))), 3),
         "min_dist_a": min_dist_check(cell_f, spos_f),
-        "bfgs_converged": ("bfgs converged" in txt.lower()) if calc == "vc-relax" else True,
+        "bfgs_converged": ("bfgs converged" in txt.lower()) if calc == "vc-relax" else None,
         "cell_ang": np.round(cell_f, 7).tolist(),
         "spos": np.round(spos_f, 7).tolist(),
         "elapsed_s": dt,

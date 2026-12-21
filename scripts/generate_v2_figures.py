@@ -522,7 +522,7 @@ def generate_fig2() -> None:
     ax2.set_xticklabels(lbls_b, fontsize=5.0)
     ax2.set_ylim(-1.35, 4.18)
     ax2.set_ylabel(r"$\Delta E$ vs $I4/mmm$ (meV/at)")
-    ax2.set_title("Matched rigid-pyramid modes", fontsize=7.8, pad=5)
+    ax2.set_title("Matched approx.-rigid modes", fontsize=7.8, pad=5)
     ax2.grid(axis="y", alpha=0.22, lw=0.5)
     _panel_label(ax2, "b", x=-0.24, y=1.07)
 
