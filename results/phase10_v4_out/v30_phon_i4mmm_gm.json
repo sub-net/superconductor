@@ -1,0 +1,823 @@
+{
+  "method": "Exact 72-mode non-magnetic PAW PBE (40 Ry, 2x2x1 k-mesh, conv_thr=1e-8) phonopy dynamical matrix of I4/mmm LaBa2Ni2O5F2 (Gamma + M_tet)",
+  "n_displacements": 11,
+  "runs": {
+    "d0": {
+      "e_ev_per_atom": -2301.726928,
+      "max_sub_force_ev_a": 0.08356,
+      "elapsed_s": 348.4
+    },
+    "d1": {
+      "e_ev_per_atom": -2301.726856,
+      "max_sub_force_ev_a": 0.28967,
+      "elapsed_s": 336.3
+    },
+    "d2": {
+      "e_ev_per_atom": -2301.726918,
+      "max_sub_force_ev_a": 0.14196,
+      "elapsed_s": 323.8
+    },
+    "d3": {
+      "e_ev_per_atom": -2301.726886,
+      "max_sub_force_ev_a": 0.14524,
+      "elapsed_s": 325.8
+    },
+    "d4": {
+      "e_ev_per_atom": -2301.726779,
+      "max_sub_force_ev_a": 0.24305,
+      "elapsed_s": 341.3
+    },
+    "d5": {
+      "e_ev_per_atom": -2301.726908,
+      "max_sub_force_ev_a": 0.25947,
+      "elapsed_s": 358.0
+    },
+    "d6": {
+      "e_ev_per_atom": -2301.727017,
+      "max_sub_force_ev_a": 0.0426,
+      "elapsed_s": 335.8
+    },
+    "d7": {
+      "e_ev_per_atom": -2301.726877,
+      "max_sub_force_ev_a": 0.04089,
+      "elapsed_s": 324.6
+    },
+    "d8": {
+      "e_ev_per_atom": -2301.726726,
+      "max_sub_force_ev_a": 0.06565,
+      "elapsed_s": 335.4
+    },
+    "d9": {
+      "e_ev_per_atom": -2301.727146,
+      "max_sub_force_ev_a": 0.06311,
+      "elapsed_s": 336.7
+    },
+    "d10": {
+      "e_ev_per_atom": -2301.726891,
+      "max_sub_force_ev_a": 0.19151,
+      "elapsed_s": 342.4
+    }
+  },
+  "eq": {
+    "e_ev_per_atom": -2301.726966,
+    "max_force_ev_a": 0.25901,
+    "elapsed_s": 233.0
+  },
+  "modes_summary": {
+    "n_imag_below_m15cm1": 2,
+    "n_imag_gamma": 0,
+    "n_imag_mtet": 2,
+    "min_freq_cm1": -77.9,
+    "max_freq_cm1": 582.9,
+    "lowest_15_modes": [
+      {
+        "mode": 0,
+        "q_class": "M_tet",
+        "freq_thz": -2.336,
+        "freq_cm1": -77.9,
+        "dominant": "O_ap",
+        "weight": 0.495
+      },
+      {
+        "mode": 1,
+        "q_class": "M_tet",
+        "freq_thz": -2.255,
+        "freq_cm1": -75.2,
+        "dominant": "O_ap",
+        "weight": 0.497
+      },
+      {
+        "mode": 2,
+        "q_class": "Gamma",
+        "freq_thz": -0.0,
+        "freq_cm1": -0.0,
+        "dominant": "Ba",
+        "weight": 0.423
+      },
+      {
+        "mode": 3,
+        "q_class": "Gamma",
+        "freq_thz": 0.0,
+        "freq_cm1": 0.0,
+        "dominant": "Ba",
+        "weight": 0.423
+      },
+      {
+        "mode": 4,
+        "q_class": "Gamma",
+        "freq_thz": 0.0,
+        "freq_cm1": 0.0,
+        "dominant": "Ba",
+        "weight": 0.423
+      },
+      {
+        "mode": 5,
+        "q_class": "M_tet",
+        "freq_thz": 0.96,
+        "freq_cm1": 32.0,
+        "dominant": "La",
+        "weight": 0.84
+      },
+      {
+        "mode": 6,
+        "q_class": "Gamma",
+        "freq_thz": 1.02,
+        "freq_cm1": 34.0,
+        "dominant": "La",
+        "weight": 0.766
+      },
+      {
+        "mode": 7,
+        "q_class": "Gamma",
+        "freq_thz": 1.033,
+        "freq_cm1": 34.4,
+        "dominant": "La",
+        "weight": 0.766
+      },
+      {
+        "mode": 8,
+        "q_class": "Gamma",
+        "freq_thz": 1.632,
+        "freq_cm1": 54.4,
+        "dominant": "Ba",
+        "weight": 0.771
+      },
+      {
+        "mode": 9,
+        "q_class": "Gamma",
+        "freq_thz": 1.662,
+        "freq_cm1": 55.4,
+        "dominant": "Ba",
+        "weight": 0.766
+      },
+      {
+        "mode": 10,
+        "q_class": "M_tet",
+        "freq_thz": 2.241,
+        "freq_cm1": 74.8,
+        "dominant": "O_eq",
+        "weight": 1.0
+      },
+      {
+        "mode": 11,
+        "q_class": "M_tet",
+        "freq_thz": 2.507,
+        "freq_cm1": 83.6,
+        "dominant": "La",
+        "weight": 0.864
+      },
+      {
+        "mode": 12,
+        "q_class": "M_tet",
+        "freq_thz": 2.528,
+        "freq_cm1": 84.3,
+        "dominant": "La",
+        "weight": 0.866
+      },
+      {
+        "mode": 13,
+        "q_class": "M_tet",
+        "freq_thz": 3.058,
+        "freq_cm1": 102.0,
+        "dominant": "O_eq",
+        "weight": 1.0
+      },
+      {
+        "mode": 14,
+        "q_class": "Gamma",
+        "freq_thz": 3.106,
+        "freq_cm1": 103.6,
+        "dominant": "O_ap",
+        "weight": 0.325
+      }
+    ],
+    "highest_6_modes": [
+      {
+        "mode": 66,
+        "q_class": "Gamma",
+        "freq_thz": 14.966,
+        "freq_cm1": 499.2,
+        "dominant": "O_eq",
+        "weight": 0.886
+      },
+      {
+        "mode": 67,
+        "q_class": "Gamma",
+        "freq_thz": 14.981,
+        "freq_cm1": 499.7,
+        "dominant": "O_eq",
+        "weight": 0.885
+      },
+      {
+        "mode": 68,
+        "q_class": "M_tet",
+        "freq_thz": 15.164,
+        "freq_cm1": 505.8,
+        "dominant": "O_eq",
+        "weight": 0.616
+      },
+      {
+        "mode": 69,
+        "q_class": "M_tet",
+        "freq_thz": 16.357,
+        "freq_cm1": 545.6,
+        "dominant": "O_eq",
+        "weight": 0.996
+      },
+      {
+        "mode": 70,
+        "q_class": "Gamma",
+        "freq_thz": 16.547,
+        "freq_cm1": 551.9,
+        "dominant": "O_ap",
+        "weight": 0.896
+      },
+      {
+        "mode": 71,
+        "q_class": "M_tet",
+        "freq_thz": 17.476,
+        "freq_cm1": 582.9,
+        "dominant": "O_ap",
+        "weight": 0.589
+      }
+    ],
+    "all_modes": [
+      {
+        "mode": 0,
+        "q_class": "M_tet",
+        "freq_thz": -2.336,
+        "freq_cm1": -77.9,
+        "dominant": "O_ap",
+        "weight": 0.495
+      },
+      {
+        "mode": 1,
+        "q_class": "M_tet",
+        "freq_thz": -2.255,
+        "freq_cm1": -75.2,
+        "dominant": "O_ap",
+        "weight": 0.497
+      },
+      {
+        "mode": 2,
+        "q_class": "Gamma",
+        "freq_thz": -0.0,
+        "freq_cm1": -0.0,
+        "dominant": "Ba",
+        "weight": 0.423
+      },
+      {
+        "mode": 3,
+        "q_class": "Gamma",
+        "freq_thz": 0.0,
+        "freq_cm1": 0.0,
+        "dominant": "Ba",
+        "weight": 0.423
+      },
+      {
+        "mode": 4,
+        "q_class": "Gamma",
+        "freq_thz": 0.0,
+        "freq_cm1": 0.0,
+        "dominant": "Ba",
+        "weight": 0.423
+      },
+      {
+        "mode": 5,
+        "q_class": "M_tet",
+        "freq_thz": 0.96,
+        "freq_cm1": 32.0,
+        "dominant": "La",
+        "weight": 0.84
+      },
+      {
+        "mode": 6,
+        "q_class": "Gamma",
+        "freq_thz": 1.02,
+        "freq_cm1": 34.0,
+        "dominant": "La",
+        "weight": 0.766
+      },
+      {
+        "mode": 7,
+        "q_class": "Gamma",
+        "freq_thz": 1.033,
+        "freq_cm1": 34.4,
+        "dominant": "La",
+        "weight": 0.766
+      },
+      {
+        "mode": 8,
+        "q_class": "Gamma",
+        "freq_thz": 1.632,
+        "freq_cm1": 54.4,
+        "dominant": "Ba",
+        "weight": 0.771
+      },
+      {
+        "mode": 9,
+        "q_class": "Gamma",
+        "freq_thz": 1.662,
+        "freq_cm1": 55.4,
+        "dominant": "Ba",
+        "weight": 0.766
+      },
+      {
+        "mode": 10,
+        "q_class": "M_tet",
+        "freq_thz": 2.241,
+        "freq_cm1": 74.8,
+        "dominant": "O_eq",
+        "weight": 1.0
+      },
+      {
+        "mode": 11,
+        "q_class": "M_tet",
+        "freq_thz": 2.507,
+        "freq_cm1": 83.6,
+        "dominant": "La",
+        "weight": 0.864
+      },
+      {
+        "mode": 12,
+        "q_class": "M_tet",
+        "freq_thz": 2.528,
+        "freq_cm1": 84.3,
+        "dominant": "La",
+        "weight": 0.866
+      },
+      {
+        "mode": 13,
+        "q_class": "M_tet",
+        "freq_thz": 3.058,
+        "freq_cm1": 102.0,
+        "dominant": "O_eq",
+        "weight": 1.0
+      },
+      {
+        "mode": 14,
+        "q_class": "Gamma",
+        "freq_thz": 3.106,
+        "freq_cm1": 103.6,
+        "dominant": "O_ap",
+        "weight": 0.325
+      },
+      {
+        "mode": 15,
+        "q_class": "Gamma",
+        "freq_thz": 3.117,
+        "freq_cm1": 104.0,
+        "dominant": "O_ap",
+        "weight": 0.326
+      },
+      {
+        "mode": 16,
+        "q_class": "M_tet",
+        "freq_thz": 3.236,
+        "freq_cm1": 107.9,
+        "dominant": "Ba",
+        "weight": 0.991
+      },
+      {
+        "mode": 17,
+        "q_class": "M_tet",
+        "freq_thz": 3.306,
+        "freq_cm1": 110.3,
+        "dominant": "Ba",
+        "weight": 0.929
+      },
+      {
+        "mode": 18,
+        "q_class": "Gamma",
+        "freq_thz": 3.368,
+        "freq_cm1": 112.3,
+        "dominant": "La",
+        "weight": 0.575
+      },
+      {
+        "mode": 19,
+        "q_class": "M_tet",
+        "freq_thz": 3.435,
+        "freq_cm1": 114.6,
+        "dominant": "Ba",
+        "weight": 0.937
+      },
+      {
+        "mode": 20,
+        "q_class": "M_tet",
+        "freq_thz": 3.457,
+        "freq_cm1": 115.3,
+        "dominant": "Ba",
+        "weight": 0.822
+      },
+      {
+        "mode": 21,
+        "q_class": "M_tet",
+        "freq_thz": 3.467,
+        "freq_cm1": 115.7,
+        "dominant": "Ba",
+        "weight": 0.846
+      },
+      {
+        "mode": 22,
+        "q_class": "Gamma",
+        "freq_thz": 3.674,
+        "freq_cm1": 122.5,
+        "dominant": "Ba",
+        "weight": 0.836
+      },
+      {
+        "mode": 23,
+        "q_class": "M_tet",
+        "freq_thz": 3.719,
+        "freq_cm1": 124.0,
+        "dominant": "Ba",
+        "weight": 0.906
+      },
+      {
+        "mode": 24,
+        "q_class": "Gamma",
+        "freq_thz": 4.048,
+        "freq_cm1": 135.0,
+        "dominant": "F",
+        "weight": 0.861
+      },
+      {
+        "mode": 25,
+        "q_class": "Gamma",
+        "freq_thz": 4.106,
+        "freq_cm1": 136.9,
+        "dominant": "F",
+        "weight": 0.855
+      },
+      {
+        "mode": 26,
+        "q_class": "M_tet",
+        "freq_thz": 4.112,
+        "freq_cm1": 137.2,
+        "dominant": "F",
+        "weight": 0.961
+      },
+      {
+        "mode": 27,
+        "q_class": "M_tet",
+        "freq_thz": 4.159,
+        "freq_cm1": 138.7,
+        "dominant": "F",
+        "weight": 0.878
+      },
+      {
+        "mode": 28,
+        "q_class": "Gamma",
+        "freq_thz": 4.261,
+        "freq_cm1": 142.1,
+        "dominant": "Ni",
+        "weight": 0.48
+      },
+      {
+        "mode": 29,
+        "q_class": "Gamma",
+        "freq_thz": 4.397,
+        "freq_cm1": 146.7,
+        "dominant": "Ni",
+        "weight": 0.476
+      },
+      {
+        "mode": 30,
+        "q_class": "Gamma",
+        "freq_thz": 4.412,
+        "freq_cm1": 147.2,
+        "dominant": "Ni",
+        "weight": 0.474
+      },
+      {
+        "mode": 31,
+        "q_class": "Gamma",
+        "freq_thz": 4.739,
+        "freq_cm1": 158.1,
+        "dominant": "F",
+        "weight": 0.854
+      },
+      {
+        "mode": 32,
+        "q_class": "Gamma",
+        "freq_thz": 4.835,
+        "freq_cm1": 161.3,
+        "dominant": "F",
+        "weight": 0.855
+      },
+      {
+        "mode": 33,
+        "q_class": "M_tet",
+        "freq_thz": 4.978,
+        "freq_cm1": 166.1,
+        "dominant": "F",
+        "weight": 0.869
+      },
+      {
+        "mode": 34,
+        "q_class": "Gamma",
+        "freq_thz": 5.091,
+        "freq_cm1": 169.8,
+        "dominant": "O_eq",
+        "weight": 1.0
+      },
+      {
+        "mode": 35,
+        "q_class": "M_tet",
+        "freq_thz": 5.257,
+        "freq_cm1": 175.3,
+        "dominant": "F",
+        "weight": 0.979
+      },
+      {
+        "mode": 36,
+        "q_class": "M_tet",
+        "freq_thz": 5.433,
+        "freq_cm1": 181.2,
+        "dominant": "F",
+        "weight": 0.988
+      },
+      {
+        "mode": 37,
+        "q_class": "Gamma",
+        "freq_thz": 5.459,
+        "freq_cm1": 182.1,
+        "dominant": "F",
+        "weight": 0.554
+      },
+      {
+        "mode": 38,
+        "q_class": "M_tet",
+        "freq_thz": 5.497,
+        "freq_cm1": 183.3,
+        "dominant": "F",
+        "weight": 0.987
+      },
+      {
+        "mode": 39,
+        "q_class": "Gamma",
+        "freq_thz": 5.812,
+        "freq_cm1": 193.9,
+        "dominant": "O_ap",
+        "weight": 0.519
+      },
+      {
+        "mode": 40,
+        "q_class": "Gamma",
+        "freq_thz": 5.816,
+        "freq_cm1": 194.0,
+        "dominant": "O_ap",
+        "weight": 0.518
+      },
+      {
+        "mode": 41,
+        "q_class": "Gamma",
+        "freq_thz": 6.141,
+        "freq_cm1": 204.9,
+        "dominant": "O_eq",
+        "weight": 1.0
+      },
+      {
+        "mode": 42,
+        "q_class": "Gamma",
+        "freq_thz": 6.227,
+        "freq_cm1": 207.7,
+        "dominant": "F",
+        "weight": 0.821
+      },
+      {
+        "mode": 43,
+        "q_class": "M_tet",
+        "freq_thz": 6.311,
+        "freq_cm1": 210.5,
+        "dominant": "Ni",
+        "weight": 0.81
+      },
+      {
+        "mode": 44,
+        "q_class": "M_tet",
+        "freq_thz": 6.434,
+        "freq_cm1": 214.6,
+        "dominant": "O_eq",
+        "weight": 0.954
+      },
+      {
+        "mode": 45,
+        "q_class": "M_tet",
+        "freq_thz": 6.463,
+        "freq_cm1": 215.6,
+        "dominant": "O_eq",
+        "weight": 0.95
+      },
+      {
+        "mode": 46,
+        "q_class": "Gamma",
+        "freq_thz": 7.365,
+        "freq_cm1": 245.7,
+        "dominant": "Ni",
+        "weight": 0.773
+      },
+      {
+        "mode": 47,
+        "q_class": "Gamma",
+        "freq_thz": 8.154,
+        "freq_cm1": 272.0,
+        "dominant": "O_eq",
+        "weight": 0.622
+      },
+      {
+        "mode": 48,
+        "q_class": "Gamma",
+        "freq_thz": 8.163,
+        "freq_cm1": 272.3,
+        "dominant": "O_eq",
+        "weight": 0.63
+      },
+      {
+        "mode": 49,
+        "q_class": "Gamma",
+        "freq_thz": 8.171,
+        "freq_cm1": 272.6,
+        "dominant": "O_eq",
+        "weight": 0.799
+      },
+      {
+        "mode": 50,
+        "q_class": "Gamma",
+        "freq_thz": 8.186,
+        "freq_cm1": 273.1,
+        "dominant": "O_eq",
+        "weight": 0.802
+      },
+      {
+        "mode": 51,
+        "q_class": "M_tet",
+        "freq_thz": 8.532,
+        "freq_cm1": 284.6,
+        "dominant": "Ni",
+        "weight": 0.987
+      },
+      {
+        "mode": 52,
+        "q_class": "M_tet",
+        "freq_thz": 8.556,
+        "freq_cm1": 285.4,
+        "dominant": "O_eq",
+        "weight": 0.434
+      },
+      {
+        "mode": 53,
+        "q_class": "M_tet",
+        "freq_thz": 8.56,
+        "freq_cm1": 285.5,
+        "dominant": "O_eq",
+        "weight": 0.44
+      },
+      {
+        "mode": 54,
+        "q_class": "Gamma",
+        "freq_thz": 9.07,
+        "freq_cm1": 302.6,
+        "dominant": "O_eq",
+        "weight": 0.769
+      },
+      {
+        "mode": 55,
+        "q_class": "M_tet",
+        "freq_thz": 9.104,
+        "freq_cm1": 303.7,
+        "dominant": "Ni",
+        "weight": 0.982
+      },
+      {
+        "mode": 56,
+        "q_class": "M_tet",
+        "freq_thz": 9.121,
+        "freq_cm1": 304.3,
+        "dominant": "Ni",
+        "weight": 0.981
+      },
+      {
+        "mode": 57,
+        "q_class": "M_tet",
+        "freq_thz": 9.558,
+        "freq_cm1": 318.8,
+        "dominant": "Ni",
+        "weight": 0.662
+      },
+      {
+        "mode": 58,
+        "q_class": "M_tet",
+        "freq_thz": 9.574,
+        "freq_cm1": 319.4,
+        "dominant": "Ni",
+        "weight": 0.67
+      },
+      {
+        "mode": 59,
+        "q_class": "Gamma",
+        "freq_thz": 11.555,
+        "freq_cm1": 385.4,
+        "dominant": "O_eq",
+        "weight": 0.822
+      },
+      {
+        "mode": 60,
+        "q_class": "M_tet",
+        "freq_thz": 11.638,
+        "freq_cm1": 388.2,
+        "dominant": "O_eq",
+        "weight": 0.982
+      },
+      {
+        "mode": 61,
+        "q_class": "M_tet",
+        "freq_thz": 12.3,
+        "freq_cm1": 410.3,
+        "dominant": "O_eq",
+        "weight": 0.994
+      },
+      {
+        "mode": 62,
+        "q_class": "M_tet",
+        "freq_thz": 13.413,
+        "freq_cm1": 447.4,
+        "dominant": "O_eq",
+        "weight": 1.0
+      },
+      {
+        "mode": 63,
+        "q_class": "M_tet",
+        "freq_thz": 13.416,
+        "freq_cm1": 447.5,
+        "dominant": "O_eq",
+        "weight": 1.0
+      },
+      {
+        "mode": 64,
+        "q_class": "Gamma",
+        "freq_thz": 14.934,
+        "freq_cm1": 498.2,
+        "dominant": "O_eq",
+        "weight": 0.873
+      },
+      {
+        "mode": 65,
+        "q_class": "Gamma",
+        "freq_thz": 14.959,
+        "freq_cm1": 499.0,
+        "dominant": "O_eq",
+        "weight": 0.874
+      },
+      {
+        "mode": 66,
+        "q_class": "Gamma",
+        "freq_thz": 14.966,
+        "freq_cm1": 499.2,
+        "dominant": "O_eq",
+        "weight": 0.886
+      },
+      {
+        "mode": 67,
+        "q_class": "Gamma",
+        "freq_thz": 14.981,
+        "freq_cm1": 499.7,
+        "dominant": "O_eq",
+        "weight": 0.885
+      },
+      {
+        "mode": 68,
+        "q_class": "M_tet",
+        "freq_thz": 15.164,
+        "freq_cm1": 505.8,
+        "dominant": "O_eq",
+        "weight": 0.616
+      },
+      {
+        "mode": 69,
+        "q_class": "M_tet",
+        "freq_thz": 16.357,
+        "freq_cm1": 545.6,
+        "dominant": "O_eq",
+        "weight": 0.996
+      },
+      {
+        "mode": 70,
+        "q_class": "Gamma",
+        "freq_thz": 16.547,
+        "freq_cm1": 551.9,
+        "dominant": "O_ap",
+        "weight": 0.896
+      },
+      {
+        "mode": 71,
+        "q_class": "M_tet",
+        "freq_thz": 17.476,
+        "freq_cm1": 582.9,
+        "dominant": "O_ap",
+        "weight": 0.589
+      }
+    ]
+  }
+}

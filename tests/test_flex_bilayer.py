@@ -2,59 +2,134 @@
 
 from __future__ import annotations
 
-import numpy as np
+import sys
+from pathlib import Path
 
+import numpy as np
+import pytest
+from scipy.special import expit
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.run_v31_w90_flex import bare_check, check_grid, hoppings, isolated, grid_k
 from sc_discover.rpa_bilayer import (
     LA3NI2O7_20GPA_TB,
     BilayerTBParams,
+    _kanamori_matrices,
     build_h4_grid,
-    compute_chi0_tensor,
-    solve_chemical_potential,
 )
 from sc_discover.flex_bilayer import (
-    _compute_chi0_qvm,
-    _fermionic_freqs,
-    _g_kwn_to_rtau,
-    _solve_mu_for_g,
+    _Time,
+    _Wedge,
+    _bare_tau,
+    _chi,
+    _layers,
+    _bubble,
+    _gap,
+    _normal,
+    _vertices,
     solve_bilayer_flex,
 )
 
 
-def test_flex_g0_subtraction_matches_analytic_mu_and_lindhard_chi0() -> None:
-    """Exact analytic G_0 subtraction must reproduce chemical potential & static Lindhard chi0(M)."""
-    nk, nw, T = 8, 64, 0.025
-    ks = np.linspace(0.0, 2.0 * np.pi, nk, endpoint=False)
-    kx, ky = np.meshgrid(ks, ks, indexing="ij")
-    h_k = build_h4_grid(LA3NI2O7_20GPA_TB, kx, ky)
-    evals0, evecs0 = np.linalg.eigh(h_k)
+@pytest.mark.parametrize("diagonal", [False, True])
+@pytest.mark.parametrize("ratio", [0.0, 0.15])
+def test_wick_sunset_and_singlet(diagonal, ratio):
+    """Sum spin-orbital contractions independently of the charge/spin decomposition."""
+    u = 1.8
+    j = u * ratio
+    coulomb = np.zeros((4,) * 4)
+    for a in range(4):
+        b = a ^ 1
+        coulomb[a, a, a, a] = u
+        coulomb[a, b, a, b] = u - 2 * j
+        coulomb[a, b, b, a] = coulomb[a, a, b, b] = j
+    # H_int = T_ij;kl c_i^+ c_j^+ c_l c_k / 4. Spin runs fastest.
+    direct = np.einsum("ijkl,ac,bd->iajbkcld", coulomb, np.eye(2), np.eye(2)).reshape((8,) * 4)
+    vertex = direct - direct.swapaxes(2, 3)
+    rng = np.random.default_rng(42)
 
-    mu_ref, evals_ref, evecs_ref = solve_chemical_potential(LA3NI2O7_20GPA_TB, nk=nk, temp_ev=T)
-    chi0_ref = compute_chi0_tensor(evals_ref, evecs_ref, nk // 2, nk // 2, temp_ev=T)
+    def symmetric():
+        x = rng.normal(size=(4, 4))
+        return np.diag(x.diagonal()) if diagonal else (x + x.T) / 2
 
-    wn = _fermionic_freqs(nw, T)
-    mu, g, g0 = _solve_mu_for_g(h_k, evals0, evecs0, np.zeros((nk, nk, nw, 4, 4), dtype=complex), wn, 3.0, T, mu_ref)
-    assert abs(mu - mu_ref) < 1e-4
+    g, back = symmetric(), symmetric()
+    f = rng.normal(size=(4, 4))  # F(tau) need not be symmetric at fixed tau
+    gs, bs = np.kron(g, np.eye(2)), np.kron(back, np.eye(2))
+    fs = np.kron(f, [[0, 1], [-1, 0]])
+    sunset = 0.5 * np.einsum("pabc,deqh,bd,ce,ha->pq", vertex, vertex, gs, gs, bs, optimize=True)
+    pair = np.einsum("pabc,qdeh,bd,ea,ch->pq", vertex, vertex, gs, bs, fs, optimize=True)
+    local = -0.5 * np.einsum("pqrs,rs->pq", vertex, fs)
+    spin, charge = _kanamori_matrices(u, ratio)
+    vn, vs = _vertices(_bubble(g, back), spin, charge, second_order=True)
+    # Check that the *resummed* vertices have these same quadratic coefficients.
+    eps = 1e-18
+    full = _vertices(_bubble(g, back), eps * spin, eps * charge)
+    assert np.max(abs(full[0] / eps**2 - vn)) < 1e-12
+    assert np.max(abs(full[1] / eps**2 - vs)) < 1e-12
+    sigma = _normal(vn, g)
+    assert np.max(abs(sigma - sunset[::2, ::2])) < 1e-12
+    assert np.max(abs(sigma - sigma.T)) < 1e-12
+    assert np.max(abs(_gap(vs, f) - pair[::2, 1::2])) < 1e-12
+    assert np.max(abs(_gap((spin + charge) / 2, (f + f.T) / 2) - local[::2, 1::2])) < 1e-12
 
-    chi0_fft = _compute_chi0_qvm(_g_kwn_to_rtau(g, g0, evals0 - mu, evecs0, T), T)[nk // 2, nk // 2, 0].real
-    assert np.max(np.abs(chi0_fft - chi0_ref)) < 0.03
+
+def test_isolated_w90_modular_symmetry_and_ablation():
+    terms, _ = hoppings()
+    coeff = isolated(terms)
+    assert coeff[0, 0][0, 2] == pytest.approx(-0.715515)
+    for nk in (12, 16, 20, 24):
+        h, errors = check_grid(coeff, nk)
+        assert max(errors.values()) < 1e-12
+        h3, _ = check_grid(isolated(terms, True), nk)
+        kx, ky = grid_k(nk)
+        expected = 2 * coeff[2, 0][1, 1] * (np.cos(2 * kx) + np.cos(2 * ky))
+        assert np.max(abs(h - h3 - expected[..., None, None] * np.diag([0, 1, 0, 1]))) < 1e-12
 
 
-def test_flex_reproduces_yamane_insulator_and_la3ni2o7_causal_spm() -> None:
-    """FLEX must return exact 0.000 insulator for d^7 Sr3Ni2O5Cl2 and causal s± pairing for 20 GPa La3Ni2O7."""
-    sr3 = BilayerTBParams(name="Sr3Ni2O5Cl2_d7", eps_x=0.776, eps_z=-1.50, t_perp_z=-0.743, n_electrons_per_dimer=2.0)
-    r_ins = solve_bilayer_flex(sr3, u_ev=2.4, temp_k=80.0, nk=8, nw=32)
-    assert r_ins["is_insulator"] is True
-    assert r_ins["lambda_flex"] == 0.0
+def test_bare_lindhard_endpoint_quadrature():
+    h = build_h4_grid(LA3NI2O7_20GPA_TB, *grid_k(8))
+    check = bare_check(h, 3.0)
+    for nw in ("128", "256", "512"):
+        assert check[nw]["max_abs_tensor_error"] < 1e-4
+    assert abs(check["64"]["old_midpoint_0000"] - check["analytic_chi0_0000"]) > 0.01
 
-    # nk=12, nw=64 (power-of-2 FFT) includes (pi, pi), (pi, 0), and (pi/2, pi/2) cleanly
-    r_sc = solve_bilayer_flex(LA3NI2O7_20GPA_TB, u_ev=2.6, jh_ratio=0.15, temp_k=80.0, nk=12, nw=64, max_iter=30)
-    assert r_sc["converged"] is True
-    assert 0.15 < r_sc["z_dx2"] < 0.85
-    assert 0.15 < r_sc["z_dz2"] < 0.85
-    assert r_sc["lambda_flex"] > 0.12
-    assert r_sc["lambda_a1g_spm"] > r_sc["lambda_b1g_dwave"]
-    assert "s±" in r_sc["leading_symmetry"]
-    assert r_sc["overlap_spm"] > 0.60
+
+def test_dynamic_bubble_orientation():
+    """An asymmetric q and nonzero ν distinguish D10 from the reversed bubble."""
+    nk, t = 8, 0.025
+    grid, time = _Wedge(nk), _Time(128, t)
+    h = build_h4_grid(LA3NI2O7_20GPA_TB, *grid_k(nk))
+    a, b = h[grid.i, grid.j, :2, :2], h[grid.i, grid.j, :2, 2:]
+    e, u = np.linalg.eigh(np.stack([a + b, a - b], 1))
+    gr = grid.space(_layers(_bare_tau(e, u, time))) / (2 * nk**2)
+    _, chi = _chi(gr, grid, time)
+    same, cross = grid.full(_layers(chi)[:, 1])[1, 3] / 2
+    actual = np.block([[same, cross], [cross, same]])
+
+    e, u = np.linalg.eigh(h)
+    eq, uq = (np.roll(x, (-1, -3), axis=(0, 1)) for x in (e, u))
+    ea, eb = eq[..., None], e[:, :, None, :]
+    w = (expit(-eb / t) - expit(-ea / t)) / (ea - eb - 2j * np.pi * t)
+    ref = np.einsum("xyij,xyai,xyci,xydj,xybj->abcd", w, uq, uq, u, u, optimize=True) / nk**2
+    idx = [0, 1, 4, 5, 10, 11, 14, 15]
+    assert np.max(abs(actual - ref.reshape(16, 16)[np.ix_(idx, idx)])) < 1e-5
+
+
+def test_insulator_and_converged_stoner_history():
+    sr3 = BilayerTBParams(
+        name="Sr3Ni2O5Cl2_d7", eps_x=0.776, eps_z=-1.50, t_perp_z=-0.743, n_electrons_per_dimer=2.0
+    )
+    ins = solve_bilayer_flex(sr3, u_ev=2.4, temp_k=80, nk=8, nw=32)
+    assert ins["is_insulator"] and ins["lambda_flex"] == 0 and ins["n_iter"] == 0
+    assert ins["alpha_stoner_iter1_raw"] is None
+    r = solve_bilayer_flex(LA3NI2O7_20GPA_TB, u_ev=2.6, temp_k=100, nk=12, nw=128)
+    assert r["converged"] and r["final_unscaled_residual"] < r["tol_ev"]
+    assert r["alpha_stoner_iter1_raw"] > r["stoner_cap"] > r["alpha_stoner_final_raw"]
+    assert r["n_capped_iters"] == sum(step["scale"] < 1 for step in r["stoner_trajectory"]) > 0
+    assert 0 < r["z_dx2"] < 1 and 0 < r["z_dz2"] < 1
+    assert r["lambda_a1g_spm"] > r["lambda_b1g_dwave"] > 0
+    assert r["a1g_sign"] == "s±"
 
 
 def test_phase10_v4_pbeu_vcrelax_16phase_hull_modes_and_flex_controls_regression() -> None:

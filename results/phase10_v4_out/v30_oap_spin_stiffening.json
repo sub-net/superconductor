@@ -1,0 +1,38 @@
+{
+  "bridge_angle_deg": 174.01,
+  "runs": {
+    "nm_i4_0": {
+      "e_tot_ev": -55241.859163,
+      "e_ev_per_atom": -2301.744132,
+      "abs_mag_per_ni": 0.0,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 195.6
+    },
+    "nm_amam_174": {
+      "e_tot_ev": -55241.816853,
+      "e_ev_per_atom": -2301.742369,
+      "abs_mag_per_ni": 0.0,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 177.3
+    },
+    "fm_i4_0": {
+      "e_tot_ev": -55236.214376,
+      "e_ev_per_atom": -2301.508932,
+      "abs_mag_per_ni": 1.645,
+      "tot_mag_bohr": 6.0,
+      "elapsed_s": 407.0
+    },
+    "fm_amam_174": {
+      "e_tot_ev": -55236.200813,
+      "e_ev_per_atom": -2301.508367,
+      "abs_mag_per_ni": 1.647,
+      "tot_mag_bohr": 6.0,
+      "elapsed_s": 470.0
+    }
+  },
+  "derived": {
+    "de_amam_nm_pbe_mev_at": 1.763,
+    "de_amam_fm_pbeu_mev_at": 0.565,
+    "de_amam_afm_pbeu_mev_at_ref": 8.216
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "projector_policy": "100% consistent 55 Ry PAW PBE+U (U_Ni=4.0 eV, HUBBARD ortho-atomic) across 15 verified La-Ba-Ni-O-F competitors; zero projector mixing (broken hand-built BaNiF4 excluded).",
+  "projector_policy": "100% consistent 55 Ry PAW PBE+U (U_Ni=4.0 eV, HUBBARD ortho-atomic) across 15-ref base and 23-ref v3.1 restricted La-Ba-Sr-Ni-O-F pool (55 Ry vc-relaxed binaries & low-stress Ni phases).",
   "pure_ortho_ref_names": [
     "BaF2",
     "BaNiO2_Cmcm_NM_ortho",
@@ -17,6 +17,153 @@
     "NiO_AFM2_rel_ortho",
     "O2_mol"
   ],
+  "v30_complete_ref_names": [
+    "BaF2",
+    "BaNiF4_Cmc21_AFM",
+    "BaNiO2_Cmcm_NM_ortho",
+    "BaNiO3_2H_rel_ortho",
+    "BaO_rs",
+    "F2_mol",
+    "La2BaNiO5_AFM_ortho",
+    "La2NiO3F2_Cccm_AFM",
+    "La2NiO4_AFM_ortho",
+    "La2O3_hex",
+    "La3Ni2O7_0GPa_AFM_ortho",
+    "LaF3_tysonite",
+    "LaNiO3_R3c_FM_rel",
+    "LaNiO3_cubic_ortho",
+    "LaOF",
+    "NiF2_U4",
+    "NiO_AFM2_rel_ortho",
+    "O2_mol",
+    "SrF2",
+    "SrNiF4_Cmc21_AFM",
+    "SrNiO2_Cmcm_NM",
+    "SrNiO3_2H_NM",
+    "SrO_rs"
+  ],
+  "v30_complete_relaxed_hull": {
+    "LaBa2Ni2O5F2_pbeu_without_O6": {
+      "n_refs": 23,
+      "de_dec_mev_at": 78.28,
+      "e_hull_mev_at": 78.28,
+      "decomp_per_fu": {
+        "BaF2": 1.0,
+        "BaNiO2_Cmcm_NM_ortho": 0.5,
+        "BaNiO3_2H_rel_ortho": 0.5,
+        "La2O3_hex": 0.5,
+        "NiO_AFM2_rel_ortho": 1.0
+      }
+    },
+    "LaBa2Ni2O5F2_pbeu_with_O6": {
+      "n_refs": 24,
+      "de_dec_mev_at": 78.51,
+      "e_hull_mev_at": 78.51,
+      "decomp_per_fu": {
+        "BaF2": 1.0,
+        "BaNiO3_2H_rel_ortho": 0.3333,
+        "La2O3_hex": 0.3333,
+        "LaBa2Ni2O6_inner_vac": 0.3333,
+        "NiO_AFM2_rel_ortho": 1.0
+      }
+    },
+    "LaSr2Ni2O5F2_pbeu": {
+      "n_refs": 23,
+      "de_dec_mev_at": 66.0,
+      "e_hull_mev_at": 66.0,
+      "decomp_per_fu": {
+        "La2O3_hex": 0.5,
+        "NiO_AFM2_rel_ortho": 1.5,
+        "SrF2": 1.0,
+        "SrNiO3_2H_NM": 0.5,
+        "SrO_rs": 0.5
+      }
+    },
+    "La3Ni2O7_0GPa_untilted": {
+      "n_refs": 22,
+      "de_dec_mev_at": 37.36,
+      "e_hull_mev_at": 37.36,
+      "decomp_per_fu": {
+        "La2O3_hex": 1.0,
+        "LaNiO3_R3c_FM_rel": 1.0,
+        "NiO_AFM2_rel_ortho": 1.0
+      }
+    },
+    "LaBa2Ni2O6_inner_vac": {
+      "n_refs": 23,
+      "de_dec_mev_at": -0.77,
+      "e_hull_mev_at": 0.0,
+      "decomp_per_fu": {
+        "BaNiO2_Cmcm_NM_ortho": 1.5,
+        "BaNiO3_2H_rel_ortho": 0.5,
+        "La2O3_hex": 0.5
+      }
+    },
+    "competitor_BaNiF4_Cmc21": {
+      "n_refs": 22,
+      "de_dec_mev_at": -4.84,
+      "e_hull_mev_at": 0.0,
+      "decomp_per_fu": {
+        "BaF2": 1.0,
+        "NiF2_U4": 1.0
+      }
+    },
+    "competitor_LaNiO3_R3c_FM_excl_cubic": {
+      "n_refs": 21,
+      "de_dec_mev_at": -43.4,
+      "e_hull_mev_at": 0.0,
+      "decomp_per_fu": {
+        "La2O3_hex": 0.5,
+        "NiO_AFM2_rel_ortho": 1.0,
+        "O2_mol": 0.25
+      }
+    },
+    "competitor_LaNiO3_R3c_FM_incl_cubic": {
+      "n_refs": 22,
+      "de_dec_mev_at": -41.01,
+      "e_hull_mev_at": 0.0,
+      "decomp_per_fu": {
+        "LaNiO3_cubic_ortho": 1.0
+      }
+    },
+    "competitor_La2NiO3F2_Cccm": {
+      "n_refs": 22,
+      "de_dec_mev_at": 129.5,
+      "e_hull_mev_at": 129.5,
+      "decomp_per_fu": {
+        "LaOF": 1.0,
+        "NiO_AFM2_rel_ortho": 1.0
+      }
+    },
+    "competitor_La2NiO4_rel": {
+      "n_refs": 22,
+      "de_dec_mev_at": 41.9,
+      "e_hull_mev_at": 41.9,
+      "decomp_per_fu": {
+        "La2O3_hex": 1.0,
+        "NiO_AFM2_rel_ortho": 1.0
+      }
+    },
+    "competitor_SrNiO3_2H": {
+      "n_refs": 22,
+      "de_dec_mev_at": -89.26,
+      "e_hull_mev_at": 0.0,
+      "decomp_per_fu": {
+        "NiO_AFM2_rel_ortho": 1.0,
+        "O2_mol": 0.5,
+        "SrO_rs": 1.0
+      }
+    },
+    "competitor_SrNiF4_Cmc21": {
+      "n_refs": 22,
+      "de_dec_mev_at": 26.0,
+      "e_hull_mev_at": 26.0,
+      "decomp_per_fu": {
+        "NiF2_U4": 1.0,
+        "SrF2": 1.0
+      }
+    }
+  },
   "pure_ortho_atomic_benchmarks_mev_at": {
     "NiO_AFM2_rel_minus_FM_rel_ortho": -61.42,
     "BaNiO2_Cmcm_minus_BaO_plus_NiO_AFM2": -38.85,

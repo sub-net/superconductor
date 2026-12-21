@@ -71,11 +71,17 @@ def main() -> None:
     lbn5_afm = json.loads(Path("results/phase10_referee_out/audit_dos_and_lbn5.json").read_text())["La2BaNiO5_AFM_55ry"]
     tri = json.loads(Path("results/phase10_stage3_frontier_out/trilayer.json").read_text())
 
-    # v4.0 PBE+U-relaxed & expanded pure ortho-atomic reference JSONs
+    # v4.0 + v3.0 PBE+U-relaxed & expanded pure ortho-atomic reference JSONs
     v4_lbnof = json.loads(Path("results/phase10_v4_out/v4_lbnof_pbeu_vcrelax_zmodes.json").read_text())
     v4_rel = json.loads(Path("results/phase10_v4_out/v4_relaxed_ortho_hull_refs.json").read_text())["runs"]
     v4_ba = json.loads(Path("results/phase10_v4_out/v4_topotactic_and_ba_phases.json").read_text())["runs"]
     v4_fast = json.loads(Path("results/phase10_v4_out/v4_fast_remaining_refs.json").read_text())["runs"]
+    v30_ba = json.loads(Path("results/phase10_v4_out/v30_hull_ba_relaxed.json").read_text())["runs"]
+    v30_sr = json.loads(Path("results/phase10_v4_out/v30_sr_and_ccce_bands.json").read_text())
+    v30_cln = json.loads(Path("results/phase10_v4_out/v30_cleanup_finish.json").read_text())["runs"]
+    v31_h = json.loads(Path("results/phase10_v4_out/v31_converged_hull_55ry.json").read_text())
+    v31_bin = v31_h["binaries"]
+    v31_ni = v31_h["ni_phases"]
 
     prec = p10_refs["LaBa2Ni2O6_precursor"]
     e_prec = float(prec["e_ev_per_atom"])
@@ -164,9 +170,47 @@ def main() -> None:
     pool_legacy_o6 = dict(pool_legacy)
     pool_legacy_o6["LaBa2Ni2O6"] = (prec["counts"], e_prec)
 
+    # 3. v3.1 Complete 23-phase uniform 55 Ry relaxed La-Ba-Sr-Ni-O-F pure ortho-atomic hull
+    # Uses 55 Ry vc-relaxed binaries (BaO, SrO, BaF2, SrF2, La2O3, LaOF CaF2-P4/nmm, LaF3)
+    # and 55 Ry low-stress Ni competitors (LaNiO3 R-3c, BaNiF4, SrNiF4, La2NiO3F2, La2NiO4, LaSr2Ni2O5F2)!
+    pool_v30 = dict(pool_ortho)
+    pool_v30["BaO_rs"] = ({"Ba": 1, "O": 1}, float(v31_bin["BaO_rs"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30["SrO_rs"] = ({"Sr": 1, "O": 1}, float(v31_bin["SrO_rs"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30["BaF2"] = ({"Ba": 1, "F": 2}, float(v31_bin["BaF2"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30["SrF2"] = ({"Sr": 1, "F": 2}, float(v31_bin["SrF2"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30["La2O3_hex"] = ({"La": 2, "O": 3}, float(v31_bin["La2O3_hex"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30["LaOF"] = ({"La": 2, "O": 2, "F": 2}, float(v31_bin["LaOF_P4nmm_CaF2"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30["LaF3_tysonite"] = ({"La": 2, "F": 6}, float(v31_bin["LaF3_P63mmc"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30["NiF2_U4"] = ({"Ni": 1, "F": 2}, float(v30_ba["NiF2_rutile_AFM"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30["LaNiO3_R3c_FM_rel"] = ({"La": 1, "Ni": 1, "O": 3}, float(v31_ni["LaNiO3_R3c_FM"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30["La2NiO3F2_Cccm_AFM"] = ({"La": 2, "Ni": 1, "O": 3, "F": 2}, float(v31_ni["La2NiO3F2_Cccm_AFM"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30["BaNiF4_Cmc21_AFM"] = ({"Ba": 1, "Ni": 1, "F": 4}, float(v31_ni["BaNiF4_Cmc21_AFM"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30["La2NiO4_AFM_ortho"] = ({"La": 2, "Ni": 1, "O": 4}, float(v31_ni["La2NiO4_I4mmm_AFM"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30["SrNiO3_2H_NM"] = ({"Sr": 1, "Ni": 1, "O": 3}, float(v30_sr["sr_competitors"]["SrNiO3_2H_NM"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30["SrNiO2_Cmcm_NM"] = ({"Sr": 1, "Ni": 1, "O": 2}, float(v30_sr["sr_competitors"]["SrNiO2_Cmcm_NM"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30["SrNiF4_Cmc21_AFM"] = ({"Sr": 1, "Ni": 1, "F": 4}, float(v31_ni["SrNiF4_Cmc21_AFM"]["scf_55ry"]["e_ev_per_atom"]))
+    pool_v30_with_o6 = dict(pool_v30)
+    pool_v30_with_o6["LaBa2Ni2O6_inner_vac"] = (prec["counts"], e_prec)
+    e_sr_f2 = float(v31_ni["LaSr2Ni2O5F2"]["scf_55ry"]["e_ev_per_atom"])
+
     payload = {
-        "projector_policy": "100% consistent 55 Ry PAW PBE+U (U_Ni=4.0 eV, HUBBARD ortho-atomic) across 15 verified La-Ba-Ni-O-F competitors; zero projector mixing (broken hand-built BaNiF4 excluded).",
+        "projector_policy": "100% consistent 55 Ry PAW PBE+U (U_Ni=4.0 eV, HUBBARD ortho-atomic) across 15-ref base and 23-ref v3.1 restricted La-Ba-Sr-Ni-O-F pool (55 Ry vc-relaxed binaries & low-stress Ni phases).",
         "pure_ortho_ref_names": sorted(pool_ortho.keys()),
+        "v30_complete_ref_names": sorted(pool_v30.keys()),
+        "v30_complete_relaxed_hull": {
+            "LaBa2Ni2O5F2_pbeu_without_O6": solve_lp({"La": 1, "Ba": 2, "Ni": 2, "O": 5, "F": 2}, e_f2_pbeu, pool_v30),
+            "LaBa2Ni2O5F2_pbeu_with_O6": solve_lp({"La": 1, "Ba": 2, "Ni": 2, "O": 5, "F": 2}, e_f2_pbeu, pool_v30_with_o6),
+            "LaSr2Ni2O5F2_pbeu": solve_lp({"La": 1, "Sr": 2, "Ni": 2, "O": 5, "F": 2}, e_sr_f2, pool_v30),
+            "La3Ni2O7_0GPa_untilted": solve_lp({"La": 3, "Ni": 2, "O": 7}, float(lno_ortho["La3Ni2O7_0GPa_AFM_ortho"]["e_ev_per_atom"]), {k: v for k, v in pool_v30.items() if k != "La3Ni2O7_0GPa_AFM_ortho"}),
+            "LaBa2Ni2O6_inner_vac": solve_lp(prec["counts"], e_prec, pool_v30),
+            "competitor_BaNiF4_Cmc21": solve_lp({"Ba": 1, "Ni": 1, "F": 4}, pool_v30["BaNiF4_Cmc21_AFM"][1], {k: v for k, v in pool_v30.items() if k != "BaNiF4_Cmc21_AFM"}),
+            "competitor_LaNiO3_R3c_FM_excl_cubic": solve_lp({"La": 1, "Ni": 1, "O": 3}, pool_v30["LaNiO3_R3c_FM_rel"][1], {k: v for k, v in pool_v30.items() if k not in ("LaNiO3_R3c_FM_rel", "LaNiO3_cubic_ortho")}),
+            "competitor_LaNiO3_R3c_FM_incl_cubic": solve_lp({"La": 1, "Ni": 1, "O": 3}, pool_v30["LaNiO3_R3c_FM_rel"][1], {k: v for k, v in pool_v30.items() if k != "LaNiO3_R3c_FM_rel"}),
+            "competitor_La2NiO3F2_Cccm": solve_lp({"La": 2, "Ni": 1, "O": 3, "F": 2}, pool_v30["La2NiO3F2_Cccm_AFM"][1], {k: v for k, v in pool_v30.items() if k != "La2NiO3F2_Cccm_AFM"}),
+            "competitor_La2NiO4_rel": solve_lp({"La": 2, "Ni": 1, "O": 4}, pool_v30["La2NiO4_AFM_ortho"][1], {k: v for k, v in pool_v30.items() if k != "La2NiO4_AFM_ortho"}),
+            "competitor_SrNiO3_2H": solve_lp({"Sr": 1, "Ni": 1, "O": 3}, pool_v30["SrNiO3_2H_NM"][1], {k: v for k, v in pool_v30.items() if k != "SrNiO3_2H_NM"}),
+            "competitor_SrNiF4_Cmc21": solve_lp({"Sr": 1, "Ni": 1, "F": 4}, pool_v30["SrNiF4_Cmc21_AFM"][1], {k: v for k, v in pool_v30.items() if k != "SrNiF4_Cmc21_AFM"}),
+        },
         "pure_ortho_atomic_benchmarks_mev_at": {
             "NiO_AFM2_rel_minus_FM_rel_ortho": de_nio_afm2_vs_fm_mev_at,
             "BaNiO2_Cmcm_minus_BaO_plus_NiO_AFM2": de_banio2_vs_bao_nio_mev_at,

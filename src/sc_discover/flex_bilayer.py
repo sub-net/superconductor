@@ -1,222 +1,294 @@
-"""4-Orbital Self-Consistent Matsubara FLEX (Fluctuation Exchange) & Linearized Eliashberg Solver.
+"""Bilayer particle-hole FLEX, Ikeda et al. PRB 81 054502, Appendix D.
 
-Implements the full self-consistent multi-orbital Fluctuation-Exchange approximation on a 2D
-momentum x Matsubara-frequency grid (Bickers-Scalapino-White 1989; Takimoto et al., PRB 69,
-104504 (2004); Ikeda et al., PRB 81, 054502 (2010); Sakakibara et al., PRL 132, 106002 (2024))
-for the 2-layer x 2-orbital ({d_z2, d_x2-y2} per Ni) bilayer nickelate Hamiltonian:
+Pair (a,b) is a particle and a hole. D10 is G_ac(t) G_db(beta-t),
+D4a contracts V_pr,qs G_rs and D4b contracts -Vs_pr,sq F_rs. We omit
+the static normal Hartree-Fock term already represented in H0.
 
-  1. Self-consistent Dyson equation:
-       G(k, i*w_n) = [(i*w_n + mu) I - H_0(k) - Sigma_dyn(k, i*w_n)]^{-1}
-     with exact 1/(i*w_n) high-frequency tail subtraction during FFT transforms to (r, tau)
-     and DFT+FLEX static Hartree-Fock double-counting subtraction (preserving DFT crystal fields).
-  2. Exact irreducible susceptibility bubble via 3D phase-shifted FFT:
-       chi0_{pq,rs}(r, tau) = +G_{pr}(-r, beta - tau) * G_{sq}(r, tau)
-     matching the exact Kanamori vertex index convention of rpa_bilayer.py.
-  3. Dressed Kanamori spin/charge susceptibilities:
-       chi_s = (I - chi0 U_s)^{-1} chi0,   chi_c = (I + chi0 U_c)^{-1} chi0
-     and normal FLEX self-energy Sigma(k, i*w_n) -> quasiparticle mass weight Z = m/m*.
-  4. Linearized Matsubara Eliashberg gap equation via power iteration in (r, tau):
-       lambda_FLEX(T) * Delta(k, i*w_n) = -(T/N_k) sum_{k',n'} V^{(s)}(k-k', w_n-w_n') * F(k', w_n')
-     where F = G Delta G^dagger. Crossing lambda_FLEX(T_c) = 1.0 gives the calibrated T_c^{FLEX}!
+One deliberate correction to D5a: its Uud chi0 Uud subtraction does
+not give the antisymmetrized multiorbital sunset. In spin space the
+antisymmetrized Coulomb vertex is (C I x I - S sigma.sigma)/2 (Fierz),
+where S,C are D6-D7 Uud -/+ Uuu. Closing the spin loop gives 2 and
+sum_i sigma_i^2 = 3I. The two identical forward lines give 1/2!,
+so the sunset is (3 S chi0 S + C chi0 C)/4. Subtract this once from
+the doubled ladder term. E.g. G_forward=G_backward=I and J=0 gives
+3 U^2 per orbital, versus 4 U^2 with literal D5a. In the anomalous
+diagram the lines are distinct and sigma_i epsilon sigma_i^T=-epsilon,
+giving precisely D5b with the crossed second pair.
 """
 
 from __future__ import annotations
 
-import math
 import numpy as np
+from scipy import fft
 from scipy.optimize import brentq
+from scipy.special import expit
+from scipy.sparse.linalg import LinearOperator, eigs
 
-from sc_discover.rpa_bilayer import (
-    BilayerTBParams,
-    _kanamori_matrices,
-    build_h4_grid,
-)
+from sc_discover.rpa_bilayer import BilayerTBParams, _kanamori_matrices, build_h4_grid
 
 KB_EV_PER_K = 8.617333262e-5
 
 
-def _fermionic_freqs(nw: int, temp_ev: float) -> np.ndarray:
-    """Return nw fermionic Matsubara frequencies w_n = (2n + 1)*pi*T, n in [-nw/2, nw/2 - 1]."""
-    ns = np.arange(-nw // 2, nw // 2, dtype=float)
-    return (2.0 * ns + 1.0) * math.pi * temp_ev
+def _bubble(g, backward):
+    """D10 in real space, valid for either four orbitals or local 2x2 blocks."""
+    n = g.shape[-1] ** 2
+    return np.einsum("...ac,...db->...abcd", g, backward).reshape(g.shape[:-2] + (n, n))
 
 
-def _g0_k_tau(evals_rel: np.ndarray, evecs: np.ndarray, tau_grid: np.ndarray, beta: float) -> np.ndarray:
-    """Exact analytic bare Green's function G_0(kx, ky, tau_j, 4, 4) for 0 < tau_j < beta.
+def _vertices(chi0, spin, charge, *, second_order=False):
+    """D8 ladders and dynamic normal/singlet interactions."""
+    s0 = spin @ chi0
+    c0 = charge @ chi0
+    wick = 0.75 * (s0 @ spin) + 0.25 * (c0 @ charge)
+    if second_order:
+        return wick, 1.5 * (s0 @ spin) - 0.5 * (c0 @ charge)
+    eye = np.eye(spin.shape[0])
+    s = 1.5 * np.linalg.solve(eye - s0, s0 @ spin)
+    c = 0.5 * np.linalg.solve(eye + c0, c0 @ charge)
+    return s + c - wick, s - c
 
-    G_0(k, tau) = -U(k) diag( exp(-E*tau) / (1 + exp(-beta*E)) ) U^dagger(k),
-    evaluated stably for both E > 0 and E < 0 with zero overflow or Matsubara truncation error!
+
+def _normal(v, g):
+    return np.einsum("...prqs,...rs->...pq", v.reshape(g.shape + g.shape[-2:]), g)
+
+
+def _gap(v, f):
+    return -np.einsum("...prsq,...rs->...pq", v.reshape(f.shape + f.shape[-2:]), f)
+
+
+def _layers(a):
+    """Involution up to 2: (same, cross) <-> (even, odd) layer channels."""
+    return np.stack((a[:, :, 0] + a[:, :, 1], a[:, :, 0] - a[:, :, 1]), axis=2)
+
+
+class _Wedge:
+    """Exact mirror reduction. Axes are wedge point, frequency, layer, orbital, orbital."""
+
+    def __init__(self, nk):
+        self.nk = nk
+        n = nk // 2 + 1
+        self.i, self.j = np.tril_indices(n)
+        x, y = np.indices((n, n))
+        a, b = np.maximum(x, y), np.minimum(x, y)
+        self.index = a * (a + 1) // 2 + b
+        weights = np.full(n, 2)
+        weights[[0, -1]] = 1
+        self.weight = weights[self.i] * weights[self.j] * np.where(self.i == self.j, 1, 2) / nk**2
+        self.swap = x < y
+        self.sign = {}
+        for d in (2, 4):
+            rep = np.array([1, -1] if d == 2 else [1, -1, -1, 1])
+            self.sign[d] = np.outer(rep, rep)
+
+    def space(self, a, irrep=1):
+        """Unnormalised Fourier sum for mirror-even arrays in either direction."""
+        square = a[self.index]
+        square[self.swap] *= irrep * self.sign[a.shape[-1]]
+        return fft.dctn(square, type=1, axes=(0, 1), overwrite_x=True)[self.i, self.j]
+
+    def project(self, a, irrep):
+        mask = self.i == self.j
+        a[mask] *= (1 + irrep * self.sign[2]) / 2
+        return a
+
+    def full(self, a, irrep=1):
+        x = np.arange(self.nk)
+        x = np.minimum(x, self.nk - x)
+        out = a[self.index[x[:, None], x]]
+        out[x[:, None] < x] *= irrep * self.sign[a.shape[-1]]
+        return out
+
+
+class _Time:
+    """Positive frequencies, real tau functions. Zero-pad only the smooth G-G0.
+
+    Analytic G0 already includes its entire frequency tail. The old midpoint
+    *quadrature* missed narrow endpoint peaks even at G=G0. Oversample and
+    add the leading midpoint Euler-Maclaurin endpoint correction, including
+    the derivative of the Fourier phase. Treat V at order U^2 directly in
+    tau so its 1/iν tail is never cut off at the bosonic grid boundary.
     """
-    # Stable evaluation of exp(-E*tau) / (1 + exp(-beta*E)):
-    #   if E >= 0: exp(-E*tau) / (1 + exp(-beta*E))
-    #   if E <  0: exp(E*(beta - tau)) / (1 + exp(beta*E))
-    e = evals_rel[:, :, None, :]  # (nk, nk, 1, 4)
-    t = tau_grid[None, None, :, None]  # (1, 1, nw, 1)
-    pos = e >= 0.0
-    e_pos = np.where(pos, e, 0.0)
-    e_neg = np.where(pos, 0.0, e)
-    diag_val = np.where(
-        pos,
-        -np.exp(-e_pos * t) / (1.0 + np.exp(-beta * e_pos)),
-        -np.exp(e_neg * (beta - t)) / (1.0 + np.exp(beta * e_neg)),
-    )  # (nk, nk, nw, 4)
-    # G_0(k, tau)_{ab} = sum_m U_{am}(k) * diag_val(k, tau, m) * U*_{bm}(k)
-    return np.einsum("ijam,ijtm,ijbm->ijtab", evecs, diag_val, evecs.conj(), optimize=True)
+
+    def __init__(self, nw, t):
+        self.t = t
+        self.n = max(1024, 2 * nw)
+        self.dt = 1 / (t * self.n)
+        self.tau = (np.arange(self.n) + 0.5) * self.dt
+        self.w = np.pi * t * np.arange(1, nw, 2)
+        self.v = 2 * np.pi * t * np.arange(nw // 2)
+        self.phase = np.exp(-1j * np.pi * t * self.tau)[None, :, None, None, None]
+
+    def inverse(self, a, fermion=True):
+        w = self.w if fermion else self.v
+        coeff = a * np.exp(-0.5j * self.dt * w)[None, :, None, None, None]
+        if fermion:
+            return (2 * self.t) * (fft.fft(coeff, n=self.n, axis=1) * self.phase).real
+        return (self.t * self.n) * fft.irfft(coeff.conj(), n=self.n, axis=1)
+
+    def forward(self, a, fermion=True):
+        w = self.w if fermion else self.v
+        if fermion:
+            out = fft.ifft(a * self.phase.conj(), axis=1, overwrite_x=True)[:, : len(w)] * self.n
+        else:
+            out = fft.rfft(a, axis=1)[:, : len(w)].conj()
+        out *= np.exp(0.5j * self.dt * w)[None, :, None, None, None]
+
+        # Quadratic interpolation at 0+ and beta-. Derivatives in grid units.
+        def edge(x):
+            return (15 * x[:, 0] - 10 * x[:, 1] + 3 * x[:, 2]) / 8, -2 * x[:, 0] + 3 * x[:, 1] - x[:, 2]
+
+        lo, dl = edge(a)
+        hi, dh = edge(a[:, ::-1])
+        sign = -1 if fermion else 1
+        out += (
+            (-sign * dh - dl)[:, None]
+            + (1j * self.dt * w)[None, :, None, None, None] * (sign * hi - lo)[:, None]
+        ) / 24
+        return self.dt * out
 
 
-def _g_kwn_to_rtau(
-    g_kwn: np.ndarray,
-    g0_kwn: np.ndarray,
-    evals_rel: np.ndarray,
-    evecs: np.ndarray,
-    temp_ev: float,
-) -> np.ndarray:
-    """Exact transform G(kx, ky, w_n, 4, 4) -> G(rx, ry, tau_j, 4, 4) using analytic G_0 subtraction!
-
-    Because G - G_0 = O(1/w_n^3), Matsubara truncation error vanishes even at nw = 64 and low T!
-    """
-    nw = g_kwn.shape[2]
-    beta = 1.0 / temp_ev
-    tau_grid = (np.arange(nw, dtype=float) + 0.5) * (beta / nw)
-
-    # Exact analytic G_0(r, tau) via spatial IFFT of exact G_0(k, tau)
-    g0_ktau = _g0_k_tau(evals_rel, evecs, tau_grid, beta)
-    g0_rtau = np.fft.ifft2(g0_ktau, axes=(0, 1))
-
-    # Smooth O(1/w_n^3) correction delta_G = G - G_0 via phase-shifted 3D FFT
-    dg_rtau = _f_kwn_to_rtau_notail(g_kwn - g0_kwn, temp_ev)
-    return g0_rtau + dg_rtau
+def _inv2(a):
+    det = a[..., 0, 0] * a[..., 1, 1] - a[..., 0, 1] * a[..., 1, 0]
+    b = a[..., ::-1, ::-1].swapaxes(-1, -2).copy()
+    b[..., 0, 1] *= -1
+    b[..., 1, 0] *= -1
+    return b / det[..., None, None]
 
 
-def _f_kwn_to_rtau_notail(f_kwn: np.ndarray, temp_ev: float) -> np.ndarray:
-    """Transform fermionic array decaying as O(1/w_n^2) (e.g., anomalous F) from (k, w_n) -> (r, tau)."""
-    nw = f_kwn.shape[2]
-    f_fft = np.fft.ifftshift(f_kwn, axes=2)
-    m_bins = np.fft.fftfreq(nw) * nw
-    pre_phase = np.exp(-1j * math.pi * m_bins / nw)[None, None, :, None, None]
-    j_idx = np.arange(nw, dtype=float)
-    post_phase = np.exp(-1j * math.pi * (j_idx + 0.5) / nw)[None, None, :, None, None]
-    f_r_w = np.fft.ifft2(f_fft * pre_phase, axes=(0, 1))
-    return temp_ev * post_phase * np.fft.fft(f_r_w, axis=2)
+def _bare_tau(e, u, time):
+    energy = e[:, None]
+    tau = time.tau[None, :, None, None]
+    diag = -np.exp(-np.maximum(energy, 0) * tau + np.minimum(energy, 0) * (1 / time.t - tau))
+    diag *= expit(np.abs(energy) / time.t)
+    return (u[:, None] * diag[..., None, :]) @ u.swapaxes(-1, -2)[:, None]
 
 
-def _fermionic_rtau_to_kwn(a_rtau: np.ndarray, temp_ev: float) -> np.ndarray:
-    """Transform fermionic (rx, ry, tau_j, 4, 4) -> (kx, ky, w_n, 4, 4) matching midpoint tau_j."""
-    nw = a_rtau.shape[2]
-    dtau = 1.0 / (temp_ev * nw)
-    j_idx = np.arange(nw, dtype=float)
-    pre_tau = np.exp(+1j * math.pi * (j_idx + 0.5) / nw)[None, None, :, None, None]
-    m_bins = np.fft.fftfreq(nw) * nw
-    post_w = np.exp(+1j * math.pi * m_bins / nw)[None, None, :, None, None]
-
-    # Spatial: sum_r exp(-i k.r) -> np.fft.fft2(axes=(0, 1))
-    # Frequency: dtau * sum_j exp(+i w_m tau_j) -> dtau * nw * ifft(axis=2)
-    a_k_tau = np.fft.fft2(a_rtau * pre_tau, axes=(0, 1))
-    a_k_w_fft = (dtau * nw) * post_w * np.fft.ifft(a_k_tau, axis=2)
-    return np.fft.fftshift(a_k_w_fft, axes=2)
+def _chi(g, grid, time):
+    # Local vertices only couple on-site pairs. Two identical layers reduce
+    # the 8 active pairs to two independent 4x4 even/odd ladder problems.
+    bare = _bubble(g, g[:, ::-1])
+    chi = _layers(grid.space(time.forward(bare, False)))
+    return bare, chi
 
 
-def _bosonic_rtau_to_qvm(b_rtau: np.ndarray, temp_ev: float) -> np.ndarray:
-    """Transform bosonic (rx, ry, tau_j, 16, 16) on midpoint tau_j -> (qx, qy, nu_m, 16, 16) in FFT bin order."""
-    nw = b_rtau.shape[2]
-    dtau = 1.0 / (temp_ev * nw)
-    m_bins = np.fft.fftfreq(nw) * nw
-    # Bosonic nu_m = 2*pi*m*T; exp(+i nu_m tau_j) = exp(+i*pi*m/nw) * exp(+2pi*i*m*j/nw)
-    post_phase = np.exp(+1j * math.pi * m_bins / nw)[None, None, :, None, None]
-    b_q_tau = np.fft.fft2(b_rtau, axes=(0, 1))
-    return (dtau * nw) * post_phase * np.fft.ifft(b_q_tau, axis=2)
+def _interactions(bare, chi, spin, charge, grid, time):
+    # Transform only the beyond-second-order part back from positive ν.
+    vn, vs = _vertices(chi, spin, charge)
+    n2, s2 = _vertices(chi, spin, charge, second_order=True)
+
+    def back(x):
+        return time.inverse(grid.space(_layers(x)) / (2 * grid.nk**2), False)
+
+    n, s = _vertices(bare, spin, charge, second_order=True)
+    n += back(vn - n2)
+    s += back(vs - s2)
+    return n, s
 
 
-def _bosonic_qvm_to_rtau(v_qvm: np.ndarray, temp_ev: float) -> np.ndarray:
-    """Transform bosonic (qx, qy, nu_m, 16, 16) in FFT bin order -> (rx, ry, tau_j, 16, 16) on midpoint tau_j."""
-    nw = v_qvm.shape[2]
-    m_bins = np.fft.fftfreq(nw) * nw
-    pre_phase = np.exp(-1j * math.pi * m_bins / nw)[None, None, :, None, None]
-    v_r_vm = np.fft.ifft2(v_qvm * pre_phase, axes=(0, 1))
-    return temp_ev * np.fft.fft(v_r_vm, axis=2)
+def _dyson(h, e, sigma, mu, filling, grid, time):
+    base = 1j * time.w[None, :, None, None, None] * np.eye(2) - h[:, None]
+
+    def residual(m):
+        z = base + m * np.eye(2) - sigma
+        tr = (z[..., 0, 0] + z[..., 1, 1]) / (z[..., 0, 0] * z[..., 1, 1] - z[..., 0, 1] * z[..., 1, 0])
+        tr0 = (1 / (1j * time.w[None, :, None, None] - (e[:, None] - m))).sum(-1)
+        ne = 2 * expit((m - e) / time.t).sum((1, 2)) + 4 * time.t * (tr - tr0).real.sum((1, 2))
+        return grid.weight @ ne - filling
+
+    m = float(brentq(residual, mu - 4, mu + 4, xtol=1e-11))
+    b = base + m * np.eye(2)
+    return m, _inv2(b - sigma), _inv2(b)
 
 
-def _compute_electron_number(
-    g_kwn: np.ndarray,
-    g0_kwn: np.ndarray,
-    evals_rel: np.ndarray,
-    temp_ev: float,
-) -> float:
-    """Exact electron count per bilayer dimer using analytic N_0(mu) + O(1/w_n^3) Matsubara diff."""
-    f0 = 1.0 / (np.exp(np.clip(evals_rel / temp_ev, -40.0, 40.0)) + 1.0)
-    n0 = float(2.0 * np.mean(np.sum(f0, axis=-1)))
-    tr_diff = np.einsum("ijnaa->ijn", g_kwn - g0_kwn).real
-    return float(n0 + 2.0 * temp_ev * np.mean(np.sum(tr_diff, axis=2)))
+def _pair(g, v, static, grid, time, irrep):
+    # TR-invariant singlet: Delta(+iw) is Hermitian, including the imaginary
+    # antisymmetric orbital part. Pack four independent real coefficients.
+    shape = g.shape[:-2] + (4,)
+
+    def unpack(x):
+        x = x.reshape(shape)
+        d = np.empty_like(g)
+        d[..., 0, 0], d[..., 1, 1] = x[..., 0], x[..., 1]
+        d[..., 0, 1] = x[..., 2] + 1j * x[..., 3]
+        d[..., 1, 0] = d[..., 0, 1].conj()
+        return grid.project(d, irrep)
+
+    gd = g.conj().swapaxes(-1, -2)
+
+    def apply(x):
+        f = g @ unpack(x) @ gd
+        fr = grid.space(_layers(f), irrep) / (2 * grid.nk**2)
+        local = 2 * time.t * fr[0, :, 0].real.sum(0)
+        dt = _gap(v, time.inverse(fr))
+        d = _layers(grid.space(time.forward(dt), irrep))
+        d += _gap(static, local)
+        grid.project(d, irrep)
+        return np.stack(
+            (d[..., 0, 0].real, d[..., 1, 1].real, d[..., 0, 1].real, d[..., 0, 1].imag), -1
+        ).ravel()
+
+    size = int(np.prod(shape))
+    op = LinearOperator((size, size), matvec=apply, dtype=float)
+    seed = np.random.default_rng(42).standard_normal(size)
+    # The kernel need not be Hermitian. A complex pair cannot cross +1
+    # on the real axis. Keep such modes visible if they outrank a real root.
+    for count in (1, 5, 12):
+        ev, vec = eigs(op, k=count, which="LR", v0=seed, tol=1e-7, maxiter=300)
+        real = np.flatnonzero(abs(ev.imag) < 1e-9)
+        if real.size:
+            break
+    else:
+        raise ValueError(f"No real pairing root among {ev}")
+    idx = real[ev[real].real.argmax()]
+    lam = float(ev[idx].real)
+    higher = [[float(v.real), float(v.imag)] for v in ev if v.real > lam and abs(v.imag) >= 1e-9]
+    x = vec[:, idx].real
+    residual = float(np.linalg.norm(apply(x) - lam * x))
+    d = unpack(x)[:, 0].real
+    d /= d.ravel()[np.argmax(abs(d))]
+    return lam, grid.full(d, irrep), residual, higher
 
 
-def _build_g0_kwn(evals_rel: np.ndarray, evecs: np.ndarray, wn: np.ndarray) -> np.ndarray:
-    """Fast analytic G_0(k, iw_n) = U(k) diag(1/(iw_n - E_rel)) U^dagger(k) with zero matrix inversion."""
-    inv_diag = 1.0 / (1j * wn[None, None, :, None] - evals_rel[:, :, None, :])  # (nk, nk, nw, 4)
-    return np.einsum("ijam,ijnm,ijbm->ijnab", evecs, inv_diag, evecs.conj(), optimize=True)
-
-
-def _solve_mu_for_g(
-    h_k: np.ndarray,
-    evals0: np.ndarray,
-    evecs0: np.ndarray,
-    sigma_kwn: np.ndarray,
-    wn: np.ndarray,
-    target_ne: float,
-    temp_ev: float,
-    mu_guess: float,
-) -> tuple[float, np.ndarray, np.ndarray]:
-    """Find chemical potential mu giving target_ne with current self-energy Sigma(k, i*w_n)."""
-    eye4 = np.eye(4, dtype=np.complex128)
-    iw = (1j * wn)[None, None, :, None, None] * eye4[None, None, None, :, :]
-    base = iw - h_k[:, :, None, :, :] - sigma_kwn
-
-    def resid(mu: float) -> float:
-        evals_rel = evals0 - mu
-        f0 = 1.0 / (np.exp(np.clip(evals_rel / temp_ev, -40.0, 40.0)) + 1.0)
-        n0 = float(2.0 * np.mean(np.sum(f0, axis=-1)))
-        # Tr(G_0) = sum_m 1/(i*w_n - E_rel) — zero matrix inversion!
-        tr_g0 = np.sum(1.0 / (1j * wn[None, None, :, None] - evals_rel[:, :, None, :]), axis=-1).real
-        g = np.linalg.inv(base + mu * eye4[None, None, None, :, :])
-        tr_g = (g[..., 0, 0] + g[..., 1, 1] + g[..., 2, 2] + g[..., 3, 3]).real
-        return float(n0 + 2.0 * temp_ev * np.mean(np.sum(tr_g - tr_g0, axis=2))) - target_ne
-
-    lo, hi = mu_guess - 1.5, mu_guess + 1.5
-    if resid(lo) > 0:
-        lo -= 6.0
-    if resid(hi) < 0:
-        hi += 6.0
-    mu = float(brentq(resid, lo, hi, xtol=1e-4, maxiter=25))
-    g = np.linalg.inv(base + mu * eye4[None, None, None, :, :])
-    g0 = _build_g0_kwn(evals0 - mu, evecs0, wn)
-    return mu, g, g0
-
-
-def _compute_chi0_qvm(g_rtau: np.ndarray, temp_ev: float) -> np.ndarray:
-    """Compute exact 16x16 particle-hole bubble chi0_{pq,rs}(q, i*nu_m) via (r, tau) FFT.
-
-    Identity: chi0_{pq,rs}(r, tau) = +G_{pr}(-r, beta - tau) * G_{sq}(r, tau).
-    On midpoint grid tau_j = (j+0.5)*dtau: beta - tau_j = tau_{nw - 1 - j}!
-    On periodic spatial grid r in [0..nk-1]: -r mod nk = [0, nk-1, nk-2, ..., 1].
-    """
-    nk = g_rtau.shape[0]
-    neg_r = (-np.arange(nk)) % nk
-    g_neg = g_rtau[np.ix_(neg_r, neg_r)][:, :, ::-1, :, :]  # G(-r, beta - tau)
-    # chi0[r, tau, p, q, r_idx, s] = G_{p, r_idx}(-r, beta-tau) * G_{s, q}(r, tau)
-    chi0_rtau = np.einsum("ijtpr,ijtsq->ijtpqrs", g_neg, g_rtau, optimize=True).reshape(nk, nk, g_rtau.shape[2], 16, 16)
-    return _bosonic_rtau_to_qvm(chi0_rtau, temp_ev)
-
-
-def _max_stoner_factor(chi0_q0: np.ndarray, Us: np.ndarray) -> tuple[float, tuple[float, float]]:
-    """Return max real eigenvalue of chi0(q, nu=0) @ Us across all q, plus peak q/(pi)."""
-    nk = chi0_q0.shape[0]
-    m_all = np.einsum("ijab,bc->ijac", chi0_q0, Us)
-    evals = np.linalg.eigvals(m_all).real
-    max_per_q = np.max(evals, axis=-1)
-    idx = np.unravel_index(int(np.argmax(max_per_q)), max_per_q.shape)
-    alpha_max = float(max_per_q[idx])
-    qx_pi = (2.0 * idx[0] / nk) if idx[0] <= nk // 2 else (2.0 * (idx[0] - nk) / nk)
-    qy_pi = (2.0 * idx[1] / nk) if idx[1] <= nk // 2 else (2.0 * (idx[1] - nk) / nk)
-    return alpha_max, (round(abs(qx_pi), 2), round(abs(qy_pi), 2))
+def _sheets(h, da, db):
+    """Linear edge crossings of H0+Re Sigma(iπT)-mu, within fixed layer parity."""
+    nk = len(h)
+    sheets = {}
+    for layer, parity in enumerate(("even", "odd")):
+        energy, u = np.linalg.eigh(h[:, :, layer])
+        for band in range(2):
+            e = energy[:, :, band]
+            vec = u[..., band]
+            gaps = [np.einsum("...i,...ij,...j->...", vec, d[:, :, layer], vec) for d in (da, db)]
+            points = []
+            for axis in (0, 1):
+                for i, j in np.argwhere((e < 0) != (np.roll(e, -1, axis) < 0)):
+                    k = np.array([i, j])
+                    end = k.copy()
+                    end[axis] = (end[axis] + 1) % nk
+                    frac = e[i, j] / (e[i, j] - e[tuple(end)])
+                    xy = k.astype(float)
+                    xy[axis] += frac
+                    points.append(
+                        [*(2 * xy / nk), *[(1 - frac) * d[i, j] + frac * d[tuple(end)] for d in gaps]]
+                    )
+            if points:
+                pts = np.asarray(points)
+                sheets[f"{parity}_{band}"] = dict(
+                    crossings_kx_pi_ky_pi_A1g_B1g=pts.tolist(),
+                    A1g_range=[float(min(pts[:, 2])), float(max(pts[:, 2]))],
+                    B1g_range=[float(min(pts[:, 3])), float(max(pts[:, 3]))],
+                )
+    signs = set()
+    for sheet in sheets.values():
+        lo, hi = sheet["A1g_range"]
+        signs.add("+" if lo > 1e-8 else "-" if hi < -1e-8 else "mixed")
+    if len(sheets) < 2:
+        label = "unresolved"
+    elif "mixed" in signs:
+        label = "nodal or unresolved"
+    else:
+        label = "s±" if len(signs) == 2 else "s++"
+    return sheets, label
 
 
 def solve_bilayer_flex(
@@ -225,253 +297,154 @@ def solve_bilayer_flex(
     jh_ratio: float = 0.15,
     temp_k: float = 80.0,
     nk: int = 16,
-    nw: int = 64,
-    max_iter: int = 40,
-    mix: float = 0.35,
+    nw: int = 256,
+    max_iter: int = 60,
+    mix: float = 0.45,
     tol: float = 1e-4,
     stoner_cap: float = 0.985,
     h0_override: np.ndarray | None = None,
 ) -> dict:
-    """Solve self-consistent 4-orbital Matsubara FLEX + linearized Eliashberg pairing at temp_k.
+    """FLEX for real, D4h-equivariant bilayers. nw counts both frequency signs.
 
-    Returns dict with:
-      - converged, n_iter, alpha_stoner_max, q_peak_pi
-      - z_dx2, z_dz2 (quasiparticle weight Z = m/m* at lowest Matsubara frequency!)
-      - lambda_flex (leading singlet Eliashberg eigenvalue at temp_k; >= 1.0 => superconducting!)
-      - leading_symmetry, overlap_spm, overlap_d_wave
-      - is_insulator (True if DOS at E_F vanishes, e.g., Sr3Ni2O5Cl2)
+    lambda_a1g_spm denotes the A1g eigenvalue in the existing result schema.
+    Only a1g_sign and the sheet projections diagnose its sign structure.
     """
-    temp_ev = max(temp_k * KB_EV_PER_K, 0.0025)
-    ks = np.linspace(0.0, 2.0 * math.pi, nk, endpoint=False)
+    if nk % 2 or nw % 2 or nk < 4 or nw < 4 or temp_k <= 0 or max_iter < 1 or not 0 < mix <= 1:
+        raise ValueError("Require positive T, even nk,nw >= 4 and valid iteration parameters")
+    grid = _Wedge(nk)
+    time = _Time(nw, temp_k * KB_EV_PER_K)
+    ks = np.arange(nk) * 2 * np.pi / nk
     kx, ky = np.meshgrid(ks, ks, indexing="ij")
-    h_k = build_h4_grid(p, kx, ky) if h0_override is None else np.asarray(h0_override, dtype=float)  # (nk, nk, 4, 4)
-
-    # Check if band insulator before FLEX (0 states near E_F, e.g. Sr3Ni2O5Cl2 at n_e = 2.0!)
-    evals0, evecs0 = np.linalg.eigh(h_k)
-    wn = _fermionic_freqs(nw, temp_ev)
-    sigma = np.zeros((nk, nk, nw, 4, 4), dtype=np.complex128)
-    mu_guess = float(np.median(evals0))
-    mu, g_kwn, g0_kwn = _solve_mu_for_g(h_k, evals0, evecs0, sigma, wn, p.n_electrons_per_dimer, temp_ev, mu_guess)
-
-    # Check insulating gap: min distance of any bare eigenvalue to mu
-    min_gap_ev = float(np.min(np.abs(evals0 - mu)))
-    if min_gap_ev > 0.12:
-        return {
-            "name": p.name,
-            "temp_k": round(temp_k, 1),
-            "u_ev": round(u_ev, 3),
-            "jh_ratio": jh_ratio,
-            "is_insulator": True,
-            "min_gap_ev": round(min_gap_ev, 4),
-            "converged": True,
-            "n_iter": 0,
-            "alpha_stoner_max": 0.0,
-            "q_peak_pi": [0.0, 0.0],
-            "z_dx2": 1.0,
-            "z_dz2": 1.0,
-            "lambda_flex": 0.0,
-            "leading_symmetry": "gapped_insulator",
-            "overlap_spm": 0.0,
-            "overlap_d_wave": 0.0,
-        }
-
-    Us, Uc = _kanamori_matrices(u_ev, jh_ratio=jh_ratio)
-    eye16 = np.eye(16, dtype=np.complex128)
-
-    converged = False
-    n_iter = 0
-    alpha_max = 0.0
-    q_peak = (0.0, 0.0)
-    chi_s = None
-    chi_c = None
-
-    for it in range(1, max_iter + 1):
-        n_iter = it
-        g_rtau = _g_kwn_to_rtau(g_kwn, g0_kwn, evals0 - mu, evecs0, temp_ev)
-        chi0_qvm = _compute_chi0_qvm(g_rtau, temp_ev)
-
-        # Safeguard Stoner instability dynamically during intermediate iterations
-        alpha_raw, q_peak = _max_stoner_factor(chi0_qvm[:, :, 0, :, :], Us)
-        if alpha_raw >= stoner_cap:
-            scale = stoner_cap / alpha_raw
-            Us_eff = Us * scale
-            Uc_eff = Uc * scale
-            alpha_max = stoner_cap
-        else:
-            Us_eff = Us
-            Uc_eff = Uc
-            alpha_max = alpha_raw
-
-        # Batched 16x16 RPA spin & charge susceptibilities via BLAS @ (50x faster than einsum!)
-        denom_s = eye16[None, None, None, :, :] - (chi0_qvm @ Us_eff)
-        denom_c = eye16[None, None, None, :, :] + (chi0_qvm @ Uc_eff)
-        chi_s = np.linalg.solve(denom_s, chi0_qvm)
-        chi_c = np.linalg.solve(denom_c, chi0_qvm)
-
-        # Normal FLEX self-energy effective interaction V^(n)(q, i*nu_m) via BLAS @
-        v_n_qvm = (
-            1.5 * (Us_eff @ chi_s @ Us_eff)
-            + 0.5 * (Uc_eff @ chi_c @ Uc_eff)
-            - 0.5 * (Us_eff @ chi0_qvm @ Us_eff + Uc_eff @ chi0_qvm @ Uc_eff)
+    hk = build_h4_grid(p, kx, ky) if h0_override is None else np.asarray(h0_override)
+    if hk.shape != (nk, nk, 4, 4) or np.iscomplexobj(hk) or not np.isfinite(hk).all():
+        raise ValueError("Expected finite real bilayer Hamiltonian")
+    blocks = hk[grid.i, grid.j, :2].reshape(-1, 2, 2, 2).transpose(0, 2, 1, 3)
+    h = _layers(blocks[:, None])[:, 0]
+    b, c = np.moveaxis(grid.full(blocks), 2, 0)
+    if (
+        max(
+            np.max(abs(hk - np.block([[b, c], [c, b]]))),
+            np.max(abs(hk - hk.swapaxes(-1, -2))),
+            np.max(abs(h - grid.project(h.copy(), 1))),
         )
-        v_n_rtau = _bosonic_qvm_to_rtau(v_n_qvm, temp_ev).reshape(nk, nk, nw, 4, 4, 4, 4)
-
-        # Sigma_{pq}(r, tau) = sum_{r,s} V^(n)_{p, r; s, q}(r, tau) * G_{r, s}(r, tau)
-        # Reshape V(p, r, s, q) -> (p, q, r*s) for fast batched BLAS matvec!
-        v_n_mat = np.transpose(v_n_rtau, (0, 1, 2, 3, 6, 4, 5)).reshape(nk, nk, nw, 16, 16)
-        sigma_rtau = (v_n_mat @ g_rtau.reshape(nk, nk, nw, 16, 1)).reshape(nk, nk, nw, 4, 4)
-        sigma_new = _fermionic_rtau_to_kwn(sigma_rtau, temp_ev)
-
-        # Enforce exact Hermitian Matsubara symmetry: Sigma(k, -iw_n) = Sigma^\dagger(k, iw_n)
-        sigma_new = 0.5 * (sigma_new + np.swapaxes(sigma_new[:, :, ::-1, :, :].conj(), -1, -2))
-
-        # DFT+FLEX double-counting subtraction: remove static high-frequency real shift per orbital
-        # so DFT crystal-field splitting Delta_eg is preserved without double counting!
-        sigma_inf = 0.5 * (sigma_new[:, :, 0, :, :].real + sigma_new[:, :, -1, :, :].real)
-        dc_diag = np.mean(sigma_inf, axis=(0, 1))
-        sigma_new = sigma_new - np.diag(np.diag(dc_diag))[None, None, None, :, :]
-
-        diff = float(np.max(np.abs(sigma_new - sigma)))
-        sigma = (1.0 - mix) * sigma + mix * sigma_new
-        mu, g_kwn, g0_kwn = _solve_mu_for_g(h_k, evals0, evecs0, sigma, wn, p.n_electrons_per_dimer, temp_ev, mu)
-
-        if diff < tol and it >= 4:
-            converged = True
+        > 1e-12
+    ):
+        raise ValueError("Hamiltonian violates D4h or Hermiticity")
+    e, u = np.linalg.eigh(h)
+    ne = p.n_electrons_per_dimer
+    mu = float(
+        brentq(
+            lambda m: 2 * grid.weight @ expit((m - e) / time.t).sum((1, 2)) - ne,
+            e.min() - 2,
+            e.max() + 2,
+            xtol=1e-12,
+        )
+    )
+    hist = []
+    result = dict(
+        name=p.name,
+        nk=nk,
+        nw=nw,
+        n_tau=time.n,
+        temp_k=temp_k,
+        u_ev=u_ev,
+        jh_ratio=jh_ratio,
+        filling=ne,
+        mu_bare_ev=mu,
+        min_gap_ev=float(np.min(abs(e - mu))),
+        stoner_cap=stoner_cap,
+        stoner_trajectory=hist,
+        alpha_stoner_iter1_raw=None,
+        alpha_stoner_max_raw=None,
+        n_capped_iters=0,
+        alpha_stoner_final_raw=None,
+        alpha_stoner_max=None,
+        final_unscaled_residual=None,
+        converged=False,
+        n_iter=0,
+        fermi_surface_gaps={},
+        is_insulator=False,
+        tol_ev=tol,
+        mix=mix,
+    )
+    if result["min_gap_ev"] > 0.12 and ne % 2 == 0:
+        return dict(
+            result,
+            is_insulator=True,
+            leading_symmetry="gapped_insulator",
+            lambda_flex=0.0,
+            lambda_a1g_spm=0.0,
+            lambda_b1g_dwave=0.0,
+            overlap_spm=0.0,
+            overlap_d_wave=0.0,
+        )
+    pairs = np.ix_([0, 1, 4, 5], [0, 1, 4, 5])
+    spin, charge = (x[pairs] for x in _kanamori_matrices(u_ev, jh_ratio))
+    sigma = np.zeros((len(e), nw // 2, 2, 2, 2), complex)
+    for it in range(1, max_iter + 1):
+        mu, g, g0 = _dyson(h, e, sigma, mu, ne, grid, time)
+        gt = _bare_tau(e - mu, u, time) + time.inverse(g - g0)
+        gr = grid.space(_layers(gt)) / (2 * nk**2)
+        bare, chi = _chi(gr, grid, time)
+        alpha = np.linalg.eigvals(chi[:, 0].real @ spin).real.max(-1)
+        peak = int(alpha.max(1).argmax())
+        raw = float(alpha.max())
+        scale = stoner_cap / raw if raw > stoner_cap else 1.0
+        vn, vs = _interactions(bare, chi, spin * scale, charge * scale, grid, time)
+        new = _layers(grid.space(time.forward(_normal(vn, gr))))
+        diff = float(np.max(abs(new - sigma)))
+        hist.append(dict(raw=raw, scale=scale, residual_ev=diff, mu_ev=mu))
+        if (diff < tol and scale == 1) or it == max_iter:
             break
+        sigma += mix * (new - sigma)
 
-    # Extract quasiparticle renormalization Z = 1 / (1 - Im Sigma(k, i*w_0) / w_0) averaged over k
-    i_w0 = nw // 2  # lowest positive Matsubara frequency w_0 = +pi*T
-    w0 = float(wn[i_w0])
-    im_sig_w0 = sigma[:, :, i_w0, :, :].imag  # negative!
-    # Weight by Fermi-level spectral weight A(k) = -Im G(k, i*w_0)
-    ak = np.maximum(-g_kwn[:, :, i_w0, :, :].imag, 1e-8)
-    z_list = []
-    for orb in range(4):
-        wt = ak[:, :, orb, orb]
-        slope = float(np.sum(wt * (-im_sig_w0[:, :, orb, orb] / w0)) / np.sum(wt))
-        z_list.append(1.0 / max(1.0 + slope, 1.0))
-    z_dz2 = 0.5 * (z_list[0] + z_list[2])
-    z_dx2 = 0.5 * (z_list[1] + z_list[3])
+    # Report the fixed-point defect at the same iterate as G and the pair kernel.
+    # A saturated iterate is never declared converged.
+    unscaled = diff
+    if scale < 1:
+        un, _ = _interactions(bare, chi, spin, charge, grid, time)
+        unscaled = float(np.max(abs(_layers(grid.space(time.forward(_normal(un, gr)))) - sigma)))
+    static = (spin + charge) * scale / 2
+    la, da, ra, ca = _pair(g, vs, static, grid, time, 1)
+    lb, db, rb, cb = _pair(g, vs, static, grid, time, -1)
+    sheets, label = _sheets(grid.full(h + sigma[:, 0].real - mu * np.eye(2)), da, db)
+    wt = -_layers(g[:, :1])[:, 0, 0].imag.diagonal(axis1=-2, axis2=-1) * grid.weight[:, None]
+    slope = -_layers(sigma[:, :1])[:, 0, 0].imag.diagonal(axis1=-2, axis2=-1) / time.w[0]
+    z = 1 / (1 + (wt * slope).sum(0) / wt.sum(0))
 
-    # Build singlet pairing interaction V^(s)(q, i*nu_m) via BLAS @
-    v_s_dyn_qvm = 1.5 * (Us_eff @ chi_s @ Us_eff) - 0.5 * (Uc_eff @ chi_c @ Uc_eff)
-    v_s_dyn_rtau = _bosonic_qvm_to_rtau(v_s_dyn_qvm, temp_ev).reshape(nk, nk, nw, 4, 4, 4, 4)
-    v_s_dyn_mat = np.transpose(v_s_dyn_rtau, (0, 1, 2, 3, 6, 4, 5)).reshape(nk, nk, nw, 16, 16)
-    v_s_static = (0.5 * (Us_eff + Uc_eff)).reshape(4, 4, 4, 4)
+    def overlap(a, b):
+        return float(abs((a * b).sum()) / max(np.linalg.norm(a) * np.linalg.norm(b), 1e-15))
 
-    cx, cy = np.cos(kx), np.cos(ky)
-    decay_w = (1.0 / (1.0 + (wn / 0.6) ** 2))[None, None, :]
-    g_dag = np.swapaxes(g_kwn.conj(), -1, -2)
-
-    # Solve Linearized Matsubara Eliashberg equation in exact pure D4h irreps (zero A2g/B2g mixing!):
-    #   Sigma_x: (kx, ky) -> (-kx, ky), R_sx = I_4       => +1 for both A1g & B1g (kills A2g, B2g)
-    #   Sigma_y: (kx, ky) -> (kx, -ky), R_sy = I_4       => +1 for both A1g & B1g
-    #   Sigma_d: (kx, ky) -> (ky, kx),  R_sd = diag(1,-1,1,-1) => +1 for A1g, -1 for B1g
-    #   Sigma_h: layer 1 <-> layer 2,   P_h  = [[0,I],[I,0]]   => +1 for even-parity bilayer singlets
-    from scipy.sparse.linalg import LinearOperator, eigs
-
-    r_sd = np.diag([1.0, -1.0, 1.0, -1.0])
-    p_h = np.array([[0, 0, 1, 0], [0, 0, 0, 1], [1, 0, 0, 0], [0, 1, 0, 0]], dtype=float)
-    neg_k = (-np.arange(nk)) % nk
-    n_dim = nk * nk * nw * 16
-
-    def _solve_irrep(sd_sign: float, seed: np.ndarray) -> tuple[float, np.ndarray]:
-        def _proj(arr: np.ndarray) -> np.ndarray:
-            # Even-frequency singlet: Delta(k, iwn) = Delta(k, -iwn)^T
-            arr = 0.5 * (arr + np.swapaxes(arr[:, :, ::-1, :, :], -1, -2))
-            # Horizontal bilayer mirror (layer 1 <-> layer 2)
-            arr = 0.5 * (arr + np.einsum("ab,ijnbc,cd->ijnad", p_h, arr, p_h))
-            # Sigma_x and Sigma_y (kills A2g and B2g completely)
-            arr = 0.5 * (arr + arr[neg_k, :, :, :, :])
-            arr = 0.5 * (arr + arr[:, neg_k, :, :, :])
-            # Diagonal mirror Sigma_d (+1 => pure A1g, -1 => pure B1g)
-            rot = np.einsum("ab,ijnbc,cd->ijnad", r_sd, np.swapaxes(arr, 0, 1), r_sd)
-            return 0.5 * (arr + sd_sign * rot)
-
-        def _apply(vec: np.ndarray) -> np.ndarray:
-            delta = _proj(vec.reshape(nk, nk, nw, 4, 4))
-            f_kwn = g_kwn @ delta @ g_dag
-            f_rtau = _f_kwn_to_rtau_notail(f_kwn, temp_ev)
-            d_dyn_rtau = -(v_s_dyn_mat @ f_rtau.reshape(nk, nk, nw, 16, 1)).reshape(nk, nk, nw, 4, 4)
-            d_new = _fermionic_rtau_to_kwn(d_dyn_rtau, temp_ev)
-            f_loc = (temp_ev / (nk * nk)) * np.sum(f_kwn, axis=(0, 1, 2))
-            d_stat = -np.einsum("prsq,rs->pq", v_s_static, f_loc)
-            d_new = d_new + d_stat[None, None, None, :, :]
-            return _proj(d_new).reshape(-1)
-
-        op = LinearOperator((n_dim, n_dim), matvec=_apply, dtype=np.complex128)
-        ev, ec = eigs(op, k=4, which="LR", v0=_proj(seed).reshape(-1), tol=1e-4, maxiter=150)
-        idx = int(np.argmax(ev.real))
-        return float(ev[idx].real), ec[:, idx].reshape(nk, nk, nw, 4, 4)
-
-    v0_a1g = np.zeros((nk, nk, nw, 4, 4), dtype=np.complex128)
-    v0_a1g[:, :, :, 0, 2] = 1.0 * decay_w
-    v0_a1g[:, :, :, 2, 0] = 1.0 * decay_w
-    v0_a1g[:, :, :, 0, 0] = -0.35 * (cx + cy)[:, :, None] * decay_w
-    v0_a1g[:, :, :, 2, 2] = -0.35 * (cx + cy)[:, :, None] * decay_w
-    v0_a1g[:, :, :, 1, 1] = 0.25 * (cx + cy)[:, :, None] * decay_w
-    v0_a1g[:, :, :, 3, 3] = 0.25 * (cx + cy)[:, :, None] * decay_w
-
-    v0_b1g = np.zeros((nk, nk, nw, 4, 4), dtype=np.complex128)
-    v0_b1g[:, :, :, 1, 1] = (cx - cy)[:, :, None] * decay_w
-    v0_b1g[:, :, :, 3, 3] = (cx - cy)[:, :, None] * decay_w
-
-    lam_a1g, delta_a1g = _solve_irrep(+1.0, v0_a1g)
-    lam_b1g, delta_b1g = _solve_irrep(-1.0, v0_b1g)
-
-    def _align_real(d_arr: np.ndarray) -> np.ndarray:
-        d0_c = d_arr[:, :, i_w0, :, :]
-        flat_idx = int(np.argmax(np.abs(d0_c)))
-        phase = d0_c.reshape(-1)[flat_idx]
-        if abs(phase) > 1e-12:
-            d0_c = d0_c * (phase.conj() / abs(phase))
-        return d0_c.real
-
-    t_dw = np.zeros((nk, nk, 4, 4), dtype=float)
-    t_dw[:, :, 1, 1] = cx - cy
-    t_dw[:, :, 3, 3] = cx - cy
-
-    d0_a = _align_real(delta_a1g)
-    d0_b = _align_real(delta_b1g)
-    ov_d_b1g = abs(float(np.sum(d0_b * t_dw))) / max(float(np.linalg.norm(d0_b) * np.linalg.norm(t_dw)), 1e-12)
-    d_b_z = 0.5 * (d0_a[:, :, 0, 0] + d0_a[:, :, 2, 2]) + 0.5 * (d0_a[:, :, 0, 2] + d0_a[:, :, 2, 0])
-    d_a_z = 0.5 * (d0_a[:, :, 0, 0] + d0_a[:, :, 2, 2]) - 0.5 * (d0_a[:, :, 0, 2] + d0_a[:, :, 2, 0])
-    inter_sign = float(np.sum(d_b_z * d_a_z) / max(float(np.linalg.norm(d_b_z) * np.linalg.norm(d_a_z)), 1e-12))
-    ov_spm_a1g = max(0.0, -inter_sign)
-
-    if lam_b1g > lam_a1g:
-        lam_best, c4_char = lam_b1g, -1.0
-        ov_d, ov_spm = ov_d_b1g, 0.0
-    else:
-        lam_best, c4_char = lam_a1g, +1.0
-        ov_d, ov_spm = 0.0, ov_spm_a1g
-
-    if c4_char < 0:
-        sym_lbl = "d_{x2-y2}-wave"
-    elif ov_spm > 0.10:
-        sym_lbl = "s±-wave (interlayer sign-changing)"
-    else:
-        sym_lbl = "extended-s-wave"
-
-    return {
-        "name": p.name,
-        "temp_k": round(temp_k, 1),
-        "u_ev": round(u_ev, 3),
-        "jh_ratio": jh_ratio,
-        "overlap_d_wave_b1g": round(ov_d_b1g, 3),
-        "overlap_spm_a1g": round(ov_spm_a1g, 3),
-        "is_insulator": False,
-        "converged": converged,
-        "n_iter": n_iter,
-        "alpha_stoner_max": round(alpha_max, 4),
-        "q_peak_pi": [float(q_peak[0]), float(q_peak[1])],
-        "z_dx2": round(z_dx2, 3),
-        "z_dz2": round(z_dz2, 3),
-        "lambda_flex": round(lam_best, 4),
-        "lambda_a1g_spm": round(lam_a1g, 4),
-        "lambda_b1g_dwave": round(lam_b1g, 4),
-        "c4_parity": round(c4_char, 3),
-        "leading_symmetry": sym_lbl,
-        "overlap_d_wave": round(ov_d, 3),
-        "overlap_spm": round(ov_spm, 3),
-    }
+    d = db[:, :, :, 1, 1].mean(2)
+    ovd = overlap(d, np.cos(kx) - np.cos(ky))
+    even, odd = da[:, :, 0, 0, 0], da[:, :, 1, 0, 0]
+    ovs = overlap(even, odd) if (even * odd).sum() < 0 else 0.0
+    return dict(
+        result,
+        mu_ev=mu,
+        n_iter=it,
+        converged=bool(scale == 1 and diff < tol),
+        alpha_stoner_iter1_raw=hist[0]["raw"],
+        alpha_stoner_max_raw=max(x["raw"] for x in hist),
+        n_capped_iters=sum(x["scale"] < 1 for x in hist),
+        alpha_stoner_final_raw=raw,
+        alpha_stoner_max=scale * raw,
+        final_unscaled_residual=unscaled,
+        q_peak_pi=[2 * int(grid.i[peak]) / nk, 2 * int(grid.j[peak]) / nk],
+        z_dz2=float(z[0]),
+        z_dx2=float(z[1]),
+        lambda_flex=max(la, lb),
+        lambda_a1g_spm=la,
+        lambda_b1g_dwave=lb,
+        gap_residual_a1g=ra,
+        gap_residual_b1g=rb,
+        higher_complex_modes=dict(A1g=ca, B1g=cb),
+        c4_parity=1 if la >= lb else -1,
+        leading_symmetry="d_{x2-y2}-wave" if lb > la else f"A1g ({label})",
+        overlap_spm_a1g=ovs,
+        overlap_d_wave_b1g=ovd,
+        overlap_spm=ovs if la >= lb else 0.0,
+        overlap_d_wave=ovd if lb > la else 0.0,
+        fermi_surface_gaps=sheets,
+        a1g_sign=label,
+    )
