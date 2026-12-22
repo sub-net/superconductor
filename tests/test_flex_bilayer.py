@@ -19,23 +19,27 @@ from sc_discover.rpa_bilayer import (
     build_h4_grid,
 )
 from sc_discover.flex_bilayer import (
+    _PairFFT,
     _Time,
     _Wedge,
     _bare_tau,
     _chi,
     _layers,
     _bubble,
+    _dense_points,
     _gap,
+    _interactions,
     _normal,
+    _pair,
+    _pair_fft,
+    _triplet_interaction,
+    _triplet_vertex,
     _vertices,
     solve_bilayer_flex,
 )
 
 
-@pytest.mark.parametrize("diagonal", [False, True])
-@pytest.mark.parametrize("ratio", [0.0, 0.15])
-def test_wick_sunset_and_singlet(diagonal, ratio):
-    """Sum spin-orbital contractions independently of the charge/spin decomposition."""
+def _wick_inputs(diagonal, ratio):
     u = 1.8
     j = u * ratio
     coulomb = np.zeros((4,) * 4)
@@ -56,6 +60,14 @@ def test_wick_sunset_and_singlet(diagonal, ratio):
     g, back = symmetric(), symmetric()
     f = rng.normal(size=(4, 4))  # F(tau) need not be symmetric at fixed tau
     gs, bs = np.kron(g, np.eye(2)), np.kron(back, np.eye(2))
+    return u, vertex, g, back, f, gs, bs
+
+
+@pytest.mark.parametrize("diagonal", [False, True])
+@pytest.mark.parametrize("ratio", [0.0, 0.15])
+def test_wick_sunset_and_singlet(diagonal, ratio):
+    """Sum spin-orbital contractions independently of the charge/spin decomposition."""
+    u, vertex, g, back, f, gs, bs = _wick_inputs(diagonal, ratio)
     fs = np.kron(f, [[0, 1], [-1, 0]])
     sunset = 0.5 * np.einsum("pabc,deqh,bd,ce,ha->pq", vertex, vertex, gs, gs, bs, optimize=True)
     pair = np.einsum("pabc,qdeh,bd,ea,ch->pq", vertex, vertex, gs, bs, fs, optimize=True)
@@ -72,6 +84,101 @@ def test_wick_sunset_and_singlet(diagonal, ratio):
     assert np.max(abs(sigma - sigma.T)) < 1e-12
     assert np.max(abs(_gap(vs, f) - pair[::2, 1::2])) < 1e-12
     assert np.max(abs(_gap((spin + charge) / 2, (f + f.T) / 2) - local[::2, 1::2])) < 1e-12
+
+
+@pytest.mark.parametrize("diagonal", [False, True])
+@pytest.mark.parametrize("ratio", [0.0, 0.15])
+def test_wick_triplet(diagonal, ratio):
+    """Equal-spin anomalous contraction, with no spin/charge decomposition in the reference."""
+    u, vertex, g, back, f, gs, bs = _wick_inputs(diagonal, ratio)
+    fs = np.kron(f, [[1, 0], [0, 0]])
+    pair = np.einsum("pabc,qdeh,bd,ea,ch->pq", vertex, vertex, gs, bs, fs, optimize=True)
+    local = -0.5 * np.einsum("pqrs,rs->pq", vertex, fs)
+    spin, charge = _kanamori_matrices(u, ratio)
+    chi = _bubble(g, back)
+    vt = _triplet_vertex(chi, spin, charge, second_order=True)
+    eps = 1e-18
+    full = _triplet_vertex(chi, eps * spin, eps * charge) / eps**2
+    assert np.max(abs(full - vt)) < 1e-13
+    assert np.max(abs(_gap(vt, f) - pair[::2, ::2])) < 1e-13
+    assert np.max(abs(_gap((charge - spin) / 4, (f - f.T) / 2) - local[::2, ::2])) < 1e-13
+
+
+@pytest.fixture(scope="module")
+def w90_pairing():
+    nk = 8
+    grid, time = _Wedge(nk), _Time(64, 0.025)
+    h, _ = check_grid(isolated(hoppings()[0]), nk)
+    a, b = h[grid.i, grid.j, :2, :2], h[grid.i, grid.j, :2, 2:]
+    blocks = np.stack([a + b, a - b], 1)
+    e, u = np.linalg.eigh(blocks)
+    g = np.linalg.inv(1j * time.w[None, :, None, None, None] * np.eye(2) - blocks[:, None])
+    gr = grid.space(_layers(_bare_tau(e, u, time))) / (2 * nk**2)
+    bare, chi = _chi(gr, grid, time)
+    pairs = np.ix_([0, 1, 4, 5], [0, 1, 4, 5])
+    spin, charge = (x[pairs] for x in _kanamori_matrices(0.8, 0.15))
+    _, vs = _interactions(bare, chi, spin, charge, grid, time)
+    vt = _triplet_interaction(bare, chi, spin, charge, grid, time)
+    return g, vs, vt, (spin + charge) / 2, grid, time
+
+
+@pytest.mark.parametrize("channel,irrep", [("A1g", 1), ("B1g", -1)])
+def test_full_bz_fft_matches_wedge(w90_pairing, channel, irrep):
+    g, vs, _, static, grid, time = w90_pairing
+    wedge = _pair(g, vs, static, grid, time, irrep)
+    full = _pair_fft(g, vs, static, grid, time, channel)
+    assert max(full[2], wedge[2]) < 1e-6
+    assert abs(full[0] - wedge[0]) < 1e-6
+
+
+@pytest.mark.parametrize("channel,exchange", [("B2g", 1), ("A2g", -1), ("Eu_triplet", None)])
+def test_w90_gap_symmetries(w90_pairing, channel, exchange):
+    g, vs, vt, _, grid, time = w90_pairing
+    eu = channel == "Eu_triplet"
+    lam, d, residual, _ = _pair_fft(g, vt if eu else vs, None, grid, time, channel)
+    assert lam > 0 and residual < 1e-6
+    neg = -np.arange(grid.nk) % grid.nk
+    assert np.max(abs(d[neg] + d)) < 1e-13
+    assert np.max(abs(d[:, neg] - (1 if eu else -1) * d)) < 1e-13
+    assert np.max(abs(d[..., 0, 1])) > 1e-6
+    s = np.diag([1, -1])
+    if eu:
+        # Undo layer diagonalisation and check Pauli exchange on all four orbitals.
+        even, odd = d[:, :, 0], d[:, :, 1]
+        assert min(np.linalg.norm(even), np.linalg.norm(odd)) > 1e-6
+        same, cross = (even + odd) / 2, (even - odd) / 2
+        gap = np.block([[same, cross], [cross, same]])
+        assert np.max(abs(gap - gap.swapaxes(-1, -2))) < 1e-13
+        assert np.max(abs(gap + gap[neg][:, neg].swapaxes(-1, -2))) < 1e-13
+        py = s @ d.swapaxes(0, 1) @ s
+        assert np.max(abs(py[neg] - py)) < 1e-13
+        assert np.max(abs(py[:, neg] + py)) < 1e-13
+    else:
+        assert np.max(abs(d.swapaxes(0, 1) - exchange * s @ d @ s)) < 1e-13
+    # In particular a missing p_x Fourier phase would change the kernel sign.
+    domain = _PairFFT(grid, channel)
+    q = d[: domain.n, : domain.n].reshape(-1, 2, 2, 2)
+    back = domain.space(domain.space(q, exchange), exchange)
+    assert np.max(abs(back / grid.nk**2 - q)) < 1e-13
+
+
+def test_dense_sheet_coordinates_and_gap_signs():
+    # One odd-layer sheet with crossings at kx = +/-pi/2. Distinguish
+    # axis order, the periodic seam and the two independently signed gaps.
+    kx, ky = grid_k(8)
+    h = np.tile(2.0 * np.eye(2), (8, 8, 2, 1, 1))
+    h[:, :, 1, 0, 0] = np.cos(kx)
+    da, db = np.zeros_like(h), np.zeros_like(h)
+    da[:, :, 1, 0, 0] = 1 + 0.5 * np.cos(ky)
+    db[:, :, 1, 0, 0] = np.cos(kx) - np.cos(ky)
+    points = _dense_points(h, da, db, 32)
+    assert len(points) == 64
+    assert {p["sheet"] for p in points} == {"odd_0"}
+    for p in points:
+        assert abs(abs(p["kx"]) - np.pi / 2) < 1e-12
+        assert -np.pi <= p["ky"] < np.pi
+        assert abs(p["Delta_A1g"] - 1 - 0.5 * np.cos(p["ky"])) < 1e-12
+        assert abs(p["Delta_B1g"] + np.cos(p["ky"])) < 1e-12
 
 
 def test_isolated_w90_modular_symmetry_and_ablation():

@@ -1,0 +1,223 @@
+{
+  "method": "v4.0 final DFT: direct 55 Ry Ccce SCF, 55 Ry La4Ni3O10/Ba2NiO3/Sr2NiO3 hull competitors, and 48-at 40/400 Ry Double-Stripe SDW vs A-AFM",
+  "results": {
+    "Ba2NiO3_Immm_AFM": {
+      "error": "Ba2NiO3_Immm_AFM_scf failed:\n magnetization    =     3.65 Bohr mag/cell\n\n     iteration # 43     ecut=    55.00 Ry     beta= 0.25\n     Davidson diagonalization with overlap\n     ethr =  1.41E-09,  avg # of iterations =  5.6\n\n     total cpu time spent up to now is      878.7 secs\n\n     total energy              =   -2366.72328588 Ry\n     estimated scf accuracy    <       0.00000150 Ry\n\n     total magnetization       =    -0.00 Bohr mag/cell\n     absolute magnetization    =     3.65 Bohr mag/cell\n\n     iteration # 44     ecut=    55.00 Ry     beta= 0.25\n     Davidson diagonalization with overlap\n     ethr =  1.41E-09,  avg # of iterations =  3.4\n\n     total cpu time spent up to now is      897.4 secs\n\n     total energy              =   -2366.72327567 Ry\n     estimated scf accuracy    <       0.00000056 Ry\n\n     total magnetization       =    -0.00 Bohr mag/cell\n     absolute magnetization    =     3.65 Bohr mag/cell\n\n     iteration # 45     ecut=    55.00 Ry     beta= 0.25\n     Davidson diagonalization with overlap\n"
+    },
+    "Sr2NiO3_Immm_AFM": {
+      "vcrelax_55ry": {
+        "tag": "Sr2NiO3_Immm_AFM_vc",
+        "calc": "vc-relax",
+        "nat": 12,
+        "counts": {
+          "Ni": 2,
+          "O": 6,
+          "Sr": 4
+        },
+        "ecutwfc_ry": 55.0,
+        "ecutrho_ry": 440.0,
+        "kgrid": [
+          3,
+          3,
+          2
+        ],
+        "e_tot_ev": -22628.006805,
+        "e_ev_per_atom": -1885.667234,
+        "abs_mag_per_ni_cell": 1.82,
+        "tot_mag_bohr": 0.0,
+        "total_force_ev_a": 0.88364,
+        "pressure_kbar": 40.33,
+        "vol_a3": 177.169,
+        "bfgs_converged": false,
+        "cell_ang": [
+          [
+            7.7737946,
+            0.0,
+            0.000152
+          ],
+          [
+            0.0,
+            3.5611635,
+            0.0
+          ],
+          [
+            1.943574,
+            1.7805818,
+            6.3997705
+          ]
+        ],
+        "spos": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.2499997,
+            0.9999994,
+            1.1e-06
+          ],
+          [
+            0.9221677,
+            0.8443237,
+            0.3113527
+          ],
+          [
+            0.0778323,
+            0.1556763,
+            0.6886473
+          ],
+          [
+            0.8238822,
+            0.6477648,
+            0.7044704
+          ],
+          [
+            0.1761178,
+            0.3522352,
+            0.2955296
+          ],
+          [
+            0.5,
+            0.0,
+            0.0
+          ],
+          [
+            0.7500003,
+            6e-07,
+            0.9999989
+          ],
+          [
+            0.4221663,
+            0.8443235,
+            0.311353
+          ],
+          [
+            0.5778337,
+            0.1556765,
+            0.688647
+          ],
+          [
+            0.3238863,
+            0.6477656,
+            0.7044687
+          ],
+          [
+            0.6761137,
+            0.3522344,
+            0.2955313
+          ]
+        ],
+        "elapsed_s": 651.1
+      },
+      "scf_55ry": {
+        "tag": "Sr2NiO3_Immm_AFM_scf",
+        "calc": "scf",
+        "nat": 12,
+        "counts": {
+          "Ni": 2,
+          "O": 6,
+          "Sr": 4
+        },
+        "ecutwfc_ry": 55.0,
+        "ecutrho_ry": 440.0,
+        "kgrid": [
+          4,
+          4,
+          2
+        ],
+        "e_tot_ev": -22628.088231,
+        "e_ev_per_atom": -1885.674019,
+        "abs_mag_per_ni_cell": 1.82,
+        "tot_mag_bohr": -0.0,
+        "total_force_ev_a": 0.40012,
+        "pressure_kbar": 14.56,
+        "vol_a3": 177.169,
+        "bfgs_converged": null,
+        "cell_ang": [
+          [
+            7.7737946,
+            0.0,
+            0.000152
+          ],
+          [
+            0.0,
+            3.5611635,
+            0.0
+          ],
+          [
+            1.943574,
+            1.7805818,
+            6.3997705
+          ]
+        ],
+        "spos": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.2499997,
+            0.9999994,
+            1.1e-06
+          ],
+          [
+            0.9221677,
+            0.8443237,
+            0.3113527
+          ],
+          [
+            0.0778323,
+            0.1556763,
+            0.6886473
+          ],
+          [
+            0.8238822,
+            0.6477648,
+            0.7044704
+          ],
+          [
+            0.1761178,
+            0.3522352,
+            0.2955296
+          ],
+          [
+            0.5,
+            0.0,
+            0.0
+          ],
+          [
+            0.7500003,
+            6e-07,
+            0.9999989
+          ],
+          [
+            0.4221663,
+            0.8443235,
+            0.311353
+          ],
+          [
+            0.5778337,
+            0.1556765,
+            0.688647
+          ],
+          [
+            0.3238863,
+            0.6477656,
+            0.7044687
+          ],
+          [
+            0.6761137,
+            0.3522344,
+            0.2955313
+          ]
+        ],
+        "elapsed_s": 863.0
+      }
+    },
+    "La4Ni3O10_I4mmm_AFM": {
+      "error": "La4Ni3O10_I4mmm_AFM_scf failed:\neration # 20     ecut=    55.00 Ry     beta= 0.25\n     Davidson diagonalization with overlap\n     ethr =  1.17E-08,  avg # of iterations =  7.2\n\n     total cpu time spent up to now is      818.7 secs\n\n     total energy              =   -2807.80364729 Ry\n     estimated scf accuracy    <       0.00001161 Ry\n\n     total magnetization       =     1.93 Bohr mag/cell\n     absolute magnetization    =     4.27 Bohr mag/cell\n\n     iteration # 21     ecut=    55.00 Ry     beta= 0.25\n     Davidson diagonalization with overlap\n     ethr =  8.66E-09,  avg # of iterations =  2.6\n\n     total cpu time spent up to now is      849.6 secs\n\n     total energy              =   -2807.80364859 Ry\n     estimated scf accuracy    <       0.00000195 Ry\n\n     total magnetization       =     1.93 Bohr mag/cell\n     absolute magnetization    =     4.27 Bohr mag/cell\n\n     iteration # 22     ecut=    55.00 Ry     beta= 0.25\n     Davidson diagonalization with overlap\n     ethr =  1.46E-09,  avg # of iterations = 10.4\n"
+    }
+  }
+}

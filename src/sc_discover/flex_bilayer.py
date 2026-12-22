@@ -14,6 +14,12 @@ the doubled ladder term. E.g. G_forward=G_backward=I and J=0 gives
 3 U^2 per orbital, versus 4 U^2 with literal D5a. In the anomalous
 diagram the lines are distinct and sigma_i epsilon sigma_i^T=-epsilon,
 giving precisely D5b with the crossed second pair.
+
+For a symmetric triplet spin tensor D, the Pauli completeness relation
+gives sum_i sigma_i D sigma_i^T = 2 D^T - D = D (singlet: -3 D).
+Thus the crossed triplet interaction is -(S chi_s S + C chi_c C)/2.
+At first order the antisymmetrized vertex gives (C-S)/4, including
+the identical-pair factor 1/2. Its local contraction vanishes for p_x.
 """
 
 from __future__ import annotations
@@ -35,17 +41,29 @@ def _bubble(g, backward):
     return np.einsum("...ac,...db->...abcd", g, backward).reshape(g.shape[:-2] + (n, n))
 
 
-def _vertices(chi0, spin, charge, *, second_order=False):
-    """D8 ladders and dynamic normal/singlet interactions."""
+def _fluctuations(chi0, spin, charge, second_order):
     s0 = spin @ chi0
     c0 = charge @ chi0
-    wick = 0.75 * (s0 @ spin) + 0.25 * (c0 @ charge)
+    s2, c2 = s0 @ spin, c0 @ charge
     if second_order:
-        return wick, 1.5 * (s0 @ spin) - 0.5 * (c0 @ charge)
+        return s2, c2, s2, c2
     eye = np.eye(spin.shape[0])
-    s = 1.5 * np.linalg.solve(eye - s0, s0 @ spin)
-    c = 0.5 * np.linalg.solve(eye + c0, c0 @ charge)
+    return np.linalg.solve(eye - s0, s2), np.linalg.solve(eye + c0, c2), s2, c2
+
+
+def _vertices(chi0, spin, charge, *, second_order=False):
+    """D8 ladders and dynamic normal/singlet interactions."""
+    s, c, s2, c2 = _fluctuations(chi0, spin, charge, second_order)
+    wick = 0.75 * s2 + 0.25 * c2
+    s, c = 1.5 * s, 0.5 * c
+    if second_order:
+        return wick, s - c
     return s + c - wick, s - c
+
+
+def _triplet_vertex(chi0, spin, charge, *, second_order=False):
+    s, c, _, _ = _fluctuations(chi0, spin, charge, second_order)
+    return -0.5 * (s + c)
 
 
 def _normal(v, g):
@@ -63,6 +81,8 @@ def _layers(a):
 
 class _Wedge:
     """Exact mirror reduction. Axes are wedge point, frequency, layer, orbital, orbital."""
+
+    triplet = False
 
     def __init__(self, nk):
         self.nk = nk
@@ -97,6 +117,60 @@ class _Wedge:
         out = a[self.index[x[:, None], x]]
         out[x[:, None] < x] *= irrep * self.sign[a.shape[-1]]
         return out
+
+
+class _PairFFT:
+    """Full periodic spatial FFT with independent data on the first quadrant.
+
+    Both k and R have origin [0,0], +x on axis 0, +y on axis 1. Odd
+    reflections force zeros at 0 and pi. Keep both sides of the diagonal
+    since exchange of x and y maps Eu's p_x to its degenerate partner p_y.
+    """
+
+    def __init__(self, grid, channel):
+        self.nk = grid.nk
+        self.n = self.nk // 2 + 1
+        self.triplet = channel == "Eu_triplet"
+        self.exchange = {"A1g": 1, "B1g": -1, "B2g": 1, "A2g": -1, "Eu_triplet": None}[channel]
+        self.orbital = grid.sign[2]
+        x = np.arange(self.nk)
+        self.fold = np.minimum(x, self.nk - x)
+        odd = np.sign(self.nk // 2 - x)
+        odd[0] = 0
+        self.mirror = np.ones((self.nk, self.nk))
+        self.phase = 1
+        if channel in ("B2g", "A2g"):
+            self.mirror = np.outer(odd, odd)
+            self.phase = -1
+        elif self.triplet:
+            self.mirror = np.broadcast_to(odd[:, None], self.mirror.shape)
+            self.phase = 1j
+
+    def quadrant(self, grid, a):
+        """Expand the A1g background G or V, including orbital exchange signs."""
+        square = a[grid.index]
+        square[grid.swap] *= grid.sign[a.shape[-1]]
+        return square.reshape((-1,) + a.shape[1:])
+
+    def project(self, a, irrep):
+        square = a.reshape((self.n, self.n) + a.shape[1:])
+        square[self.mirror[: self.n, : self.n] == 0] = 0
+        if irrep is not None:
+            square[:] = (square + irrep * self.orbital * square.swapaxes(0, 1)) / 2
+        return a
+
+    def full(self, a, irrep):
+        square = a.reshape((self.n, self.n) + a.shape[1:])
+        return square[self.fold[:, None], self.fold] * self.mirror.reshape(
+            (self.nk, self.nk) + (1,) * (a.ndim - 1)
+        )
+
+    def space(self, a, irrep):
+        # Strip (-i) per odd axis to keep real sine coefficients before
+        # the tau transform. With this convention the same unnormalised
+        # transform in both directions squares to nk**2, also for p_x.
+        out = fft.fft2(self.full(a, irrep), axes=(0, 1), overwrite_x=True)
+        return self.phase * out[: self.n, : self.n].reshape(a.shape)
 
 
 class _Time:
@@ -201,15 +275,17 @@ def _dyson(h, e, sigma, mu, filling, grid, time):
 
 
 def _pair(g, v, static, grid, time, irrep):
-    # TR-invariant singlet: Delta(+iw) is Hermitian, including the imaginary
-    # antisymmetric orbital part. Pack four independent real coefficients.
-    shape = g.shape[:-2] + (4,)
+    # Singlets retain the imaginary antisymmetric, odd-frequency component.
+    # Eu is explicitly restricted to even frequency. Odd k then requires
+    # symmetric Delta in the combined layer/orbital space. Both layer
+    # parity blocks participate, with no inter-parity pairing (mirror z even).
+    shape = g.shape[:-2] + (3 if grid.triplet else 4,)
 
     def unpack(x):
         x = x.reshape(shape)
         d = np.empty_like(g)
         d[..., 0, 0], d[..., 1, 1] = x[..., 0], x[..., 1]
-        d[..., 0, 1] = x[..., 2] + 1j * x[..., 3]
+        d[..., 0, 1] = x[..., 2] if grid.triplet else x[..., 2] + 1j * x[..., 3]
         d[..., 1, 0] = d[..., 0, 1].conj()
         return grid.project(d, irrep)
 
@@ -218,14 +294,18 @@ def _pair(g, v, static, grid, time, irrep):
     def apply(x):
         f = g @ unpack(x) @ gd
         fr = grid.space(_layers(f), irrep) / (2 * grid.nk**2)
-        local = 2 * time.t * fr[0, :, 0].real.sum(0)
         dt = _gap(v, time.inverse(fr))
         d = _layers(grid.space(time.forward(dt), irrep))
-        d += _gap(static, local)
+        if static is not None:
+            local = 2 * time.t * fr[0, :, 0].real.sum(0)
+            d += _gap(static, local)
         grid.project(d, irrep)
-        return np.stack(
-            (d[..., 0, 0].real, d[..., 1, 1].real, d[..., 0, 1].real, d[..., 0, 1].imag), -1
-        ).ravel()
+        parts = [d[..., 0, 0].real, d[..., 1, 1].real]
+        if grid.triplet:
+            parts.append(0.5 * (d[..., 0, 1].real + d[..., 1, 0].real))
+        else:
+            parts.extend([d[..., 0, 1].real, d[..., 0, 1].imag])
+        return np.stack(parts, -1).ravel()
 
     size = int(np.prod(shape))
     op = LinearOperator((size, size), matvec=apply, dtype=float)
@@ -247,6 +327,19 @@ def _pair(g, v, static, grid, time, irrep):
     d = unpack(x)[:, 0].real
     d /= d.ravel()[np.argmax(abs(d))]
     return lam, grid.full(d, irrep), residual, higher
+
+
+def _pair_fft(g, v, static, grid, time, channel):
+    domain = _PairFFT(grid, channel)
+    return _pair(domain.quadrant(grid, g), domain.quadrant(grid, v), static, domain, time, domain.exchange)
+
+
+def _triplet_interaction(bare, chi, spin, charge, grid, time):
+    # As in _interactions, include the complete second-order tail in tau.
+    correction = _triplet_vertex(chi, spin, charge) - _triplet_vertex(chi, spin, charge, second_order=True)
+    vt = _triplet_vertex(bare, spin, charge, second_order=True)
+    vt += time.inverse(grid.space(_layers(correction)) / (2 * grid.nk**2), False)
+    return vt
 
 
 def _sheets(h, da, db):
@@ -291,6 +384,27 @@ def _sheets(h, da, db):
     return sheets, label
 
 
+def _dense_points(h, da, db, n):
+    """Periodic Fourier interpolation before diagonalisation and edge crossing."""
+    from scipy.signal import resample
+
+    def dense(x):
+        return resample(resample(x, n, axis=0), n, axis=1)
+
+    sheets, _ = _sheets(dense(h), dense(da), dense(db))
+    return [
+        dict(
+            kx=(x - 2 * (x >= 1)) * np.pi,
+            ky=(y - 2 * (y >= 1)) * np.pi,
+            sheet=sheet,
+            Delta_A1g=a,
+            Delta_B1g=b,
+        )
+        for sheet, data in sheets.items()
+        for x, y, a, b in data["crossings_kx_pi_ky_pi_A1g_B1g"]
+    ]
+
+
 def solve_bilayer_flex(
     p: BilayerTBParams,
     u_ev: float = 2.4,
@@ -303,14 +417,20 @@ def solve_bilayer_flex(
     tol: float = 1e-4,
     stoner_cap: float = 0.985,
     h0_override: np.ndarray | None = None,
+    extra_channels: bool = False,
+    fs_nk: int | None = None,
 ) -> dict:
     """FLEX for real, D4h-equivariant bilayers. nw counts both frequency signs.
 
     lambda_a1g_spm denotes the A1g eigenvalue in the existing result schema.
     Only a1g_sign and the sheet projections diagnose its sign structure.
+    extra_channels adds B2g, A2g and even-frequency Eu (p_x) to the
+    two singlets. fs_nk requests dense crossings in radians on [-pi,pi).
     """
     if nk % 2 or nw % 2 or nk < 4 or nw < 4 or temp_k <= 0 or max_iter < 1 or not 0 < mix <= 1:
         raise ValueError("Require positive T, even nk,nw >= 4 and valid iteration parameters")
+    if fs_nk is not None and fs_nk < nk:
+        raise ValueError("FS interpolation grid must be at least as fine as the FLEX grid")
     grid = _Wedge(nk)
     time = _Time(nw, temp_k * KB_EV_PER_K)
     ks = np.arange(nk) * 2 * np.pi / nk
@@ -368,6 +488,11 @@ def solve_bilayer_flex(
         mix=mix,
     )
     if result["min_gap_ev"] > 0.12 and ne % 2 == 0:
+        if extra_channels:
+            channels = ("A1g", "B1g", "B2g", "A2g", "Eu_triplet")
+            result.update(eigenvalues=dict.fromkeys(channels, 0.0), gap_residuals=dict.fromkeys(channels))
+        if fs_nk is not None:
+            result.update(fs_nk=fs_nk, fs_points=[])
         return dict(
             result,
             is_insulator=True,
@@ -407,7 +532,24 @@ def solve_bilayer_flex(
     static = (spin + charge) * scale / 2
     la, da, ra, ca = _pair(g, vs, static, grid, time, 1)
     lb, db, rb, cb = _pair(g, vs, static, grid, time, -1)
-    sheets, label = _sheets(grid.full(h + sigma[:, 0].real - mu * np.eye(2)), da, db)
+    effective = grid.full(h + sigma[:, 0].real - mu * np.eye(2))
+    sheets, label = _sheets(effective, da, db)
+    if fs_nk is not None:
+        result.update(fs_nk=fs_nk, fs_points=_dense_points(effective, da, db, fs_nk))
+    modes = dict(A1g=ca, B1g=cb)
+    values = dict(A1g=la, B1g=lb)
+    if extra_channels:
+        residuals = dict(A1g=ra, B1g=rb)
+        for channel in ("B2g", "A2g", "Eu_triplet"):
+            v = vs
+            if channel == "Eu_triplet":
+                v = _triplet_interaction(bare, chi, spin * scale, charge * scale, grid, time)
+            # All three are odd under sigma_x, so the local sum is zero.
+            values[channel], _, residuals[channel], modes[channel] = _pair_fft(
+                g, v, None, grid, time, channel
+            )
+        result.update(eigenvalues=values, gap_residuals=residuals)
+    leader = max(values, key=values.get)
     wt = -_layers(g[:, :1])[:, 0, 0].imag.diagonal(axis1=-2, axis2=-1) * grid.weight[:, None]
     slope = -_layers(sigma[:, :1])[:, 0, 0].imag.diagonal(axis1=-2, axis2=-1) / time.w[0]
     z = 1 / (1 + (wt * slope).sum(0) / wt.sum(0))
@@ -433,18 +575,18 @@ def solve_bilayer_flex(
         q_peak_pi=[2 * int(grid.i[peak]) / nk, 2 * int(grid.j[peak]) / nk],
         z_dz2=float(z[0]),
         z_dx2=float(z[1]),
-        lambda_flex=max(la, lb),
+        lambda_flex=values[leader],
         lambda_a1g_spm=la,
         lambda_b1g_dwave=lb,
         gap_residual_a1g=ra,
         gap_residual_b1g=rb,
-        higher_complex_modes=dict(A1g=ca, B1g=cb),
-        c4_parity=1 if la >= lb else -1,
-        leading_symmetry="d_{x2-y2}-wave" if lb > la else f"A1g ({label})",
+        higher_complex_modes=modes,
+        c4_parity={"A1g": 1, "B1g": -1, "B2g": -1, "A2g": 1}.get(leader),
+        leading_symmetry={"A1g": f"A1g ({label})", "B1g": "d_{x2-y2}-wave"}.get(leader, leader),
         overlap_spm_a1g=ovs,
         overlap_d_wave_b1g=ovd,
-        overlap_spm=ovs if la >= lb else 0.0,
-        overlap_d_wave=ovd if lb > la else 0.0,
+        overlap_spm=ovs if leader == "A1g" else 0.0,
+        overlap_d_wave=ovd if leader == "B1g" else 0.0,
         fermi_surface_gaps=sheets,
         a1g_sign=label,
     )

@@ -1,45 +1,44 @@
-# Ambient-Pressure Bilayer Nickelate Oxyfluorides $\mathrm{La}_{1+y}A_{2-y}\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ ($A = \mathrm{Ba}, \mathrm{Sr}$) — Code & Data Repository
+# Coupled Distortions Induce a Polar Force in a Bilayer Nickelate Oxyfluoride — Code & Data Repository
 
-Code, Quantum ESPRESSO 7.2 input generators, relaxed crystal structures, Wick-verified multiorbital Matsubara FLEX solvers, Wannier90 downfolding scripts, and raw JSON provenance datasets accompanying the preprint:
+Code, Quantum ESPRESSO 7.2 input generators, relaxed crystal structures, Wannier90 downfolding scripts, Wick-verified five-channel multiorbital Matsubara FLEX solvers, regression tests, and raw JSON provenance datasets accompanying the v4.0 preprint:
 
-> **Straight inner bridges, interlayer magnetism, and doping-driven $d$-wave pairing in bilayer nickelate oxyfluorides (v3.1)**  
+> **Coupled distortions induce a polar force in a bilayer nickelate oxyfluoride (v4.0)**  
 > Florian Andrew George Berthold (Sub-Net e.U., 8224 Hartl, Austria)  
-> Zenodo Archive: https://zenodo.org/records/25251194 · Preprint PDF: [paper/manuscript.pdf](paper/manuscript.pdf) · LaTeX source: [paper/manuscript.tex](paper/manuscript.tex)
+> Concept DOI: `10.5281/zenodo.25251193` · Preprint PDF: [paper/manuscript.pdf](paper/manuscript.pdf) · LaTeX source: [paper/manuscript.tex](paper/manuscript.tex)
 
 ---
 
-## Summary of Verified v3.1 Results ($0\text{ GPa}$)
+## Summary of Verified v4.0 Results ($0\text{ GPa}$)
 
-- **Crystal Structure & Site Preference (`50 Ry 3×3×1` BFGS vc-relax, `55 Ry 6×6×2` verification SCF, `ortho-atomic`, $U_{\mathrm{Ni}} = 4.0\text{ eV}$, A-AFM):**
-  - $I4/mmm$ $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$: $a = 3.9142\text{ \AA}$ ($-0.23\%$ compressive strain on $\mathrm{SrTiO}_3(001)$), $c = 22.6520\text{ \AA}$ ($55\text{ Ry}$ SCF: $P = +0.32\text{ kbar}$, $F = 0.046\text{ eV/\AA}$; BFGS-converged at $50\text{ Ry}$), $d_{\mathrm{Ni\text{--}O}_{\mathrm{ap}}} = 1.9191\text{ \AA}$, $d_{\mathrm{Ni\cdots F}} = 2.7273\text{ \AA}$, $d_{\mathrm{Ni\text{--}O}_{\mathrm{eq}}} = 1.9590\text{ \AA}$, $\mathrm{GII} = 0.234\text{ v.u.}$ ($\mathrm{La}(2b) = 2.26\text{ v.u.}$).
-  - $I4/mmm$ $\mathrm{LaSr}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ ($55\text{ Ry}$, walltime-stopped vc-relax): $a = 3.8739\text{ \AA}$ ($-0.15\%$ compressive strain on LSAT(001)), $c = 21.2903\text{ \AA}$ ($P = +0.24\text{ kbar}$, $F = 0.034\text{ eV/\AA}$), $d_{\mathrm{Ni\text{--}O}_{\mathrm{ap}}} = 1.9425\text{ \AA}$, $\mathrm{GII} = 0.249\text{ v.u.}$ ($\mathrm{La}(2b) = 2.30\text{ v.u.}$).
-  - Outer-apical $\mathrm{F}^-$ ordering is favored by $+0.811\text{ eV/f.u.}$ ($+0.809\text{ eV/f.u.}$ at $75\text{ Ry}$) over inner-bridge $\mathrm{F}^-$ and $+0.835\text{ eV/f.u.}$ over equatorial $\mathrm{NiO}_2$ swapping (MACE-screened coordinates). Swapping $\mathrm{La}(2b) \leftrightarrow \mathrm{Ba}(4e)$ costs $+2.523\text{ eV/f.u.}$ unrelaxed and $+1.633\text{ eV/f.u.}$ after partial relaxation (trial upper bound, $F = 5.58\text{ eV/\AA}$).
-- **Matched-Coordinate Distortions (`50 Ry`, `3×3×1`, `spglib`-verified) & Interlayer Magnetism:**
-  - Out-of-phase equatorial rotation $Ccce$ (No.~68, $a^0a^0c^-$) is the unique energy-lowering distortion among tested modes: $-0.748\text{ meV/atom}$ frozen at $5^\circ$, and $-1.091\text{ meV/atom}$ ($-13.1\text{ meV/f.u.}$) BFGS-relaxed ($\theta = 4.94^\circ$, $F = 0.026\text{ eV/\AA}$, $\mathrm{GII} = 0.213\text{ v.u.}$, $180^\circ$ bridge preserved).
-  - Approximately rigid $Amam$ ($Cmcm$, No.~63, $177^\circ / 174^\circ$) raises energy across identical coordinates in NM PBE ($+0.411 / +1.763$), FM $\mathrm{PBE}+U$ ($+0.108 / +0.565$), and A-AFM $\mathrm{PBE}+U$ ($+0.234 / +1.089\text{ meV/atom}$; $1.9\text{--}2.2\times$ stiffer in A-AFM than FM). In-phase $Acam$ (No.~64, $+1.121$), centrosymmetric $C2/c$ (No.~15, $+1.156$; $+1.904$ vs.\ frozen $Ccce$), and genuine polar $A2_1am$ ($Cmc2_1$, No.~36, $+2.973$; $+3.721\text{ meV/atom}$ vs.\ frozen $Ccce$) all raise energy.
-  - Collinear interlayer splitting $\Delta E_\perp = (E_{\mathrm{FM}} - E_{\mathrm{AFM}})/N_{\mathrm{bridge}}$ reaches $+166.0\text{ meV/bridge}$ in BFGS-relaxed $Ccce$ ($+2.8\%$ over matched $50\text{ Ry}$ $I4/mmm$ $+161.4\text{ meV/bridge}$), $+153.5\text{ meV/bridge}$ in $55\text{ Ry}$ $I4/mmm$ $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$, and $+143.8\text{ meV/bridge}$ in $55\text{ Ry}$ $\mathrm{LaSr}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ (vs.\ $+45.5\text{ meV/bridge}$ in our compressed $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ proxy and $+199.4\text{ meV/bridge}$ in an unrelaxed $50\text{ Ry}$ $4\times 4\times 2$ ordered $y = 0.50$ supercell).
-- **Restricted 23-Phase $55\text{ Ry}$ `ortho-atomic` Convex Hull:**
-  - $I4/mmm$ $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ sits at $E_{\mathrm{hull}} = 78.28\text{ meV/atom}$ ($78.51\text{ meV/atom}$ with MACE-relaxed inner-vacancy $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ as a 24th ref.), and $\mathrm{LaSr}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ sits at $66.00\text{ meV/atom}$, while metastable $Cccm$ $\mathrm{La}_2\mathrm{NiO}_3\mathrm{F}_2$ lies at $+129.50\text{ meV/atom}$ above $2\mathrm{LaOF} + \mathrm{NiO}$. Known ground-state competitors $\mathrm{BaNiF}_4$ ($-4.84$), $R\bar{3}c$ $\mathrm{LaNiO}_3$ ($-41.01$), and $2H\text{-}\mathrm{SrNiO}_3$ ($-89.26\text{ meV/atom}$) sit cleanly on the hull.
-- **Isolated-Bilayer Wannier90, $Ccce$ Projections, & Wick-Verified FLEX:**
-  - Exact $2\pi$-periodic isolated-bilayer MLWF model (`scripts/run_v31_w90_flex.py`, modular $D_{4h}$ error $\le 1.8 \times 10^{-15}\text{ eV}$, $t_\perp^z = -0.716\text{ eV}$, $\Delta_{e_g} = +0.741\text{ eV}$, $E_{z^2}^{\mathrm{b}}(M) = -0.853\text{ eV}$ vs.\ $E_F^{\mathrm{SCF}}$; genuinely held-out 31-kpt PAW RMSE excluding $\Gamma,X,M$: $26.8\text{ meV}$ in $[-0.5, +1.5]\text{ eV}$, $66.3\text{ meV}$ across 108 held-out eigenvalues). Relaxed $Ccce$ $8\times 8\times 2$ PDOS ($0.015\text{ Ry}$) yields $80.5\%$ $d_{x^2-y^2}$ of $\mathrm{Ni}$ $e_g$ ($69.1\%$ of $\mathrm{Ni}$ $3d$), and 19-kpt orbital-projected bands show no $\gamma$ crossing along $\Gamma_{Ccce}$--$X_{Ccce}$--$S_{Ccce}$--$\Gamma_{Ccce}$.
-  - Wick-verified four-orbital FLEX (`src/sc_discover/flex_bilayer.py`, $\le 3.6 \times 10^{-15}$ vs.\ direct spin-orbital 2nd-order expansion; bare $\chi_0$ error $\le 1.8 \times 10^{-5}\text{ eV}^{-1}$ vs.\ analytic Lindhard) yields an $A_{1g} \to B_{1g}$ ($d_{x^2-y^2}$) crossover by $y = 0.5$ at $T = 100\text{ K}$, $n_k = 16$, $n_\omega = 512$: $A_{1g}$ leads at $y = 0$ ($0.540 > 0.281$ at $U = 2.6\text{ eV}$, $s_\pm$ for $U \ge 2.2\text{ eV}$), while $B_{1g}$ leads cleanly at $y = 0.5$ across $U = 1.8$--$2.6\text{ eV}$ on both $n_k = 12, 16$ ($0.805 > 0.697$ at $U = 2.6\text{ eV}$, $n_k = 16$, final unscaled $\alpha_S = 0.972$; $< 1.1\%$ drift in $\lambda_{B_{1g}}$ at $n_k = 16$ from $n_\omega = 256$ to $512$; archived also at $n_k = 20, 24$).
+- **Crystal Structure, Site Ordering & Restricted 23-Phase $55\text{ Ry}$ Convex Hull (`ortho-atomic`, $U_{\mathrm{Ni}} = 4.0\text{ eV}$, A-AFM):**
+  - $I4/mmm$ $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$: $a = 3.9142\text{ \AA}$ ($-0.23\%$ misfit on $\mathrm{SrTiO}_3(001)$), $c = 22.6520\text{ \AA}$, $d_{\mathrm{Ni\text{--}O}_{\mathrm{ap}}} = 1.9191\text{ \AA}$, $d_{\mathrm{Ni\cdots F}} = 2.7273\text{ \AA}$, $d_{\mathrm{Ni\text{--}O}_{\mathrm{eq}}} = 1.9590\text{ \AA}$.
+  - Outer-apical $\mathrm{F}^-$ ordering is favored by $+0.811\text{ eV/f.u.}$ ($+0.809\text{ eV/f.u.}$ at $75\text{ Ry}$) over inner-bridge $\mathrm{F}^-$ and $+0.835\text{ eV/f.u.}$ over equatorial $\mathrm{NiO}_2$ swapping.
+  - $I4/mmm$ $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ sits at $E_{\mathrm{hull}} = 78.28\text{ meV/atom}$ ($78.51\text{ meV/atom}$ with MACE-relaxed inner-vacancy $\mathrm{LaBa}_2\mathrm{Ni}_2\mathrm{O}_6$ as a 24th reference), and $\mathrm{LaSr}_2\mathrm{Ni}_2\mathrm{O}_5\mathrm{F}_2$ sits at $66.00\text{ meV/atom}$ (vs.\ $129.50\text{ meV/atom}$ for metastable $Cccm$ $\mathrm{La}_2\mathrm{NiO}_3\mathrm{F}_2$).
+- **Coupled Soft Modes & Trilinear Polar Force in $Ccce$ (`50/400 Ry`, exact 8/8 symmetry-complete sheared 9-kpt & 18-kpt meshes):**
+  - The $Ccce$ parent ($\theta = 4.94^\circ$, $-13.1\text{ meV/f.u.}$ vs.\ $I4/mmm$, $\Delta E_\perp = +166.0\text{ meV/bridge}$) retains two genuine instabilities: dimer-coherent breathing $Q_1$ ($K_{\mathrm{harm}} = -20.35\text{ eV/\AA}^2$ at $0.010\text{ \AA}$; $-20.75\text{ eV/\AA}^2$ at 18 k-pts; $-20.36\text{ eV/\AA}^2$ at $55\text{ Ry}$) and non-rigid apical-bridge bending $Q_2$ ($-3.495\text{ eV/\AA}^2$ at 9 k-pts; $-3.476\text{ eV/\AA}^2$ at 18 k-pts), whereas polar $[110]$ displacement $Q_4$ is independently stable ($+0.407\text{ eV/\AA}^2$).
+  - Simultaneous activation of $Q_1$ and $Q_2$ induces a strong odd-in-product polar force along $[110]$: $u_4 \cdot \Delta F = -1.393$ vs.\ $+1.349\text{ meV/\AA}$ under $Q_1 \to -Q_1$ ($\gamma_{124}^{\mathrm{eff}} = 2.285\text{ eV/\AA}^3$); across the full rank-10 optical polar-$[110]$ subspace, $\|P_{\mathrm{pol}}\Delta F\| = 6.039$ and $6.004\text{ meV/\AA}$ with vector overlap $\cos\theta = -0.9991$.
+  - Subgroup relaxations yield a lower-energy polar $C2$ configuration ($-79.03\text{ meV/cell}$, $f_{\max} = 0.076\text{ eV/\AA}$, provisional $-15.95\text{ meV/cell}$ below centrosymmetric $C2/c$ at $-63.08\text{ meV/cell}$, $f_{\max} = 0.068\text{ eV/\AA}$) with $\Delta d_{\mathrm{eq}} = 0.050\text{ \AA}$, Ni $3d$ moment split $1.197$ vs.\ $1.456\ \mu_B$, $+32.5\%$ unoccupied apical $\mathrm{O}\text{-}2p$ contrast, $95\%$ retained interlayer AFM splitting ($+158.1\text{ meV/bridge}$), and broadened $\mathrm{DOS}(E_F) = 0.528\text{ states eV}^{-1}\text{ cell}^{-1}$ (candidate polar metal).
+- **Wigner–Seitz-Corrected 8-Orbital $Ccce$ Wannier90 & Isolated-Bilayer Five-Channel FLEX:**
+  - The 4-orbital isolated $I4/mmm$ Wannier90 model removes the $\gamma$ pocket through both $(\Delta_{e_g}, |t_\perp^z|)$ and remaining oxyfluoride hoppings. The Wigner–Seitz-corrected 8-orbital $Ccce$ Wannier90 model satisfies glide symmetry to $0.0011\text{ meV}$ (squared-cost frozen-window PAW RMSE $8.42\text{ meV}$ in-plane, $9.11\text{ meV}$ off-plane) and a continuous 3D Brillouin-zone bound $w_{z^2}(E = \mu) \le 44.52\%$ ($128\times 128\times 24$ grid).
+  - Wick-verified multiorbital FLEX ($T = 100\text{ K}$, $n_k = 24$, $n_\omega = 512$, converged without final Stoner capping) gives leading $A_{1g}$ at $y = 0, 0.2$, an unresolved near-degeneracy near $y \approx 0.3$ ($24^2$ vs.\ $28^2$ sign reversal at $U = 2.2\text{ eV}$), and a robust $B_{1g}$ ($d_{x^2-y^2}$) lead at $y = 0.4, 0.5$ across $U = 1.8$--$2.6\text{ eV}$, while $B_{2g}$, $A_{2g}$, and $E_u$ remain $> 3\times$ smaller.
 
 ---
 
-## Reproducing Local Analyses, Tests, and Figures
+## Reproducing Local Analyses, Regression Checks, and Figures
 
 ```bash
-# Run unit and Wick-expansion verification tests (31 tests)
+# Run all unit, Wick-expansion, and 5-channel FLEX tests (41 tests)
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src pytest -v -p no:cacheprovider
 
-# Recompute restricted 23-phase 55 Ry ortho-atomic LP convex hull
-python3 scripts/audit_hull_lp.py
+# Verify Extended Data Table 5, Table 4, key Table 2 numbers, and provenance assertions against JSONs
+python3 scripts/verify_v40_manuscript.py
 
-# Regenerate v3.1 Wick-verified isolated-bilayer Wannier90 FLEX sweeps & controls
-PYTHONPATH=src python3 scripts/run_v31_w90_flex.py
+# Recompute archived polar-sector and Wigner-Seitz 3D Wannier90 audit JSONs
+python3 scripts/archive_v40_polar_sector.py
+python3 scripts/archive_v40_ws_bound.py
 
-# Regenerate v3.1 publication figures (Figures 1–4 in paper/)
-PYTHONPATH=src python3 scripts/generate_v2_figures.py
+# Regenerate all 7 Nature-style vector figures (Figs. 1-4 and Extended Data Figs. 1-3)
+PYTHONPATH=src python3 scripts/generate_v4_figures.py
 ```
 
 ---
@@ -48,10 +47,10 @@ PYTHONPATH=src python3 scripts/generate_v2_figures.py
 
 | Path | Description |
 |---|---|
-| [paper/manuscript.pdf](paper/manuscript.pdf), [paper/manuscript.tex](paper/manuscript.tex) | 8-page A4 v3.1 preprint PDF (*Nature*-style main text + References + Methods + Extended Data Tables) and LaTeX source |
+| [paper/manuscript.pdf](paper/manuscript.pdf), [paper/manuscript.tex](paper/manuscript.tex) | 13-page A4 v4.0 *Nature*-style preprint PDF (Main Text, References, Methods, Extended Data Figs. 1–3, Extended Data Tables 1–5) and LaTeX source |
 | `src/sc_discover/` | Python package (`flex_bilayer.py`, `rpa_bilayer.py`, `hull.py`, `eliashberg.py`, `anisotropic_me.py`, `colab_runner.py`) |
-| `scripts/` | QE 7.2 input generators (`run_v31_*`, `run_v30_*`), `audit_hull_lp.py`, `run_v31_w90_flex.py`, and `generate_v2_figures.py` |
-| `results/phase10_v4_out/` | v3.1 matched tilts (`v31_matched_tilts.json`), relaxed $Ccce$ coords & projected bands (`v31_ccce_relaxed_bands.json`), $55\text{ Ry}$ hull (`v31_converged_hull_55ry.json`), Wick-verified FLEX (`v31_w90_flex_verified.json`), 72-mode phonons (`v30_phon_i4mmm_gm.json`), and Wannier90 `lbnof_eg_hr.dat` |
+| `scripts/` | v4.0 QE 7.2 / Wannier90 / FLEX runners (`run_v40_*`), audit archivers (`archive_v40_*`), `verify_v40_manuscript.py`, `generate_v4_figures.py`, and v3.x provenance scripts |
+| `results/phase10_v4_out/` | All v4.0 raw JSONs (`v40_job4a1..4f`, `v40_polar_sector_audit.json`, `v40_ccce_ws_bound.json`, `v40_sdw_and_ccce_w90.json`, `v40_flex_24_crossover.json`, `v40_multichannel_flex.json`, `v40_gamma_phase_and_ccce_bound.json`, `v40_hull_complete_55ry.json`), Wannier90 `ccce_eg_rot_hr.dat` / `ccce_eg_rot_wsvec.dat`, and v3.1 provenance files |
 | `results/phase10_referee_out/` | `hull_lp_audit.json`, cutoff/$U$ convergence, doped supercell, and $\mathrm{La}_3\mathrm{Ni}_2\mathrm{O}_7$ controls |
-| `tests/` | `31` unit and regression tests (including direct spin-orbital 2nd-order Wick checks, Lindhard $\chi_0$, and isolated W90 $D_{4h}$ symmetry) |
+| `tests/` | `41` unit and regression tests (Wick 2nd-order expansion, Lindhard $\chi_0$, five-channel FLEX symmetry projections, and isolated W90 $D_{4h}$ symmetry) |
 | `docs/archive/` | Earlier exploratory screening notes (Phases 1–9) |

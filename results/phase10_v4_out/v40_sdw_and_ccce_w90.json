@@ -1,0 +1,112 @@
+{
+  "method": "v4.0 Ccce 4-state Heisenberg couplings (50 Ry 3x3x1), 48-atom Double-Stripe SDW vs A-AFM (50 Ry 2x2x1), and 55 Ry 8-orbital Ccce Wannier90 downfolding + full 3D Fermi surface",
+  "cell_24_ang": [
+    [
+      3.91418,
+      3.91418,
+      0.0
+    ],
+    [
+      3.91418,
+      -3.91418,
+      0.0
+    ],
+    [
+      1.95709,
+      1.95709,
+      11.32599
+    ]
+  ],
+  "mag_24_50ry": {
+    "A_AFM_saved": {
+      "e_tot_ev": -55236.56335,
+      "e_ev_per_atom": -2301.523473,
+      "abs_mag_per_ni_cell": 1.573
+    },
+    "FM_saved": {
+      "e_tot_ev": -55236.23141,
+      "e_ev_per_atom": -2301.509642,
+      "abs_mag_per_ni_cell": 1.65
+    },
+    "G_AFM": {
+      "tag": "ccce24_gafm",
+      "nat": 24,
+      "n_ni": 4,
+      "ecutwfc_ry": 50.0,
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55235.94694,
+      "e_ev_per_atom": -2301.497789,
+      "abs_mag_per_ni_cell": 1.4475,
+      "tot_mag_bohr": -0.0,
+      "elapsed_s": 482.0
+    },
+    "C_AFM": {
+      "tag": "ccce24_cafm",
+      "nat": 24,
+      "n_ni": 4,
+      "ecutwfc_ry": 50.0,
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55235.577646,
+      "e_ev_per_atom": -2301.482402,
+      "abs_mag_per_ni_cell": 1.5675,
+      "tot_mag_bohr": 0.0,
+      "elapsed_s": 345.9
+    },
+    "heisenberg_mev": {
+      "dE_G_minus_A_mev_at": 25.6837,
+      "dE_C_minus_A_mev_at": 41.071,
+      "dE_FM_minus_A_mev_at": 13.8308,
+      "2JperpS2_from_FM_A": 165.97,
+      "2JperpS2_from_C_G": 184.647,
+      "2JparS2_from_FM_C": -81.721,
+      "2JparS2_from_A_G": -77.051,
+      "Jperp_S2_mean_mev": 87.654,
+      "Jpar_S2_mean_mev": -39.693
+    }
+  },
+  "sdw_48_50ry": {},
+  "ccce_w90_55ry": {
+    "ef_scf_ev": 10.3197,
+    "mu_y0_ev_rel_ef": 0.02651,
+    "spreads_a2": [
+      2.4153,
+      3.5539,
+      2.4165,
+      3.5488,
+      2.4153,
+      3.5539,
+      2.4165,
+      3.5488
+    ],
+    "t_perp_z_sub0_ev": -0.72148,
+    "t_perp_z_sub1_ev": -0.72148,
+    "delta_eg_ev": [
+      0.75965,
+      0.75944,
+      0.75965,
+      0.75944
+    ],
+    "full_3d_bz_24x24x4": {
+      "max_dz2_dominant_below_ef_ev": -0.6797,
+      "min_dz2_dominant_above_ef_ev": 0.3332,
+      "fs_max_dz2_weight": 0.3701,
+      "fs_mean_dx2_weight": 0.7571,
+      "gamma_pocket_present_anywhere_3d": false
+    },
+    "elapsed_s": {
+      "scf": 489.8,
+      "nscf": 330.5,
+      "pw2wan": 160.1,
+      "w90": 5.5
+    }
+  },
+  "sdw_48_45ry": {}
+}

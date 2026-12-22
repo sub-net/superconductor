@@ -1,0 +1,276 @@
+{
+  "method": "v4.0 decisive direct-energy verification of Ccce soft modes at 40/400 Ry 2x2x1 and 50/400 Ry 3x3x1",
+  "modes_summary": {
+    "mode_0": {
+      "freq_cm1": -704.19,
+      "spglib_sg_at_0p05A": "C2/c (15)",
+      "bridge_angle_deg_at_0p05A": 180.0,
+      "top_disps_ang": {
+        "23_O": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "22_O": [
+          -0.05,
+          0.0,
+          -0.0
+        ],
+        "11_O": [
+          -0.0,
+          0.05,
+          0.0
+        ],
+        "10_O": [
+          0.05,
+          -0.0,
+          -0.0
+        ],
+        "20_O": [
+          0.05,
+          -0.0,
+          0.0
+        ],
+        "9_O": [
+          0.0,
+          -0.05,
+          -0.0
+        ]
+      }
+    },
+    "mode_2": {
+      "freq_cm1": -131.02,
+      "spglib_sg_at_0p05A": "C2/c (15)",
+      "bridge_angle_deg_at_0p05A": 177.179,
+      "top_disps_ang": {
+        "13_O": [
+          -0.0354,
+          -0.0354,
+          -0.0
+        ],
+        "1_O": [
+          0.0354,
+          0.0354,
+          0.0
+        ],
+        "22_O": [
+          -0.0013,
+          0.0031,
+          0.0206
+        ],
+        "20_O": [
+          0.0013,
+          -0.0031,
+          -0.0206
+        ],
+        "8_O": [
+          0.0013,
+          -0.0031,
+          0.0206
+        ],
+        "10_O": [
+          -0.0013,
+          0.0031,
+          -0.0206
+        ]
+      }
+    },
+    "mode_4": {
+      "freq_cm1": -30.9,
+      "spglib_sg_at_0p05A": "Aea2 (41)",
+      "bridge_angle_deg_at_0p05A": 177.43,
+      "top_disps_ang": {
+        "1_O": [
+          0.0354,
+          0.0354,
+          -0.0
+        ],
+        "13_O": [
+          0.0354,
+          0.0354,
+          -0.0
+        ],
+        "12_La": [
+          -0.0215,
+          -0.0215,
+          -0.0
+        ],
+        "0_La": [
+          -0.0215,
+          -0.0215,
+          -0.0
+        ],
+        "22_O": [
+          0.0063,
+          0.0054,
+          -0.0018
+        ],
+        "20_O": [
+          0.0063,
+          0.0054,
+          -0.0018
+        ]
+      }
+    }
+  },
+  "scans_40ry_2x2x1": {
+    "base": {
+      "tag": "base_40",
+      "ecutwfc_ry": 40.0,
+      "kgrid": [
+        2,
+        2,
+        1
+      ],
+      "e_tot_ev": -55235.568846,
+      "e_ev_per_atom": -2301.482035,
+      "abs_mag_per_ni_cell": 1.6525,
+      "tot_mag_bohr": -0.0,
+      "ni_hubbard_mags": {},
+      "fmax_ev_a": 0.0186,
+      "bfgs_converged": null,
+      "elapsed_s": 700.9
+    },
+    "mode0_0p03A": {
+      "tag": "s40_mode0_0p03A",
+      "ecutwfc_ry": 40.0,
+      "kgrid": [
+        2,
+        2,
+        1
+      ],
+      "e_tot_ev": -55235.582261,
+      "e_ev_per_atom": -2301.482594,
+      "abs_mag_per_ni_cell": 1.635,
+      "tot_mag_bohr": -0.0,
+      "ni_hubbard_mags": {},
+      "fmax_ev_a": 0.21447,
+      "bfgs_converged": null,
+      "elapsed_s": 540.1,
+      "dE_vs_base_mev_at": -0.559
+    },
+    "mode0_0p06A": {
+      "tag": "s40_mode0_0p06A",
+      "ecutwfc_ry": 40.0,
+      "kgrid": [
+        2,
+        2,
+        1
+      ],
+      "e_tot_ev": -55235.484416,
+      "e_ev_per_atom": -2301.478517,
+      "abs_mag_per_ni_cell": 1.5425,
+      "tot_mag_bohr": -0.0,
+      "ni_hubbard_mags": {},
+      "fmax_ev_a": 0.42917,
+      "bfgs_converged": null,
+      "elapsed_s": 660.1,
+      "dE_vs_base_mev_at": 3.518
+    },
+    "mode2_0p05A": {
+      "tag": "s40_mode2_0p05A",
+      "ecutwfc_ry": 40.0,
+      "kgrid": [
+        2,
+        2,
+        1
+      ],
+      "e_tot_ev": -55235.573857,
+      "e_ev_per_atom": -2301.482244,
+      "abs_mag_per_ni_cell": 1.6525,
+      "tot_mag_bohr": -0.0,
+      "ni_hubbard_mags": {},
+      "fmax_ev_a": 0.03691,
+      "bfgs_converged": null,
+      "elapsed_s": 522.9,
+      "dE_vs_base_mev_at": -0.209
+    },
+    "mode4_0p06A": {
+      "tag": "s40_mode4_0p06A",
+      "ecutwfc_ry": 40.0,
+      "kgrid": [
+        2,
+        2,
+        1
+      ],
+      "e_tot_ev": -55235.569584,
+      "e_ev_per_atom": -2301.482066,
+      "abs_mag_per_ni_cell": 1.6525,
+      "tot_mag_bohr": -0.0,
+      "ni_hubbard_mags": {},
+      "fmax_ev_a": 0.01838,
+      "bfgs_converged": null,
+      "elapsed_s": 668.7,
+      "dE_vs_base_mev_at": -0.031
+    }
+  },
+  "scans_50ry_3x3x1": {
+    "base": {
+      "tag": "base_50",
+      "ecutwfc_ry": 50.0,
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55236.55243,
+      "e_ev_per_atom": -2301.523018,
+      "abs_mag_per_ni_cell": 1.5725,
+      "tot_mag_bohr": -0.0,
+      "total_force_ev_a": 0.24207,
+      "ni_hubbard": {},
+      "elapsed_s": 464.5
+    },
+    "mode0_0p03A": {
+      "tag": "s50_mode0_0p03A",
+      "ecutwfc_ry": 50.0,
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55236.555347,
+      "e_ev_per_atom": -2301.523139,
+      "abs_mag_per_ni_cell": 1.55,
+      "tot_mag_bohr": 0.0,
+      "total_force_ev_a": 0.41359,
+      "ni_hubbard": {},
+      "elapsed_s": 410.3,
+      "dE_vs_base_mev_at": -0.121
+    },
+    "mode2_0p05A": {
+      "tag": "s50_mode2_0p05A",
+      "ecutwfc_ry": 50.0,
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55236.556601,
+      "e_ev_per_atom": -2301.523192,
+      "abs_mag_per_ni_cell": 1.575,
+      "tot_mag_bohr": -0.0,
+      "total_force_ev_a": 0.26308,
+      "ni_hubbard": {},
+      "elapsed_s": 354.1,
+      "dE_vs_base_mev_at": -0.174
+    },
+    "mode4_0p06A": {
+      "tag": "s50_mode4_0p06A",
+      "ecutwfc_ry": 50.0,
+      "kgrid": [
+        3,
+        3,
+        1
+      ],
+      "e_tot_ev": -55236.552378,
+      "e_ev_per_atom": -2301.523016,
+      "abs_mag_per_ni_cell": 1.575,
+      "tot_mag_bohr": -0.0,
+      "total_force_ev_a": 0.23425,
+      "ni_hubbard": {},
+      "elapsed_s": 448.6,
+      "dE_vs_base_mev_at": 0.002
+    }
+  }
+}

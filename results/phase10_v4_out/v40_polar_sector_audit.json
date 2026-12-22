@@ -1,0 +1,117 @@
+{
+  "method": "Exact 72D Ccce polar-[110] optical symmetry projector (rank 10) force-sector audit and C2 equatorial Ni-O-Ni link-angle classification",
+  "n_parent_symops": 8,
+  "polar_optical_projector_rank": 10,
+  "polar_force_sector_norms_mev_per_a": {
+    "pure_Q1_0p015": 0.331,
+    "pure_Q2_0p040": 0.1685,
+    "mix_posQ1_posQ2": 6.0391,
+    "mix_negQ1_posQ2": 6.0041
+  },
+  "mixed_pair_cosine_overlap_matched_base": -0.999059,
+  "mixed_pair_cosine_overlap_common_base": -0.998747,
+  "c2_equatorial_oxygen_links": {
+    "O_8": {
+      "bonded_ni": [
+        4,
+        16
+      ],
+      "distances_ang": [
+        1.93837,
+        1.9874
+      ],
+      "ni_o_ni_angle_deg": 165.813,
+      "unocc_o2p_0_to_2p5": 0.2059
+    },
+    "O_9": {
+      "bonded_ni": [
+        4,
+        16
+      ],
+      "distances_ang": [
+        1.93742,
+        1.99048
+      ],
+      "ni_o_ni_angle_deg": 165.777,
+      "unocc_o2p_0_to_2p5": 0.2062
+    },
+    "O_10": {
+      "bonded_ni": [
+        5,
+        17
+      ],
+      "distances_ang": [
+        1.93743,
+        1.99046
+      ],
+      "ni_o_ni_angle_deg": 165.777,
+      "unocc_o2p_0_to_2p5": 0.2062
+    },
+    "O_11": {
+      "bonded_ni": [
+        5,
+        17
+      ],
+      "distances_ang": [
+        1.93836,
+        1.98741
+      ],
+      "ni_o_ni_angle_deg": 165.813,
+      "unocc_o2p_0_to_2p5": 0.2059
+    },
+    "O_20": {
+      "bonded_ni": [
+        4,
+        16
+      ],
+      "distances_ang": [
+        1.94938,
+        1.999
+      ],
+      "ni_o_ni_angle_deg": 169.786,
+      "unocc_o2p_0_to_2p5": 0.1899
+    },
+    "O_21": {
+      "bonded_ni": [
+        4,
+        16
+      ],
+      "distances_ang": [
+        1.9491,
+        1.99743
+      ],
+      "ni_o_ni_angle_deg": 169.757,
+      "unocc_o2p_0_to_2p5": 0.1901
+    },
+    "O_22": {
+      "bonded_ni": [
+        5,
+        17
+      ],
+      "distances_ang": [
+        1.94909,
+        1.99745
+      ],
+      "ni_o_ni_angle_deg": 169.757,
+      "unocc_o2p_0_to_2p5": 0.1901
+    },
+    "O_23": {
+      "bonded_ni": [
+        5,
+        17
+      ],
+      "distances_ang": [
+        1.9494,
+        1.99899
+      ],
+      "ni_o_ni_angle_deg": 169.786,
+      "unocc_o2p_0_to_2p5": 0.1899
+    }
+  },
+  "c2_equatorial_group_means": {
+    "O8_to_O11_angle_deg": 165.795,
+    "O8_to_O11_unocc_o2p": 0.20605,
+    "O20_to_O23_angle_deg": 169.772,
+    "O20_to_O23_unocc_o2p": 0.19
+  }
+}
