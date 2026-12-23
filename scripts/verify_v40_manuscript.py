@@ -32,8 +32,10 @@ def main() -> None:
     j4a2 = json.loads((V4 / "v40_job4a2_sensitivity.json").read_text())
     j4d = json.loads((V4 / "v40_job4d_decisive_controls.json").read_text())
     j4e = json.loads((V4 / "v40_job4e_c2_converged_pdos.json").read_text())
-    j4f = json.loads((V4 / "v40_job4f_pure_q2_converged.json").read_text())
-    j4b2 = json.loads((V4 / "v40_job4b2_converged_descendants.json").read_text())
+    j4g2 = json.loads((V4 / "v40_job4g2_c2_converged.json").read_text())
+    j4g3 = json.loads((V4 / "v40_job4g3_c2_polished.json").read_text())
+    j4i2 = json.loads((V4 / "v40_job4i2_c222_converged.json").read_text())
+    j4j = json.loads((V4 / "v40_job4j_decisive_c2_vs_c2c.json").read_text())
     phon = json.loads((V4 / "v40_ccce_pbeu_phonons.json").read_text())
 
     # 1. Verify ALL Extended Data Table 5 FLEX entries (including daggered 5-channel endpoints)
@@ -117,13 +119,18 @@ def main() -> None:
         "ED Table 2 Q2 9/18kpt K_harm",
     )
     must_contain(f"${j4d['partA_sh9']['pure_m4_p0p010']['K_harm_ev_a2']:+.3f}\\text{{ eV \\AA}}^{{-2}}$", "ED Table 2 Q4 K_harm")
-    de_c222 = j4b2["descendants"]["pure_Q1"]["dE_vs_ccce_mev_cell"]
+    de_c222 = j4i2["dE_vs_ccce_mev_cell"]
+    de_c2c = j4j["runs"]["c2c_4h2"]["dE_vs_ccce_mev_cell"]
+    de_inv = j4j["runs"]["c2_4g3_inv_sym"]["dE_vs_ccce_mev_cell"]
+    de_c2 = j4j["runs"]["c2_4g3"]["dE_vs_ccce_mev_cell"]
     must_contain(
-        f"${de_c222:.2f} / {j4f['dE_vs_ccce_mev_cell']:.2f} / {j4e['dE_vs_ccce_mev_cell']:.2f}\\text{{ meV/cell}}$",
-        "ED Table 2 descendants dE",
+        f"${de_c222:.2f} / {de_c2c:.2f} / {de_inv:.2f} / {de_c2:.2f}\\text{{ meV/cell}}$",
+        "ED Table 2 descendants dE (matched nosym 4J + 4I2)",
     )
     must_contain(f"{psec['mixed_pair_cosine_overlap_matched_base']:.4f}", "Polar sector cosine")
-    must_contain(f"{j4e['c2_delta_e_perp_mev_per_bridge']:.1f}", "C2 dE_perp")
+    must_contain(f"{j4e['c2_delta_e_perp_mev_per_bridge']:.1f}", "C2 167deg dE_perp")
+    must_contain(f"{j4g2['delta_e_perp_mev_per_bridge']:.1f}", "C2 163deg dE_perp")
+    must_contain(f"{j4g3['geom']['q_mass_metric_rel_parent']['Q4_ang']:.5f}", "C2 4G3 Q4 growth")
     must_contain(f"{phon['n_displacements']} symmetry-inequivalent", "Phonopy displacement count")
     must_contain("Sakakibara, H., Kitamine, N., Ochi, M. \\& Kuroki, K.", "Ref 4 Sakakibara2024 authors")
     must_contain("Unprecedented ordering of oxide and fluoride ions".lower(), "Ref 16 Wissel2018 subtitle")

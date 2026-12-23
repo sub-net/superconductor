@@ -67,7 +67,7 @@ def find_ccce_symops(cell: np.ndarray, cart0: np.ndarray, sp_nm: list[str]) -> l
 def main() -> None:
     j4a1 = json.loads((V4_DIR / "v40_job4a1_matched_curvature.json").read_text())
     j4d = json.loads((V4_DIR / "v40_job4d_decisive_controls.json").read_text())
-    j4e = json.loads((V4_DIR / "v40_job4e_c2_converged_pdos.json").read_text())
+    j4g3 = json.loads((V4_DIR / "v40_job4g3_c2_polished.json").read_text())
 
     cell = np.array(j4a1["cell_ang_rh"], float)
     inv_cell = np.linalg.inv(cell)
@@ -122,8 +122,8 @@ def main() -> None:
     v_mp_common = p_pol_opt @ (np.array(j4d["partA_sh9"]["mix_m1neg_m2pos"]["forces_ev_a"], float).ravel() - f0_a1)
     cos_common = float(np.dot(v_pp, v_mp_common) / (np.linalg.norm(v_pp) * np.linalg.norm(v_mp_common)))
 
-    # Exact equatorial oxygen Ni-O-Ni link angles in Job 4E C2 configuration
-    cart_c2 = np.array(j4e["c2_tight_afm"]["coords_cart_ang"], float)
+    # Exact equatorial oxygen Ni-O-Ni link angles in Stage-3 polished Job 4G3 C2 configuration
+    cart_c2 = np.array(j4g3["tight_afm"]["coords_cart_ang"], float)
     ni_idxs = [4, 5, 16, 17]
     oeq_idxs = [8, 9, 10, 11, 20, 21, 22, 23]
     def pvec(a, b):
@@ -136,12 +136,12 @@ def main() -> None:
         v1 = pvec(cart_c2[oi], cart_c2[n1])
         v2 = pvec(cart_c2[oi], cart_c2[n2])
         ang = math.degrees(math.acos(np.clip(float(np.dot(v1, v2) / (np.linalg.norm(v1) * np.linalg.norm(v2))), -1.0, 1.0)))
-        pdos_rec = j4e["c2_site_pdos"]["site_pdos"][f"atom_{oi}_O_p"]
+        pdos_rec = j4g3["pdos"]["atom_pdos"][f"atom_{oi}_O_p"]
         oeq_links[f"O_{oi}"] = {
             "bonded_ni": [n1, n2],
             "distances_ang": [round(dists[0][0], 5), round(dists[1][0], 5)],
             "ni_o_ni_angle_deg": round(ang, 3),
-            "unocc_o2p_0_to_2p5": pdos_rec["n_unocc_0_to_2p5"],
+            "unocc_o2p_0_to_2p5": pdos_rec["unocc_0_2p5_ev"],
         }
 
     out = {

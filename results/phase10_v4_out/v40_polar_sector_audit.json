@@ -17,11 +17,11 @@
         16
       ],
       "distances_ang": [
-        1.93837,
-        1.9874
+        1.93252,
+        1.99003
       ],
-      "ni_o_ni_angle_deg": 165.813,
-      "unocc_o2p_0_to_2p5": 0.2059
+      "ni_o_ni_angle_deg": 162.664,
+      "unocc_o2p_0_to_2p5": 0.21424
     },
     "O_9": {
       "bonded_ni": [
@@ -29,11 +29,11 @@
         16
       ],
       "distances_ang": [
-        1.93742,
-        1.99048
+        1.93088,
+        1.99427
       ],
-      "ni_o_ni_angle_deg": 165.777,
-      "unocc_o2p_0_to_2p5": 0.2062
+      "ni_o_ni_angle_deg": 162.622,
+      "unocc_o2p_0_to_2p5": 0.21474
     },
     "O_10": {
       "bonded_ni": [
@@ -41,11 +41,11 @@
         17
       ],
       "distances_ang": [
-        1.93743,
-        1.99046
+        1.9309,
+        1.99421
       ],
-      "ni_o_ni_angle_deg": 165.777,
-      "unocc_o2p_0_to_2p5": 0.2062
+      "ni_o_ni_angle_deg": 162.624,
+      "unocc_o2p_0_to_2p5": 0.21469
     },
     "O_11": {
       "bonded_ni": [
@@ -53,11 +53,11 @@
         17
       ],
       "distances_ang": [
-        1.93836,
-        1.98741
+        1.93252,
+        1.99004
       ],
-      "ni_o_ni_angle_deg": 165.813,
-      "unocc_o2p_0_to_2p5": 0.2059
+      "ni_o_ni_angle_deg": 162.664,
+      "unocc_o2p_0_to_2p5": 0.21423
     },
     "O_20": {
       "bonded_ni": [
@@ -65,11 +65,11 @@
         16
       ],
       "distances_ang": [
-        1.94938,
-        1.999
+        1.95233,
+        2.01235
       ],
-      "ni_o_ni_angle_deg": 169.786,
-      "unocc_o2p_0_to_2p5": 0.1899
+      "ni_o_ni_angle_deg": 170.454,
+      "unocc_o2p_0_to_2p5": 0.1866
     },
     "O_21": {
       "bonded_ni": [
@@ -77,11 +77,11 @@
         16
       ],
       "distances_ang": [
-        1.9491,
-        1.99743
+        1.95217,
+        2.01087
       ],
-      "ni_o_ni_angle_deg": 169.757,
-      "unocc_o2p_0_to_2p5": 0.1901
+      "ni_o_ni_angle_deg": 170.216,
+      "unocc_o2p_0_to_2p5": 0.18716
     },
     "O_22": {
       "bonded_ni": [
@@ -89,11 +89,11 @@
         17
       ],
       "distances_ang": [
-        1.94909,
-        1.99745
+        1.95211,
+        2.01097
       ],
-      "ni_o_ni_angle_deg": 169.757,
-      "unocc_o2p_0_to_2p5": 0.1901
+      "ni_o_ni_angle_deg": 170.213,
+      "unocc_o2p_0_to_2p5": 0.18721
     },
     "O_23": {
       "bonded_ni": [
@@ -101,17 +101,17 @@
         17
       ],
       "distances_ang": [
-        1.9494,
-        1.99899
+        1.95229,
+        2.01237
       ],
-      "ni_o_ni_angle_deg": 169.786,
-      "unocc_o2p_0_to_2p5": 0.1899
+      "ni_o_ni_angle_deg": 170.456,
+      "unocc_o2p_0_to_2p5": 0.1866
     }
   },
   "c2_equatorial_group_means": {
-    "O8_to_O11_angle_deg": 165.795,
-    "O8_to_O11_unocc_o2p": 0.20605,
-    "O20_to_O23_angle_deg": 169.772,
-    "O20_to_O23_unocc_o2p": 0.19
+    "O8_to_O11_angle_deg": 162.643,
+    "O8_to_O11_unocc_o2p": 0.21447,
+    "O20_to_O23_angle_deg": 170.335,
+    "O20_to_O23_unocc_o2p": 0.18689
   }
 }

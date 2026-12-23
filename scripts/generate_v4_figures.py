@@ -1285,10 +1285,13 @@ def generate_ed_fig3() -> None:
 # =============================================================================
 def generate_fig2() -> None:
     j4a1 = json.loads((V4_DIR / "v40_job4a1_matched_curvature.json").read_text())
-    j4b2 = json.loads((V4_DIR / "v40_job4b2_converged_descendants.json").read_text())
     j4d = json.loads((V4_DIR / "v40_job4d_decisive_controls.json").read_text())
     j4e = json.loads((V4_DIR / "v40_job4e_c2_converged_pdos.json").read_text())
-    j4f = json.loads((V4_DIR / "v40_job4f_pure_q2_converged.json").read_text())
+    j4g2 = json.loads((V4_DIR / "v40_job4g2_c2_converged.json").read_text())
+    j4g3 = json.loads((V4_DIR / "v40_job4g3_c2_polished.json").read_text())
+    j4h2 = json.loads((V4_DIR / "v40_job4h2_c2c_converged.json").read_text())
+    j4i2 = json.loads((V4_DIR / "v40_job4i2_c222_converged.json").read_text())
+    j4j = json.loads((V4_DIR / "v40_job4j_decisive_c2_vs_c2c.json").read_text())
     sdw = json.loads((V4_DIR / "v40_sdw_and_ccce_w90.json").read_text())
 
     fig = plt.figure(figsize=(183.0 * MM_TO_IN, 126.0 * MM_TO_IN))
@@ -1303,7 +1306,7 @@ def generate_fig2() -> None:
     cell = np.array(j4a1["cell_ang_rh"], float)
     inv_cell = np.linalg.inv(cell)
     c0 = np.array(j4a1["runs"]["parent_polish"]["coords_cart_ang"], float)
-    c2 = np.array(j4e["c2_tight_afm"]["coords_cart_ang"], float)
+    c2 = np.array(j4g3["tight_afm"]["coords_cart_ang"], float)
     # Periodic unwrap relative to parent O1 origin
     origin = c0[1].copy()
     e110 = np.array([1.0, 1.0, 0.0]) / math.sqrt(2.0)
@@ -1332,8 +1335,8 @@ def generate_fig2() -> None:
 
     # Draw actual C2 buckled dimers in solid colour
     dimers = [
-        (1, 4, 5, C_BLUE, "167.3°", -0.10, "Contracted\n($d_{\\mathrm{eq}} = 1.944$ Å)"),
-        (13, 16, 17, C_VERM, "167.1°", +0.10, "Expanded\n($d_{\\mathrm{eq}} = 1.994$ Å)"),
+        (1, 4, 5, C_BLUE, "162.4°", -0.10, "Contracted\n($d_{\\mathrm{eq}} = 1.942$ Å)"),
+        (13, 16, 17, C_VERM, "163.1°", +0.10, "Expanded\n($d_{\\mathrm{eq}} = 2.002$ Å)"),
     ]
     for o_idx, n_top, n_bot, ni_col, ang_txt, dx_lbl, d_lbl in dimers:
         xo, zo = proj_xz(c2, o_idx)
@@ -1373,11 +1376,12 @@ def generate_fig2() -> None:
     ax_a.axis("off")
 
     # ---- Panel b: Structural configuration energies (lollipops) ----
+    e_inv = float(j4j["runs"]["c2_4g3_inv_sym"]["dE_vs_ccce_mev_cell"])
     e_vals = [
         0.0,
-        float(j4b2["descendants"]["pure_Q1"]["dE_vs_ccce_mev_cell"]),
-        float(j4f["dE_vs_ccce_mev_cell"]),
-        float(j4e["dE_vs_ccce_mev_cell"]),
+        float(j4i2["dE_vs_ccce_mev_cell"]),
+        float(j4j["runs"]["c2c_4h2"]["dE_vs_ccce_mev_cell"]),
+        float(j4j["runs"]["c2_4g3"]["dE_vs_ccce_mev_cell"]),
     ]
     cats_b = ["$Ccce$", "$C222$", "$C2/c$", "$C2$"]
     cols_b = [C_GREY, C_BLUE, C_GREEN, C_VERM]
@@ -1386,18 +1390,21 @@ def generate_fig2() -> None:
     for i, (ev, col) in enumerate(zip(e_vals, cols_b)):
         ax_b.plot([i, i], [0.0, ev], color=col, lw=1.4, zorder=2)
         ax_b.scatter([i], [ev], s=32, color=col, edgecolors="#111111", linewidths=0.45, zorder=4)
-        dy_t = -3.8 if ev < -10 else (4.0 if i == 0 else -4.0)
+        dy_t = -6.0 if ev < -10 else (5.5 if i == 0 else -6.0)
         va_t = "top" if dy_t < 0 else "bottom"
-        ax_b.text(i, ev + dy_t, f"{ev:.1f}" if ev != 0 else "0", ha="center", va=va_t, fontsize=5.6, color="#111111")
-    # Bracket showing 15.95 meV separation between C2/c and C2
+        ax_b.text(i, ev + dy_t, f"{ev:.1f}" if ev != 0 else "0", ha="center", va=va_t, fontsize=5.5, color="#111111")
+    # Open green square showing exact inversion-averaged C2 control (-65.8 meV)
+    ax_b.scatter([2.0], [e_inv], s=26, facecolors="white", edgecolors=C_GREEN, linewidths=1.0, marker="s", zorder=5)
+    ax_b.text(1.78, e_inv + 7.5, "inv-$C2$\n($-65.8$)", fontsize=4.6, color=C_GREEN, ha="right", va="bottom")
+    # Bracket showing -62.2 meV separation between C2/c and C2
     ax_b.annotate("", xy=(3.28, e_vals[3]), xytext=(3.28, e_vals[2]),
                   arrowprops=dict(arrowstyle="<->", color=C_VERM, lw=0.75, shrinkA=0, shrinkB=0))
-    ax_b.text(3.33, 0.5 * (e_vals[2] + e_vals[3]), "$-15.95$", fontsize=5.4, color=C_VERM, va="center", ha="left", fontweight="bold")
+    ax_b.text(3.33, 0.5 * (e_vals[2] + e_vals[3]), "$-62.2$", fontsize=5.4, color=C_VERM, va="center", ha="left", fontweight="bold")
     ax_b.set_xticks(xb)
     ax_b.set_xticklabels(cats_b)
-    ax_b.set_xlim(-0.45, 3.85)
-    ax_b.set_ylim(-92, 12)
-    ax_b.set_yticks([-80, -60, -40, -20, 0])
+    ax_b.set_xlim(-0.45, 3.92)
+    ax_b.set_ylim(-155, 16)
+    ax_b.set_yticks([-150, -100, -50, 0])
     ax_b.set_ylabel("$\\Delta E$ (meV per cell)")
 
     # ---- Panel c: Polar-force reversal at fixed Q2 = 0.040 A, Q4 = 0 ----
@@ -1423,20 +1430,20 @@ def generate_fig2() -> None:
     # ---- Panel d: Bond and moment disproportionation ----
     d_parent = 1.96596
     m_parent = float(j4a1["runs"]["base"]["ni_hubbard"]["atom_4"]["mag"])
-    d_c2c = float(j4f["pure_q2_geom"]["ni_mean_oeq_ang"]["atom_4"])
-    m_c2c = abs(float(j4f["pure_q2_tight_afm"]["ni_hubbard"]["atom_4"]["mag"]))
-    d_con = float(j4e["c2_geom"]["ni_mean_oeq_ang"]["atom_4"])
-    m_con = abs(float(j4e["c2_tight_afm"]["ni_hubbard"]["atom_4"]["mag"]))
-    d_exp = float(j4e["c2_geom"]["ni_mean_oeq_ang"]["atom_16"])
-    m_exp = abs(float(j4e["c2_tight_afm"]["ni_hubbard"]["atom_16"]["mag"]))
+    d_c2c = float(j4h2["geom"]["ni_mean_oeq_ang"]["atom_4"])
+    m_c2c = abs(float(j4h2["tight_afm"]["ni_hubbard"]["atom_4"]["mag"]))
+    d_con = float(j4g3["geom"]["ni_mean_oeq_ang"]["atom_4"])
+    m_con = abs(float(j4g3["tight_afm"]["ni_hubbard"]["atom_4"]["mag"]))
+    d_exp = float(j4g3["geom"]["ni_mean_oeq_ang"]["atom_16"])
+    m_exp = abs(float(j4g3["tight_afm"]["ni_hubbard"]["atom_16"]["mag"]))
 
     ax_d.plot([d_con, d_exp], [m_con, m_exp], color="#AAAAAA", lw=1.0, zorder=2)
     ax_d.scatter([d_parent], [m_parent], s=28, facecolors="white", edgecolors=C_DGREY, linewidths=0.95, marker="o", label="$Ccce$", zorder=4)
     ax_d.scatter([d_c2c], [m_c2c], s=26, color=C_GREEN, edgecolors="#111111", linewidths=0.4, marker="s", label="$C2/c$", zorder=4)
     ax_d.scatter([d_con], [m_con], s=32, color=C_BLUE, edgecolors="#111111", linewidths=0.45, marker="o", label="$C2$ contr.", zorder=5)
     ax_d.scatter([d_exp], [m_exp], s=32, color=C_VERM, edgecolors="#111111", linewidths=0.45, marker="D", label="$C2$ exp.", zorder=5)
-    ax_d.set_xlim(1.930, 2.010)
-    ax_d.set_ylim(1.14, 1.52)
+    ax_d.set_xlim(1.930, 2.015)
+    ax_d.set_ylim(1.13, 1.54)
     ax_d.set_xticks([1.94, 1.96, 1.98, 2.00])
     ax_d.set_yticks([1.2, 1.3, 1.4, 1.5])
     ax_d.set_xlabel("Mean equatorial Ni–O (Å)")
@@ -1444,16 +1451,16 @@ def generate_fig2() -> None:
     ax_d.legend(loc="upper left", frameon=False, fontsize=5.5, handletextpad=0.2, labelspacing=0.22)
 
     # ---- Panel e: Unoccupied apical oxygen spectral weight ----
-    w_o1 = float(j4e["c2_site_pdos"]["site_pdos"]["atom_1_O_p"]["n_unocc_0_to_2p5"])
-    w_o13 = float(j4e["c2_site_pdos"]["site_pdos"]["atom_13_O_p"]["n_unocc_0_to_2p5"])
+    w_o1 = float(j4g3["pdos"]["atom_pdos"]["atom_1_O_p"]["unocc_0_2p5_ev"])
+    w_o13 = float(j4g3["pdos"]["atom_pdos"]["atom_13_O_p"]["unocc_0_2p5_ev"])
     pct_inc = (w_o1 - w_o13) / w_o13 * 100.0
     xe = [0, 1]
     ax_e.bar(xe, [w_o1, w_o13], width=0.50, color=[C_BLUE, C_VERM], edgecolor="#222222", linewidth=0.55, alpha=0.88)
     ax_e.text(0, w_o1 + 0.007, f"{w_o1:.4f}", ha="center", va="bottom", fontsize=5.7)
     ax_e.text(1, w_o13 + 0.007, f"{w_o13:.4f}", ha="center", va="bottom", fontsize=5.7)
-    # Clean bracket clearing 0.2487 cleanly
-    ax_e.plot([0, 0, 1, 1], [0.280, 0.292, 0.292, 0.220], color="#222222", lw=0.65)
-    ax_e.text(0.5, 0.295, f"+{pct_inc:.1f}%", ha="center", va="bottom", fontsize=5.9, fontweight="bold", color=C_BLUE)
+    # Clean bracket clearing 0.2466 cleanly
+    ax_e.plot([0, 0, 1, 1], [0.278, 0.290, 0.290, 0.214], color="#222222", lw=0.65)
+    ax_e.text(0.5, 0.293, f"+{pct_inc:.1f}%", ha="center", va="bottom", fontsize=5.9, fontweight="bold", color=C_BLUE)
     ax_e.text(0.98, 0.99, "$[E_{\\mathrm{F}}, E_{\\mathrm{F}}+2.5\\text{ eV}]$", transform=ax_e.transAxes,
               ha="right", va="top", fontsize=5.0, color="#444444")
     ax_e.set_xticks(xe)
@@ -1463,25 +1470,24 @@ def generate_fig2() -> None:
     ax_e.set_yticks([0.0, 0.1, 0.2, 0.3])
     ax_e.set_ylabel("Unoccupied apical O-$2p$ weight")
 
-    # ---- Panel f: Interlayer magnetism survives buckling ----
+    # ---- Panel f: Interlayer magnetism survives buckling (180 -> 167 -> 163 deg) ----
     de_ccce = float(sdw["mag_24_50ry"]["heisenberg_mev"]["2JperpS2_from_FM_A"])
-    de_c2 = float(j4e["c2_delta_e_perp_mev_per_bridge"])
-    xf = [0, 1]
-    ax_f.bar(xf, [de_ccce, de_c2], width=0.46, color=[C_BLUE, C_VERM], edgecolor="#222222", linewidth=0.55, alpha=0.88)
-    ax_f.text(0, de_ccce + 4.0, f"{de_ccce:.1f}", ha="center", va="bottom", fontsize=5.9, fontweight="bold")
-    ax_f.text(1, de_c2 + 4.0, f"{de_c2:.1f}", ha="center", va="bottom", fontsize=5.9, fontweight="bold")
-    ax_f.text(1, de_c2 - 22.0, f"({de_c2/de_ccce*100:.0f}%)", ha="center", va="center", fontsize=5.6, color="white", fontweight="bold")
+    de_c2_167 = float(j4e["c2_delta_e_perp_mev_per_bridge"])
+    de_c2_163 = float(j4g2["delta_e_perp_mev_per_bridge"])
+    xf = [0, 1, 2]
+    vals_f = [de_ccce, de_c2_167, de_c2_163]
+    cols_f = [C_BLUE, C_ORANGE, C_VERM]
+    ax_f.bar(xf, vals_f, width=0.52, color=cols_f, edgecolor="#222222", linewidth=0.55, alpha=0.88)
+    for i, vf in enumerate(vals_f):
+        ax_f.text(i, vf + 4.0, f"{vf:.1f}", ha="center", va="bottom", fontsize=5.5, fontweight="bold")
+        if i > 0:
+            ax_f.text(i, vf - 22.0, f"({vf/de_ccce*100:.1f}%)", ha="center", va="center", fontsize=4.8, color="white", fontweight="bold")
     ax_f.set_xticks(xf)
-    ax_f.set_xticklabels(["$Ccce$\n($180^\\circ$)", "$C2$\n($\\approx 167^\\circ$)"])
-    ax_f.set_xlim(-0.55, 1.65)
-    ax_f.set_ylim(0, 195)
+    ax_f.set_xticklabels(["$Ccce$\n($180^\\circ$)", "$C2$\n($167^\\circ$)", "$C2$\n($163^\\circ$)"])
+    ax_f.set_xlim(-0.55, 2.55)
+    ax_f.set_ylim(0, 198)
     ax_f.set_yticks([0, 50, 100, 150])
     ax_f.set_ylabel("$\\Delta E_\\perp$ (meV per bridge)")
-    # Miniature 2-spin A-AFM diagram in upper right corner
-    ax_f.plot([1.42, 1.42], [138, 178], color="#444444", lw=0.85)
-    ax_f.annotate("", xy=(1.42, 184), xytext=(1.42, 168), arrowprops=dict(arrowstyle="-|>", color=C_BLUE, lw=1.0, mutation_scale=5.5))
-    ax_f.annotate("", xy=(1.42, 132), xytext=(1.42, 148), arrowprops=dict(arrowstyle="-|>", color=C_VERM, lw=1.0, mutation_scale=5.5))
-    ax_f.text(1.42, 124, "A-AFM", fontsize=5.2, ha="center", va="top", color="#333333")
 
     _panel_label(ax_a, "a", dx_mm=-5.5, dy_mm=1.8)
     _panel_label(ax_b, "b", dx_mm=-9.5, dy_mm=2.5)
@@ -1504,8 +1510,10 @@ def generate_ed_fig1() -> None:
     j4b1 = json.loads((V4_DIR / "v40_job4b1_descendants.json").read_text())
     j4b2 = json.loads((V4_DIR / "v40_job4b2_converged_descendants.json").read_text())
     j4d = json.loads((V4_DIR / "v40_job4d_decisive_controls.json").read_text())
-    j4e = json.loads((V4_DIR / "v40_job4e_c2_converged_pdos.json").read_text())
-    j4f = json.loads((V4_DIR / "v40_job4f_pure_q2_converged.json").read_text())
+    j4g3 = json.loads((V4_DIR / "v40_job4g3_c2_polished.json").read_text())
+    j4h2 = json.loads((V4_DIR / "v40_job4h2_c2c_converged.json").read_text())
+    j4i2 = json.loads((V4_DIR / "v40_job4i2_c222_converged.json").read_text())
+    j4j = json.loads((V4_DIR / "v40_job4j_decisive_c2_vs_c2c.json").read_text())
     psec = json.loads((V4_DIR / "v40_polar_sector_audit.json").read_text())
 
     fig = plt.figure(figsize=(180.0 * MM_TO_IN, 165.0 * MM_TO_IN))
@@ -1624,59 +1632,59 @@ def generate_ed_fig1() -> None:
     # ---- Panel f: Honest ionic convergence (fmax vs target) ----
     f_vals = [
         float(j4a1["runs"]["base"]["fmax_ev_a"]),
-        float(j4b2["descendants"]["pure_Q1"]["matched_scf"]["fmax_ev_a"]),
-        float(j4f["pure_q2_tight_afm"]["fmax_ev_a"]),
-        float(j4e["c2_tight_afm"]["fmax_ev_a"]),
+        float(j4i2["tight_afm"]["fmax_ev_a"]),
+        float(j4j["runs"]["c2c_4h2"]["fmax_ev_a"]),
+        float(j4j["runs"]["c2_4g3"]["fmax_ev_a"]),
     ]
     xf = np.arange(4)
     f_targets = [0.00386, 0.00771, 0.01028, 0.01028]
     ax_f.bar(xf, f_vals, width=0.52, color=[C_GREY, C_BLUE, C_GREEN, C_VERM], edgecolor="#222222", linewidth=0.45, alpha=0.85, zorder=2)
     for i, (fv, ft) in enumerate(zip(f_vals, f_targets)):
         ax_f.hlines(ft, i - 0.34, i + 0.34, colors=C_VERM, linestyles="--", linewidths=1.05, zorder=4)
-        ax_f.text(i, max(fv, ft) + 0.0025, f"{fv:.3f}", ha="center", va="bottom", fontsize=5.3)
+        ax_f.text(i, max(fv, ft) + 0.0022, f"{fv:.3f}", ha="center", va="bottom", fontsize=5.3)
     ax_f.plot([], [], color=C_VERM, ls="--", lw=1.05, label="Per-run target")
     ax_f.legend(loc="upper left", frameon=False, fontsize=5.0, handlelength=1.4, borderaxespad=0.2)
     ax_f.set_xticks(xf)
     ax_f.set_xticklabels(["$Ccce$", "$C222$", "$C2/c$", "$C2$"])
-    ax_f.set_ylim(0, 0.092)
-    ax_f.set_yticks([0.0, 0.02, 0.04, 0.06, 0.08])
+    ax_f.set_ylim(0, 0.075)
+    ax_f.set_yticks([0.0, 0.02, 0.04, 0.06])
     ax_f.set_ylabel("Max residual force (eV Å$^{-1}$)")
 
     # ---- Panel g: Mode amplitudes (seed vs returned across Q1, Q2, Q4) ----
-    q_c2 = j4e["c2_geom"]["q_mass_metric_rel_parent"]
+    q_c2 = j4g3["geom"]["q_mass_metric_rel_parent"]
     q_4b1_q4 = -0.0001066  # exact mass-metric unbiased 4B1 Q4
     # g1: Q1
     ax_g1.scatter([0], [0.025], s=24, facecolors="white", edgecolors=C_BLUE, linewidths=0.95, zorder=4)
     ax_g1.scatter([1], [q_c2["Q1_ang"]], s=24, color=C_BLUE, edgecolors="#111111", linewidths=0.4, zorder=5)
     ax_g1.plot([0, 1], [0.025, q_c2["Q1_ang"]], color=C_BLUE, lw=0.9)
-    ax_g1.set_xlim(-0.4, 1.4); ax_g1.set_ylim(0.020, 0.030)
+    ax_g1.set_xlim(-0.4, 1.4); ax_g1.set_ylim(0.020, 0.035)
     ax_g1.set_xticks([0, 1]); ax_g1.set_xticklabels(["S", "F"], fontsize=5.4)
-    ax_g1.set_yticks([0.020, 0.025, 0.030]); ax_g1.tick_params(axis="y", labelsize=5.2)
+    ax_g1.set_yticks([0.020, 0.027, 0.034]); ax_g1.tick_params(axis="y", labelsize=5.2)
     ax_g1.set_title("$Q_1$ (Å)", fontsize=5.8, pad=2.0)
     # g2: Q2
     ax_g2.scatter([0], [0.220], s=24, facecolors="white", edgecolors=C_GREEN, linewidths=0.95, zorder=4)
     ax_g2.scatter([1], [q_c2["Q2_ang"]], s=24, color=C_GREEN, edgecolors="#111111", linewidths=0.4, zorder=5)
     ax_g2.plot([0, 1], [0.220, q_c2["Q2_ang"]], color=C_GREEN, lw=0.9)
-    ax_g2.set_xlim(-0.4, 1.4); ax_g2.set_ylim(0.20, 0.26)
+    ax_g2.set_xlim(-0.4, 1.4); ax_g2.set_ylim(0.18, 0.38)
     ax_g2.set_xticks([0, 1]); ax_g2.set_xticklabels(["S", "F"], fontsize=5.4)
-    ax_g2.set_yticks([0.20, 0.23, 0.26]); ax_g2.tick_params(axis="y", labelsize=5.2)
+    ax_g2.set_yticks([0.20, 0.28, 0.36]); ax_g2.tick_params(axis="y", labelsize=5.2)
     ax_g2.set_title("$Q_2$ (Å)", fontsize=5.8, pad=2.0)
-    # g3: Q4 (include unbiased 4B1 at x=-0.35 -> 0 -> -0.00011)
+    # g3: Q4 (growing from -3.0 to -5.90 x 10^-3 A, plus unseeded Q4 at -0.11 x 10^-3 A)
     ax_g3.axhline(0.0, color="#888888", lw=0.5, ls=":")
     ax_g3.scatter([0], [-0.0030], s=22, facecolors="white", edgecolors=C_VERM, linewidths=0.9, zorder=4)
     ax_g3.scatter([1], [q_c2["Q4_ang"]], s=22, color=C_VERM, edgecolors="#111111", linewidths=0.4, zorder=5)
     ax_g3.plot([0, 1], [-0.0030, q_c2["Q4_ang"]], color=C_VERM, lw=0.9)
     ax_g3.scatter([1], [q_4b1_q4], s=20, color=C_ORANGE, marker="^", edgecolors="#111111", linewidths=0.35, zorder=5)
-    ax_g3.text(1.05, -0.00042, "Unseeded\n$Q_4$", fontsize=4.6, ha="center", va="top", color="#8C4E00")
-    ax_g3.set_xlim(-0.4, 1.4); ax_g3.set_ylim(-0.0036, 0.0003)
+    ax_g3.text(1.02, -0.00075, "Unseeded\n$Q_4$", fontsize=4.6, ha="center", va="top", color="#8C4E00")
+    ax_g3.set_xlim(-0.4, 1.4); ax_g3.set_ylim(-0.0068, 0.0006)
     ax_g3.set_xticks([0, 1]); ax_g3.set_xticklabels(["S", "F"], fontsize=5.4)
-    ax_g3.set_yticks([-0.003, -0.0015, 0.0]); ax_g3.set_yticklabels(["-3.0", "-1.5", "0"], fontsize=5.2)
+    ax_g3.set_yticks([-0.006, -0.003, 0.0]); ax_g3.set_yticklabels(["-6.0", "-3.0", "0"], fontsize=5.2)
     ax_g3.set_title("$Q_4$ ($10^{-3}$ Å)", fontsize=5.6, pad=2.0)
 
     # ---- Panel h: Actual periodic upper Ni-O_eq plane (shared O8/9 vs O20/21) ----
     cell = np.array(j4a1["cell_ang_rh"], float)
-    c2 = np.array(j4e["c2_tight_afm"]["coords_cart_ang"], float)
-    # Replicate upper layer atoms: Ni4 (blue), Ni16 (vermilion), O8, O9 (165.8 deg), O20, O21 (169.8 deg)
+    c2 = np.array(j4g3["tight_afm"]["coords_cart_ang"], float)
+    # Replicate upper layer atoms: Ni4 (blue), Ni16 (vermilion), O8, O9 (162.6 deg), O20, O21 (170.3 deg)
     upper_atoms = [(4, "Ni_c"), (16, "Ni_e"), (8, "O_166"), (9, "O_166"), (20, "O_170"), (21, "O_170")]
     pts_h = []
     for i1 in (-1, 0, 1):
@@ -1707,8 +1715,8 @@ def generate_ed_fig1() -> None:
             ax_h.add_patch(Circle((xp, yp), 0.21, facecolor="white", edgecolor=C_GREEN, lw=1.0, zorder=4))
     # Clean mini-legend at top
     ax_h.scatter([], [], s=24, color=C_BLUE, edgecolors="#111111", linewidths=0.4, label="Ni4 (1.94 Å)")
-    ax_h.scatter([], [], s=24, color=C_VERM, edgecolors="#111111", linewidths=0.4, label="Ni16 (1.99 Å)")
-    ax_h.scatter([], [], s=20, color=C_ORANGE, edgecolors="#111111", linewidths=0.6, label="O8–11 ($166^\\circ$)")
+    ax_h.scatter([], [], s=24, color=C_VERM, edgecolors="#111111", linewidths=0.4, label="Ni16 (2.00 Å)")
+    ax_h.scatter([], [], s=20, color=C_ORANGE, edgecolors="#111111", linewidths=0.6, label="O8–11 ($163^\\circ$)")
     ax_h.scatter([], [], s=20, facecolors="white", edgecolors=C_GREEN, linewidths=1.0, label="O20–23 ($170^\\circ$)")
     ax_h.legend(loc="upper center", bbox_to_anchor=(0.50, 1.21), ncol=2, frameon=False, fontsize=5.0, handletextpad=0.15, columnspacing=0.6)
     ax_h.set_xlim(-2.2, 6.0)
@@ -1717,8 +1725,8 @@ def generate_ed_fig1() -> None:
     ax_h.axis("off")
 
     # ---- Panel i: Complete oxygen spectral redistribution (apical + equatorial link classes) ----
-    w_o1 = float(j4e["c2_site_pdos"]["site_pdos"]["atom_1_O_p"]["n_unocc_0_to_2p5"])
-    w_o13 = float(j4e["c2_site_pdos"]["site_pdos"]["atom_13_O_p"]["n_unocc_0_to_2p5"])
+    w_o1 = float(j4g3["pdos"]["atom_pdos"]["atom_1_O_p"]["unocc_0_2p5_ev"])
+    w_o13 = float(j4g3["pdos"]["atom_pdos"]["atom_13_O_p"]["unocc_0_2p5_ev"])
     w_eq1 = float(psec["c2_equatorial_group_means"]["O8_to_O11_unocc_o2p"])
     w_eq2 = float(psec["c2_equatorial_group_means"]["O20_to_O23_unocc_o2p"])
     xi = [0.0, 0.85, 2.05, 2.90]
@@ -1731,7 +1739,7 @@ def generate_ed_fig1() -> None:
     ax_i.text(0.42, 0.285, "Apical", ha="center", va="top", fontsize=5.3, color="#333333")
     ax_i.text(2.47, 0.285, "Equatorial", ha="center", va="top", fontsize=5.3, color="#333333")
     ax_i.set_xticks(xi)
-    ax_i.set_xticklabels(["O1\n(contr.)", "O13\n(exp.)", "$166^\\circ$\nlinks", "$170^\\circ$\nlinks"], fontsize=5.3)
+    ax_i.set_xticklabels(["O1\n(contr.)", "O13\n(exp.)", "$163^\\circ$\nlinks", "$170^\\circ$\nlinks"], fontsize=5.3)
     ax_i.set_xlim(-0.55, 3.45)
     ax_i.set_ylim(0, 0.305)
     ax_i.set_yticks([0.0, 0.1, 0.2, 0.3])

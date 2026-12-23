@@ -1,0 +1,210 @@
+{
+  "method": "Job 4J: strictly matched nosym=.true., noinv=.true., conv_thr=1e-8 50/400 Ry 9-kpt comparison across Ccce, C2(4G3), inv_sym(C2_4G3), C2/c(4H2), C222(4I2), and C2(4G3) FM",
+  "runs": {
+    "parent_ccce_sym": {
+      "tag": "parent_ccce_sym",
+      "is_fm": false,
+      "nosym": true,
+      "noinv": true,
+      "e_tot_ry": -4059.81255587,
+      "e_tot_ev": -55236.56377204515,
+      "e_hubbard_ev": 4.49581245,
+      "ef_ev": 9.7379,
+      "abs_mag_per_ni_cell": 1.5725,
+      "ni_hubbard": {
+        "atom_4": {
+          "up": 4.79982,
+          "dn": 3.46548,
+          "tot": 8.2653,
+          "mag": 1.33434
+        },
+        "atom_5": {
+          "up": 3.46547,
+          "dn": 4.79983,
+          "tot": 8.26529,
+          "mag": -1.33436
+        },
+        "atom_16": {
+          "up": 4.79982,
+          "dn": 3.46548,
+          "tot": 8.2653,
+          "mag": 1.33434
+        },
+        "atom_17": {
+          "up": 3.46547,
+          "dn": 4.79983,
+          "tot": 8.26529,
+          "mag": -1.33436
+        }
+      },
+      "fmax_ev_a": 0.009048,
+      "elapsed_s": 966.0
+    },
+    "parent_ccce_nosym": {
+      "tag": "parent_ccce_nosym",
+      "is_fm": false,
+      "nosym": true,
+      "noinv": true,
+      "e_tot_ry": -4059.81255588,
+      "e_tot_ev": -55236.56377218121,
+      "e_hubbard_ev": 4.49589462,
+      "ef_ev": 9.738,
+      "abs_mag_per_ni_cell": 1.5725,
+      "ni_hubbard": {
+        "atom_4": {
+          "up": 4.79982,
+          "dn": 3.46548,
+          "tot": 8.2653,
+          "mag": 1.33434
+        },
+        "atom_5": {
+          "up": 3.46548,
+          "dn": 4.79982,
+          "tot": 8.26531,
+          "mag": -1.33434
+        },
+        "atom_16": {
+          "up": 4.79982,
+          "dn": 3.46548,
+          "tot": 8.2653,
+          "mag": 1.33434
+        },
+        "atom_17": {
+          "up": 3.46548,
+          "dn": 4.79982,
+          "tot": 8.26531,
+          "mag": -1.33434
+        }
+      },
+      "fmax_ev_a": 0.008989,
+      "elapsed_s": 382.9,
+      "dE_vs_sym_mev_cell": -0.0001
+    },
+    "c2_4g3": {
+      "tag": "c2_4g3",
+      "is_fm": false,
+      "nosym": true,
+      "noinv": true,
+      "e_tot_ry": -4059.8223745,
+      "e_tot_ev": -55236.69736131182,
+      "e_hubbard_ev": 4.46393172,
+      "ef_ev": 9.6975,
+      "abs_mag_per_ni_cell": 1.5575,
+      "ni_hubbard": {
+        "atom_4": {
+          "up": 4.71463,
+          "dn": 3.53686,
+          "tot": 8.25149,
+          "mag": 1.17777
+        },
+        "atom_5": {
+          "up": 3.53691,
+          "dn": 4.71457,
+          "tot": 8.25149,
+          "mag": -1.17766
+        },
+        "atom_16": {
+          "up": 4.87533,
+          "dn": 3.39886,
+          "tot": 8.27418,
+          "mag": 1.47647
+        },
+        "atom_17": {
+          "up": 3.39885,
+          "dn": 4.87535,
+          "tot": 8.2742,
+          "mag": -1.4765
+        }
+      },
+      "fmax_ev_a": 0.050958,
+      "elapsed_s": 1210.4,
+      "dE_vs_ccce_mev_cell": -133.5893,
+      "dE_vs_ccce_mev_at": -5.56622,
+      "spglib_1e3": "C2 (5)"
+    },
+    "c2_4g3_inv_sym": {
+      "tag": "c2_4g3_inv_sym",
+      "is_fm": false,
+      "nosym": true,
+      "noinv": true,
+      "e_tot_ry": -4059.81739342,
+      "e_tot_ev": -55236.62959026592,
+      "e_hubbard_ev": 4.43155534,
+      "ef_ev": 9.6951,
+      "abs_mag_per_ni_cell": 1.59,
+      "ni_hubbard": {
+        "atom_4": {
+          "up": 4.80582,
+          "dn": 3.45742,
+          "tot": 8.26324,
+          "mag": 1.3484
+        },
+        "atom_5": {
+          "up": 3.45745,
+          "dn": 4.80578,
+          "tot": 8.26323,
+          "mag": -1.34833
+        },
+        "atom_16": {
+          "up": 4.80578,
+          "dn": 3.45745,
+          "tot": 8.26323,
+          "mag": 1.34833
+        },
+        "atom_17": {
+          "up": 3.45741,
+          "dn": 4.80582,
+          "tot": 8.26324,
+          "mag": -1.34841
+        }
+      },
+      "fmax_ev_a": 0.052284,
+      "elapsed_s": 1214.1,
+      "dE_vs_ccce_mev_cell": -65.8182,
+      "dE_vs_ccce_mev_at": -2.74243,
+      "spglib_1e3": "C2/c (15)"
+    },
+    "c2c_4h2": {
+      "tag": "c2c_4h2",
+      "is_fm": false,
+      "nosym": true,
+      "noinv": true,
+      "e_tot_ry": -4059.81780579,
+      "e_tot_ev": -55236.635200845594,
+      "e_hubbard_ev": 4.4366655,
+      "ef_ev": 9.7038,
+      "abs_mag_per_ni_cell": 1.5875,
+      "ni_hubbard": {
+        "atom_4": {
+          "up": 4.80513,
+          "dn": 3.45818,
+          "tot": 8.26332,
+          "mag": 1.34695
+        },
+        "atom_5": {
+          "up": 3.45819,
+          "dn": 4.80514,
+          "tot": 8.26332,
+          "mag": -1.34695
+        },
+        "atom_16": {
+          "up": 4.80514,
+          "dn": 3.45818,
+          "tot": 8.26332,
+          "mag": 1.34696
+        },
+        "atom_17": {
+          "up": 3.45819,
+          "dn": 4.80514,
+          "tot": 8.26333,
+          "mag": -1.34695
+        }
+      },
+      "fmax_ev_a": 0.059242,
+      "elapsed_s": 1077.9,
+      "dE_vs_ccce_mev_cell": -71.4288,
+      "dE_vs_ccce_mev_at": -2.9762,
+      "spglib_1e3": "C2/c (15)"
+    }
+  }
+}
